@@ -382,6 +382,10 @@ class Sch:
         g = pin_geometry(libname, name)
         if number not in g:
             raise KeyError(f"{lib_id} has no pin {number}: {sorted(g)}")
+        # Snap exactly as comp() does, or the answer describes a symbol at a
+        # position where the symbol was NOT placed (see module history: a
+        # 0.05 mm disagreement produced an off-grid wire assertion).
+        x, y = snap(x), snap(y)
         ox, oy = g[number]
         dx, dy = xform(ox, oy, rot, mirror)
         return round(x + dx, 4), round(y + dy, 4)

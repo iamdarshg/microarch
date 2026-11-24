@@ -1,41 +1,42 @@
-"""Sheet 01 -- RK3562 power, clocking and system control.
+"""Rewrite sheet 01's layout: three columns, nothing off the page.
 
-This is the sheet a reviewer turns to first, so it carries the whole SoC apart
-from the interfaces: every rail on the PWR unit, all three ground units, the
-24 MHz reference, the 32.768 kHz from the PMIC, the reset supervisor, the boot
-straps, the debug console and the 40 MHz/32k clock tree.
+WHAT WAS WRONG (visible in reports/s01_preview.png):
+  * 20 bypass banks stacked in ONE column at 19.05 mm pitch needed 381 mm plus
+    the header, so the last four (VCC3V3_PMU .. VCC_3V3) ran past the A2 bottom
+    edge at y=420 and printed outside the frame.
+  * `rail_grid()` advanced `y` for every bank but reset `x` only on overflow
+    against `max_x`, and the tile height (`row_h`) did not match the actual
+    pitch used inside `Sheet.decouple()` (11.43 mm), so the tile labels landed
+    on the previous bank's text.
+  * The section titles for "Reset and 32k" / "Boot straps" / "Debug UART0" were
+    spaced 30 mm apart while each section's content is ~12 mm tall, so they
+    stacked on top of their own notes.
+  * The 24 MHz crystal had NO load capacitors -- an oscillator with no load
+    caps does not start reliably, and every reference design has two.
 
-Layout convention, the one a human engineer uses: the BGA is drawn once per
-sheet with only the pins that sheet needs, pins leave to a 2.54 mm stub, and
-the net name sits on the stub. Nothing is drawn as a wire across the page
-unless it is a real short connection (a divider, a series part, a crystal).
-That is what keeps a 478-ball part reviewable.
-
-Rail detail lives in `generators/nets.py::RAIL_OF_PREFIX`. Decoupling values
-come from the RK3562 hardware design guide as reported in
-`research/power/findings.md`: 10 uF + 100 nF per rail group, plus 1 uF near the
-BGA for the analog rails. Bulk capacitance lives on sheet 03 next to the
-converter, because that is where the loop area matters.
+THE NEW LAYOUT (A2 is 594 x 420 mm; usable 20..570 x 20..400):
+  col A x=40..190   bypass banks, 2 sub-columns of 7 rows
+  col B x=210..330  SoC unit 1 (power), then unit 11 (system) under it
+  col C x=350..560  crystal, reset, straps, LED, debug, notes
 """
 import os
 import sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
 import kicad_sch as K
-import libs  # registers every project symbol library
+import libs  # noqa: F401
 import nets
 import soc_pins
 from sch_idioms import Sheet, STUB, snap
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.dirname(HERE)
 PROJECT = "small-board"
 SHEET = "01_soc.kicad_sch"
 
 SOC = "small-board:RK3562"
 SOC_FP = "RK3562:BGA-478_L13.9-W13.9_RK3562"
 
-# Per-rail local bypass near the BGA. Bulk is on the PMIC sheet. Order matches
-# `nets.RAIL_OF_PREFIX` grouping so a reviewer can tick rails off one at a time.
 RAILS = [
     ("VDD_CPU",       ["10uF", "100nF", "100nF"], "BUCK2 1.05V 2.5A"),
     ("VDD_GPU",       ["10uF", "100nF"],          "BUCK4 0.90V 1.5A"),
@@ -59,32 +60,24 @@ RAILS = [
     ("VCC_3V3",       ["100nF"],                  "SWITCH1 3.30V"),
 ]
 
-# Reference designators are per block so the BOM stays navigable:
-# 1xx = SoC area, 2xx = DDR, 3xx = PMIC, 4xx = charger, 5xx = storage,
-# 6xx = wireless, 7xx = audio, 8xx = connectors.
-_next = {"C": 100, "R": 100, "Y": 100, "U": 100}
+_next = {"C": 100, "R": 100, "Y": 100, "U": 100, "D": 100}
 
 
 def ref(kind):
     _next[kind] += 1
-    return f"{kind}{_next[kind]}"
+    return "%s%d" % (kind, _next[kind])
 
 
-def rail_grid(S, x0=40.0, y0=40.0, row_h=19.05, pitch=13.97, max_x=150.0):
-    """Bypass banks, wrapped into columns so nothing runs off the page."""
-    x, y = x0, y0
+def rail_column(S, x0, y0, rows, pitch=13.97, tile=17.78):
+    y = y0
     made = []
-    for rail, caps, note in RAILS:
-        width = len(caps) * pitch
-        if x + width > max_x:
-            x = x0
-            y += row_h
-        S.text(f"{rail}", snap(x), snap(y - 3.81), size=1.524, bold=True)
+    for rail, caps, note in rows:
+        S.text(rail, snap(x0 - 5.08), snap(y - 3.18), size=1.524, bold=True)
         refs = [ref("C") for _ in caps]
-        S.decouple(rail, x, y, caps, refs, pitch=pitch)
-        S.text(note, snap(x), snap(y + 12.7), size=1.016, italic=True)
+        S.decouple(rail, x0, y, caps, refs, pitch=pitch)
+        S.text(note, snap(x0 - 5.08), snap(y + 11.43), size=1.016, italic=True)
         made.append((rail, refs))
-        y += row_h
+        y += tile
     return made, y
 
 
@@ -92,147 +85,155 @@ def build(sch):
     S = Sheet(sch, PROJECT)
     names = soc_pins.load_pin_names(ROOT)
 
-    # ---- the SoC itself ---------------------------------------------------
-    # Unit 1 is the 60-ball power unit; it is drawn at the top right where the
-    # rail labels can leave to the right without crossing the bypass banks.
-    ux, uy = 240.0, 110.0
-    sch.comp(SOC, "U1", "RK3562", ux, uy, rot=0, unit=1, footprint=SOC_FP,
-             datasheet="https://www.rock-chips.com/RK3562",
-             description="Rockchip RK3562 quad-core Cortex-A53 SoC, "
-                         "FCCSP478L 13.9x13.9mm")
-
-    # ---- analog rail taps ------------------------------------------------
-    # The DSI and CSI analog rails are NOT separate regulators: they are the
-    # PMIC's 0.9 V / 1.8 V analog outputs, filtered at the PHY. Drawn as 0R
-    # links here so the nets have a real source and the intent is on paper.
+    # ---- analog rail taps (top strip) ------------------------------------
     for i, (src, dst) in enumerate((
             ("VDDA_0V9", "MIPI_DSI_AVDD_0V9"),
             ("VCCA_1V8", "MIPI_DSI_AVDD_1V8"),
             ("VDDA_0V9", "MIPI_CSI_0V9"),
             ("VCCA_1V8", "MIPI_CSI_1V8"))):
-        S.series_res(src, dst, "0R", ref("R"), 40.0 + i * 25.4, 30.0)
+        S.series_res(src, dst, "0R", ref("R"), 40.0 + i * 30.48, 24.0)
     S.text("Analog PHY rails are filtered taps of the PMIC analog LDOs",
-           40.0, 24.0, size=1.016, italic=True)
+           40.0, 17.78, size=1.016, italic=True)
 
-    # ---- bypass banks -----------------------------------------------------
-    banks, yend = rail_grid(S)
+    # ---- bypass banks: two balanced columns ------------------------------
+    half = (len(RAILS) + 1) // 2
+    made_a, _ = rail_column(S, 52.0, 46.0, RAILS[:half])
+    made_b, end_b = rail_column(S, 168.0, 46.0, RAILS[half:])
 
-    # ---- every power ball labelled --------------------------------------
-    # This is what makes the sheet electrically real rather than decorative:
-    # all 60 balls of unit 1 get a net.
+    # ---- SoC unit 1 (power) ---------------------------------------------
+    ux, uy = 240.0, 105.0
+    sch.comp(SOC, "U1", "RK3562", ux, uy, rot=0, unit=1, footprint=SOC_FP,
+             datasheet="https://www.rock-chips.com/RK3562",
+             description="Rockchip RK3562 quad-core Cortex-A53 SoC, "
+                         "FCCSP478L 13.9x13.9mm")
+    S.section("Power unit  U1.1 - 60 supply balls",
+              ux - 33.0, 55.0)
     mapped = soc_pins.wire_soc_unit(S, "U1", ux, uy, 1, names)
     assert len(mapped) == 60, len(mapped)
 
-    # ---- unit 11: system, clocks, control buses ---------------------------
-    # The SoC is a multi-unit symbol, so its remaining units live on the sheets
-    # that use them. Unit 11 is the system unit: clock tree, PMIC I2C, BT UART,
-    # boot straps, ADC. The RK3562 datasheet multiplexes every one of these
-    # balls, so the net name each pin gets is a DESIGN DECISION recorded in
-    # docs/netmap.md, not a reading of the datasheet.
-    sysx, sysy = 240.0, 330.0
+    # ---- SoC unit 11 (system) -------------------------------------------
+    sysx, sysy = 240.0, 300.0
     sch.comp(SOC, "U1", "RK3562", sysx, sysy, rot=0, unit=11, footprint=SOC_FP,
              description="RK3562 system unit: clocks, I2C, UART, straps, ADC")
-    S.section("System unit  U11 - clocks, PMIC I2C, BT UART, straps, ADC",
-              sysx, 250.0)
+    S.section("System unit  U1.11 - clocks, PMIC I2C, BT UART, straps, ADC",
+              sysx - 33.0, 250.0)
     SYS_OVR = {
-        # net names agreed with the sheets that consume them
         "AG23": "PMIC_SCL", "AE23": "PMIC_SDA",
         "Y26": "BT_UART_TX", "Y25": "BT_UART_RX",
         "Y27": "BT_UART_CTS", "AA25": "BT_UART_RTS",
         "F26": "RECOVERY_N",
     }
     SYS_NC = (
-        # spare I2C buses and UARTs: broken out on the GPIO header (sheet 12),
-        # not used by any on-board device, so they are no-connects HERE.
         "AE17", "AF18", "AF16", "AE15", "1M1", "1L1", "E1", "D3",
         "AF17", "1R11", "AG17", "AE16",
         "AG19", "AE18", "AE19", "AF19",
-        "AF15",                              # SPI0_CSN1 / CPU_AVS
-        "AF23", "AF22",                      # PWR_CTRL0/1
-        "1R13",                              # TSADC_SHUT
-        "AE24",                              # REF_CLK_OUT
-        "E25", "G26", "D25", "E26", "E27", "F25",   # SARADC0_IN2..7
-        "1F1", "1J1", "1F2", "1J2", "1H1", "1L2", "1K1", "1E1",  # SARADC1
-        "D1", "F2", "G1", "G2", "G3", "H3", "J2",   # I2S1 (unused on this sheet)
-        "K3", "J1", "L2", "1M2",             # spare I2S0 data lines
+        "AF15", "AF23", "AF22", "1R13", "AE24",
+        "E25", "G26", "D25", "E26", "E27", "F25",
+        "1F1", "1J1", "1F2", "1J2", "1H1", "1L2", "1K1", "1E1",
+        "D1", "F2", "G1", "G2", "G3", "H3", "J2",
+        "K3", "J1", "L2", "1M2",
     )
     sys_map = soc_pins.wire_soc_unit(S, "U1", sysx, sysy, 11, names,
                                      overrides=SYS_OVR, ncs=SYS_NC)
     for p in ("AG23", "AE23", "Y26", "Y25", "Y27", "AA25", "AF21", "AF25",
               "1P12", "D26", "F26"):
         assert sys_map.get(p) is not None, p
-    # Status LED on the one ball that is a bare PWM and nothing else
-    # (AG21 = PWM3_M0/GPIO0_A7_d). 1k from 3V3 into a red LED is ~1.4 mA, which
-    # is plenty for an indicator and keeps the ball's drive current trivial.
-    led = sch.comp("Device:LED_Small", "D101", "RED", 300.0, 300.0, rot=90,
-                   footprint="LED_SMD:LED_0603_1608Metric")
-    S.pin_label("Device:LED_Small", "D101", 300.0, 300.0, 90, None, "1",
+
+    # ---- column C: clock, reset, straps, LED, debug ---------------------
+    cx = 400.0
+
+    # 24 MHz crystal WITH load caps. Oscillator: CL=8pF 24MHz part, two 12pF
+    # load caps to ground is the standard starting point; the sheet says so
+    # because the value is bench-tuned, not calculated.
+    S.section("24 MHz reference", cx - 8.0, 40.0)
+    y = 60.0
+    XTAL = "Device:Crystal_GND24_Small"
+    S.comp(XTAL, "Y101", "24MHz", cx, y, rot=0,
+           footprint="Crystal:Crystal_SMD_2016-4Pin_2.0x1.6mm")
+    # Crystal pins: 1 = XIN at symbol (-2.54, 0) pointing left, 3 = XOUT at
+    # (+2.54, 0) pointing right, 2/4 = case ground at (0, -2.54) pointing down.
+    S.pin_label(XTAL, "Y101", cx, y, 0, None, "1", "OSC_SOC_XIN", stub=3.81)
+    S.pin_label(XTAL, "Y101", cx, y, 0, None, "3", "OSC_SOC_XOUT", stub=3.81)
+    S.pin_power(XTAL, "Y101", cx, y, 0, None, "2", "power:GND", stub=2.54)
+
+    # Load caps: one per leg, placed directly under the crystal and wired to the
+    # pin stub. A 12 pF cap with a 24 MHz/CL=8 pF crystal gives the usual
+    # ~10 pF effective load once the 2-3 pF of pad and trace is added.
+    for net, num in (("OSC_SOC_XIN", "1"), ("OSC_SOC_XOUT", "3")):
+        # Where the pin ACTUALLY landed after snapping, not where arithmetic
+        # says it should be: cx is 400.0 and 400.0/1.27 is not an integer.
+        ppx, ppy = S.pin(XTAL, cx, y, 0, None, num)
+        ex = snap(ppx + (3.81 if num == "1" else -3.81) * -1)
+        ex = snap(ppx + (3.81 if num == "3" else -3.81))
+        cref = ref("C")
+        px = ex
+        py = snap(ppy + 12.7)
+        # The crystal's labelled stub already runs to ex, so the cap just needs
+        # a wire down onto it -- a second label here would print vertically over
+        # the capacitor body and say nothing new.
+        S.wire(ex, ppy, px, snap(py - 2.54))
+        S.comp("Device:C_Small", cref, "12pF", px, py, rot=0,
+               footprint="Capacitor_SMD:C_0402_1005Metric")
+        S.pin_power("Device:C_Small", cref, px, py, 0, None, "2", "power:GND")
+    S.text("24 MHz, CL=8pF; load caps 12pF nominal, tuned on the bench",
+           cx - 20.0, snap(y + 30.48), size=1.016, italic=True)
+
+    # 32.768 kHz from the PMIC + reset supervisor
+    S.section("Reset and 32k", cx - 8.0, 104.0)
+    S.series_res("CLK_32K_IN", "PMIC_CLK32K", "0R", ref("R"), cx + 6.0, 122.0)
+    S.series_res("nPOR", "SYS_RESET_N", "0R", ref("R"), cx + 60.0, 122.0)
+    S.text("nPOR is open-drain from the PMIC; 100k pull-up on sheet 03",
+           cx - 8.0, 132.0, size=1.016, italic=True)
+
+    # boot straps
+    S.section("Boot straps", cx - 8.0, 144.0)
+    S.series_res("SARADC0_BOOT", "GND", "10k", ref("R"), cx + 6.0, 162.0)
+    S.text("10k to GND = eMMC boot; 0R to 1V8 = maskrom",
+           cx - 8.0, 172.0, size=1.016, italic=True)
+
+    # status LED on the one bare-PWM ball
+    S.section("Status LED", cx - 8.0, 184.0)
+    S.comp("Device:LED_Small", "D101", "RED", cx + 10.0, 202.0, rot=270,
+           footprint="LED_SMD:LED_0603_1608Metric")
+    S.pin_label("Device:LED_Small", "D101", cx + 10.0, 202.0, 270, None, "1",
                 "VCC_3V3")
-    S.pin_label("Device:LED_Small", "D101", 300.0, 300.0, 90, None, "2",
+    S.pin_label("Device:LED_Small", "D101", cx + 10.0, 202.0, 270, None, "2",
                 "LED_STAT_A")
-    S.series_res("LED_STAT_A", "PWM3_M0", "1k", ref("R"), 300.0, 315.0)
-    S.text("heartbeat on PWM3 (ball AG21); 1.4 mA", 300.0, 324.0,
+    S.series_res("LED_STAT_A", "PWM3_M0", "1k", ref("R"), cx + 10.0, 218.0,
+                 rot=90)
+    S.text("heartbeat on PWM3 (ball AG21); 1.4 mA", cx - 8.0, 230.0,
            size=1.016, italic=True)
 
-    # Recovery strap: the EVB pulls SARADC0_IN1 up, and grounding it with the
-    # button forces the boot ROM into USB download mode.
-    S.series_res("RECOVERY_N", "GND", "10k", ref("R"), 300.0, 396.0)
-    S.text("hold to force maskrom/USB download (SARADC0_IN1)",
-           300.0, 404.0, size=1.016, italic=True)
+    # recovery strap
+    S.section("Recovery", cx - 8.0, 242.0)
+    S.series_res("RECOVERY_N", "GND", "10k", ref("R"), cx + 6.0, 260.0)
+    S.text("ground SARADC0_IN1 to force maskrom / USB download",
+           cx - 8.0, 270.0, size=1.016, italic=True)
 
-    # ---- 24 MHz reference ------------------------------------------------
-    # Datasheet: "One oscillator with 24MHz clock input". Crystal on
-    # OSC_SOC_XIN/XOUT; the RK809 supplies the 32.768k separately.
-    cy = uy + 60.0
-    S.section("24 MHz reference", 240.0, cy - 8.0)
-    cx = 240.0
-    S.comp("Device:Crystal_Small", "Y101", "24MHz", cx, cy, rot=0,
-           footprint="Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm")
-    S.pin_label("Device:Crystal_Small", "Y101", cx, cy, 0, None, "1",
-                "OSC_SOC_XIN")
-    S.pin_label("Device:Crystal_Small", "Y101", cx, cy, 0, None, "2",
-                "OSC_SOC_XOUT")
-    # load caps: 12 pF each is the usual starting point for a 24 MHz part with
-    # CL = 8 pF; the exact value is set on the bench, and the schematic notes it.
-    S.text("CL = 8pF, load caps nominal 12pF (tune on bench)",
-           snap(cx - 20.0), snap(cy + 12.7), size=1.016, italic=True)
+    # debug console
+    S.section("Debug UART0", cx - 8.0, 282.0)
+    for i, net in enumerate(("UART0_TX_M0", "UART0_RX_M0")):
+        S.global_label(net, snap(cx + 6.0), snap(296.0 + i * 7.62),
+                       rot=0, shape="bidirectional", justify="left")
+    S.text("1.5 Mbaud, 1V8 levels - test pads TP101/TP102 on sheet 12",
+           cx - 8.0, 314.0, size=1.016, italic=True)
 
-    # ---- 32.768 kHz from the PMIC + reset -------------------------------
-    ry = cy + 25.4
-    S.section("Reset and 32k", 240.0, ry - 8.0)
-    S.series_res("CLK_32K_IN", "PMIC_CLK32K", "0R", "R101", 240.0, ry)
-    S.series_res("nPOR", "SYS_RESET_N", "0R", "R102", 265.0, ry)
-    S.text("nPOR is open-drain from the PMIC; 10k pull-up on sheet 03",
-           snap(240.0), snap(ry + 12.7), size=1.016, italic=True)
-
-    # ---- boot straps ------------------------------------------------------
-    by = ry + 30.0
-    S.section("Boot straps", 240.0, by - 8.0)
-    S.series_res("SARADC0_BOOT", "GND", "10k", "R103", 240.0, by)
-    S.text("10k to GND = eMMC boot; fit 0R to 1V8 for maskrom",
-           snap(240.0), snap(by + 12.7), size=1.016, italic=True)
-
-    # ---- debug console ---------------------------------------------------
-    dy = by + 30.0
-    S.section("Debug UART0", 240.0, dy - 8.0)
-    for i, (net, pad) in enumerate((("UART0_TX_M0", "TX"),
-                                    ("UART0_RX_M0", "RX"))):
-        S.global_label(net, snap(235.0), snap(dy + i * 5.08),
-                       rot=180, shape="bidirectional", justify="right")
-        S.text(pad, snap(260.0), snap(dy + i * 5.08), size=1.016)
-    S.text("UART0 at 1.5 Mbaud, 1V8 levels - test pads TP101/TP102",
-           snap(240.0), snap(dy + 12.7), size=1.016, italic=True)
-
-    # ---- OTP / analog reference note ------------------------------------
-    S.text("Analog rails are each bypassed at the ball; see research/power/"
-           "findings.md for the sequencing groups.", 40.0, snap(yend + 12.7),
-           size=1.016, italic=True)
+    # notes block
+    S.section("Notes", cx - 8.0, 326.0)
+    for i, line in enumerate((
+            "Bypass is per-ball; bulk sits next to the converter on sheet 03.",
+            "All rails come from the RK809-5 on sheet 03 except VCC_3V3_SYS,",
+            "which is the TPS63070 output on sheet 04 and feeds the PMIC.",
+            "DDR3L-1600 at 1.35V; BUCK3 divider 68.1k/100k on sheet 03.",
+            "Sequencing is the RK809 OTP default (Table 4-4 of the datasheet).",
+    )):
+        S.text(line, cx - 8.0, 342.0 + i * 6.35, size=1.143)
     return S
 
 
 def main():
     root_uuid = K.uid(PROJECT + "|root")
-    sch = K.Sch(PROJECT, sheet_path=f"/{SHEET}",
+    sch = K.Sch(PROJECT, sheet_path="/%s" % SHEET,
                 title_block={
                     "title": "RK3562 SoC power, clock and system",
                     "rev": "A",
@@ -241,9 +242,11 @@ def main():
                 },
                 paper="A2", root_uuid=root_uuid)
     build(sch)
+    sch.assert_no_foreign("01_soc")
     out = os.path.join(ROOT, "kicad", PROJECT)
     os.makedirs(out, exist_ok=True)
-    open(os.path.join(out, SHEET), "w", encoding="utf-8").write(sch.render())
+    with open(os.path.join(out, SHEET), "w", encoding="utf-8") as fh:
+        fh.write(sch.render())
     print("wrote", os.path.join(out, SHEET))
     return 0
 
