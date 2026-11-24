@@ -33,9 +33,15 @@ STUB = 2.54
 def pin_angle(libname: str, name: str) -> dict[str, int]:
     """Pin number -> the pin's `at` angle (0 right, 90 up, 180 left, 270 down).
 
-    A KiCad pin's angle is the direction the pin *extends from its body*, i.e.
-    the wire attaches at the far end. So a pin at angle 0 has its connection
-    point to the RIGHT of the symbol body and the wire leaves to the right.
+    A KiCad pin's `(at x y angle)` gives the CONNECTION POINT, and `angle` is
+    the direction the pin body runs from that point TOWARD the symbol body. The
+    wire therefore leaves along the opposite direction: a pin at angle 0 has its
+    connection point on the LEFT of the body and the wire leaves to the LEFT.
+
+    Getting this backwards is silent and dangerous: every stub is drawn inward,
+    and a two-pin part whose pins face each other (a crystal, a resistor) gets
+    both stubs landing on the symbol centre, shorting the two nets while the
+    schematic still plots. See `generators/_patch_dir_of.py` for the evidence.
     """
     blk = K.resolve_extends(libname, name)
     out = {}
@@ -57,9 +63,11 @@ def dir_of(ang: int, rot: int, mirror: str | None) -> tuple[int, int]:
     mirror is applied in screen space -- the same order KiCad uses for
     positions (see `K.xform`), which is not the order one expects.
     """
-    # symbol-space vector, y up
-    vx, vy = {0: (1, 0), 90: (0, 1), 180: (-1, 0), 270: (0, -1)}[ang % 360]
-    # rotate CCW on screen (screen y is down, so negate the y component)
+    # symbol-space vector pointing from the connection point INTO the body,
+    # so the outward wire direction is its negation.
+    bx, by = {0: (1, 0), 90: (0, 1), 180: (-1, 0), 270: (0, -1)}[ang % 360]
+    vx, vy = -bx, -by
+    # rotate on screen (screen y is down, so `xform` negates the y component)
     dx, dy = K.xform(vx, vy, rot, None)
     if mirror == "x":
         dy = -dy
@@ -88,6 +96,7 @@ class Sheet:
     def pin_label(self, lib_id, ref, x, y, rot, mirror, number, net,
                   stub=STUB, size=K.FONT, hide=False):
         """Stub + label on one pin. Returns the label's coordinate."""
+        x, y = snap(x), snap(y)
         px, py = self.s.pin(lib_id, x, y, rot, mirror, number)
         libname, name = lib_id.split(":", 1)
         ang = pin_angle(libname, name)[number]
@@ -110,12 +119,14 @@ class Sheet:
         return ex, ey
 
     def pin_nc(self, lib_id, ref, x, y, rot, mirror, number):
+        x, y = snap(x), snap(y)
         px, py = self.s.pin(lib_id, x, y, rot, mirror, number)
         self.s.no_connect(px, py)
 
     def pin_power(self, lib_id, ref, x, y, rot, mirror, number, sym,
                   stub=STUB, rot_sym=None):
         """Stub then a power symbol (GND / +3V3 / VBUS ...)."""
+        x, y = snap(x), snap(y)
         px, py = self.s.pin(lib_id, x, y, rot, mirror, number)
         libname, name = lib_id.split(":", 1)
         ang = pin_angle(libname, name)[number]
@@ -133,35 +144,70 @@ class Sheet:
 
     # -- repeated motifs --------------------------------------------------
     def decouple(self, rail, x, y, values, refs, gnd_sym="power:GND",
-                 pitch=7.62, vertical=True):
-        """A row of decoupling caps from `rail` to ground.
+                 pitch=11.43, bus_stub=6.35):
+        """A row of decoupling caps hanging off a shared rail bus.
 
-        Human schematics draw these as a tidy row with the rail label repeated
-        on each cap rather than a long rail wire, because a long wire crossing
-        half the sheet is what makes a schematic look auto-generated.
+        The idiom, because getting it wrong is what makes a schematic look
+        auto-drawn: a horizontal bus at the top labelled ONCE at its left end,
+        each cap dropping vertically off it with a junction dot where it taps,
+        and its own ground symbol underneath. Placing a rail label on every cap
+        and letting the label and ground text collide with the symbol body
+        instead reads as machine output.
+
+        The rail is carried by a GLOBAL label, not a local one: rails leave this
+        sheet for the PMIC sheet, and a local label would silently not connect
+        (verified in `generators/test_hier.py`).
+
+        `y` is the bus height; the caps hang below it. Returns the row's refs.
         """
+        x0 = snap(x)
         out = []
+        cy = snap(y + bus_stub + 2.54)
         for i, (val, ref) in enumerate(zip(values, refs)):
-            cx = x + i * pitch
-            self.s.comp("Device:C_Small", ref, val, cx, y, rot=0)
-            # pin1 at (0,+2.54), pin2 at (0,-2.54) in symbol space -> on screen
-            # pin1 is above, pin2 below
-            self.pin_label("Device:C_Small", ref, cx, y, 0, None, "1", rail,
-                           stub=STUB)
-            self.pin_power("Device:C_Small", ref, cx, y, 0, None, "2", gnd_sym,
-                           stub=STUB)
+            cx = snap(x0 + i * pitch)
+            self.s.comp("Device:C_Small", ref, val, cx, cy, rot=0)
+            top = snap(cy - 2.54)          # pin 1, symbol +y is screen up
+            bot = snap(cy + 2.54)          # pin 2
+            self.s.wire(cx, top, cx, snap(y))
+            self.s.junction(cx, snap(y))
+            self.s.pwr(gnd_sym, cx, bot, rot=0)   # glyph hangs below
             out.append(ref)
+        # The bus must be a CHAIN of segments, not one long wire with taps in
+        # its middle: KiCad does not connect a junction that sits inside a wire.
+        # Evidence: across the 87 demo schematics shipped with KiCad 9 there are
+        # 12287 wires and ZERO mid-wire junctions -- junctions always land on
+        # wire endpoints. A single long wire silently drops every tap except
+        # those at its two ends, which is exactly the ERC failure this fixes.
+        yb = snap(y)
+        taps = [snap(x0 + i * pitch) for i in range(len(values))]
+        x1 = snap(x0 - 5.08)
+        pts = [x1] + taps
+        for a, b in zip(pts, pts[1:]):
+            self.s.wire(a, yb, b, yb)
+        self.s.global_label(rail, x1, yb, rot=180, shape="input",
+                            justify="right")
         return out
 
     def series_res(self, net_in, net_out, value, ref, x, y, rot=0):
         """Vertical resistor with a label on each end."""
-        self.s.comp("Device:R_Small", ref, value, x, y, rot=rot)
+        x, y = self.s.comp("Device:R_Small", ref, value, x, y, rot=rot)
         self.pin_label("Device:R_Small", ref, x, y, rot, None, "1", net_in)
         self.pin_label("Device:R_Small", ref, x, y, rot, None, "2", net_out)
         return ref
 
     def pullup(self, net, rail, value, ref, x, y, rot=0):
         return self.series_res(net, rail, value, ref, x, y, rot=rot)
+
+    def section(self, title, x, y, w=48.0, size=2.032):
+        """A titled frame around a functional block.
+
+        Human schematics are divided into named blocks. Without them, ten
+        clusters on one page read as a soup of parts.
+        """
+        x, y = snap(x), snap(y)
+        self.s.rect(x, y, snap(x + w), snap(y + 2.54), width=0.1524)
+        self.s.text(title, snap(x + 1.27), snap(y - 1.905), size=size,
+                    bold=True)
 
     def reserved(self, ref):
         self._refs.add(ref)

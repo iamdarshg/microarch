@@ -25,6 +25,10 @@ OUT = os.path.join(ROOT, "research", "rk3562", "pin_names.json")
 # carries no meaning, so the DDR3 function is the pin's identity.
 DDR3_RE = re.compile(r"^DDR3_[A-Z0-9]+$")
 
+POWER_PREFIXES = ("VDD_", "VCCIO", "AVDD", "DDRPHY_VDD", "USB_AVDD",
+                  "SARADC", "PMU_VDD", "PMUIO", "SYSPLL_AVDD", "PMUPLL_AVDD",
+                  "OTP_VCC", "MULTI_PHY_AVDD")
+
 
 def choose(ball, pin):
     """Return (name, reason) for one ball."""
@@ -36,17 +40,25 @@ def choose(ball, pin):
         return ddr3[0], "ddr3-function"
 
     # A power ball's name is literally its rail; keep it.
-    first = toks[0]
-    if first.startswith(("VDD_", "VCCIO", "AVDD", "DDRPHY_VDD", "USB_AVDD",
-                         "MIPI_CSI_RX", "SARADC", "PMU_VDD", "PMUIO",
-                         "SYSPLL_AVDD", "PMUPLL_AVDD", "OTP_VCC", "MULTI_PHY_AVDD")):
-        return first, "power-rail"
+    #
+    # The rail token is NOT always first. Ball 1N9 reads
+    # "MIPI_DSI_TX/LVDS_TX_AVDD_1V8" -- the bus name comes first and the supply
+    # is the second token. Taking toks[0] named both DSI analog rails
+    # "MIPI_DSI_TX", silently deleting two rails from the schematic and
+    # colliding their names. So scan every token for a supply, not just the
+    # first, and keep the most specific match.
+    for t in toks:
+        if t.startswith(POWER_PREFIXES) or (
+                any(w in t for w in ("AVDD", "VDD", "VCC")) and "AVSS" not in t):
+            return t, "power-rail"
 
     # Ground.
-    if first.startswith(("VSS", "AVSS")):
-        return first, "ground"
+    for t in toks:
+        if t.startswith(("VSS", "AVSS")):
+            return t, "ground"
 
     # The ACn group-id-only tokens that are not DDR3 (reset, ref, etc.).
+    first = toks[0]
     if re.fullmatch(r"AC\d+", first) and len(toks) > 1:
         return toks[1], "ac-group-id"
 

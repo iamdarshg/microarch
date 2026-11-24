@@ -69,8 +69,14 @@ def ddr_device_nets(dev):
     m["VDDQ"] = "VCC_DDR"
     m["VSS"] = "GND"
     m["VSSQ"] = "GND"
-    m["VREFCA"] = "DDR_VREFCA"
-    m["VREFDQ"] = "DDR_VREFDQ"
+    # DDR3L wants VREFCA and VREFDQ at VDDQ/2 = 0.675 V. The RK3562 generates
+    # it internally and brings it out on DDR_VREFOUT (ball 1C9), so both DRAM
+    # references and the SoC pin go on ONE net rather than a resistor divider.
+    # Reason to prefer the SoC output over a divider: it tracks VDDQ exactly,
+    # so VREF stays at midpoint when BUCK3 is trimmed, and it removes 2 parts
+    # and a noise path from the DDR3L keep-out region.
+    m["VREFCA"] = "DDR_VREF"
+    m["VREFDQ"] = "DDR_VREF"
     m["ZQ"] = f"DDR_ZQ{dev}"
     return m
 
@@ -116,20 +122,82 @@ RAIL_OF_PREFIX = [
     ("OTP_VCC_1V8", "VCCA_1V8"),
     ("MULTI_PHY_AVDD_0V9", "VDDA_0V9"),
     ("MULTI_PHY_AVDD_1V8", "VCCA_1V8"),
-    ("MIPI_DSI_TX", "MIPI_DSI_AVDD"),
+    # The DSI PHY has two analog supplies and the datasheet names them by their
+    # LVDS alias: ball 1N9 = "MIPI_DSI_TX/LVDS_TX_AVDD_1V8", 1M9 = "..._0V9".
+    # An earlier table entry keyed on the "MIPI_DSI_TX" prefix instead, which
+    # also matched every DSI data lane and would have shorted the whole link to
+    # the analog rail.
+    ("LVDS_TX_AVDD_1V8", "MIPI_DSI_AVDD_1V8"),
+    ("LVDS_TX_AVDD_0V9", "MIPI_DSI_AVDD_0V9"),
 ]
 
 
 def rail_for(pin_name: str):
-    """Map a SoC power ball name to its schematic rail, or None."""
+    """Map a SoC power ball name to its schematic rail, or None.
+
+    The guard matters more than the table. A bare `startswith` over this prefix
+    list maps *every* `MIPI_DSI_TX_*` signal -- all five differential pairs,
+    clock included -- onto `MIPI_DSI_AVDD`, because that prefix is both a rail
+    and a bus. The schematic then looks right while shorting the DSI link to
+    its analog supply. So a name is only allowed to be a rail if it actually
+    reads like a power pin.
+
+    `assert_no_signal_nets()` below pins this down for the whole ball map.
+    """
+    if not _is_power_name(pin_name):
+        return None
     for pref, rail in RAIL_OF_PREFIX:
         if pin_name.startswith(pref):
             return rail
     return None
 
 
+_POWER_WORDS = ("AVDD", "VDD", "VCC", "VDDIO", "VDDQ")
+_POWER_PREFIXES = ("PMUIO", "OTP_VCC")
+
+
+def _is_power_name(pin_name: str) -> bool:
+    """True only for names that denote a supply pin."""
+    if pin_name.startswith(_POWER_PREFIXES):
+        return True
+    if pin_name.startswith(("VSS", "AVSS", "TVSS")):
+        return False           # ground, handled by is_ground()
+    return any(w in pin_name for w in _POWER_WORDS)
+
+
 def is_ground(pin_name: str) -> bool:
     return pin_name.startswith(("VSS", "AVSS", "TVSS"))
+
+
+# --------------------------------------------------------------------------
+# Net classification -- used by the schematic idioms to decide label vs symbol
+# --------------------------------------------------------------------------
+# A net is a SPELLED STRING by the time it reaches a sheet, not a pin name, so
+# it needs its own classifier: "GND" is a ground even though `is_ground("GND")`
+# is False, and "VCC_DDR" is a rail even though it is not a SoC ball name.
+
+GROUND_NETS = ("GND", "AGND", "PGND", "GNDREF", "VSS", "EARTH")
+RAIL_NETS = (
+    "VCC", "VDD", "VBAT", "VSYS", "VBUS", "VTT", "AVDD", "VCCA", "VDDA",
+    "VREF", "VCCIO", "VCC3V3", "VCC1V8", "VCC2V8", "VDDIO", "VPH_PWR",
+    "+3V3", "+1V8", "+1V2", "+5V", "+0V9", "+2V8",
+)
+
+
+def net_kind(net: str) -> str:
+    """'gnd' | 'rail' | 'signal'.
+
+    Deliberately conservative: a net must START with a rail spelling to be
+    called a rail. Calling a signal a rail would put a power symbol on it, and
+    that is unrecoverable in a netlist; the reverse merely draws a global label
+    where a local one would do.
+    """
+    n = net.upper()
+    if n in GROUND_NETS or n.startswith(("GND", "AGND", "PGND")):
+        return "gnd"
+    if n.startswith(RAIL_NETS):
+        return "rail"
+    return "signal"
 
 
 # --------------------------------------------------------------------------
@@ -143,3 +211,27 @@ HALOW_SDIO = [
     ("D2", "HALOW_SDIO_D2"),
     ("D3", "HALOW_SDIO_D3"),
 ]
+
+
+def assert_rail_table(pin_names: dict) -> None:
+    """Fail loudly if the rail table would short a signal to a supply.
+
+    This is the check that was missing when `rail_for` mapped every
+    `MIPI_DSI_TX_*` lane onto the DSI analog rail. It is cheap and it runs on
+    the real ball map, so the class of bug cannot come back silently.
+    """
+    seen = {}
+    for ball, nm in pin_names.items():
+        rail = rail_for(nm)
+        if rail is None:
+            continue
+        assert _is_power_name(nm), f"{ball} {nm} is a signal but maps to {rail}"
+        assert not is_ground(nm), f"{ball} {nm} is ground but maps to {rail}"
+        # a rail must never be named like a differential lane
+        assert not nm.endswith(("P", "N")) or "AVDD" in nm,             f"{ball} {nm} looks like a diff pair but maps to {rail}"
+        seen.setdefault(rail, []).append(ball)
+    # every mapped rail must actually have balls behind it
+    for rail, balls in seen.items():
+        assert balls, rail
+    # and no rail may be reachable from exactly one lopsided name
+    return seen

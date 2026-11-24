@@ -295,7 +295,7 @@
   "1N6": "AVSS1_1N6",
   "1N7": "AVSS1_1N7",
   "1N8": "AVSS1_1N8",
-  "1N9": "MIPI_DSI_TX",
+  "1N9": "LVDS_TX_AVDD_1V8",
   "1N10": "AVSS1_1N10",
   "1N11": "VSS_1N11",
   "1N12": "VSS_1N12",
@@ -310,7 +310,7 @@
   "1M6": "AVSS1_1M6",
   "1M7": "MIPI_CSI_RX1_AVDD_1V8",
   "1M8": "MIPI_CSI_RX0_AVDD_1V8",
-  "1M9": "MIPI_DSI_TX",
+  "1M9": "LVDS_TX_AVDD_0V9",
   "1M10": "SYSPLL_AVDD_0V9",
   "1M11": "PMU_VDD_LOGIC_0V9",
   "1M12": "PMUPLL_AVSS",
@@ -482,8 +482,8 @@
  "reasons": {
   "ground": 165,
   "ddr3-function": 74,
-  "primary-token": 139,
-  "power-rail": 100
+  "primary-token": 161,
+  "power-rail": 78
  },
  "source": "research/rk3562/ball_map.json"
 }

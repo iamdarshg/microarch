@@ -140,6 +140,57 @@ def resolve_extends(libname: str, name: str) -> str:
     return body
 
 
+def pin_units(libname: str, name: str) -> dict[int, dict[str, tuple]]:
+    """Unit number -> {pin number: (x, y, angle)} in SYMBOL coordinates.
+
+    Needed because a multi-unit part's units sit on different sheets: a sheet
+    that draws unit 1 must not label the pins of unit 5, and `pin_geometry`
+    (which flattens all units) cannot tell them apart.
+    """
+    blk = resolve_extends(libname, name)
+    # split the symbol into its unit sub-blocks, keeping each sub-block's name
+    subs = []
+    for m in re.finditer(r'\(symbol "[^"]*_(\d+)_(\d+)"', blk):
+        subs.append((m.start(), int(m.group(1)), int(m.group(2))))
+    out: dict[int, dict[str, tuple]] = {}
+    for i, (pos, unit, _style) in enumerate(subs):
+        end = subs[i + 1][0] if i + 1 < len(subs) else len(blk)
+        chunk = blk[pos:end]
+        for m in re.finditer(
+            r"\(pin \w+ \w+\s*\(at ([\-\d.]+) ([\-\d.]+) (\d+)\)\s*"
+            r"\(length ([\-\d.]+)\)(?:(?!\(pin ).)*?\(number \"([^\"]+)\"",
+            chunk,
+            re.S,
+        ):
+            x, y, ang, _ln, num = m.groups()
+            out.setdefault(unit, {})[num] = (float(x), float(y), int(ang))
+    return out
+
+
+def lib_props(libname: str, name: str) -> dict:
+    """Property name -> (x, y, rot, hide) as the library defines it.
+
+    KiCad places a symbol's fields where the LIBRARY says, not at a generic
+    offset. Power symbols are the clearest case: their Reference is hidden and
+    their Value sits just under the glyph. Emitting them at a fixed right-side
+    offset instead puts "#PWR001 C" across the neighbouring part, which is the
+    single most obvious machine-generated tell on a schematic.
+    """
+    blk = resolve_extends(libname, name)
+    out = {}
+    for m in re.finditer(
+        r'\(property "([^"]+)" "((?:[^"\\]|\\.)*)"\s*'
+        r"\(at ([-\d.]+) ([-\d.]+) (\d+)\)\s*"
+        r"\(effects(.*?)\n\t\t\)",
+        blk,
+        re.S,
+    ):
+        pname, _val, px, py, prot, eff = m.groups()
+        hide = bool(re.search(r"\(hide yes\)", eff))
+        out[pname] = (float(px), float(py), int(prot), hide)
+    return out
+
+
 def symdef(libname: str, name: str) -> str:
     """A library symbol body, renamed `Lib:Name`, ready to embed in lib_symbols."""
     blk = resolve_extends(libname, name)
@@ -359,9 +410,30 @@ class Sch:
                     f"\t\t\t(effects\n\t\t\t\t(font\n\t\t\t\t\t(size 1.27 1.27)\n\t\t\t\t){j}{h}\n"
                     f"\t\t\t)\n\t\t)\n")
 
-        # Field placement: to the right of the body, vertically stacked. This is
-        # what fields_autoplaced produces for the common case and it reads well.
-        rx, ry = x + 2.54, y - 1.27
+        # Field placement follows the LIBRARY symbol definition, which is what
+        # KiCad itself does before the user drags a field. A fixed right-side
+        # offset instead collides neighbouring parts and shows the hidden
+        # "#PWR001" references -- the clearest machine-generated tell.
+        lprops = lib_props(*lib_id.split(":", 1))
+
+        def field_at(name, dflt):
+            if name in lprops:
+                px, py, prot, hide = lprops[name]
+                sx, sy = xform(px, py, rot, mirror)
+                return x + sx, y + sy, (prot + rot) % 360, hide
+            return x + dflt[0], y + dflt[1], 0, dflt[2]
+
+        ax, ay, arot, ahide = field_at("Reference", (2.54, -1.27, hide_ref))
+        bx, by, brot, bhide = field_at("Value", (2.54, 1.27, hide_value))
+
+        def justify_for(name, cx, cy):
+            if name not in lprops:
+                return "left"
+            rel = lprops[name][0]
+            if abs(rel) < 0.01:
+                return None
+            return "left" if rel > 0 else "right"
+
         parts = [
             f'\t(symbol\n\t\t(lib_id "{lib_id}")\n\t\t(at {fmt(x)} {fmt(y)} {rot})',
             f"\t\t(mirror {mirror})" if mirror else "",
@@ -375,8 +447,10 @@ class Sch:
         ]
         parts = [p for p in parts if p]
         for p in (
-            prop("Reference", ref, rx, ry, hide_ref, "left"),
-            prop("Value", value, rx, ry + 2.54, hide_value, "left"),
+            prop("Reference", ref, ax, ay, hide_ref or ahide,
+                 justify_for("Reference", ax, ay), arot),
+            prop("Value", value, bx, by, hide_value or bhide,
+                 justify_for("Value", bx, by), brot),
             prop("Footprint", footprint, x, y, True),
             prop("Datasheet", datasheet, x, y, True),
             prop("Description", description, x, y, True),
@@ -396,6 +470,9 @@ class Sch:
         )
         parts.append("\t)")
         self.parts.append("\n".join(parts))
+        # Report the snapped position: callers predict pin locations from it,
+        # and comp() moves the part onto the grid.
+        return x, y
 
     # -- power shortcuts ---------------------------------------------------
     def pwr(self, net, x, y, rot=0, mirror=None):
@@ -478,7 +555,14 @@ class Sch:
         if self.title_block:
             tb = ["\t(title_block"]
             for k, v in self.title_block.items():
-                tb.append(f'\t\t({k} "{v}")')
+                # KiCad spells the comment fields `(comment 1 "…")`, not
+                # `(comment1 "…")`.  The wrong spelling makes the whole sheet
+                # unloadable ("Failed to load schematic") with no other clue.
+                m = re.fullmatch(r"comment(\d+)", k)
+                if m:
+                    tb.append(f'\t\t(comment {m.group(1)} "{v}")')
+                else:
+                    tb.append(f'\t\t({k} "{v}")')
             tb.append("\t)")
             out.append("\n".join(tb))
         if self.libs:
