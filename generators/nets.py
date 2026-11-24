@@ -166,7 +166,19 @@ def _is_power_name(pin_name: str) -> bool:
 
 
 def is_ground(pin_name: str) -> bool:
-    return pin_name.startswith(("VSS", "AVSS", "TVSS"))
+    """True for any ground ball.
+
+    Ground names are not only `VSS*`: the analog blocks expose `PMUPLL_AVSS`,
+    `SYSPLL_AVSS`, `MIPI_CSI_RX0_AVSS` and `USB_AVSS_*`, where the ground token
+    is NOT first. A startswith test therefore classifies a PLL's return ball as
+    a signal and the schematic labels it with a phantom net -- the block then
+    has no ground in the netlist while the drawing shows nothing wrong.
+    """
+    if pin_name.startswith(("VSS", "TVSS")):
+        return True
+    if "_AVSS" in pin_name or pin_name == "AVSS":
+        return True
+    return pin_name.startswith("AVSS")
 
 
 # SoC pin name -> net name, where the two deliberately differ. The RK3562

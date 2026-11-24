@@ -228,6 +228,28 @@ def pin_name(libname: str, name: str, num: str) -> str:
     return pin_names(libname, name)[str(num)]
 
 
+def _paren_blocks(text: str, keyword: str):
+    """Yield the balanced-paren body of every `(keyword ...)` in `text`.
+
+    Needed because the vendor libraries and KiCad's own differ in whitespace and
+    line breaks; a regex tuned to one layout silently matches nothing in the
+    other (see lib_props docstring).
+    """
+    pat = "(" + keyword
+    for m in re.finditer(re.escape(pat), text):
+        i = m.start()
+        depth = 0
+        for j in range(i, len(text)):
+            ch = text[j]
+            if ch == "(":
+                depth += 1
+            elif ch == ")":
+                depth -= 1
+                if depth == 0:
+                    yield text[i:j + 1]
+                    break
+
+
 def lib_props(libname: str, name: str) -> dict:
     """Property name -> (x, y, rot, hide) as the library defines it.
 
@@ -239,15 +261,18 @@ def lib_props(libname: str, name: str) -> dict:
     """
     blk = resolve_extends(libname, name)
     out = {}
-    for m in re.finditer(
-        r'\(property "([^"]+)" "((?:[^"\\]|\\.)*)"\s*'
-        r"\(at ([-\d.]+) ([-\d.]+) (\d+)\)\s*"
-        r"\(effects(.*?)\n\t\t\)",
-        blk,
-        re.S,
-    ):
-        pname, _val, px, py, prot, eff = m.groups()
-        hide = bool(re.search(r"\(hide yes\)", eff))
+    for pb in _paren_blocks(blk, "property"):
+        head = re.findall(r'"((?:[^"\\]|\\.)*)"', pb)
+        if not head:
+            continue
+        pname = head[0]
+        m = re.search(r"\(at ([-\d.]+) ([-\d.]+) (\d+)\)", pb)
+        if not m:
+            continue
+        px, py, prot = m.groups()
+        # Reference/Value are never hidden in practice, but Footprint and
+        # Datasheet usually are; honour whatever the library says.
+        hide = bool(re.search(r"\(hide yes\)", pb))
         out[pname] = (float(px), float(py), int(prot), hide)
     return out
 
@@ -553,7 +578,6 @@ class Sch:
             f"\t\t(in_bom {'no' if ref.startswith('#') else 'yes'})",
             "\t\t(on_board yes)",
             f"\t\t(dnp {'yes' if dnp else 'no'})",
-            "\t\t(fields_autoplaced yes)",
             f'\t\t(uuid "{u}")',
         ]
         parts = [p for p in parts if p]

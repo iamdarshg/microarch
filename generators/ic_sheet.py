@@ -52,6 +52,9 @@ class Part:
         units = K.pin_units(self.libname, self.name)
         self.pins = units.get(unit) or units.get(0) or {}
         self.nets = {}
+        # Signals on this part that continue on another sheet and therefore
+        # need a GLOBAL label. Populate before calling wire()/label().
+        self.global_nets = set()
 
     # -- geometry ---------------------------------------------------------
     def at(self, number):
@@ -63,7 +66,15 @@ class Part:
 
     # -- one pin ----------------------------------------------------------
     def label(self, number, net, stub=STUB, size=K.FONT, kind=None):
-        """Put `net` on one pin. `kind` forces 'gnd' / 'rail' / 'signal'."""
+        """Put `net` on one pin. `kind` forces 'gnd' / 'rail' / 'signal'.
+
+        A SIGNAL that also leaves the sheet must be labelled global, or the
+        netlist gets a one-node net and nothing fails. `self.global_nets` is the
+        declaration of "this signal continues on another page", so it is
+        per-Part (`part.global_nets.update({...})`) and checked by
+        `wire()` -- a name listed there that never gets used is harmless, a
+        cross-sheet signal omitted from it is a silent open circuit.
+        """
         px, py = self.at(number)
         dx, dy = self.outward(number)
         ex, ey = snap(px + dx * stub), snap(py + dy * stub)
@@ -73,7 +84,7 @@ class Part:
         k = kind or nets.net_kind(net)
         if k == "gnd":
             self.S.pwr("power:GND", ex, ey, rot=0)
-        elif k == "rail":
+        elif k == "rail" or net in self.global_nets:
             self.S.global_label(net, ex, ey,
                                 rot=0 if dx > 0 else 180, shape="input",
                                 justify="left" if dx > 0 else "right",

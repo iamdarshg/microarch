@@ -1032,24 +1032,21 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "1ef43adc-91c1-5760-8755-9caa0b49237e")
 		(property "Reference" "U301"
-			(at 433.07 198.12 0)
+			(at 430.53 151.13 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "RK809-5"
-			(at 433.07 200.66 0)
+			(at 430.53 250.19 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "RK809-5:QFN-68_L7.5-W7.5-P0.40-BL-EP"
@@ -1327,7 +1324,6 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "2fdce597-951e-574e-88d0-84b061336136")
 		(property "Reference" "L301"
 			(at 46.482 51.054 0)
@@ -1499,7 +1495,6 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "e5c5310a-60b2-5a52-a84f-5c02048dca4e")
 		(property "Reference" "C302"
 			(at 49.784 73.152 0)
@@ -1585,7 +1580,6 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "0c7251b1-b548-54f4-9332-858c7a45767f")
 		(property "Reference" "#PWR001"
 			(at 49.53 83.82 0)
@@ -1651,7 +1645,6 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "e00b3128-aa79-5fd9-9dd5-a57a97961f79")
 		(property "Reference" "C303"
 			(at 61.214 73.152 0)
@@ -1737,7 +1730,6 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "050dd020-5066-575c-8fa1-7f5df35658c8")
 		(property "Reference" "#PWR002"
 			(at 60.96 83.82 0)
@@ -1844,7 +1836,6 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "ae56476d-bb22-5eca-a0a3-0ded08c063a7")
 		(property "Reference" "C301"
 			(at 82.804 73.152 0)
@@ -1930,7 +1921,6 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "6187eb03-c271-5295-8711-17815fca62b1")
 		(property "Reference" "#PWR003"
 			(at 82.55 83.82 0)
@@ -2027,7 +2017,6 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "5ff0daf0-8f85-5c25-ad22-641c164efb90")
 		(property "Reference" "L302"
 			(at 112.522 51.054 0)
@@ -2199,7 +2188,6 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "010915ad-a144-57d2-bd1f-17c4a57db9f3")
 		(property "Reference" "C305"
 			(at 115.824 73.152 0)
@@ -2285,7 +2273,6 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "72294640-7630-5ca7-9c20-72a0da8bcad3")
 		(property "Reference" "#PWR004"
 			(at 115.57 83.82 0)
@@ -2351,7 +2338,6 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "83df61dd-5dd5-51dd-a3f2-1713728fb3f9")
 		(property "Reference" "C306"
 			(at 127.254 73.152 0)
@@ -2437,7 +2423,6 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "15a55154-037b-5303-9051-9b00fca4f747")
 		(property "Reference" "#PWR005"
 			(at 127 83.82 0)
@@ -2544,7 +2529,6 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "6ea8b941-cff0-5f66-a001-e6814d940a66")
 		(property "Reference" "C304"
 			(at 148.844 73.152 0)
@@ -2630,7 +2614,6 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "192e73e1-9349-592a-a7a9-e07e2fab02e0")
 		(property "Reference" "#PWR006"
 			(at 148.59 83.82 0)
@@ -2727,7 +2710,6 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "a5d74153-cf55-52c2-8545-cea63110a61e")
 		(property "Reference" "L303"
 			(at 178.562 51.054 0)
@@ -2888,7 +2870,6 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "c55a751e-7513-551d-8b65-18a6c184f038")
 		(property "Reference" "C308"
 			(at 181.864 73.152 0)
@@ -2974,7 +2955,6 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "0383f646-2c05-5ccb-8765-60f4a0059917")
 		(property "Reference" "#PWR007"
 			(at 181.61 83.82 0)
@@ -3040,7 +3020,6 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "febd5856-1c75-5ec0-a185-d357f901337d")
 		(property "Reference" "C309"
 			(at 193.294 73.152 0)
@@ -3126,7 +3105,6 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "c33e2ff9-c545-5d01-8168-389820097d9d")
 		(property "Reference" "#PWR008"
 			(at 193.04 83.82 0)
@@ -3233,7 +3211,6 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "b7771a0f-5243-5015-b6c4-2df3bec71514")
 		(property "Reference" "C307"
 			(at 214.884 73.152 0)
@@ -3319,7 +3296,6 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "e1f7d8a5-3053-56dc-a0ba-5b0bb6ab72c8")
 		(property "Reference" "#PWR009"
 			(at 214.63 83.82 0)
@@ -3416,7 +3392,6 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "ab230fb9-56b7-5915-ab03-a2917dd677cb")
 		(property "Reference" "L304"
 			(at 46.482 118.364 0)
@@ -3588,7 +3563,6 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "eda5d06d-4d5f-58bd-a6a1-f8c605737783")
 		(property "Reference" "C311"
 			(at 49.784 141.732 0)
@@ -3674,7 +3648,6 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "bfc485a1-ceaa-56c0-8cea-e57626359c4e")
 		(property "Reference" "#PWR010"
 			(at 49.53 152.4 0)
@@ -3740,7 +3713,6 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "f57a3f6f-4cdc-555f-9036-de6ed96606b0")
 		(property "Reference" "C312"
 			(at 61.214 141.732 0)
@@ -3826,7 +3798,6 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "71dbfbb8-554a-584a-8d75-e7dd9740ca5b")
 		(property "Reference" "#PWR011"
 			(at 60.96 152.4 0)
@@ -3933,7 +3904,6 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "e1466940-8d62-5218-8244-21278715a5e4")
 		(property "Reference" "C310"
 			(at 82.804 141.732 0)
@@ -4019,7 +3989,6 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "d511a7b7-d37c-5be3-8db5-6a56ce640e4a")
 		(property "Reference" "#PWR012"
 			(at 82.55 152.4 0)
@@ -4116,7 +4085,6 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "c23ffd5b-cec9-545c-b0ee-f93fbb99faad")
 		(property "Reference" "L305"
 			(at 112.522 118.364 0)
@@ -4288,7 +4256,6 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "c3ca0c1b-f15e-5234-a84f-4945f86eec68")
 		(property "Reference" "C314"
 			(at 115.824 141.732 0)
@@ -4374,7 +4341,6 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "eab31cca-954e-513a-973b-1402ce2f94ef")
 		(property "Reference" "#PWR013"
 			(at 115.57 152.4 0)
@@ -4440,7 +4406,6 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "796cd873-1396-5d03-92ac-6def8f7320a1")
 		(property "Reference" "C315"
 			(at 127.254 141.732 0)
@@ -4526,7 +4491,6 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "c69e3b40-65dd-5948-96b0-8b454e386ae4")
 		(property "Reference" "#PWR014"
 			(at 127 152.4 0)
@@ -4633,7 +4597,6 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "209f8220-db4f-5ebc-a67f-1eb69c48e776")
 		(property "Reference" "C313"
 			(at 148.844 141.732 0)
@@ -4719,7 +4682,6 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "ea61242e-2eb9-5f8b-9f17-d1f4b650bbfb")
 		(property "Reference" "#PWR015"
 			(at 148.59 152.4 0)
@@ -4840,7 +4802,6 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "2632b658-8d8d-5a7d-9077-58bd41527588")
 		(property "Reference" "R301"
 			(at 44.45 199.39 90)
@@ -4909,7 +4870,6 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "556d4d4e-d881-58e4-819b-5a8b1cbc4792")
 		(property "Reference" "R302"
 			(at 44.45 207.01 90)
@@ -5059,7 +5019,6 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "cc5beb21-6181-5d13-932b-caa15d77661e")
 		(property "Reference" "#PWR016"
 			(at 44.45 218.44 0)
@@ -5192,7 +5151,6 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "726a7bfd-f259-50e1-a707-60a51e9b8567")
 		(property "Reference" "C316"
 			(at 49.784 244.602 0)
@@ -5303,7 +5261,6 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "97634d32-3ae6-50ed-a6ce-fcc0af437bec")
 		(property "Reference" "#PWR017"
 			(at 49.53 257.81 0)
@@ -5400,7 +5357,6 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "1f3ac1f6-d5de-58ca-af99-abc4bf32b1fd")
 		(property "Reference" "C317"
 			(at 119.634 244.602 0)
@@ -5511,7 +5467,6 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "3bdbfa20-ed3b-5a07-b0a6-39cdee1d4f5b")
 		(property "Reference" "#PWR018"
 			(at 119.38 257.81 0)
@@ -5608,7 +5563,6 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "907169a0-0145-5aa2-8dc8-700fd931545d")
 		(property "Reference" "C318"
 			(at 190.754 244.602 0)
@@ -5719,7 +5673,6 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "8230cd13-e235-5784-9f12-a1ffc7f7e67a")
 		(property "Reference" "#PWR019"
 			(at 190.5 257.81 0)
@@ -5816,7 +5769,6 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "f6f40c36-ea09-5077-9863-c398ad57ccb8")
 		(property "Reference" "C319"
 			(at 49.784 266.192 0)
@@ -5927,7 +5879,6 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "4df53e57-3e80-5a1a-96cd-08283a0ceb69")
 		(property "Reference" "#PWR020"
 			(at 49.53 279.4 0)
@@ -6024,7 +5975,6 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "697f28bb-2faf-58a0-be6b-31af90afc782")
 		(property "Reference" "C320"
 			(at 119.634 266.192 0)
@@ -6135,7 +6085,6 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "ac96201d-2c19-58d8-97aa-469a6132a0ff")
 		(property "Reference" "#PWR021"
 			(at 119.38 279.4 0)
@@ -6232,7 +6181,6 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "01f7dbae-9562-5de0-9605-c32a1ed78a1c")
 		(property "Reference" "C321"
 			(at 190.754 266.192 0)
@@ -6343,7 +6291,6 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "a30f39bd-5b07-589b-a68a-b67a60b09493")
 		(property "Reference" "#PWR022"
 			(at 190.5 279.4 0)
@@ -6440,7 +6387,6 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "5fb10169-6eaf-51be-be97-28cf0ed69d26")
 		(property "Reference" "C322"
 			(at 49.784 287.782 0)
@@ -6551,7 +6497,6 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "dc80724c-a8e8-5e2f-90dd-a75960d6d60d")
 		(property "Reference" "#PWR023"
 			(at 49.53 300.99 0)
@@ -6648,7 +6593,6 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "4c3c1137-dc43-57f5-a5bd-d274e4ad91fb")
 		(property "Reference" "C323"
 			(at 119.634 287.782 0)
@@ -6759,7 +6703,6 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "360c0561-6752-58a4-9ad0-78c718838d7f")
 		(property "Reference" "#PWR024"
 			(at 119.38 300.99 0)
@@ -6856,7 +6799,6 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "9e0254e8-a8b5-5882-bca2-a85bbe02f5a4")
 		(property "Reference" "C324"
 			(at 190.754 287.782 0)
@@ -6967,7 +6909,6 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "7ee4adb1-e0ed-54fc-84f4-d1fbbeb2b864")
 		(property "Reference" "#PWR025"
 			(at 190.5 300.99 0)
@@ -7112,7 +7053,6 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "325be671-a23b-5a07-b8c6-094c5139d7a7")
 		(property "Reference" "C325"
 			(at 49.784 315.722 0)
@@ -7223,7 +7163,6 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "a0b2e11c-797a-53ee-8ecf-8f0228a07310")
 		(property "Reference" "#PWR026"
 			(at 49.53 328.93 0)
@@ -7320,7 +7259,6 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "9e128d7a-ee7b-5c63-974c-bc59dc8441f1")
 		(property "Reference" "C326"
 			(at 110.744 315.722 0)
@@ -7431,7 +7369,6 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "7b67bc72-3350-5d87-8eae-15c897480db8")
 		(property "Reference" "#PWR027"
 			(at 110.49 328.93 0)
@@ -7713,7 +7650,6 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "e6f46e58-895e-52da-85c6-1ef618caef9c")
 		(property "Reference" "R303"
 			(at 44.45 364.49 90)
@@ -7833,7 +7769,6 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "da70f1a7-a85a-5563-bdb7-02ed4d6758a7")
 		(property "Reference" "R304"
 			(at 59.69 364.49 90)
@@ -7953,7 +7888,6 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "fcf73aaf-1745-596a-8800-81cdcf6e04eb")
 		(property "Reference" "R305"
 			(at 76.2 364.49 90)
@@ -8073,7 +8007,6 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "87886651-7108-5b7b-a984-994c01d3ffc4")
 		(property "Reference" "Y301"
 			(at 209.804 362.712 0)
@@ -8443,7 +8376,6 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "47494f30-84bd-5582-ad12-1dfd71180405")
 		(property "Reference" "R308"
 			(at 340.36 299.72 180)
@@ -8975,7 +8907,6 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "f022b5a0-064f-5375-bee4-faed0f9f6bd0")
 		(property "Reference" "C331"
 			(at 340.614 87.122 0)
@@ -9061,7 +8992,6 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "441821bf-06cd-5e0d-9fb9-9c3c9b16a984")
 		(property "Reference" "#PWR028"
 			(at 340.36 97.79 0)
@@ -9127,7 +9057,6 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "2c86fb11-5dc9-5f55-8d78-74feed9ea9db")
 		(property "Reference" "C332"
 			(at 352.044 87.122 0)
@@ -9213,7 +9142,6 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "8a7505a5-11c9-5f3c-99f0-4a387038a5af")
 		(property "Reference" "#PWR029"
 			(at 351.79 97.79 0)
@@ -9320,7 +9248,6 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "1f595c67-82a9-571b-a175-955e34a5f7ab")
 		(property "Reference" "C327"
 			(at 439.674 87.122 0)
@@ -9406,7 +9333,6 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "081ffad5-42a6-5e62-aaba-0685cb4eeb26")
 		(property "Reference" "#PWR030"
 			(at 439.42 97.79 0)
@@ -9631,7 +9557,6 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "269e2fea-2407-5c0f-8593-653d8f010845")
 		(property "Reference" "R306"
 			(at 359.41 292.1 90)
@@ -9700,7 +9625,6 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "8c31629b-b616-5096-979f-b5ba34cdd1cd")
 		(property "Reference" "R307"
 			(at 359.41 299.72 90)
@@ -9850,7 +9774,6 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "84213ae5-2ae0-56db-988f-cd8ffa3f66eb")
 		(property "Reference" "#PWR031"
 			(at 359.41 311.15 0)
@@ -9916,7 +9839,6 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "c74b24ce-6b09-5ff7-aa25-fbce2e463b06")
 		(property "Reference" "C328"
 			(at 340.614 301.752 0)
@@ -10016,7 +9938,6 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "697f48c6-7d22-512d-b124-16f0d2bd13e0")
 		(property "Reference" "#PWR032"
 			(at 340.36 314.96 0)
@@ -10082,7 +10003,6 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "66c6f27c-1c27-5372-a6f1-1d98ec63d167")
 		(property "Reference" "R309"
 			(at 439.42 292.1 90)
@@ -10151,7 +10071,6 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "04e0cadc-3034-5e97-951e-6a3c72a951a7")
 		(property "Reference" "R310"
 			(at 439.42 299.72 90)
@@ -10301,7 +10220,6 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "c301a4a6-0e14-5233-b6f3-c3f859acc78a")
 		(property "Reference" "#PWR033"
 			(at 439.42 311.15 0)
@@ -10367,7 +10285,6 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "e222e1ce-7e2d-5493-b038-5a6b18a72b78")
 		(property "Reference" "C329"
 			(at 470.154 301.752 0)
@@ -10467,7 +10384,6 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "2ab9e0a8-0811-5e64-bacf-4fd5a89b0cc3")
 		(property "Reference" "#PWR034"
 			(at 469.9 314.96 0)

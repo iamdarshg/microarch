@@ -12,7 +12,7 @@
 		(property "Value" "HT-HC01-V2" (at -17.78 -38.10 0)
 			(effects (font (size 1.27 1.27)) (justify left))
 		)
-		(property "Footprint" "HT-HC01:HT-HC01-V2" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "HT-HC01-V2:HT-HC01-V2" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Datasheet" "https://resource.heltec.cn/download/HT-HC01" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "LCSC" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Description" "Morse Micro MM6108 802.11ah (Wi-Fi HaLow) module, 38-pad stamp hole" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))

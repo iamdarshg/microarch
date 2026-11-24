@@ -27,6 +27,15 @@ XSIG = {
     "PMIC_SCL", "PMIC_SDA", "PMIC_INT", "PMIC_CLK32K", "PMIC_PWRON",
     "PMIC_SLEEP", "SYS_RESET_N", "PMIC_VDC", "PMIC_BATDIV",
     "PMIC_SNSP", "PMIC_SNSN",
+    # USB2 host pair: the mux common pins on sheet 04, consumed by the RK3562
+    # USB2 host balls on sheet 01.
+    "SOC_USB_DP", "SOC_USB_DN",
+    # Bluetooth HCI: the RK3562 UART1 balls on sheet 01, the AP6256 UART pins on
+    # sheet 06. AP6256 speaks H4 at 4 Mbit/s max, so these are level-1 net names
+    # rather than a bus.
+    "BT_UART_TX", "BT_UART_RX", "BT_UART_CTS", "BT_UART_RTS",
+    # Debug console: UART0 leaves sheet 01 to the test pads / header on sheet 12.
+    "UART0_TX_M0", "UART0_RX_M0",
 }
 
 

@@ -27,29 +27,43 @@ def load_pin_names(root):
 
 
 def wire_soc_unit(S, ref, x, y, unit, names, gnd_sym="power:GND",
-                  skip=(), stub=STUB, label_rails=True):
+                  skip=(), stub=STUB, label_rails=True,
+                  overrides=None, ncs=()):
     """Label every pin of one RK3562 unit. Returns {pin: net} for the record.
 
     Pins listed in `skip` are left for the caller to handle (usually because
     they need a series part, not a bare label).
+
+    `overrides` maps pin number -> the net name THIS sheet uses, for pins whose
+    datasheet name is not the net name (`I2C0_SCL` -> `PMIC_SCL`). `ncs` lists
+    pins that are deliberately unused; they get a no-connect marker instead of a
+    label, so the netlist contains no accidental one-node net.
     """
     pins = K.pin_units("small-board", "RK3562")[unit]
+    overrides = overrides or {}
     out = {}
     for num, (px, py, ang) in pins.items():
         if num in skip:
             continue
-        nm = names[num]
+        nm = overrides.get(num, names[num])
         gx, gy = K.xform(px, py, 0, None)
         ax, ay = snap(x + gx), snap(y + gy)
         # angle 0 = pin extends to the right of the body, 180 = to the left
         dx = 1 if ang == 0 else -1
         ex, ey = snap(ax + dx * stub), ay
+        if num in ncs:
+            S.no_connect(ex, ey)
+            out[num] = None
+            continue
         S.wire(ax, ay, ex, ey)
-        if nets.is_ground(nm):
+        # Overrides name a real net, so the rail/ground classification must be
+        # skipped for them: calling a logic signal a rail puts a power symbol on
+        # it, and that is unrecoverable in a netlist.
+        if num not in overrides and nets.is_ground(nm):
             S.pwr(gnd_sym, ex, ey, rot=0)
             out[num] = "GND"
             continue
-        rail = nets.rail_for(nm)
+        rail = None if num in overrides else nets.rail_for(nm)
         if rail:
             out[num] = rail
             if label_rails:
