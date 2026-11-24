@@ -1,0 +1,410 @@
+=== PAGE 18 ===
+RK3562 Datasheet                                                                                                               Rev 2.1
+
+2.6 Pin Number List
+                                              Table 2-1 Pin Number List Information
+ Pin Name                                                     No.       Pin Name                                                       No.
+ DDR_DQS1P_A/DDR4_DQSU_P_A/LPDDR4_DQS1P_A/DDR                 1A1       VO_LCDC_D22/RGMII_TXD0_M0/UART6_CTSN_M1/SPI1_MO                AA1
+ 3_DQS1P/LPDDR3_DQS1P                                                   SI_M0/GPIO4_A2_d
+ AC4/DDR4_A4/LPDDR4_A3_B/DDR3_BA1                             1A10      VO_LCDC_D23/RGMII_TXD1_M0/UART6_RTSN_M1/SPI1_MI                AA2
+                                                                        SO_M0/GPIO4_A3_d
+ VSS_1A11                                                     1A11      UART1_RTSN_M0/RGMII_TXEN_M1/I2S0_SDI2_M1/PWM6_M                AA25
+                                                                        1/RMII_TXEN/GPIO1_D3_d
+ VSS_1A12                                                     1A12      AVSS2_AA26                                                     AA26
+ DDR_DQS0P_B/DDR4_DQSU_P_B/LPDDR4_DQS0P_B/DDR                 1A13      VSS_AA27                                                       AA27
+ 3_DQS2P/LPDDR3_DQS2P
+ VSS_1A14                                                     1A14      VO_LCDC_D0/RGMII_TXEN_M0/PWM13_M0/GPIO4_A4_d                   AA3
+ DDR_DQS1P_B/DDR4_DQSL_P_B/LPDDR4_DQS1P_B/DDR                 1A15      VO_LCDC_D14/RGMII_TXD3_M0/UART8_RX_M1/I2S2_SDO_                AB2
+ 3_DQS3P/LPDDR3_DQS0P                                                   M1/GPIO3_D5_d
+ VSS_1A2                                                      1A2       AVSS2_AB25                                                     AB25
+ DDR_DQS0P_A/DDR4_DQSL_P_A/LPDDR4_DQS0P_A/DDR                 1A3       USB30_OTG0_SSRXP/PCIE20_RXDP                                   AB26
+ 3_DQS0P/LPDDR3_DQS3P
+ VSS_1A4                                                      1A4       USB30_OTG0_SSRXN/PCIE20_RXDN                                   AB27
+ VSS_1A5                                                      1A5       VO_LCDC_D13/RGMII_TXD2_M0/UART8_TX_M1/I2S2_SDI_                AB3
+                                                                        M1/GPIO3_D4_d
+ AC12/DDR4_A12/LPDDR4_A3_A/DDR3_BA0                           1A6       VO_LCDC_D2/RGMII_MDC_M0/UART9_TX_M0/GPIO4_B2_d                 AC1
+ AC16/DDR4_A16_RASN/LPDDR4_A5_A/DDR3_RASN                     1A7       VO_LCDC_D18/RGMII_MDIO_M0/UART9_RX_M0/GPIO4_B3_                AC2
+                                                                        d
+ AC5/DDR4_A5/LPDDR4_A5_B/DDR3_A11                             1A8       PCIE20_REFCLKP                                                 AC26
+ AC19/DDR4_BA1/LPDDR4_A4_B/DDR3_A12                           1A9       PCIE20_REFCLKN                                                 AC27
+ DDR_DQS1N_A/DDR4_DQSU_N_A/LPDDR4_DQS1N_A/DD                  1B1       AVSS1_AC3                                                      AC3
+ R3_DQS1N/LPDDR3_DQS1N
+ AC20/DDR4_BG0/LPDDR4_ODT1_CA_B/DDR3_WEN                      1B10      MIPI_CSI_RX1_D3P                                               AD1
+ AC29/DDR4_RESETN/LPDDR4_RESETN/DDR3_RESETN                   1B11      MIPI_CSI_RX1_D3N                                               AD2
+ VSS_1B12                                                     1B12      AVSS2_AD25                                                     AD25
+ DDR_DQS0N_B/DDR4_DQSU_N_B/LPDDR4_DQS0N_B/DD                  1B13      USB30_OTG0_SSTXP/PCIE20_TXDP                                   AD26
+ R3_DQS2N/LPDDR3_DQS2N
+ VSS_1B14                                                     1B14      USB30_OTG0_SSTXN/PCIE20_TXDN                                   AD27
+ DDR_DQS1N_B/DDR4_DQSL_N_B/LPDDR4_DQS1N_B/DD                  1B15      AVSS1_AD3                                                      AD3
+ R3_DQS3N/LPDDR3_DQS0N
+ VSS_1B2                                                      1B2       MIPI_CSI_RX1_D2P                                               AE1
+ DDR_DQS0N_A/DDR4_DQSL_N_A/LPDDR4_DQS0N_A/DD                  1B3       AVSS1_AE10                                                     AE10
+ R3_DQS0N/LPDDR3_DQS3N
+ VSS_1B4                                                      1B4       AVSS1_AE11                                                     AE11
+ VSS_1B5                                                      1B5       AVSS1_AE12                                                     AE12
+ AC1/DDR4_A1/DDR3_A2                                          1B6       AVSS1_AE13                                                     AE13
+ AC21/DDR4_BG1/LPDDR4_ODT1_CA_A/DDR3_BA2                      1B7       AVSS1_AE14                                                     AE14
+ AC14/DDR4_A14_WEN/LPDDR4_A4_A/DDR3_A15                       1B8       I2C2_SDA_M0/PCIE20_WAKEN_M0/GPIO0_B6_d                         AE15
+ VSS_1B9                                                      1B9       UART2_RTSN_M0/PWM0_M0/SPI0_CLK_M0/GPIO0_C3_d                   AE16
+ VSS_1C1                                                      1C1       I2C1_SCL_M0/GPIO0_B3_d                                         AE17
+ VSS_1C10                                                     1C10      UART6_RTSN_M0/PWM2_M0/SPI0_MISO_M0/GPIO0_C5_d                  AE18
+ VSS_1C11                                                     1C11      UART6_RX_M0/CAN0_RX_M2/GPIO0_C7_d                              AE19
+ VSS_1C12                                                     1C12      AVSS1_AE2                                                      AE2
+ VSS_1C13                                                     1C13      UART0_TX_M0/JTAG_CPU_MCU_TCK_M0/GPIO0_D1_u                     AE20
+ VSS_1C14                                                     1C14      VSS_AE21                                                       AE21
+ VSS_1C15                                                     1C15      SDMMC0_PWREN/I2C4_SCL_M1/PMU_DEBUG/GPIO0_A5_d                  AE22
+ VSS_1C2                                                      1C2       I2C0_SDA/GPIO0_B2_d                                            AE23
+ VSS_1C3                                                      1C3       REF_CLK_OUT/GPIO0_A0_d                                         AE24
+ VSS_1C4                                                      1C4       VSS_AE25                                                       AE25
+ VSS_1C5                                                      1C5       USB20_HOST1_DM                                                 AE26
+ VSS_1C6                                                      1C6       USB20_HOST1_DP                                                 AE27
+ VSS_1C7                                                      1C7       AVSS1_AE3                                                      AE3
+ DDR_VREFOUT                                                  1C9       AVSS1_AE4                                                      AE4
+ VSS_1D1                                                      1D1       AVSS1_AE5                                                      AE5
+ VSS_1D10                                                     1D10      AVSS1_AE6                                                      AE6
+ DDRPHY_VDDQ_6                                                1D11      AVSS1_AE7                                                      AE7
+ VSS_1D12                                                     1D12      AVSS1_AE8                                                      AE8
+ VSS_1D13                                                     1D13      AVSS1_AE9                                                      AE9
+ VSS_1D14                                                     1D14      MIPI_CSI_RX1_D2N                                               AF1
+ VSS_1D15                                                     1D15      MIPI_DSI_TX_D3N/LVDS_TX_D3N                                    AF10
+ VSS_1D2                                                      1D2       MIPI_DSI_TX_D2P/LVDS_TX_D2P                                    AF11
+ VSS_1D3                                                      1D3       MIPI_DSI_TX_CLKN/LVDS_TX_CLKN                                  AF12
+
+
+Copyright © 2025 Rockchip Electronics Co., Ltd.                                                                                      18
+=== PAGE 19 ===
+RK3562 Datasheet                                                                                                                  Rev 2.1
+
+ Pin Name                                                      No.        Pin Name                                                        No.
+ DDR_RZQ                                                       1D4        MIPI_DSI_TX_D1P/LVDS_TX_D1P                                     AF13
+ DDRPHY_VDDQ_3                                                 1D6        MIPI_DSI_TX_D0N/LVDS_TX_D0N                                     AF14
+ VSS_1D7                                                       1D7        SPI0_CSN1_M0/PWM4_M0/CPU_AVS/SPDIF_TX_M1/GPIO0_                 AF15
+                                                                          B7_d
+ VSS_1D8                                                       1D8        I2C2_SCL_M0/PCIE20_PERSTN_M0/GPIO0_B5_d                         AF16
+ VSS_1D9                                                       1D9        UART2_TX_M0/PWM7_M0/GPU_AVS/CAN1_TX_M1/GPIO0_C                  AF17
+                                                                          0_d
+ SARADC1_IN7                                                   1E1        I2C1_SDA_M0/GPIO0_B4_d                                          AF18
+ DDRPHY_VDDQL_4                                                1E10       UART6_TX_M0/CAN0_TX_M2/GPIO0_C6_d                               AF19
+ VSS_1E11                                                      1E11       MIPI_CSI_RX1_CLK0P                                              AF2
+ VDD_GPU_1                                                     1E12       UART0_RX_M0/JTAG_CPU_MCU_TMS_M0/GPIO0_D0_u                      AF20
+ VSS_1E13                                                      1E13       CLK_32K_IN/CLK0_32K_OUT/PCIE20_BUTTONRSTN/GPIO0_                AF21
+                                                                          B0_d
+ SARADC0_AVDD_1V8                                              1E14       PWR_CTRL1/GPIO0_A3_u                                            AF22
+ OTP_VCC_1V8                                                   1E15       PWR_CTRL0/TSADC_SHUT_M1/GPIO0_A2_d                              AF23
+ VSS_1E2                                                       1E2        VSS_AF24                                                        AF24
+ DDRPHY_VDDQ_1                                                 1E3        OSC_SOC_XOUT                                                    AF25
+ DDRPHY_VDDQL_1                                                1E4        USB30_OTG0_DM                                                   AF26
+ DDRPHY_VDDQ_2                                                 1E5        USB30_OTG0_DP                                                   AF27
+ DDRPHY_VDDQL_2                                                1E6        MIPI_CSI_RX1_D1P                                                AF3
+ DDRPHY_VDDQ_4                                                 1E7        MIPI_CSI_RX1_D0P                                                AF4
+ DDRPHY_VDDQL_3                                                1E8        MIPI_CSI_RX0_D3P                                                AF5
+ DDRPHY_VDDQ_5                                                 1E9        MIPI_CSI_RX0_D2P                                                AF6
+ SARADC1_IN0                                                   1F1        MIPI_CSI_RX0_CLK0P                                              AF7
+ VSS_1F10                                                      1F10       MIPI_CSI_RX0_D1P                                                AF8
+ VDD_GPU_2                                                     1F11       MIPI_CSI_RX0_D0P                                                AF9
+ VDD_GPU_3                                                     1F12       AVSS1_AG1                                                       AG1
+ VDD_GPU_4                                                     1F13       MIPI_DSI_TX_D3P/LVDS_TX_D3P                                     AG10
+ VCCIO2                                                        1F14       MIPI_DSI_TX_D2N/LVDS_TX_D2N                                     AG11
+ VSS_1F15                                                      1F15       MIPI_DSI_TX_CLKP/LVDS_TX_CLKP                                   AG12
+ SARADC1_IN2                                                   1F2        MIPI_DSI_TX_D1N/LVDS_TX_D1N                                     AG13
+ VSS_1F3                                                       1F3        MIPI_DSI_TX_D0P/LVDS_TX_D0P                                     AG14
+ VSS_1F4                                                       1F4        VSS_AG15                                                        AG15
+ VSS_1F5                                                       1F5        UART2_CTSN_M0/PWM5_M0/SPI0_CSN0_M0/GPIO0_C2_d                   AG17
+ VSS_1F7                                                       1F7        UART6_CTSN_M0/PWM1_M0/SPI0_MOSI_M0/GPIO0_C4_d                   AG19
+ VSS_1F9                                                       1F9        MIPI_CSI_RX1_CLK0N                                              AG2
+ SYSPLL_AVDD_1V8                                               1G1        PWM3_M0/GPIO0_A7_d                                              AG21
+ VDD_LOGIC_1                                                   1G10       I2C0_SCL/GPIO0_B1_d                                             AG23
+ VDD_GPU_5                                                     1G11       PCIE20_CLKREQN_M0/GPIO0_A6_d                                    AG24
+ VDD_GPU_6                                                     1G12       OSC_SOC_XIN                                                     AG25
+ VSS_1G13                                                      1G13       VSS_AG26                                                        AG26
+ VSS_1G14                                                      1G14       AVSS2_AG27                                                      AG27
+ VCCIO3                                                        1G15       MIPI_CSI_RX1_D1N                                                AG3
+ VSS_1G2                                                       1G2        MIPI_CSI_RX1_D0N                                                AG4
+ VDD_NPU_1                                                     1G3        MIPI_CSI_RX0_D3N                                                AG5
+ VDD_NPU_2                                                     1G4        MIPI_CSI_RX0_D2N                                                AG6
+ VDD_NPU_3                                                     1G5        MIPI_CSI_RX0_CLK0N                                              AG7
+ VSS_1G6                                                       1G6        MIPI_CSI_RX0_D1N                                                AG8
+ VSS_1G7                                                       1G7        MIPI_CSI_RX0_D0N                                                AG9
+ VDD_CPU_1                                                     1G8        DDR_DQ10_A/DDR4_DQU3_A/LPDDR4_DQ10_A/DDR3_DQ1                   B1
+                                                                          2/LPDDR3_DQ15
+ VSS_1G9                                                       1G9        AC11/DDR4_A11/LPDDR4_A0_A/DDR3_A6/LPDDR3_A8                     B10
+ SARADC1_IN4                                                   1H1        AC3/DDR4_A3/LPDDR4_CS0N_A/DDR3_ODT1/LPDDR3_ODT                  B11
+                                                                          0
+ VDD_LOGIC_2                                                   1H10       AC25/DDR4_CS0N/LPDDR4_CKE1_A/DDR3_A3                            B12
+ VDD_LOGIC_MEM                                                 1H11       AC24/DDR4_CLK0N/LPDDR4_CLKP_A/DDR3_CLKN/LPDDR3_                 B13
+                                                                          CLKN
+ VSS_1H12                                                      1H12       VSS_B14                                                         B14
+ VSS_1H13                                                      1H13       AC9/DDR4_A9/LPDDR4_CLKP_B/DDR3_A13                              B15
+ VCCIO4                                                        1H14       AC17/DDR4_ACTN/LPDDR4_CKE1_B/DDR3_CASN/LPDDR3_                  B16
+                                                                          CS1N
+ I2S2_SDO_M0/RGMII_RXD1_M1/UART4_RTSN_M1/SPI2_                 1H15       AC28/DDR4_ODT1/LPDDR4_CS0N_B/DDR3_CS0N/LPDDR3_                  B17
+ MOSI_M1/PWM14_M1/RMII_RXD1/GPIO1_D7_d                                    A2
+ VSS_1H2                                                       1H2        AC7/DDR4_A7/LPDDR4_A0_B/DDR3_A5/LPDDR3_A0                       B18
+ VDD_NPU_4                                                     1H3        AC13/DDR4_A13/LPDDR4_ODT0_CA_B/DDR3_A8/LPDDR3_                  B19
+                                                                          ODT1
+ VDD_NPU_5                                                     1H4        DDR_DQ11_A/DDR4_DQU7_A/LPDDR4_DQ11_A/DDR3_DQ8                   B2
+
+
+Copyright © 2025 Rockchip Electronics Co., Ltd.                                                                                          19
+=== PAGE 20 ===
+RK3562 Datasheet                                                                                                               Rev 2.1
+
+ Pin Name                                                     No.       Pin Name                                                       No.
+                                                                        /LPDDR3_DQ14
+ VSS_1H5                                                      1H5       DDR_DQ1_B/DDR4_DQU3_B/LPDDR4_DQ1_B/DDR3_DQ20/                  B20
+                                                                        LPDDR3_DQ21
+ VDD_CPU_2                                                    1H6       DDR_DM0_B/DDR4_DMU_B/LPDDR4_DM0_B/DDR3_DM2/LP                  B21
+                                                                        DDR3_DM2
+ VDD_CPU_3                                                    1H7       DDR_DQ0_B/DDR4_DQU7_B/LPDDR4_DQ0_B/DDR3_DQ16/                  B22
+                                                                        LPDDR3_DQ17
+ VDD_CPU_4                                                    1H8       DDR_DQ5_B/DDR4_DQU4_B/LPDDR4_DQ5_B/DDR3_DQ23/                  B23
+                                                                        LPDDR3_DQ19
+ VSS_1H9                                                      1H9       DDR_DQ13_B/DDR4_DQL7_B/LPDDR4_DQ13_B/DDR3_DQ3                  B24
+                                                                        1/LPDDR3_DQ5
+ SARADC1_IN1                                                  1J1       DDR_DQ15_B/DDR4_DQL3_B/LPDDR4_DQ15_B/DDR3_DQ2                  B25
+                                                                        9/LPDDR3_DQ7
+ VDD_LOGIC_3                                                  1J10      DDR_DQ11_B/DDR4_DQL6_B/LPDDR4_DQ11_B/DDR3_DQ2                  B26
+                                                                        4/LPDDR3_DQ6
+ VDD_LOGIC_4                                                  1J11      DDR_DQ10_B/DDR4_DQL2_B/LPDDR4_DQ10_B/DDR3_DQ2                  B27
+                                                                        8/LPDDR3_DQ2
+ VDD_LOGIC_5                                                  1J12      DDR_DQ15_A/DDR4_DQU6_A/LPDDR4_DQ15_A/DDR3_DQ9                  B3
+                                                                        /LPDDR3_DQ10
+ VSS_1J13                                                     1J13      DDR_DQ13_A/DDR4_DQU4_A/LPDDR4_DQ13_A/DDR3_DQ1                  B4
+                                                                        5/LPDDR3_DQ8
+ SDMMC1_PWREN/RGMII_MDC_M1/PWM2_M1/I2C5_SCL_                  1J14      DDR_DQ5_A/DDR4_DQL1_A/LPDDR4_DQ5_A/DDR3_DQ3/LP                 B5
+ M1/RMII_MDC/GPIO1_C7_d                                                 DDR3_DQ28
+ I2S2_SDI_M0/RGMII_RXER_M1/UART4_CTSN_M1/SPI2_M               1J15      DDR_DQ0_A/DDR4_DQL6_A/LPDDR4_DQ0_A/DDR3_DQ0/LP                 B6
+ ISO_M1/PWM15_M1/RMII_RXER/GPIO2_A0_d                                   DDR3_DQ30
+ SARADC1_IN3                                                  1J2       DDR_DM0_A/DDR4_DML_A/LPDDR4_DM0_A/DDR3_DM0/LP                  B7
+                                                                        DDR3_DM3
+ VSS_1J3                                                      1J3       DDR_DQ1_A/DDR4_DQL2_A/LPDDR4_DQ1_A/DDR3_DQ4/LP                 B8
+                                                                        DDR3_DQ26
+ VSS_1J4                                                      1J4       AC8/DDR4_A8/LPDDR4_ODT0_CA_A/DDR3_A7/LPDDR3_A9                 B9
+ VSS_1J5                                                      1J5       DDR_DQ9_A/DDR4_DQU5_A/LPDDR4_DQ9_A/DDR3_DQ10/                  C1
+                                                                        LPDDR3_DQ13
+ VDD_CPU_5                                                    1J6       AC15/DDR4_A15_CASN/LPDDR4_A2_A/DDR3_A0/LPDDR3_A                C10
+                                                                        7
+ VDD_CPU_6                                                    1J7       AC26/DDR4_CS1N/LPDDR4_CS1N_A/DDR3_CS1N/LPDDR3_                 C11
+                                                                        A5
+ VSS_1J8                                                      1J8       AC22/DDR4_CKE0/LPDDR4_CKE0_A/DDR3_CKE/LPDDR3_CK                C12
+                                                                        E
+ VSS_1J9                                                      1J9       VSS_C13                                                        C13
+ SARADC1_IN6                                                  1K1       VSS_C14                                                        C14
+ VDD_LOGIC_6                                                  1K10      VSS_C15                                                        C15
+ VSS_1K11                                                     1K11      AC10/DDR4_A10/LPDDR4_CKE0_B/DDR3_A10/LPDDR3_CS0                C16
+                                                                        N
+ VSS_1K12                                                     1K12      AC27/DDR4_ODT0/LPDDR4_CS1N_B/DDR3_ODT0/LPDDR3_                 C17
+                                                                        A4
+ VSS_1K13                                                     1K13      AC18/DDR4_BA0/LPDDR4_A2_B/DDR3_A1/LPDDR3_A3                    C18
+ MULTI_PHY_AVDD_0V9                                           1K14      VSS_C19                                                        C19
+ MULTI_PHY_AVDD_1V8                                           1K15      DDR_DQ8_A/DDR4_DQU1_A/LPDDR4_DQ8_A/DDR3_DQ14/                  C2
+                                                                        LPDDR3_DQ9
+ SARADC1_AVDD_1V8                                             1K2       DDR_DQ3_B/DDR4_DQU5_B/LPDDR4_DQ3_B/DDR3_DQ18/                  C20
+                                                                        LPDDR3_DQ20
+ VCCIO5                                                       1K3       VSS_C21                                                        C21
+ VSS_1K4                                                      1K4       DDR_DQ6_B/DDR4_DQU2_B/LPDDR4_DQ6_B/DDR3_DQ19/                  C22
+                                                                        LPDDR3_DQ18
+ VSS_1K5                                                      1K5       DDR_DQ4_B/DDR4_DQU0_B/LPDDR4_DQ4_B/DDR3_DQ21/                  C23
+                                                                        LPDDR3_DQ23
+ VSS_1K6                                                      1K6       VSS_C24                                                        C24
+ VSS_1K7                                                      1K7       VSS_C25                                                        C25
+ VSS_1K8                                                      1K8       DDR_DQ8_B/DDR4_DQL0_B/LPDDR4_DQ8_B/DDR3_DQ26/L                 C26
+                                                                        PDDR3_DQ0
+ VSS_1K9                                                      1K9       DDR_DQ9_B/DDR4_DQL4_B/LPDDR4_DQ9_B/DDR3_DQ30/L                 C27
+                                                                        PDDR3_DQ1
+ I2C3_SDA_M0/UART2_RX_M1/SPDIF_TX_M0/CAN0_RX_M                1L1       VSS_C3                                                         C3
+ 0/UART5_RTSN_M1/GPIO3_A1_d
+ VSS_1L10                                                     1L10      VSS_C4                                                         C4
+ PMUIO1                                                       1L11      DDR_DQ4_A/DDR4_DQL5_A/LPDDR4_DQ4_A/DDR3_DQ1/LP                 C5
+                                                                        DDR3_DQ24
+ PMUIO0                                                       1L12      DDR_DQ7_A/DDR4_DQL3_A/LPDDR4_DQ7_A/DDR3_DQ5/LP                 C6
+                                                                        DDR3_DQ29
+ PMUPLL_AVDD_1V8                                              1L13      VSS_C7                                                         C7
+ USB_AVDD_0V9                                                 1L14      DDR_DQ3_A/DDR4_DQL4_A/LPDDR4_DQ3_A/DDR3_DQ6/LP                 C8
+                                                                        DDR3_DQ27
+ AVSS2_1L15                                                   1L15      VSS_C9                                                         C9
+ SARADC1_IN5                                                  1L2       I2S1_SDO0_M1/CAM_CLK3_OUT/UART8_RTSN_M0/SPI0_CL                D1
+                                                                        K_M1/PWM13_M1/GPIO3_B5_d
+ VCCIO1                                                       1L3       VSS_D2                                                         D2
+ VSS_1L4                                                      1L4       SARADC0_IN4                                                    D25
+ VCCIO6_2                                                     1L5       SARADC0_BOOT                                                   D26
+ MIPI_CSI_RX1_AVDD_0V9                                        1L6       I2C5_SDA_M0/ISP_FLASH_TRIGOUT/UART9_RX_M1/GPIO3_               D3
+                                                                        C3_d
+ AVSS1_1L7                                                    1L7       I2C5_SCL_M0/ISP_PRELIGHT_TRIGOUT/UART9_TX_M1/GPI               E1
+
+
+Copyright © 2025 Rockchip Electronics Co., Ltd.                                                                                      20
+=== PAGE 21 ===
+RK3562 Datasheet                                                                                                                 Rev 2.1
+
+ Pin Name                                                      No.        Pin Name                                                       No.
+                                                                          O3_C2_d
+ MIPI_CSI_RX0_AVDD_0V9                                         1L8        I2S1_SDI0_M1/ISP_FLASH_TRIGIN/UART3_RTSN_M1/GPIO3              E2
+                                                                          _C1_d
+ AVSS1_1L9                                                     1L9        SARADC0_IN2                                                    E25
+ I2C3_SCL_M0/UART2_TX_M1/PDM_SDI3_M0/UART5_CTS                 1M1        SARADC0_IN5                                                    E26
+ N_M1/ CAN0_TX_M0/GPIO3_A0_d
+ SYSPLL_AVDD_0V9                                               1M10       SARADC0_IN6                                                    E27
+ PMU_VDD_LOGIC_0V9                                             1M11       VSS_E3                                                         E3
+ PMUPLL_AVSS                                                   1M12       I2S1_LRCK_M1/CAM_CLK2_OUT/UART8_CTSN_M0/SPI0_MO                F2
+                                                                          SI_M1/PWM12_M1/GPIO3_B4_d
+ PMUPLL_AVDD_0V9                                               1M13       SARADC0_IN7                                                    F25
+ USB_AVDD_3V3                                                  1M14       SARADC0_IN1                                                    F26
+ USB_AVDD_1V8                                                  1M15       VSS_F3                                                         F3
+ I2S0_SDO3_M0/I2S0_SDI1_M0/PDM_SDI1_M0/PCIE20_P                1M2        I2S1_SCLK_M1/CAM_CLK1_OUT_M0/UART8_RX_M0/GPIO3_                G1
+ ERSTN_M1/GPIO3_B0_d                                                      B3_d
+ VSS_1M3                                                       1M3        I2S1_SDO2_M1/I2S1_SDI2_M1/UART3_TX_M1/SPI0_CSN0_               G2
+                                                                          M1/I2C4_SDA_M0/ CAN0_RX_M1/GPIO3_B7_d
+ VCCIO6_1                                                      1M4        VSS_G25                                                        G25
+ VSS_1M5                                                       1M5        SARADC0_IN3                                                    G26
+ AVSS1_1M6                                                     1M6        VSS_G27                                                        G27
+ MIPI_CSI_RX1_AVDD_1V8                                         1M7        I2S1_SDO1_M1/I2S1_SDI3_M1/UART3_CTSN_M1/SPI0_CSN               G3
+                                                                          1_M1/I2C4_SCL_M0/ CAN0_TX_M1/GPIO3_B6_d
+ MIPI_CSI_RX0_AVDD_1V8                                         1M8        I2S1_SDO3_M1/I2S1_SDI1_M1/UART3_RX_M1/SPI0_MISO_               H2
+                                                                          M1/GPIO3_C0_d
+ MIPI_DSI_TX/LVDS_TX_AVDD_0V9                                  1M9        EMMC_D2/FSPI_D2/GPIO1_A2_u                                     H25
+ VSS_1N1                                                       1N1        EMMC_D6/GPIO1_A6_u                                             H26
+ AVSS1_1N10                                                    1N10       EMMC_D7/GPIO1_A7_u                                             H27
+ VSS_1N11                                                      1N11       I2S1_MCLK_M1/CAM_CLK0_OUT_M0/UART8_TX_M0/GPIO3_                H3
+                                                                          B2_d
+ VSS_1N12                                                      1N12       I2S0_SDO1_M0/I2S0_SDI3_M0/PDM_CLK0_M0/PCIE20_CLK               J1
+                                                                          REQN_M1/UART5_TX_M1/GPIO3_A6_d
+ TVSS                                                          1N13       I2S0_SDI0_M0/PDM_SDI0_M0/GPIO3_B1_d                            J2
+ AVSS2_1N14                                                    1N14       EMMC_D0/FSPI_D0/GPIO1_A0_u                                     J25
+ AVSS2_1N15                                                    1N15       EMMC_D1/FSPI_D1/GPIO1_A1_u                                     J26
+ VSS_1N2                                                       1N2        VSS_J3                                                         J3
+ VSS_1N3                                                       1N3        I2S0_MCLK_M0/UART2_CTSN_M1/PDM_CLK1_M0/GPIO3_A2                K2
+                                                                          _d
+ VSS_1N4                                                       1N4        EMMC_D5/GPIO1_A5_u                                             K25
+ AVSS1_1N5                                                     1N5        EMMC_D4/GPIO1_A4_u                                             K26
+ AVSS1_1N6                                                     1N6        EMMC_D3/FSPI_D3/GPIO1_A3_u                                     K27
+ AVSS1_1N7                                                     1N7        I2S0_SDO0_M0/PWM9_M0/GPIO3_A5_d                                K3
+ AVSS1_1N8                                                     1N8        I2S0_LRCK_M0/PWM8_M0/GPIO3_A4_d                                L1
+ MIPI_DSI_TX/LVDS_TX_AVDD_1V8                                  1N9        I2S0_SDO2_M0/I2S0_SDI2_M0/PDM_SDI2_M0/PCIE20_WA                L2
+                                                                          KEN_M1/UART5_RX_M1/GPIO3_A7_d
+ AVSS1_1P1                                                     1P1        VSS_L25                                                        L25
+ AVSS1_1P10                                                    1P10       EMMC_STRB/FSPI_CSN1/GPIO1_B2_d                                 L26
+ VSS_1P11                                                      1P11       I2S0_SCLK_M0/UART2_RTSN_M1/GPIO3_A3_d                          L3
+ nPOR                                                          1P12       VO_LCDC_HSYNC/I2S1_SDO1_M0/UART9_CTSN_M0/SPI2_C                M2
+                                                                          SN1_M0/I2C1_SCL_M1/UART3_TX_M0/GPIO4_B4_d
+ VSS_1P13                                                      1P13       EMMC_CLK/FSPI_CLK/GPIO1_B1_d                                   M25
+ USB30_OTG0_VBUSDET                                            1P14       EMMC_CMD/FSPI_CSN0/GPIO1_B0_u                                  M26
+ USB30_OTG0_ID                                                 1P15       VSS_M27                                                        M27
+ AVSS1_1P2                                                     1P2        VO_LCDC_VSYNC/I2S1_SDO2_M0/UART9_RTSN_M0/SPI2_C                M3
+                                                                          SN0_M0/I2C1_SDA_M1/UART3_RX_M0/GPIO4_B5_d
+ MIPI_CSI_RX1_CLK1P                                            1P3        VO_LCDC_D3/I2S1_MCLK_M0/UART7_TX_M0/GPIO3_C4_d                 N1
+ AVSS1_1P4                                                     1P4        VO_LCDC_D4/I2S1_SCLK_M0/UART4_CTSN_M0/PWM14_M0                 N2
+                                                                          /GPIO3_C5_d
+ AVSS1_1P5                                                     1P5        SDMMC0_D2/JTAG_CPU_MCU_TCK_M1/UART5_CTSN_M0/SP                 N25
+                                                                          I1_CSN1_M1/PWM10_M0/DSM_AUD_RP/GPIO1_B5_u
+ AVSS1_1P6                                                     1P6        SDMMC0_D3/JTAG_CPU_MCU_TMS_M1/UART5_RTSN_M0/SP                 N26
+                                                                          I1_CSN0_M1/PWM11_M0/DSM_AUD_RN/GPIO1_B6_u
+ MIPI_CSI_RX0_CLK1P                                            1P7        VO_LCDC_DEN/I2S1_SDO3_M0/UART3_CTSN_M0/SPI2_CLK                N3
+                                                                          _M0/GPIO4_B6_d
+ AVSS1_1P8                                                     1P8        VO_LCDC_D6/I2S1_SDO0_M0/UART7_RX_M0/GPIO3_C7_d                 P2
+ AVSS1_1P9                                                     1P9        SDMMC0_CMD/SPDIF_TX_M2/UART5_RX_M0/CAN1_RX_M0/                 P25
+                                                                          GPIO1_B7_u
+ AVSS1_1R1                                                     1R1        VSS_P26                                                        P26
+ AVSS1_1R10                                                    1R10       SDMMC0_CLK/TEST_CLK_OUT/UART5_TX_M0/SPI1_CLK_M1                P27
+                                                                          / CAN1_TX_M0/GPIO1_C0_d
+ UART2_RX_M0/PWM6_M0/CAN1_RX_M1/NPU_AVS/GPIO0                  1R11       VO_LCDC_D5/I2S1_LRCK_M0/UART4_RTSN_M0/PWM15_M0                 P3
+ _C1_d                                                                    /GPIO3_C6_d
+ VSS_1R12                                                      1R12       VO_LCDC_D10/I2S1_SDI1_M0/UART4_RX_M0/UART3_RTSN                R1
+                                                                          _M0/GPIO3_D1_d
+ TSADC_SHUT_M0/TSADC_SHUT_ORG/GPIO0_A1_z                       1R13       VO_LCDC_D11/I2S1_SDI2_M0/UART7_CTSN_M0/SPI2_MIS                R2
+                                                                          O_M0/I2C2_SCL_M1/GPIO3_D2_d
+
+
+Copyright © 2025 Rockchip Electronics Co., Ltd.                                                                                         21
+=== PAGE 22 ===
+RK3562 Datasheet                                                                                                               Rev 2.1
+
+ Pin Name                                                     No.       Pin Name                                                       No.
+ VSS_1R14                                                     1R14      SDMMC0_D0/UART0_RX_M1/UART7_RX_M1/SPI1_MOSI_M1                 R25
+                                                                        /DSM_AUD_LP/GPIO1_B3_u
+ SDMMC0_DETN/I2C4_SDA_M1/GPIO0_A4_u                           1R15      SDMMC0_D1/UART0_TX_M1/UART7_TX_M1/SPI1_MISO_M1/                R26
+                                                                        DSM_AUD_LN/GPIO1_B4_u
+ AVSS1_1R2                                                    1R2       VO_LCDC_D7/I2S1_SDI0_M0/UART4_TX_M0/GPIO3_D0_d                 R3
+ MIPI_CSI_RX1_CLK1N                                           1R3       VO_LCDC_D17/ETH_CLK_25M_OUT_M0/CAM_CLK0_OUT_M                  T2
+                                                                        1/I2S2_SCLK_M1/PDM_CLK1_M1/GPIO4_B1_d
+ AVSS1_1R4                                                    1R4       SDMMC1_D2/RGMII_TXCLK_M1/I2S0_SDO0_M1/PWM10_M1                 T25
+                                                                        /GPIO1_C3_d
+ AVSS1_1R5                                                    1R5       SDMMC1_D3/RGMII_RXD2_M1/I2S0_LRCK_M1/PWM11_M1/                 T26
+                                                                        GPIO1_C4_d
+ AVSS1_1R6                                                    1R6       SDMMC1_CMD/RGMII_RXD3_M1/I2S0_SCLK_M1/PWM0_M1/                 T27
+                                                                        GPIO1_C5_d
+ MIPI_CSI_RX0_CLK1N                                           1R7       VO_LCDC_D12/I2S1_SDI3_M0/UART7_RTSN_M0/SPI2_MOS                T3
+                                                                        I_M0/I2C2_SDA_M1/GPIO3_D3_d
+ AVSS1_1R8                                                    1R8       VO_LCDC_CLK/RGMII_CLK_M0/CAM_CLK1_OUT_M1/PDM_C                 U1
+                                                                        LK0_M1/GPIO4_B7_d
+ AVSS1_1R9                                                    1R9       VO_LCDC_D21/RGMII_RXCLK_M0/I2S2_LRCK_M1/PWM12_                 U2
+                                                                        M0/GPIO4_A1_d
+ VSS_A1                                                       A1        SDMMC1_CLK/RGMII_RXCLK_M1/I2S0_MCLK_M1/PWM1_M1                 U25
+                                                                        /GPIO1_C6_d
+ AC2/DDR4_A2/LPDDR4_A1_A/DDR3_A4/LPDDR3_A6                    A10       SDMMC1_D0/RGMII_TXD2_M1/I2S0_SDI0_M1/PWM8_M1/G                 U26
+                                                                        PIO1_C1_d
+ VSS_A12                                                      A12       VSS_U3                                                         U3
+ AC23/DDR4_CLK0P/LPDDR4_CLKN_A/DDR3_CLKP/LPDDR                A13       VO_LCDC_D9/RGMII_RXDV_M0/UART1_RTSN_M1/PDM_SDI                 V2
+ 3_CLKP                                                                 0_M1/UART6_TX_M1/GPIO4_A7_d
+ AC0/DDR4_A0/LPDDR4_CLKN_B/DDR3_A9                            A15       SDMMC1_D1/RGMII_TXD3_M1/I2S0_SDI1_M1/PWM9_M1/G                 V25
+                                                                        PIO1_C2_d
+ VSS_A16                                                      A16       SDMMC1_DETN/RGMII_MDIO_M1/PWM3_M1/I2C5_SDA_M1/                 V26
+                                                                        RMII_MDIO/GPIO1_D0_d
+ AC6/DDR4_A6/LPDDR4_A1_B/DDR3_A14/LPDDR3_A1                   A18       I2S2_LRCK_M0/RGMII_RXDV_M1/UART4_TX_M1/SPI2_CSN                V27
+                                                                        0_M1/RMII_RXDV_CRS/GPIO1_D6_d
+ DDR_DM1_A/DDR4_DMU_A/LPDDR4_DM1_A/DDR3_DM1/                  A2        VO_LCDC_D16/RGMII_RXER_M0/UART1_CTSN_M1/PDM_SD                 V3
+ LPDDR3_DM1                                                             I1_M1/UART6_RX_M1/GPIO4_B0_d
+ DDR_DQ2_B/DDR4_DQU1_B/LPDDR4_DQ2_B/DDR3_DQ2                  A20       VO_LCDC_D8/RGMII_RXD1_M0/UART1_RX_M1/PDM_SDI3_                 W1
+ 2/LPDDR3_DQ16                                                          M1/I2C3_SDA_M1/GPIO4_A6_d
+ DDR_DQ7_B/DDR4_DQU6_B/LPDDR4_DQ7_B/DDR3_DQ1                  A22       VO_LCDC_D19/RGMII_RXD2_M0/UART8_CTSN_M1/SPI1_CS                W2
+ 7/LPDDR3_DQ22                                                          N0_M0/GPIO3_D7_d
+ DDR_DQ12_B/DDR4_DQL5_B/LPDDR4_DQ12_B/DDR3_DQ                 A24       I2S2_MCLK_M0/ETH_CLK_25M_OUT_M1/CLK1_32K_OUT/SP                W25
+ 25/LPDDR3_DQ3                                                          I2_CLK_M1/I2S0_SDO3_M1/GPIO2_A1_d
+ DDR_DQ14_B/DDR4_DQL1_B/LPDDR4_DQ14_B/DDR3_DQ                 A25       I2S2_SCLK_M0/RGMII_CLK_M1/UART4_RX_M1/SPI2_CSN1_               W26
+ 27/LPDDR3_DQ4                                                          M1/RMII_CLK/GPIO1_D5_d
+ DDR_DM1_B/DDR4_DML_B/LPDDR4_DM1_B/DDR3_DM3/L                 A26       VO_LCDC_D1/RGMII_RXD0_M0/UART1_TX_M1/PDM_SDI2_                 W3
+ PDDR3_DM0                                                              M1/I2C3_SCL_M1/GPIO4_A5_d
+ VSS_A27                                                      A27       VO_LCDC_D15/RGMII_TXCLK_M0/I2S2_MCLK_M1/SPI1_CLK               Y2
+                                                                        _M0/GPIO3_D6_d
+ DDR_DQ14_A/DDR4_DQU2_A/LPDDR4_DQ14_A/DDR3_D                  A3        UART1_RX_M0/RGMII_TXD0_M1/I2S0_SDO1_M1/PWM4_M1                 Y25
+ Q11/LPDDR3_DQ11                                                        /RMII_TXD0/GPIO1_D1_d
+ DDR_DQ12_A/DDR4_DQU0_A/LPDDR4_DQ12_A/DDR3_D                  A4        UART1_TX_M0/RGMII_TXD1_M1/I2S0_SDO2_M1/PWM5_M1                 Y26
+ Q13/LPDDR3_DQ12                                                        /RMII_TXD1/GPIO1_D2_d
+ DDR_DQ6_A/DDR4_DQL7_A/LPDDR4_DQ6_A/DDR3_DQ7/                 A6        UART1_CTSN_M0/RGMII_RXD0_M1/I2S0_SDI3_M1/PWM7_                 Y27
+ LPDDR3_DQ25                                                            M1/RMII_RXD0/GPIO1_D4_d
+ DDR_DQ2_A/DDR4_DQL0_A/LPDDR4_DQ2_A/DDR3_DQ2/                 A8        VO_LCDC_D20/RGMII_RXD3_M0/UART8_RTSN_M1/SPI1_CS                Y3
+ LPDDR3_DQ31                                                            N1_M0/GPIO4_A0_d
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Copyright © 2025 Rockchip Electronics Co., Ltd.                                                                                      22

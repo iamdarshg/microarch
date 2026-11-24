@@ -56,6 +56,11 @@ KICAD_SYM = r"C:\Program Files\KiCad\9.0\share\kicad\symbols"
 
 _blocks_cache: dict[str, dict[str, str]] = {}
 
+# Libraries that live in this project rather than KiCad's install tree. Keyed by
+# library name; lib_blocks() consults this before falling back to KICAD_SYM, so
+# project parts resolve exactly like stock parts.
+LOCAL_LIBS: dict[str, str] = {}
+
 
 def _tilde_balance(text: str, start: int) -> int:
     """Return index just past the sexp that starts at `start` (a '(')."""
@@ -83,11 +88,14 @@ def _tilde_balance(text: str, start: int) -> int:
     raise ValueError("unbalanced sexp")
 
 
-def lib_blocks(libname: str) -> dict[str, str]:
+def lib_blocks(libname: str, path: str | None = None) -> dict[str, str]:
     """All top-level `(symbol "Name" ...)` blocks of a KiCad symbol library."""
-    if libname in _blocks_cache:
-        return _blocks_cache[libname]
-    path = os.path.join(KICAD_SYM, libname + ".kicad_sym")
+    key = path or libname
+    if key in _blocks_cache:
+        return _blocks_cache[key]
+    if path is None:
+        path = LOCAL_LIBS.get(libname) or os.path.join(
+            KICAD_SYM, libname + ".kicad_sym")
     text = open(path, encoding="utf-8").read()
     out: dict[str, str] = {}
     i = 0
@@ -100,7 +108,7 @@ def lib_blocks(libname: str) -> dict[str, str]:
         end = _tilde_balance(text, start)
         out[m.group(1)] = text[start:end]
         i = end
-    _blocks_cache[libname] = out
+    _blocks_cache[key] = out
     return out
 
 

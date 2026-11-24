@@ -1,0 +1,4536 @@
+# C183080_TI_TLV70228DBVR.pdf
+# pages=35
+
+
+===== PAGE 1 =====
+TLV702xx
+GND
+EN
+IN
+OUT
+VIN
+VOUT
+On
+Off
+CIN
+COUT
+1
+F
+Ceramic
+m
+Product
+Folder
+Sample &
+Buy
+Technical
+Documents
+Tools &
+Software
+Support &
+Community
+TLV702
+SLVSAG6C –SEPTEMBER 2010–REVISED MARCH 2015
+TLV702 300-mA, Low-IQ, Low-Dropout Regulator
+1
+Features
+3
+Description
+The
+TLV702
+series
+of
+low-dropout
+(LDO)
+linear
+1•
+Very Low Dropout:
+regulators are low quiescent current devices with
+–
+37 mV at IOUT = 50 mA, VOUT = 2.8 V
+excellent line and load transient performance. These
+–
+75 mV at IOUT = 100 mA, VOUT = 2.8 V
+LDOs are designed for power-sensitive applications.
+A precision bandgap and error amplifier provides
+–
+220mV at IOUT = 300 mA, VOUT = 2.8 V
+overall 2% accuracy. Low output noise, very high
+•
+2% Accuracy
+power-supply rejection ratio (PSRR), and low-dropout
+•
+Low IQ: 35 μA
+voltage make this series of devices ideal for a wide
+selection of battery-operated handheld equipment. All
+•
+Fixed-Output Voltage Combinations Possible from
+device versions have thermal shutdown and current
+1.2 V to 4.8 V
+limit for safety.
+•
+High PSRR: 68 dB at 1 kHz
+Furthermore,
+these
+devices
+are
+stable
+with
+an
+•
+Stable With Effective Capacitance of 0.1 μF(1)
+effective output capacitance of only 0.1 μF. This
+•
+Thermal Shutdown and Overcurrent Protection
+feature enables the use of cost-effective capacitors
+•
+Packages: 5-Pin SOT-23 and 1.5-mm × 1.5-mm,
+that have higher bias voltages and temperature
+6-Pin WSON
+derating. The devices regulate to specified accuracy
+with no output load.
+(1)
+See the Input and Output Capacitor Requirements in
+Application Information.
+The TLV702P series also provides an active pulldown
+circuit to quickly discharge the outputs.
+2
+Applications
+The TLV702 series of LDO linear regulators are
+•
+Wireless Handsets
+available in SOT23-5 and 1.5-mm × 1.5-mm SON-6
+•
+Smart Phones
+packages.
+•
+ZigBee® Networks
+Device Information(1)
+•
+Bluetooth® Devices
+PART NUMBER
+PACKAGE
+BODY SIZE (NOM)
+•
+Li-Ion Battery-Operated Handheld Products
+SOT-23 (5)
+2.90 mm × 1.60 mm
+TLV702
+•
+WLAN and Other PC Add-on Cards
+WSON (6)
+1.50 mm × 1.50 mm
+(1) For all available packages, see the orderable addendum at
+the end of the data sheet.
+Typical Application Circuit
+1
+An IMPORTANT NOTICE at the end of this data sheet addresses availability, warranty, changes, use in safety-critical applications,
+intellectual property matters and other important disclaimers. PRODUCTION DATA.
+
+===== PAGE 2 =====
+TLV702
+SLVSAG6C –SEPTEMBER 2010–REVISED MARCH 2015
+www.ti.com
+Table of Contents
+8.1
+Application Information............................................ 13
+1
+Features.................................................................. 1
+8.2
+Typical Application .................................................. 13
+2
+Applications ........................................................... 1
+9
+Power Supply Recommendations...................... 15
+3
+Description ............................................................. 1
+9.1
+Power Dissipation ................................................... 15
+4
+Revision History..................................................... 2
+10
+Layout................................................................... 15
+5
+Pin Configuration and Functions......................... 3
+10.1
+Layout Guidelines ................................................. 15
+6
+Specifications......................................................... 4
+10.2
+Layout Examples................................................... 15
+6.1
+Absolute Maximum Ratings ...................................... 4
+10.3
+Thermal Consideration.......................................... 16
+6.2
+ESD Ratings ............................................................ 4
+10.4
+Package Mounting ................................................ 16
+6.3
+Recommended Operating Conditions....................... 4
+11
+Device and Documentation Support ................. 17
+6.4
+Thermal Information.................................................. 4
+11.1
+Device Support .................................................... 17
+6.5
+Electrical Characteristics........................................... 5
+11.2
+Documentation Support ........................................ 17
+6.6
+Typical Characteristics.............................................. 6
+11.3
+Related Links ........................................................ 17
+7
+Detailed Description ............................................ 10
+11.4
+Trademarks........................................................... 18
+7.1
+Overview ................................................................. 10
+11.5
+Electrostatic Discharge Caution............................ 18
+7.2
+Functional Block Diagrams ..................................... 10
+11.6
+Glossary................................................................ 18
+7.3
+Feature Description................................................. 11
+12
+Mechanical, Packaging, and Orderable
+7.4
+Device Functional Modes........................................ 12
+Information ........................................................... 18
+8
+Application and Implementation ........................ 13
+4
+Revision History
+NOTE: Page numbers for previous revisions may differ from page numbers in the current version.
+Changes from Revision B (February 2011) to Revision C
+Page
+•
+Added ESD Ratings table, Feature Description section, Device Functional Modes, Application and Implementation
+section, Power Supply Recommendations section, Layout section, Device and Documentation Support section, and
+Mechanical, Packaging, and Orderable Information section ................................................................................................. 1
+•
+Changed Pin Configuration and Functions section; updated table format ............................................................................ 3
+•
+Deleted Ordering Information table ....................................................................................................................................... 3
+•
+Changed "free-air temperature" to "junction temperature" in Absolute Maximum Ratings condition statement ................... 4
+•
+Changed Thermal Information table; updated thermal resistance values for all packages .................................................. 4
+•
+Deleted Dissipation Ratings table .......................................................................................................................................... 4
+•
+Changed VDO dropout voltage test conditions; deleted IOUT = 50 mA and IOUT = 100 mA with VOUT = 2.8 V test
+parameters ............................................................................................................................................................................. 5
+•
+Deleted EVM Dissipation Ratings table ............................................................................................................................... 16
+Changes from Revision A (October 2010) to Revision B
+Page
+•
+Added SON-6 (DSE) package and related references to data sheet..................................................................................... 1
+2
+Submit Documentation Feedback
+Copyright © 2010–2015, Texas Instruments Incorporated
+Product Folder Links: TLV702
+
+===== PAGE 3 =====
+OUT
+NC
+IN
+GND
+EN
+1
+2
+3
+5
+4
+EN
+N/C
+N/C
+6
+5
+4
+IN
+GND
+OUT
+1
+2
+3
+TLV702
+www.ti.com
+SLVSAG6C –SEPTEMBER 2010–REVISED MARCH 2015
+5
+Pin Configuration and Functions
+DBV Package
+DSE Package
+5-Pin SOT-23
+6-Pin WSON
+Top View
+Top View
+Pin Functions
+PIN
+I/O
+DESCRIPTION
+NAME
+SOT-23
+WSON
+Input pin. A small, 1-μF ceramic capacitor is recommended from this pin to ground to
+IN
+1
+1
+I
+assure stability and good transient performance. See Input and Output Capacitor
+Requirements in Application Information for more details.
+GND
+2
+2
+—
+Ground pin
+Enable pin. Driving EN over 0.9 V turns on the regulator. Driving EN below 0.4 V puts
+the regulator into shutdown mode and reduces operating current to 1 μA, nominal.
+EN
+3
+6
+I
+For TLV702P, output voltage is discharged through an internal 120-Ω resistor when
+device is shut down.
+NC
+4
+4, 5
+—
+No connection. This pin can be tied to ground to improve thermal dissipation.
+Regulated output voltage pin. A small, 1-μF ceramic capacitor is needed from this pin
+OUT
+5
+5
+O
+to ground to assure stability. See Input and Output Capacitor Requirements in
+Application Information for more details.
+Copyright © 2010–2015, Texas Instruments Incorporated
+Submit Documentation Feedback
+3
+Product Folder Links: TLV702
+
+===== PAGE 4 =====
+TLV702
+SLVSAG6C –SEPTEMBER 2010–REVISED MARCH 2015
+www.ti.com
+6
+Specifications
+6.1
+Absolute Maximum Ratings
+over operating junction temperature range (unless otherwise noted)(1)
+MIN
+MAX
+UNIT
+IN
+–0.3
+6
+Voltage(2)
+EN
+–0.3
+6
+V
+OUT
+–0.3
+6
+Current (source)
+OUT
+Internally limited
+Output short-circuit duration
+Indefinite
+Total continuous power dissipation
+See Thermal Information
+Operating virtual junction, TJ
+–55
+150
+Temperature
+°C
+Storage, Tstg
+–55
+150
+(1)
+Stresses beyond those listed under Absolute Maximum Ratings may cause permanent damage to the device. These are stress ratings
+only, and functional operation of the device at these or any other conditions beyond those indicated under Recommended Operating
+Conditions is not implied. Exposure to absolute-maximum-rated conditions for extended periods my affect device reliability.
+(2)
+All voltages are with respect to network ground terminal.
+6.2
+ESD Ratings
+VALUE
+UNIT
+Human body model (HBM), per ANSI/ESDA/JEDEC JS-001, all pins(1)
+±2000
+V(ESD)
+Electrostatic discharge
+V
+Charged device model (CDM), per JEDEC specification JESD22-C101,
+±500
+all pins(2)
+(1)
+JEDEC document JEP155 states that 500-V HBM allows safe manufacturing with a standard ESD control process.
+(2)
+JEDEC document JEP157 states that 250-V CDM allows safe manufacturing with a standard ESD control process.
+6.3
+Recommended Operating Conditions
+over operating free-air temperature range (unless otherwise noted).
+MIN
+NOM
+MAX
+UNIT
+VIN
+2
+5.5
+V
+VOUT
+1.2
+4.8
+V
+IOUT
+0
+300
+mA
+6.4
+Thermal Information
+TLV702
+THERMAL METRIC(1)
+DBV (SOT-23)
+DSE (WSON)
+UNIT
+5 PINS
+6 PINS
+RθJA
+Junction-to-ambient thermal resistance
+249.2
+321.3
+RθJC(top)
+Junction-to-case (top) thermal resistance
+136.4
+207.9
+RθJB
+Junction-to-board thermal resistance
+85.9
+281.5
+°C/W
+ψJT
+Junction-to-top characterization parameter
+19.5
+42.4
+ψJB
+Junction-to-board characterization parameter
+85.3
+284.8
+RθJC(bot)
+Junction-to-case (bottom) thermal resistance
+N/A
+142.3
+(1)
+For more information about traditional and new thermal metrics, see the IC Package Thermal Metrics application report, SPRA953.
+4
+Submit Documentation Feedback
+Copyright © 2010–2015, Texas Instruments Incorporated
+Product Folder Links: TLV702
+
+===== PAGE 5 =====
+TLV702
+www.ti.com
+SLVSAG6C –SEPTEMBER 2010–REVISED MARCH 2015
+6.5
+Electrical Characteristics
+At VIN = VOUT(nom) + 0.5 V or 2 V (whichever is greater); IOUT = 10 mA, VEN = 0.9 V, COUT = 1 μF, and TJ = –40°C to +125°C,
+unless otherwise noted. Typical values are at TJ = 25°C.
+PARAMETER
+TEST CONDITIONS
+MIN
+TYP
+MAX
+UNIT
+VIN
+Input voltage range
+2
+5.5
+V
+VOUT
+DC output accuracy
+–40°C ≤TJ ≤125°C
+–2%
+0.5%
+2%
+VOUT(nom) + 0.5 V ≤VIN ≤5.5 V,
+ΔVOUT(ΔVIN)
+Line regulation
+1
+5
+mV
+IOUT = 10 mA
+ΔVOUT(ΔIOUT)
+Load regulation
+0 mA ≤IOUT ≤300 mA
+1
+15
+mV
+VDO
+Dropout voltage(1)
+VIN = 0.98 × VOUT(nom), IOUT = 300 mA
+260
+375
+mV
+ICL
+Output current limit
+VOUT = 0.9 × VOUT(nom)
+320
+500
+860
+mA
+IOUT = 0 mA
+35
+55
+μA
+IGND
+Ground pin current
+IOUT = 300 mA, VIN = VOUT + 0.5 V
+370
+μA
+VEN ≤0.4 V, VIN = 2 V
+400
+nA
+ISHDN
+Ground pin current (shutdown)
+VEN ≤0.4 V, 2 V ≤VIN ≤4.5 V,
+1
+2
+μA
+TJ = –40°C to +85°C
+VIN = 2.3 V, VOUT = 1.8 V,
+PSRR
+Power-supply rejection ratio
+68
+dB
+IOUT = 10 mA, f = 1 kHz
+BW = 100 Hz to 100 kHz,
+Vn
+Output noise voltage
+48
+μVRMS
+VIN = 2.3 V, VOUT = 1.8 V, IOUT = 10 mA
+tSTR
+Start-up time(2)
+COUT = 1 μF, IOUT = 300 mA
+100
+μs
+VEN(high)
+Enable pin high (enabled)
+0.9
+VIN
+V
+VEN(low)
+Enable pin low (disabled)
+0
+0.4
+V
+IEN
+Enable pin current
+VIN = VEN = 5.5 V
+0.04
+μA
+UVLO
+Undervoltage lockout
+VIN rising
+1.9
+V
+Active pulldown resistance
+RDISCHARGE
+VEN = 0 V
+120
+Ω
+(TLV702P only)
+Shutdown, temperature increasing
+165
+°C
+Tsd
+Thermal shutdown temperature
+Reset, temperature decreasing
+145
+°C
+TJ
+Operating junction temperature
+–40
+125
+°C
+(1)
+VDO is measured for devices with VOUT(nom) ≥2.35 V.
+(2)
+Start-up time = time from EN assertion to 0.98 × VOUT(nom).
+Copyright © 2010–2015, Texas Instruments Incorporated
+Submit Documentation Feedback
+5
+Product Folder Links: TLV702
+
+===== PAGE 6 =====
+0
+100
+150
+300
+I
+(mA)
+OUT
+300
+250
+200
+150
+100
+50
+0
+V
+(mV)
+DO
+50
+200
++125 C
+°
++85 C
+°
++25 C
+°
+-40 C
+°
+V
+= 4.8 V
+OUT
+250
+1.90
+1.88
+1.86
+1.84
+1.82
+1.80
+1.78
+1.76
+1.74
+1.72
+1.70
+V
+(V)
+OUT
+-40 -25 -10
+5
+20
+35
+50
+65
+80
+95
+110
+Temperature ( C)
+°
+125
+10mA
+150mA
+200mA
+V
+= 1.8 V
+OUT
+0
+100
+150
+300
+I
+(mA)
+OUT
+1.90
+1.88
+1.86
+1.84
+1.82
+1.80
+1.78
+1.76
+1.74
+1.72
+1.70
+V
+(V)
+OUT
+50
+200
++125 C
+°
++85 C
+°
++25 C
+°
+-40 C
+°
+V
+= 1.8 V
+OUT
+250
+350
+300
+250
+200
+150
+100
+50
+0
+V
+(mV)
+DO
+2.25
+2.75
+3.25
+3.75
+4.25
+4.75
+V
+(V)
+IN
++125 C
+°
++85 C
+°
++25 C
+°
+-40 C
+°
+I
+= 300mA
+OUT
+1.90
+1.88
+1.86
+1.84
+1.82
+1.80
+1.78
+1.76
+1.74
+1.72
+1.70
+VOUT (V)
+2.1
+2.6
+3.1
+3.6
+4.1
+4.6
+5.1
+V
+(V)
+IN
+5.6
++125 C
+°
++85 C
+°
++25 C
+°
+-40 C
+°
+V
+= 1.8 V
+I
+= 10 mA
+OUT
+OUT
+1.90
+1.88
+1.86
+1.84
+1.82
+1.80
+1.78
+1.76
+1.74
+1.72
+1.70
+VOUT (V)
+2.3
+2.7
+3.1
+3.5
+3.9
+4.3
+4.7
+V
+(V)
+IN
+5.5
+5.1
++125 C
+°
++85 C
+°
++25 C
+°
+-40 C
+°
+V
+= 1.8 V
+I
+= 300 mA
+OUT
+OUT
+TLV702
+SLVSAG6C –SEPTEMBER 2010–REVISED MARCH 2015
+www.ti.com
+6.6
+Typical Characteristics
+Over operating temperature range (TJ = –40°C to +125°C), VIN = VOUT(nom) + 0.5 V or 2 V, whichever is greater; IOUT = 10 mA,
+VEN = VIN, COUT = 1 μF, unless otherwise noted. Typical values are at TJ = 25°C.
+Figure 1. Line Regulation
+Figure 2. Line Regulation
+Figure 3. Load Regulation
+Figure 4. Dropout Voltage vs Input Voltage
+Figure 6. Output Voltage vs Temperature
+Figure 5. Dropout Voltage vs Output Current
+6
+Submit Documentation Feedback
+Copyright © 2010–2015, Texas Instruments Incorporated
+Product Folder Links: TLV702
+
+===== PAGE 7 =====
+100
+90
+80
+70
+60
+50
+40
+30
+20
+10
+0
+PSRR (dB)
+10
+100
+1 k
+10 k
+100 k
+1 M
+10 M
+Frequency (Hz)
+I
+= 150 mA
+OUT
+I
+= 10 mA
+OUT
+V
+V
+= 0.5 V
+IN
+OUT
+-
+700
+600
+500
+400
+300
+200
+100
+0
+ILIM (mA)
+2.3
+2.7
+3.1
+3.5
+3.9
+4.3
+4.7
+V
+(V)
+IN
+5.5
+5.1
+V
+= 1.8 V
+OUT
++125 C
+°
++85 C
+°
++25 C
+°
+-40 C
+°
+50
+45
+40
+35
+30
+25
+20
+15
+10
+5
+0
+I
+( A)
+m
+GND
+-40 -25 -10
+5
+20
+35
+50
+65
+80
+95
+110
+Temperature ( C)
+°
+125
+V
+= 1.8 V
+OUT
+2.5
+2
+1.5
+1
+0.5
+0
+ISHDN ( A
+m )
+2.1
+2.6
+3.1
+3.6
+4.1
+4.6
+5.1
+V
+(V)
+IN
+5.6
++125 C
+°
++85 C
+°
++25 C
+°
+-40 C
+°
+V
+= 1.8 V
+OUT
+50
+45
+40
+35
+30
+25
+20
+15
+10
+5
+0
+IGND ( A
+m )
+2.1
+2.6
+3.1
+3.6
+4.1
+4.6
+5.1
+V
+(V)
+IN
+5.6
++125 C
+°
++85 C
+°
++25 C
+°
+-40 C
+°
+V
+= 1.8 V
+OUT
+450
+400
+350
+300
+250
+200
+150
+100
+50
+0
+IGND (mA)
+0
+I
+(mA)
+OUT
+300
++125 C
+°
++85 C
+°
++25 C
+°
+-40 C
+°
+V
+= 1.8 V
+OUT
+50
+150
+250
+100
+200
+TLV702
+www.ti.com
+SLVSAG6C –SEPTEMBER 2010–REVISED MARCH 2015
+Typical Characteristics (continued)
+Over operating temperature range (TJ = –40°C to +125°C), VIN = VOUT(nom) + 0.5 V or 2 V, whichever is greater; IOUT = 10 mA,
+VEN = VIN, COUT = 1 μF, unless otherwise noted. Typical values are at TJ = 25°C.
+Figure 7. Ground Pin Current vs Input Voltage
+Figure 8. Ground Pin Current vs Load
+Figure 9. Ground Pin Current vs Temperature
+Figure 10. Shutdown Current vs Input Voltage
+Figure 11. Current Limit vs Input Voltage
+Figure 12. Power-Supply Ripple Rejection vs Frequency
+Copyright © 2010–2015, Texas Instruments Incorporated
+Submit Documentation Feedback
+7
+Product Folder Links: TLV702
+
+===== PAGE 8 =====
+50 mA/div
+20 mV/div
+10
+s/div
+m
+VOUT
+IOUT
+50 mA
+0 mA
+t = t = 1
+s
+R
+F
+m
+VOUT = 1.8 V
+200 mA/div
+100 mV/div
+10
+s/div
+m
+VOUT
+300mA
+0 mA
+t =t =
+s
+R
+F
+m
+1
+IOUT
+VOUT = 1.8 V
+100 mA/div
+50 mV/div
+10
+s/div
+m
+VOUT
+IOUT
+200 mA
+0 mA
+t = t = 1
+s
+R
+F
+m
+VOUT = 1.8 V
+20 mA/div
+5 mV/div
+10
+s/div
+m
+VOUT
+VOUT = 1.8 V
+IOUT
+10 mA
+0 mA
+t = t = 1
+s
+R
+F
+m
+2.1
+2.2
+2.3
+2.4
+2.5
+2.6
+2.7
+2.8
+Input Voltage (V)
+80
+70
+60
+50
+40
+30
+20
+10
+0
+PSRR (dB)
+10 kHz
+100 kHz
+1 kHz
+V
+= 1.8 V
+OUT
+10
+1
+0.1
+0.01
+0.001
+Output Spectral Noise Density ( V/
+)
+m
+ÖHz
+10
+100
+1 k
+10 k
+100 k
+1 M
+10 M
+Frequency (Hz)
+V
+= 1.8 V
+OUT
+I
+= 10 mA
+C
+= C
+= 1
+F
+OUT
+IN
+OUT
+m
+TLV702
+SLVSAG6C –SEPTEMBER 2010–REVISED MARCH 2015
+www.ti.com
+Typical Characteristics (continued)
+Over operating temperature range (TJ = –40°C to +125°C), VIN = VOUT(nom) + 0.5 V or 2 V, whichever is greater; IOUT = 10 mA,
+VEN = VIN, COUT = 1 μF, unless otherwise noted. Typical values are at TJ = 25°C.
+Figure 14. Output Spectral Noise Density vs Frequency
+Figure 13. Power-Supply Ripple Rejection vs Input Voltage
+Figure 15. Load Transient Response
+Figure 16. Load Transient Response
+Figure 17. Load Transient Response
+Figure 18. Load Transient Response
+8
+Submit Documentation Feedback
+Copyright © 2010–2015, Texas Instruments Incorporated
+Product Folder Links: TLV702
+
+===== PAGE 9 =====
+1 V/div
+10 mV/div
+1 ms/div
+Slew Rate =  1 V/ s
+m
+V
+= 1.8 V
+I
+= 300 mA
+OUT
+OUT
+5.5 V
+VIN
+2.1 V
+VOUT
+1 V/div
+200 ms/div
+VOUT
+VIN
+V
+= 1.8 V
+OUT
+I
+1 mA
+OUT =
+1 V/div
+5 mV/div
+1 ms/div
+VOUT
+Slew Rate =  1 V/ s
+m
+VIN
+2.9 V
+2.3 V
+V
+= 1.8 V
+I
+300 mA
+OUT
+OUT =
+1 V/div
+5 mV/div
+1 ms/div
+VOUT
+VIN
+2.9 V
+2.3 V
+V
+= 1.8 V
+I
+1 mA
+OUT
+OUT =
+Slew Rate =  1 V/ s
+m
+TLV702
+www.ti.com
+SLVSAG6C –SEPTEMBER 2010–REVISED MARCH 2015
+Typical Characteristics (continued)
+Over operating temperature range (TJ = –40°C to +125°C), VIN = VOUT(nom) + 0.5 V or 2 V, whichever is greater; IOUT = 10 mA,
+VEN = VIN, COUT = 1 μF, unless otherwise noted. Typical values are at TJ = 25°C.
+Figure 19. Line Transient Response
+Figure 20. Line Transient Response
+Figure 21. Line Transient Response
+Figure 22. VIN Ramp Up, Ramp Down Response
+Copyright © 2010–2015, Texas Instruments Incorporated
+Submit Documentation Feedback
+9
+Product Folder Links: TLV702
+
+===== PAGE 10 =====
+Thermal
+Shutdown
+Current
+Limit
+UVLO
+Bandgap
+IN
+EN
+OUT
+LOGIC
+GND
+TLV702xx Series
+TLV702
+SLVSAG6C –SEPTEMBER 2010–REVISED MARCH 2015
+www.ti.com
+7
+Detailed Description
+7.1
+Overview
+The TLV702 series of low-dropout (LDO) linear regulators are low quiescent current devices with excellent line
+and load transient performance. These LDOs are designed for power-sensitive applications. A precision bandgap
+and error amplifier provides overall 2% accuracy. Low output noise, very high power-supply rejection ratio
+(PSRR), and low dropout voltage make this series of devices ideal for most battery-operated handheld
+equipment. All device versions have integrated thermal shutdown, current limit, and undervoltage lockout
+(UVLO).
+7.2
+Functional Block Diagrams
+Figure 23. TLV702 Block Diagram
+10
+Submit Documentation Feedback
+Copyright © 2010–2015, Texas Instruments Incorporated
+Product Folder Links: TLV702
+
+===== PAGE 11 =====
+t = (120
+R )
+(120 + R )
+L
+L
+·
+· COUT
+Thermal
+Shutdown
+Current
+Limit
+UVLO
+Bandgap
+IN
+EN
+OUT
+LOGIC
+GND
+TLV702xxP Series
+120W
+TLV702
+www.ti.com
+SLVSAG6C –SEPTEMBER 2010–REVISED MARCH 2015
+Functional Block Diagrams (continued)
+Figure 24. TLV702P Block Diagram
+7.3
+Feature Description
+7.3.1
+Internal Current Limit
+The TLV702 internal current limit helps to protect the regulator during fault conditions. During current limit, the
+output sources a fixed amount of current that is largely independent of the output voltage. In such a case, the
+output voltage is not regulated, and is VOUT = ICL × RLOAD. The PMOS pass transistor dissipates (VIN – VOUT) ×
+ICL until thermal shutdown is triggered and the device turns off. As the device cools, it is turned on by the internal
+thermal shutdown circuit. If the fault condition continues, the device cycles between current limit and thermal
+shutdown. See Thermal Consideration for more details.
+The PMOS pass element in the TLV702 has a built-in body diode that conducts current when the voltage at OUT
+exceeds the voltage at IN. This current is not limited, so if extended reverse voltage operation is anticipated,
+external limiting to 5% of the rated output current is recommended.
+7.3.2
+Shutdown
+The enable pin (EN) is active high. The device is enabled when voltage at EN pin goes above 0.9 V. The device
+is turned off when the EN pin is held at less than 0.4 V. When shutdown capability is not required, EN can be
+connected to the IN pin.
+The TLV702P version has internal active pulldown circuitry that discharges the output with a time constant of:
+where:
+•
+RL = Load resistance
+•
+COUT = Output capacitor
+(1)
+Copyright © 2010–2015, Texas Instruments Incorporated
+Submit Documentation Feedback
+11
+Product Folder Links: TLV702
+
+===== PAGE 12 =====
+TLV702
+SLVSAG6C –SEPTEMBER 2010–REVISED MARCH 2015
+www.ti.com
+Feature Description (continued)
+7.3.3
+Dropout Voltage
+The TLV702 uses a PMOS pass transistor to achieve low dropout. When (VIN – VOUT) is less than the dropout
+voltage (VDO), the PMOS pass device is in the linear (triode) region of operation and the input-to-output
+resistance is the RDS(on) of the PMOS pass element. VDO scales approximately with output current because the
+PMOS device behaves as a resistor in dropout.
+As with any linear regulator, PSRR and transient response are degraded as (VIN – VOUT) approaches dropout.
+This effect is shown in Figure 13.
+7.3.4
+Undervoltage Lockout
+The TLV702 uses a UVLO circuit to keep the output shut off until internal circuitry is operating properly.
+7.4
+Device Functional Modes
+7.4.1
+Normal Operation
+The device regulates to the nominal output voltage under the following conditions:
+•
+The input voltage is greater than the nominal output voltage added to the dropout voltage.
+•
+The output current is less than the current limit.
+•
+The input voltage is greater than the UVLO voltage.
+7.4.2
+Dropout Operation
+If the input voltage is lower than the nominal output voltage plus the specified dropout voltage, but all other
+conditions are met for normal operation, the device operates in dropout mode. In this condition, the output
+voltage is the same as the input voltage minus the dropout voltage. The transient performance of the device is
+significantly degraded because the pass device is in a triode state and no longer regulates the output voltage of
+the LDO. Line or load transients in dropout may result in large output voltage deviations.
+Table 1 lists the conditions that lead to the different modes of operation.
+Table 1. Device Functional Mode Comparison
+PARAMETER
+OPERATING MODE
+VIN
+IOUT
+Normal mode
+VIN > VOUT (nom) + VDO
+IOUT < ICL
+Dropout mode
+VIN < VOUT (nom) + VDO
+IOUT < ICL
+Current limit
+VIN > UVLO
+IOUT > ICL
+12
+Submit Documentation Feedback
+Copyright © 2010–2015, Texas Instruments Incorporated
+Product Folder Links: TLV702
+
+===== PAGE 13 =====
+TLV702xx
+GND
+EN
+IN
+OUT
+VIN
+VOUT
+On
+Off
+CIN
+COUT
+1
+F
+Ceramic
+m
+TLV702
+www.ti.com
+SLVSAG6C –SEPTEMBER 2010–REVISED MARCH 2015
+8
+Application and Implementation
+NOTE
+Information in the following applications sections is not part of the TI component
+specification, and TI does not warrant its accuracy or completeness. TI’s customers are
+responsible for determining suitability of components for their purposes. Customers should
+validate and test their design implementation to confirm system functionality.
+8.1
+Application Information
+The TLV702 belongs to a new family of next-generation value LDO regulators. These devices consume low
+quiescent current and deliver excellent line and load transient performance. These characteristics, combined with
+low noise and very good PSRR with little (VIN – VOUT) headroom, make this family of devices ideal for portable
+RF applications. This family of regulators offers current limit and thermal protection, and is specified from –40°C
+to +125°C.
+8.2
+Typical Application
+Figure 25. Typical Application Circuit
+8.2.1
+Design Requirements
+Table 2 lists the design parameters.
+Table 2. Design Parameters
+PARAMETER
+DESIGN REQUIREMENT
+Input voltage
+2.5 V to 3.3 V
+Output voltage
+1.8 V
+Output current
+100 mA
+8.2.2
+Detailed Design Procedure
+8.2.2.1
+Input and Output Capacitor Requirements
+1-μF X5R- and X7R-type ceramic capacitors are recommended because these capacitors have minimal variation
+in value and equivalent series resistance (ESR) overtemperature.
+However, the TLV702 is designed to be stable with an effective capacitance of 0.1 μF or larger at the output.
+Thus, the device is stable with capacitors of other dielectric types as well, as long as the effective capacitance
+under operating bias voltage and temperature is greater than 0.1 μF. This effective capacitance refers to the
+capacitance that the LDO sees under operating bias voltage and temperature conditions; that is, the capacitance
+after taking both bias voltage and temperature derating into consideration. In addition to allowing the use of
+lower-cost dielectrics, this capability of being stable with 0.1-μF effective capacitance also enables the use of
+smaller footprint capacitors that have higher derating in size- and space-constrained applications.
+Using a 0.1-μF rated capacitor at the output of the LDO does not ensure stability because the effective
+capacitance under the specified operating conditions must not be less than 0.1 μF. Maximum ESR should be
+less than 200 mΩ.
+Copyright © 2010–2015, Texas Instruments Incorporated
+Submit Documentation Feedback
+13
+Product Folder Links: TLV702
+
+===== PAGE 14 =====
+1 V/div
+5 mV/div
+1 ms/div
+VOUT
+VIN
+2.9 V
+2.3 V
+V
+= 1.8 V
+I
+1 mA
+OUT
+OUT =
+Slew Rate =  1 V/ s
+m
+50 mA/div
+20 mV/div
+10
+s/div
+m
+VOUT
+IOUT
+50 mA
+0 mA
+t = t = 1
+s
+R
+F
+m
+VOUT = 1.8 V
+TLV702
+SLVSAG6C –SEPTEMBER 2010–REVISED MARCH 2015
+www.ti.com
+Although an input capacitor is not required for stability, it is good analog design practice to connect a 0.1-μF to 1-
+μF, low ESR capacitor across the IN pin and GND pin of the regulator. This capacitor counteracts reactive input
+sources and improves transient response, noise rejection, and ripple rejection. A higher-value capacitor may be
+necessary if large, fast rise-time load transients are anticipated, or if the device is not located close to the power
+source. If source impedance is more than 2 Ω, a 0.1-μF input capacitor may be necessary to ensure stability.
+8.2.2.2
+Transient Response
+As with any regulator, increasing the size of the output capacitor reduces overshoot and undershoot magnitude
+but increases the duration of the transient response.
+8.2.3
+Application Curves
+Figure 26. Load Transient Response
+Figure 27. Line Transient Response
+14
+Submit Documentation Feedback
+Copyright © 2010–2015, Texas Instruments Incorporated
+Product Folder Links: TLV702
+
+===== PAGE 15 =====
+  
+  
+  
+COUT
+VOUT
+VIN
+GND PLANE
+CIN
+Represents via used for 
+application specific connections
+IN
+GND
+EN
+NC
+OUT
+P = (V
+V
+)
+I
+-
+´
+D
+IN
+OUT
+OUT
+TLV702
+www.ti.com
+SLVSAG6C –SEPTEMBER 2010–REVISED MARCH 2015
+9
+Power Supply Recommendations
+Connect a low output impedance power supply directly to the INPUT pin of the TLV702. Inductive impedances
+between the input supply and the INPUT pin can create significant voltage excursions at the INPUT pin during
+start-up or load transient events.
+9.1
+Power Dissipation
+The ability to remove heat from the die is different for each package type, presenting different considerations in
+the printed-circuit-board (PCB) layout. The PCB area around the device that is free of other components moves
+the heat from the device to the ambient air.
+Refer to Thermal Information for thermal performance on the TLV702 evaluation module (EVM). The EVM is a
+two-layer board with two ounces of copper per side.
+Power dissipation depends on input voltage and load conditions. Power dissipation (PD) is equal to the product of
+the output current and the voltage drop across the output pass element, as shown in Equation 2.
+(2)
+10
+Layout
+10.1
+Layout Guidelines
+Input and output capacitors should be placed as close to the device pins as possible. To improve AC
+performance such as PSRR, output noise, and transient response, TI recommends designing the board with
+separate ground planes for VIN and VOUT, with the ground plane connected only at the GND pin of the device. In
+addition, the ground connection for the output capacitor should be connected directly to the GND pin of the
+device. High ESR capacitors may degrade PSRR performance.
+10.2
+Layout Examples
+Figure 28. Layout Example for the DBV Package
+Copyright © 2010–2015, Texas Instruments Incorporated
+Submit Documentation Feedback
+15
+Product Folder Links: TLV702
+
+===== PAGE 16 =====
+  
+  
+  
+COUT
+VOUT
+VIN
+GND PLANE
+CIN
+Represents via used for 
+application specific connections
+IN
+GND
+OUT
+NC
+EN
+NC
+TLV702
+SLVSAG6C –SEPTEMBER 2010–REVISED MARCH 2015
+www.ti.com
+Layout Examples (continued)
+Figure 29. Layout Example for the DSE Package
+10.3
+Thermal Consideration
+Thermal protection disables the output when the junction temperature rises to approximately 165°C, allowing the
+device to cool. When the junction temperature cools to approximately 145°C, the output circuitry is again
+enabled. Depending on power dissipation, thermal resistance, and ambient temperature, the thermal protection
+circuit may cycle on and off. This cycling limits the dissipation of the regulator, protecting it from damage as a
+result of overheating.
+Any tendency to activate the thermal protection circuit indicates excessive power dissipation or an inadequate
+heatsink. For reliable operation, junction temperature should be limited to 125°C maximum.
+To estimate the margin of safety in a complete design (including heatsink), increase the ambient temperature
+until the thermal protection is triggered; use worst-case loads and signal conditions.
+The internal protection circuitry of the TLV702 has been designed to protect against overload conditions. It was
+not intended to replace proper heatsinking. Continuously running the TLV702 into thermal shutdown degrades
+device reliability.
+10.4
+Package Mounting
+Solder pad footprint recommendations for the TLV702 are available from the TI website at www.ti.com. The
+recommended land pattern for the DBV and DSE packages are shown in Figure 28 and Figure 29, respectively.
+16
+Submit Documentation Feedback
+Copyright © 2010–2015, Texas Instruments Incorporated
+Product Folder Links: TLV702
+
+===== PAGE 17 =====
+TLV702
+www.ti.com
+SLVSAG6C –SEPTEMBER 2010–REVISED MARCH 2015
+11
+Device and Documentation Support
+11.1
+Device Support
+11.1.1
+Development Support
+11.1.1.1
+Spice Models
+Computer simulation of circuit performance using SPICE is often useful when analyzing the performance of
+analog circuits and systems. A SPICE model for the TLV702 is available through the product folders under Tools
+& Software.
+11.1.2
+Device Nomenclature
+Table 3. Ordering Information(1)
+PRODUCT
+VOUT (2)
+TLV702xx yyyz
+XX is nominal output voltage (for example, 28 = 2.8 V).
+YYY is the package designator.
+Z is tape and reel quantity (R = 3000, T = 250).
+(1)
+For the most current package and ordering information see the Package Option Addendum at the end of this document, or visit the
+device product folder at www.ti.com.
+(2)
+Output voltages from 1.2 V to 4.8 V in 50-mV increments are available. Contact factory for details and availability.
+11.2
+Documentation Support
+11.2.1
+Related Documentation
+•
+Using the TLV700xxEVM-503 Evaluation Module, SLUU391.
+11.3
+Related Links
+The table below lists quick access links. Categories include technical documents, support and community
+resources, tools and software, and quick access to sample or buy.
+Table 4. Related Links
+TECHNICAL
+TOOLS &
+SUPPORT &
+PARTS
+PRODUCT FOLDER
+SAMPLE & BUY
+DOCUMENTS
+SOFTWARE
+COMMUNITY
+TLV70212
+Click here
+Click here
+Click here
+Click here
+Click here
+TLV70215
+Click here
+Click here
+Click here
+Click here
+Click here
+TLV70218
+Click here
+Click here
+Click here
+Click here
+Click here
+TLV70225
+Click here
+Click here
+Click here
+Click here
+Click here
+TLV70228
+Click here
+Click here
+Click here
+Click here
+Click here
+TLV70229
+Click here
+Click here
+Click here
+Click here
+Click here
+TLV70230
+Click here
+Click here
+Click here
+Click here
+Click here
+TLV70231
+Click here
+Click here
+Click here
+Click here
+Click here
+TLV70233
+Click here
+Click here
+Click here
+Click here
+Click here
+TLV70235
+Click here
+Click here
+Click here
+Click here
+Click here
+TLV70236
+Click here
+Click here
+Click here
+Click here
+Click here
+TLV70237
+Click here
+Click here
+Click here
+Click here
+Click here
+TLV70245
+Click here
+Click here
+Click here
+Click here
+Click here
+TLV702475
+Click here
+Click here
+Click here
+Click here
+Click here
+TLV70242
+Click here
+Click here
+Click here
+Click here
+Click here
+Copyright © 2010–2015, Texas Instruments Incorporated
+Submit Documentation Feedback
+17
+Product Folder Links: TLV702
+
+===== PAGE 18 =====
+TLV702
+SLVSAG6C –SEPTEMBER 2010–REVISED MARCH 2015
+www.ti.com
+11.4
+Trademarks
+Bluetooth is a registered trademark of Bluetooth SIG.
+ZigBee is a registered trademark of the ZigBee Alliance.
+All other trademarks are the property of their respective owners.
+11.5
+Electrostatic Discharge Caution
+These devices have limited built-in ESD protection. The leads should be shorted together or the device placed in conductive foam
+during storage or handling to prevent electrostatic damage to the MOS gates.
+11.6
+Glossary
+SLYZ022 — TI Glossary.
+This glossary lists and explains terms, acronyms, and definitions.
+12
+Mechanical, Packaging, and Orderable Information
+The following pages include mechanical, packaging, and orderable information. This information is the most
+current data available for the designated devices. This data is subject to change without notice and revision of
+this document. For browser-based versions of this data sheet, refer to the left-hand navigation.
+18
+Submit Documentation Feedback
+Copyright © 2010–2015, Texas Instruments Incorporated
+Product Folder Links: TLV702
+
+===== PAGE 19 =====
+PACKAGE OPTION ADDENDUM
+www.ti.com
+15-Apr-2017
+Addendum-Page 1
+PACKAGING INFORMATION
+Orderable Device
+Status
+(1)
+Package Type Package
+Drawing
+Pins Package
+Qty
+Eco Plan
+(2)
+Lead/Ball Finish
+(6)
+MSL Peak Temp
+(3)
+Op Temp (°C)
+Device Marking
+(4/5)
+Samples
+HPA01091DBVR
+ACTIVE
+SOT-23
+DBV
+5
+3000
+Green (RoHS
+& no Sb/Br)
+CU NIPDAU
+Level-1-260C-UNLIM
+-40 to 125
+QWJ
+HPA01119DSER
+ACTIVE
+WSON
+DSE
+6
+3000
+Green (RoHS
+& no Sb/Br)
+CU NIPDAUAG
+Level-1-260C-UNLIM
+-40 to 125
+VZ
+HPA01198DBVR
+ACTIVE
+SOT-23
+DBV
+5
+3000
+Green (RoHS
+& no Sb/Br)
+CU NIPDAU
+Level-1-260C-UNLIM
+-40 to 125
+QVD
+TLV70212DBVR
+ACTIVE
+SOT-23
+DBV
+5
+3000
+Green (RoHS
+& no Sb/Br)
+CU NIPDAU
+Level-1-260C-UNLIM
+-40 to 125
+QVN
+TLV70212DBVT
+ACTIVE
+SOT-23
+DBV
+5
+250
+Green (RoHS
+& no Sb/Br)
+CU NIPDAU
+Level-1-260C-UNLIM
+-40 to 125
+QVN
+TLV70213DBVR
+ACTIVE
+SOT-23
+DBV
+5
+3000
+Green (RoHS
+& no Sb/Br)
+CU NIPDAU
+Level-1-260C-UNLIM
+-40 to 125
+12UW
+TLV70213DBVT
+ACTIVE
+SOT-23
+DBV
+5
+250
+Green (RoHS
+& no Sb/Br)
+CU NIPDAU
+Level-1-260C-UNLIM
+-40 to 125
+12UW
+TLV70215DBVR
+ACTIVE
+SOT-23
+DBV
+5
+3000
+Green (RoHS
+& no Sb/Br)
+CU NIPDAU
+Level-1-260C-UNLIM
+-40 to 125
+SIR
+TLV70215DBVT
+ACTIVE
+SOT-23
+DBV
+5
+250
+Green (RoHS
+& no Sb/Br)
+CU NIPDAU
+Level-1-260C-UNLIM
+-40 to 125
+SIR
+TLV70215PDBVR
+ACTIVE
+SOT-23
+DBV
+5
+3000
+Green (RoHS
+& no Sb/Br)
+CU NIPDAU
+Level-1-260C-UNLIM
+-40 to 125
+SLG
+TLV70215PDBVT
+ACTIVE
+SOT-23
+DBV
+5
+250
+Green (RoHS
+& no Sb/Br)
+CU NIPDAU
+Level-1-260C-UNLIM
+-40 to 125
+SLG
+TLV70218DBVR
+ACTIVE
+SOT-23
+DBV
+5
+3000
+Green (RoHS
+& no Sb/Br)
+CU NIPDAU
+Level-1-260C-UNLIM
+-40 to 125
+QUW
+TLV70218DBVT
+ACTIVE
+SOT-23
+DBV
+5
+250
+Green (RoHS
+& no Sb/Br)
+CU NIPDAU
+Level-1-260C-UNLIM
+-40 to 125
+QUW
+TLV70220PDBVR
+ACTIVE
+SOT-23
+DBV
+5
+3000
+Green (RoHS
+& no Sb/Br)
+CU NIPDAU
+Level-1-260C-UNLIM
+-40 to 125
+QXL
+TLV70220PDBVT
+ACTIVE
+SOT-23
+DBV
+5
+250
+Green (RoHS
+& no Sb/Br)
+CU NIPDAU
+Level-1-260C-UNLIM
+-40 to 125
+QXL
+TLV70225DBVR
+ACTIVE
+SOT-23
+DBV
+5
+3000
+Green (RoHS
+& no Sb/Br)
+CU NIPDAU
+Level-1-260C-UNLIM
+-40 to 125
+QVF
+TLV70225DBVT
+ACTIVE
+SOT-23
+DBV
+5
+250
+Green (RoHS
+& no Sb/Br)
+CU NIPDAU
+Level-1-260C-UNLIM
+-40 to 125
+QVF
+
+===== PAGE 20 =====
+PACKAGE OPTION ADDENDUM
+www.ti.com
+15-Apr-2017
+Addendum-Page 2
+Orderable Device
+Status
+(1)
+Package Type Package
+Drawing
+Pins Package
+Qty
+Eco Plan
+(2)
+Lead/Ball Finish
+(6)
+MSL Peak Temp
+(3)
+Op Temp (°C)
+Device Marking
+(4/5)
+Samples
+TLV70225DSER
+ACTIVE
+WSON
+DSE
+6
+3000
+Green (RoHS
+& no Sb/Br)
+CU NIPDAUAG
+Level-1-260C-UNLIM
+-40 to 125
+SY
+TLV70225DSET
+ACTIVE
+WSON
+DSE
+6
+250
+Green (RoHS
+& no Sb/Br)
+CU NIPDAUAG
+Level-1-260C-UNLIM
+-40 to 125
+SY
+TLV70228DBVR
+ACTIVE
+SOT-23
+DBV
+5
+3000
+Green (RoHS
+& no Sb/Br)
+CU NIPDAU
+Level-1-260C-UNLIM
+-40 to 125
+QUX
+TLV70228DBVT
+ACTIVE
+SOT-23
+DBV
+5
+250
+Green (RoHS
+& no Sb/Br)
+CU NIPDAU
+Level-1-260C-UNLIM
+-40 to 125
+QUX
+TLV70228DSER
+ACTIVE
+WSON
+DSE
+6
+3000
+Green (RoHS
+& no Sb/Br)
+CU NIPDAUAG
+Level-1-260C-UNLIM
+-40 to 125
+VY
+TLV70228DSET
+ACTIVE
+WSON
+DSE
+6
+250
+Green (RoHS
+& no Sb/Br)
+CU NIPDAUAG
+Level-1-260C-UNLIM
+-40 to 125
+VY
+TLV70228PDBVR
+ACTIVE
+SOT-23
+DBV
+5
+3000
+Green (RoHS
+& no Sb/Br)
+CU NIPDAU
+Level-1-260C-UNLIM
+-40 to 125
+QVA
+TLV70228PDBVT
+ACTIVE
+SOT-23
+DBV
+5
+250
+Green (RoHS
+& no Sb/Br)
+CU NIPDAU
+Level-1-260C-UNLIM
+-40 to 125
+QVA
+TLV70229DBVR
+ACTIVE
+SOT-23
+DBV
+5
+3000
+Green (RoHS
+& no Sb/Br)
+CU NIPDAU
+Level-1-260C-UNLIM
+-40 to 125
+SJW
+TLV70229DBVT
+ACTIVE
+SOT-23
+DBV
+5
+250
+Green (RoHS
+& no Sb/Br)
+CU NIPDAU
+Level-1-260C-UNLIM
+-40 to 125
+SJW
+TLV70229DSER
+ACTIVE
+WSON
+DSE
+6
+3000
+Green (RoHS
+& no Sb/Br)
+CU NIPDAU
+Level-1-260C-UNLIM
+-40 to 125
+SZ
+TLV70229DSET
+ACTIVE
+WSON
+DSE
+6
+250
+Green (RoHS
+& no Sb/Br)
+CU NIPDAU
+Level-1-260C-UNLIM
+-40 to 125
+SZ
+TLV70230DBVR
+ACTIVE
+SOT-23
+DBV
+5
+3000
+Green (RoHS
+& no Sb/Br)
+CU NIPDAU
+Level-1-260C-UNLIM
+-40 to 125
+QUY
+TLV70230DBVT
+ACTIVE
+SOT-23
+DBV
+5
+250
+Green (RoHS
+& no Sb/Br)
+CU NIPDAU
+Level-1-260C-UNLIM
+-40 to 125
+QUY
+TLV70231DBVR
+ACTIVE
+SOT-23
+DBV
+5
+3000
+Green (RoHS
+& no Sb/Br)
+CU NIPDAU
+Level-1-260C-UNLIM
+-40 to 125
+QUZ
+TLV70231DBVT
+ACTIVE
+SOT-23
+DBV
+5
+250
+Green (RoHS
+& no Sb/Br)
+CU NIPDAU
+Level-1-260C-UNLIM
+-40 to 125
+QUZ
+TLV70233DBVR
+ACTIVE
+SOT-23
+DBV
+5
+3000
+Green (RoHS
+& no Sb/Br)
+CU NIPDAU
+Level-1-260C-UNLIM
+-40 to 125
+QVD
+TLV70233DBVT
+ACTIVE
+SOT-23
+DBV
+5
+250
+Green (RoHS
+& no Sb/Br)
+CU NIPDAU
+Level-1-260C-UNLIM
+-40 to 125
+QVD
+
+===== PAGE 21 =====
+PACKAGE OPTION ADDENDUM
+www.ti.com
+15-Apr-2017
+Addendum-Page 3
+Orderable Device
+Status
+(1)
+Package Type Package
+Drawing
+Pins Package
+Qty
+Eco Plan
+(2)
+Lead/Ball Finish
+(6)
+MSL Peak Temp
+(3)
+Op Temp (°C)
+Device Marking
+(4/5)
+Samples
+TLV70233DSER
+ACTIVE
+WSON
+DSE
+6
+3000
+Green (RoHS
+& no Sb/Br)
+CU NIPDAUAG
+Level-1-260C-UNLIM
+-40 to 125
+WK
+TLV70233DSET
+ACTIVE
+WSON
+DSE
+6
+250
+Green (RoHS
+& no Sb/Br)
+CU NIPDAUAG
+Level-1-260C-UNLIM
+-40 to 125
+WK
+TLV70233PDBVR
+ACTIVE
+SOT-23
+DBV
+5
+3000
+Green (RoHS
+& no Sb/Br)
+CU NIPDAU
+Level-1-260C-UNLIM
+-40 to 125
+SLH
+TLV70233PDBVT
+ACTIVE
+SOT-23
+DBV
+5
+250
+Green (RoHS
+& no Sb/Br)
+CU NIPDAU
+Level-1-260C-UNLIM
+-40 to 125
+SLH
+TLV70235DBVR
+ACTIVE
+SOT-23
+DBV
+5
+3000
+Green (RoHS
+& no Sb/Br)
+CU NIPDAU
+Level-1-260C-UNLIM
+-40 to 125
+SDT
+TLV70235DBVT
+ACTIVE
+SOT-23
+DBV
+5
+250
+Green (RoHS
+& no Sb/Br)
+CU NIPDAU
+Level-1-260C-UNLIM
+-40 to 125
+SDT
+TLV70236DSER
+ACTIVE
+WSON
+DSE
+6
+3000
+Green (RoHS
+& no Sb/Br)
+CU NIPDAUAG
+Level-1-260C-UNLIM
+-40 to 125
+VZ
+TLV70236DSET
+ACTIVE
+WSON
+DSE
+6
+250
+Green (RoHS
+& no Sb/Br)
+CU NIPDAUAG
+Level-1-260C-UNLIM
+-40 to 125
+VZ
+TLV70237DBVR
+ACTIVE
+SOT-23
+DBV
+5
+3000
+Green (RoHS
+& no Sb/Br)
+CU NIPDAU
+Level-1-260C-UNLIM
+-40 to 125
+QXR
+TLV70237DBVT
+ACTIVE
+SOT-23
+DBV
+5
+250
+Green (RoHS
+& no Sb/Br)
+CU NIPDAU
+Level-1-260C-UNLIM
+-40 to 125
+QXR
+TLV70237DSER
+ACTIVE
+WSON
+DSE
+6
+3000
+Green (RoHS
+& no Sb/Br)
+CU NIPDAU
+Level-1-260C-UNLIM
+-40 to 125
+D8
+TLV70237DSET
+ACTIVE
+WSON
+DSE
+6
+250
+Green (RoHS
+& no Sb/Br)
+CU NIPDAU
+Level-1-260C-UNLIM
+-40 to 125
+D8
+TLV70242PDSER
+ACTIVE
+WSON
+DSE
+6
+3000
+Green (RoHS
+& no Sb/Br)
+CU NIPDAU
+Level-1-260C-UNLIM
+-40 to 125
+B9
+TLV70242PDSET
+ACTIVE
+WSON
+DSE
+6
+250
+Green (RoHS
+& no Sb/Br)
+CU NIPDAU
+Level-1-260C-UNLIM
+-40 to 125
+B9
+TLV70243DSER
+ACTIVE
+WSON
+DSE
+6
+3000
+Green (RoHS
+& no Sb/Br)
+CU NIPDAU
+Level-1-260C-UNLIM
+-40 to 125
+5Q
+TLV70243DSET
+ACTIVE
+WSON
+DSE
+6
+250
+Green (RoHS
+& no Sb/Br)
+CU NIPDAU
+Level-1-260C-UNLIM
+-40 to 125
+5Q
+TLV70245DBVR
+ACTIVE
+SOT-23
+DBV
+5
+3000
+Green (RoHS
+& no Sb/Br)
+CU NIPDAU
+Level-1-260C-UNLIM
+-40 to 125
+SCK
+TLV70245DBVT
+ACTIVE
+SOT-23
+DBV
+5
+250
+Green (RoHS
+& no Sb/Br)
+CU NIPDAU
+Level-1-260C-UNLIM
+-40 to 125
+SCK
+
+===== PAGE 22 =====
+PACKAGE OPTION ADDENDUM
+www.ti.com
+15-Apr-2017
+Addendum-Page 4
+Orderable Device
+Status
+(1)
+Package Type Package
+Drawing
+Pins Package
+Qty
+Eco Plan
+(2)
+Lead/Ball Finish
+(6)
+MSL Peak Temp
+(3)
+Op Temp (°C)
+Device Marking
+(4/5)
+Samples
+TLV702475DBVR
+ACTIVE
+SOT-23
+DBV
+5
+3000
+Green (RoHS
+& no Sb/Br)
+CU NIPDAU
+Level-1-260C-UNLIM
+-40 to 125
+QWJ
+TLV702475DBVT
+ACTIVE
+SOT-23
+DBV
+5
+250
+Green (RoHS
+& no Sb/Br)
+CU NIPDAU
+Level-1-260C-UNLIM
+-40 to 125
+QWJ
+ 
+(1) The marketing status values are defined as follows:
+ACTIVE: Product device recommended for new designs.
+LIFEBUY: TI has announced that the device will be discontinued, and a lifetime-buy period is in effect.
+NRND: Not recommended for new designs. Device is in production to support existing customers, but TI does not recommend using this part in a new design.
+PREVIEW: Device has been announced but is not in production. Samples may or may not be available.
+OBSOLETE: TI has discontinued the production of the device.
+ 
+(2) Eco Plan - The planned eco-friendly classification: Pb-Free (RoHS), Pb-Free (RoHS Exempt), or Green (RoHS & no Sb/Br) - please check http://www.ti.com/productcontent for the latest availability
+information and additional product content details.
+TBD:  The Pb-Free/Green conversion plan has not been defined.
+Pb-Free (RoHS): TI's terms "Lead-Free" or "Pb-Free" mean semiconductor products that are compatible with the current RoHS requirements for all 6 substances, including the requirement that
+lead not exceed 0.1% by weight in homogeneous materials. Where designed to be soldered at high temperatures, TI Pb-Free products are suitable for use in specified lead-free processes.
+Pb-Free (RoHS Exempt): This component has a RoHS exemption for either 1) lead-based flip-chip solder bumps used between the die and package, or 2) lead-based  die adhesive used between
+the die and leadframe. The component is otherwise considered Pb-Free (RoHS compatible) as defined above.
+Green (RoHS & no Sb/Br): TI defines "Green" to mean Pb-Free (RoHS compatible), and free of Bromine (Br)  and Antimony (Sb) based flame retardants (Br or Sb do not exceed 0.1% by weight
+in homogeneous material)
+ 
+(3) MSL, Peak Temp. - The Moisture Sensitivity Level rating according to the JEDEC industry standard classifications, and peak solder temperature.
+ 
+(4) There may be additional marking, which relates to the logo, the lot trace code information, or the environmental category on the device.
+ 
+(5) Multiple Device Markings will be inside parentheses. Only one Device Marking contained in parentheses and separated by a "~" will appear on a device. If a line is indented then it is a continuation
+of the previous line and the two combined represent the entire Device Marking for that device.
+ 
+(6) Lead/Ball Finish - Orderable Devices may have multiple material finish options. Finish options are separated by a vertical ruled line. Lead/Ball Finish values may wrap to two lines if the finish
+value exceeds the maximum column width.
+ 
+Important Information and Disclaimer:The information provided on this page represents TI's knowledge and belief as of the date that it is provided. TI bases its knowledge and belief on information
+provided by third parties, and makes no representation or warranty as to the accuracy of such information. Efforts are underway to better integrate information from third parties. TI has taken and
+continues to take reasonable steps to provide representative and accurate information but may not have conducted destructive testing or chemical analysis on incoming materials and chemicals.
+TI and TI suppliers consider certain information to be proprietary, and thus CAS numbers and other limited information may not be available for release.
+ 
+In no event shall TI's liability arising out of such information exceed the total purchase price of the TI part(s) at issue in this document sold by TI to Customer on an annual basis.
+
+===== PAGE 23 =====
+PACKAGE OPTION ADDENDUM
+www.ti.com
+15-Apr-2017
+Addendum-Page 5
+ 
+ OTHER QUALIFIED VERSIONS OF TLV702 :
+• Automotive: TLV702-Q1
+ NOTE: Qualified Version Definitions:
+• Automotive - Q100 devices qualified for high-reliability automotive applications targeting zero defects
+
+===== PAGE 24 =====
+TAPE AND REEL INFORMATION
+*All dimensions are nominal
+Device
+Package
+Type
+Package
+Drawing
+Pins
+SPQ
+Reel
+Diameter
+(mm)
+Reel
+Width
+W1 (mm)
+A0
+(mm)
+B0
+(mm)
+K0
+(mm)
+P1
+(mm)
+W
+(mm)
+Pin1
+Quadrant
+TLV70212DBVR
+SOT-23
+DBV
+5
+3000
+178.0
+9.0
+3.23
+3.17
+1.37
+4.0
+8.0
+Q3
+TLV70212DBVR
+SOT-23
+DBV
+5
+3000
+180.0
+8.4
+3.2
+3.2
+1.4
+4.0
+8.0
+Q3
+TLV70212DBVT
+SOT-23
+DBV
+5
+250
+180.0
+8.4
+3.2
+3.2
+1.4
+4.0
+8.0
+Q3
+TLV70212DBVT
+SOT-23
+DBV
+5
+250
+178.0
+8.4
+3.23
+3.17
+1.37
+4.0
+8.0
+Q3
+TLV70213DBVR
+SOT-23
+DBV
+5
+3000
+178.0
+9.0
+3.23
+3.17
+1.37
+4.0
+8.0
+Q3
+TLV70213DBVT
+SOT-23
+DBV
+5
+250
+178.0
+9.0
+3.23
+3.17
+1.37
+4.0
+8.0
+Q3
+TLV70215DBVR
+SOT-23
+DBV
+5
+3000
+180.0
+8.4
+3.2
+3.2
+1.4
+4.0
+8.0
+Q3
+TLV70215DBVR
+SOT-23
+DBV
+5
+3000
+178.0
+9.0
+3.23
+3.17
+1.37
+4.0
+8.0
+Q3
+TLV70215DBVT
+SOT-23
+DBV
+5
+250
+178.0
+8.4
+3.23
+3.17
+1.37
+4.0
+8.0
+Q3
+TLV70215DBVT
+SOT-23
+DBV
+5
+250
+180.0
+8.4
+3.2
+3.2
+1.4
+4.0
+8.0
+Q3
+TLV70215PDBVR
+SOT-23
+DBV
+5
+3000
+178.0
+9.0
+3.23
+3.17
+1.37
+4.0
+8.0
+Q3
+TLV70215PDBVT
+SOT-23
+DBV
+5
+250
+178.0
+8.4
+3.23
+3.17
+1.37
+4.0
+8.0
+Q3
+TLV70218DBVR
+SOT-23
+DBV
+5
+3000
+178.0
+9.0
+3.3
+3.2
+1.4
+4.0
+8.0
+Q3
+TLV70218DBVR
+SOT-23
+DBV
+5
+3000
+180.0
+8.4
+3.2
+3.2
+1.4
+4.0
+8.0
+Q3
+TLV70218DBVR
+SOT-23
+DBV
+5
+3000
+180.0
+8.4
+3.23
+3.17
+1.37
+4.0
+8.0
+Q3
+TLV70218DBVT
+SOT-23
+DBV
+5
+250
+180.0
+8.4
+3.23
+3.17
+1.37
+4.0
+8.0
+Q3
+TLV70218DBVT
+SOT-23
+DBV
+5
+250
+180.0
+8.4
+3.2
+3.2
+1.4
+4.0
+8.0
+Q3
+TLV70218DBVT
+SOT-23
+DBV
+5
+250
+178.0
+8.4
+3.3
+3.2
+1.4
+4.0
+8.0
+Q3
+PACKAGE MATERIALS INFORMATION
+www.ti.com
+17-Feb-2018
+Pack Materials-Page 1
+
+===== PAGE 25 =====
+Device
+Package
+Type
+Package
+Drawing
+Pins
+SPQ
+Reel
+Diameter
+(mm)
+Reel
+Width
+W1 (mm)
+A0
+(mm)
+B0
+(mm)
+K0
+(mm)
+P1
+(mm)
+W
+(mm)
+Pin1
+Quadrant
+TLV70220PDBVR
+SOT-23
+DBV
+5
+3000
+178.0
+9.0
+3.23
+3.17
+1.37
+4.0
+8.0
+Q3
+TLV70220PDBVT
+SOT-23
+DBV
+5
+250
+178.0
+8.4
+3.23
+3.17
+1.37
+4.0
+8.0
+Q3
+TLV70225DBVR
+SOT-23
+DBV
+5
+3000
+180.0
+8.4
+3.23
+3.17
+1.37
+4.0
+8.0
+Q3
+TLV70225DBVR
+SOT-23
+DBV
+5
+3000
+178.0
+9.0
+3.23
+3.17
+1.37
+4.0
+8.0
+Q3
+TLV70225DBVT
+SOT-23
+DBV
+5
+250
+178.0
+8.4
+3.23
+3.17
+1.37
+4.0
+8.0
+Q3
+TLV70225DBVT
+SOT-23
+DBV
+5
+250
+180.0
+8.4
+3.23
+3.17
+1.37
+4.0
+8.0
+Q3
+TLV70225DSER
+WSON
+DSE
+6
+3000
+179.0
+8.4
+1.8
+1.8
+1.0
+4.0
+8.0
+Q2
+TLV70225DSET
+WSON
+DSE
+6
+250
+179.0
+8.4
+1.8
+1.8
+1.0
+4.0
+8.0
+Q2
+TLV70228DBVR
+SOT-23
+DBV
+5
+3000
+180.0
+8.4
+3.2
+3.2
+1.4
+4.0
+8.0
+Q3
+TLV70228DBVR
+SOT-23
+DBV
+5
+3000
+178.0
+9.0
+3.23
+3.17
+1.37
+4.0
+8.0
+Q3
+TLV70228DBVT
+SOT-23
+DBV
+5
+250
+178.0
+8.4
+3.23
+3.17
+1.37
+4.0
+8.0
+Q3
+TLV70228DBVT
+SOT-23
+DBV
+5
+250
+180.0
+8.4
+3.2
+3.2
+1.4
+4.0
+8.0
+Q3
+TLV70228DSER
+WSON
+DSE
+6
+3000
+179.0
+8.4
+1.8
+1.8
+1.0
+4.0
+8.0
+Q2
+TLV70228DSET
+WSON
+DSE
+6
+250
+179.0
+8.4
+1.8
+1.8
+1.0
+4.0
+8.0
+Q2
+TLV70228PDBVR
+SOT-23
+DBV
+5
+3000
+180.0
+8.4
+3.23
+3.17
+1.37
+4.0
+8.0
+Q3
+TLV70228PDBVT
+SOT-23
+DBV
+5
+250
+180.0
+8.4
+3.23
+3.17
+1.37
+4.0
+8.0
+Q3
+TLV70229DBVR
+SOT-23
+DBV
+5
+3000
+178.0
+9.0
+3.23
+3.17
+1.37
+4.0
+8.0
+Q3
+TLV70229DBVT
+SOT-23
+DBV
+5
+250
+178.0
+8.4
+3.23
+3.17
+1.37
+4.0
+8.0
+Q3
+TLV70229DSER
+WSON
+DSE
+6
+3000
+180.0
+8.4
+1.83
+1.83
+0.89
+4.0
+8.0
+Q2
+TLV70229DSET
+WSON
+DSE
+6
+250
+180.0
+8.4
+1.83
+1.83
+0.89
+4.0
+8.0
+Q2
+TLV70230DBVR
+SOT-23
+DBV
+5
+3000
+178.0
+9.0
+3.23
+3.17
+1.37
+4.0
+8.0
+Q3
+TLV70230DBVR
+SOT-23
+DBV
+5
+3000
+180.0
+8.4
+3.23
+3.17
+1.37
+4.0
+8.0
+Q3
+TLV70230DBVT
+SOT-23
+DBV
+5
+250
+180.0
+8.4
+3.23
+3.17
+1.37
+4.0
+8.0
+Q3
+TLV70230DBVT
+SOT-23
+DBV
+5
+250
+178.0
+8.4
+3.23
+3.17
+1.37
+4.0
+8.0
+Q3
+TLV70231DBVR
+SOT-23
+DBV
+5
+3000
+178.0
+9.0
+3.23
+3.17
+1.37
+4.0
+8.0
+Q3
+TLV70231DBVR
+SOT-23
+DBV
+5
+3000
+180.0
+8.4
+3.23
+3.17
+1.37
+4.0
+8.0
+Q3
+TLV70231DBVT
+SOT-23
+DBV
+5
+250
+180.0
+8.4
+3.23
+3.17
+1.37
+4.0
+8.0
+Q3
+TLV70231DBVT
+SOT-23
+DBV
+5
+250
+178.0
+8.4
+3.23
+3.17
+1.37
+4.0
+8.0
+Q3
+TLV70233DBVR
+SOT-23
+DBV
+5
+3000
+180.0
+8.4
+3.2
+3.2
+1.4
+4.0
+8.0
+Q3
+TLV70233DBVR
+SOT-23
+DBV
+5
+3000
+178.0
+9.0
+3.23
+3.17
+1.37
+4.0
+8.0
+Q3
+TLV70233DBVT
+SOT-23
+DBV
+5
+250
+180.0
+8.4
+3.23
+3.17
+1.37
+4.0
+8.0
+Q3
+TLV70233DBVT
+SOT-23
+DBV
+5
+250
+180.0
+8.4
+3.2
+3.2
+1.4
+4.0
+8.0
+Q3
+TLV70233DBVT
+SOT-23
+DBV
+5
+250
+178.0
+8.4
+3.23
+3.17
+1.37
+4.0
+8.0
+Q3
+TLV70233DSER
+WSON
+DSE
+6
+3000
+179.0
+8.4
+1.8
+1.8
+1.0
+4.0
+8.0
+Q2
+TLV70233DSET
+WSON
+DSE
+6
+250
+179.0
+8.4
+1.8
+1.8
+1.0
+4.0
+8.0
+Q2
+TLV70233PDBVR
+SOT-23
+DBV
+5
+3000
+178.0
+9.0
+3.23
+3.17
+1.37
+4.0
+8.0
+Q3
+TLV70233PDBVT
+SOT-23
+DBV
+5
+250
+178.0
+8.4
+3.23
+3.17
+1.37
+4.0
+8.0
+Q3
+TLV70235DBVR
+SOT-23
+DBV
+5
+3000
+178.0
+9.0
+3.23
+3.17
+1.37
+4.0
+8.0
+Q3
+TLV70235DBVR
+SOT-23
+DBV
+5
+3000
+180.0
+8.4
+3.23
+3.17
+1.37
+4.0
+8.0
+Q3
+TLV70235DBVT
+SOT-23
+DBV
+5
+250
+180.0
+8.4
+3.23
+3.17
+1.37
+4.0
+8.0
+Q3
+TLV70235DBVT
+SOT-23
+DBV
+5
+250
+178.0
+8.4
+3.23
+3.17
+1.37
+4.0
+8.0
+Q3
+TLV70236DSER
+WSON
+DSE
+6
+3000
+179.0
+8.4
+1.8
+1.8
+1.0
+4.0
+8.0
+Q2
+TLV70236DSET
+WSON
+DSE
+6
+250
+179.0
+8.4
+1.8
+1.8
+1.0
+4.0
+8.0
+Q2
+PACKAGE MATERIALS INFORMATION
+www.ti.com
+17-Feb-2018
+Pack Materials-Page 2
+
+===== PAGE 26 =====
+Device
+Package
+Type
+Package
+Drawing
+Pins
+SPQ
+Reel
+Diameter
+(mm)
+Reel
+Width
+W1 (mm)
+A0
+(mm)
+B0
+(mm)
+K0
+(mm)
+P1
+(mm)
+W
+(mm)
+Pin1
+Quadrant
+TLV70237DBVR
+SOT-23
+DBV
+5
+3000
+178.0
+9.0
+3.23
+3.17
+1.37
+4.0
+8.0
+Q3
+TLV70237DBVR
+SOT-23
+DBV
+5
+3000
+180.0
+8.4
+3.23
+3.17
+1.37
+4.0
+8.0
+Q3
+TLV70237DBVT
+SOT-23
+DBV
+5
+250
+180.0
+8.4
+3.23
+3.17
+1.37
+4.0
+8.0
+Q3
+TLV70237DBVT
+SOT-23
+DBV
+5
+250
+178.0
+8.4
+3.23
+3.17
+1.37
+4.0
+8.0
+Q3
+TLV70237DSER
+WSON
+DSE
+6
+3000
+180.0
+8.4
+1.83
+1.83
+0.89
+4.0
+8.0
+Q2
+TLV70237DSET
+WSON
+DSE
+6
+250
+180.0
+8.4
+1.83
+1.83
+0.89
+4.0
+8.0
+Q2
+TLV70242PDSER
+WSON
+DSE
+6
+3000
+180.0
+8.4
+1.83
+1.83
+0.89
+4.0
+8.0
+Q2
+TLV70242PDSET
+WSON
+DSE
+6
+250
+180.0
+8.4
+1.83
+1.83
+0.89
+4.0
+8.0
+Q2
+TLV70243DSER
+WSON
+DSE
+6
+3000
+180.0
+8.4
+1.83
+1.83
+0.89
+4.0
+8.0
+Q2
+TLV70243DSET
+WSON
+DSE
+6
+250
+180.0
+8.4
+1.83
+1.83
+0.89
+4.0
+8.0
+Q2
+TLV70245DBVR
+SOT-23
+DBV
+5
+3000
+180.0
+8.4
+3.23
+3.17
+1.37
+4.0
+8.0
+Q3
+TLV70245DBVR
+SOT-23
+DBV
+5
+3000
+178.0
+9.0
+3.23
+3.17
+1.37
+4.0
+8.0
+Q3
+TLV70245DBVT
+SOT-23
+DBV
+5
+250
+178.0
+8.4
+3.3
+3.2
+1.4
+4.0
+8.0
+Q3
+TLV70245DBVT
+SOT-23
+DBV
+5
+250
+180.0
+8.4
+3.23
+3.17
+1.37
+4.0
+8.0
+Q3
+TLV702475DBVR
+SOT-23
+DBV
+5
+3000
+180.0
+8.4
+3.23
+3.17
+1.37
+4.0
+8.0
+Q3
+TLV702475DBVR
+SOT-23
+DBV
+5
+3000
+178.0
+9.0
+3.23
+3.17
+1.37
+4.0
+8.0
+Q3
+TLV702475DBVT
+SOT-23
+DBV
+5
+250
+180.0
+8.4
+3.23
+3.17
+1.37
+4.0
+8.0
+Q3
+TLV702475DBVT
+SOT-23
+DBV
+5
+250
+178.0
+8.4
+3.23
+3.17
+1.37
+4.0
+8.0
+Q3
+*All dimensions are nominal
+PACKAGE MATERIALS INFORMATION
+www.ti.com
+17-Feb-2018
+Pack Materials-Page 3
+
+===== PAGE 27 =====
+Device
+Package Type
+Package Drawing
+Pins
+SPQ
+Length (mm)
+Width (mm)
+Height (mm)
+TLV70212DBVR
+SOT-23
+DBV
+5
+3000
+180.0
+180.0
+18.0
+TLV70212DBVR
+SOT-23
+DBV
+5
+3000
+210.0
+185.0
+35.0
+TLV70212DBVT
+SOT-23
+DBV
+5
+250
+210.0
+185.0
+35.0
+TLV70212DBVT
+SOT-23
+DBV
+5
+250
+180.0
+180.0
+18.0
+TLV70213DBVR
+SOT-23
+DBV
+5
+3000
+180.0
+180.0
+18.0
+TLV70213DBVT
+SOT-23
+DBV
+5
+250
+180.0
+180.0
+18.0
+TLV70215DBVR
+SOT-23
+DBV
+5
+3000
+210.0
+185.0
+35.0
+TLV70215DBVR
+SOT-23
+DBV
+5
+3000
+180.0
+180.0
+18.0
+TLV70215DBVT
+SOT-23
+DBV
+5
+250
+180.0
+180.0
+18.0
+TLV70215DBVT
+SOT-23
+DBV
+5
+250
+210.0
+185.0
+35.0
+TLV70215PDBVR
+SOT-23
+DBV
+5
+3000
+180.0
+180.0
+18.0
+TLV70215PDBVT
+SOT-23
+DBV
+5
+250
+180.0
+180.0
+18.0
+TLV70218DBVR
+SOT-23
+DBV
+5
+3000
+180.0
+180.0
+18.0
+TLV70218DBVR
+SOT-23
+DBV
+5
+3000
+210.0
+185.0
+35.0
+TLV70218DBVR
+SOT-23
+DBV
+5
+3000
+183.0
+183.0
+20.0
+TLV70218DBVT
+SOT-23
+DBV
+5
+250
+183.0
+183.0
+20.0
+TLV70218DBVT
+SOT-23
+DBV
+5
+250
+210.0
+185.0
+35.0
+TLV70218DBVT
+SOT-23
+DBV
+5
+250
+180.0
+180.0
+18.0
+TLV70220PDBVR
+SOT-23
+DBV
+5
+3000
+180.0
+180.0
+18.0
+TLV70220PDBVT
+SOT-23
+DBV
+5
+250
+180.0
+180.0
+18.0
+TLV70225DBVR
+SOT-23
+DBV
+5
+3000
+183.0
+183.0
+20.0
+TLV70225DBVR
+SOT-23
+DBV
+5
+3000
+180.0
+180.0
+18.0
+TLV70225DBVT
+SOT-23
+DBV
+5
+250
+180.0
+180.0
+18.0
+TLV70225DBVT
+SOT-23
+DBV
+5
+250
+183.0
+183.0
+20.0
+TLV70225DSER
+WSON
+DSE
+6
+3000
+203.0
+203.0
+35.0
+TLV70225DSET
+WSON
+DSE
+6
+250
+203.0
+203.0
+35.0
+TLV70228DBVR
+SOT-23
+DBV
+5
+3000
+210.0
+185.0
+35.0
+TLV70228DBVR
+SOT-23
+DBV
+5
+3000
+180.0
+180.0
+18.0
+TLV70228DBVT
+SOT-23
+DBV
+5
+250
+180.0
+180.0
+18.0
+TLV70228DBVT
+SOT-23
+DBV
+5
+250
+210.0
+185.0
+35.0
+TLV70228DSER
+WSON
+DSE
+6
+3000
+203.0
+203.0
+35.0
+TLV70228DSET
+WSON
+DSE
+6
+250
+203.0
+203.0
+35.0
+TLV70228PDBVR
+SOT-23
+DBV
+5
+3000
+183.0
+183.0
+20.0
+TLV70228PDBVT
+SOT-23
+DBV
+5
+250
+183.0
+183.0
+20.0
+TLV70229DBVR
+SOT-23
+DBV
+5
+3000
+180.0
+180.0
+18.0
+TLV70229DBVT
+SOT-23
+DBV
+5
+250
+180.0
+180.0
+18.0
+TLV70229DSER
+WSON
+DSE
+6
+3000
+183.0
+183.0
+20.0
+TLV70229DSET
+WSON
+DSE
+6
+250
+183.0
+183.0
+20.0
+TLV70230DBVR
+SOT-23
+DBV
+5
+3000
+180.0
+180.0
+18.0
+TLV70230DBVR
+SOT-23
+DBV
+5
+3000
+183.0
+183.0
+20.0
+TLV70230DBVT
+SOT-23
+DBV
+5
+250
+183.0
+183.0
+20.0
+TLV70230DBVT
+SOT-23
+DBV
+5
+250
+180.0
+180.0
+18.0
+TLV70231DBVR
+SOT-23
+DBV
+5
+3000
+180.0
+180.0
+18.0
+TLV70231DBVR
+SOT-23
+DBV
+5
+3000
+183.0
+183.0
+20.0
+PACKAGE MATERIALS INFORMATION
+www.ti.com
+17-Feb-2018
+Pack Materials-Page 4
+
+===== PAGE 28 =====
+Device
+Package Type
+Package Drawing
+Pins
+SPQ
+Length (mm)
+Width (mm)
+Height (mm)
+TLV70231DBVT
+SOT-23
+DBV
+5
+250
+183.0
+183.0
+20.0
+TLV70231DBVT
+SOT-23
+DBV
+5
+250
+180.0
+180.0
+18.0
+TLV70233DBVR
+SOT-23
+DBV
+5
+3000
+210.0
+185.0
+35.0
+TLV70233DBVR
+SOT-23
+DBV
+5
+3000
+180.0
+180.0
+18.0
+TLV70233DBVT
+SOT-23
+DBV
+5
+250
+183.0
+183.0
+20.0
+TLV70233DBVT
+SOT-23
+DBV
+5
+250
+210.0
+185.0
+35.0
+TLV70233DBVT
+SOT-23
+DBV
+5
+250
+180.0
+180.0
+18.0
+TLV70233DSER
+WSON
+DSE
+6
+3000
+203.0
+203.0
+35.0
+TLV70233DSET
+WSON
+DSE
+6
+250
+203.0
+203.0
+35.0
+TLV70233PDBVR
+SOT-23
+DBV
+5
+3000
+180.0
+180.0
+18.0
+TLV70233PDBVT
+SOT-23
+DBV
+5
+250
+180.0
+180.0
+18.0
+TLV70235DBVR
+SOT-23
+DBV
+5
+3000
+180.0
+180.0
+18.0
+TLV70235DBVR
+SOT-23
+DBV
+5
+3000
+183.0
+183.0
+20.0
+TLV70235DBVT
+SOT-23
+DBV
+5
+250
+183.0
+183.0
+20.0
+TLV70235DBVT
+SOT-23
+DBV
+5
+250
+180.0
+180.0
+18.0
+TLV70236DSER
+WSON
+DSE
+6
+3000
+203.0
+203.0
+35.0
+TLV70236DSET
+WSON
+DSE
+6
+250
+203.0
+203.0
+35.0
+TLV70237DBVR
+SOT-23
+DBV
+5
+3000
+180.0
+180.0
+18.0
+TLV70237DBVR
+SOT-23
+DBV
+5
+3000
+183.0
+183.0
+20.0
+TLV70237DBVT
+SOT-23
+DBV
+5
+250
+183.0
+183.0
+20.0
+TLV70237DBVT
+SOT-23
+DBV
+5
+250
+180.0
+180.0
+18.0
+TLV70237DSER
+WSON
+DSE
+6
+3000
+183.0
+183.0
+20.0
+TLV70237DSET
+WSON
+DSE
+6
+250
+183.0
+183.0
+20.0
+TLV70242PDSER
+WSON
+DSE
+6
+3000
+183.0
+183.0
+20.0
+TLV70242PDSET
+WSON
+DSE
+6
+250
+183.0
+183.0
+20.0
+TLV70243DSER
+WSON
+DSE
+6
+3000
+183.0
+183.0
+20.0
+TLV70243DSET
+WSON
+DSE
+6
+250
+183.0
+183.0
+20.0
+TLV70245DBVR
+SOT-23
+DBV
+5
+3000
+183.0
+183.0
+20.0
+TLV70245DBVR
+SOT-23
+DBV
+5
+3000
+180.0
+180.0
+18.0
+TLV70245DBVT
+SOT-23
+DBV
+5
+250
+180.0
+180.0
+18.0
+TLV70245DBVT
+SOT-23
+DBV
+5
+250
+183.0
+183.0
+20.0
+TLV702475DBVR
+SOT-23
+DBV
+5
+3000
+183.0
+183.0
+20.0
+TLV702475DBVR
+SOT-23
+DBV
+5
+3000
+180.0
+180.0
+18.0
+TLV702475DBVT
+SOT-23
+DBV
+5
+250
+183.0
+183.0
+20.0
+TLV702475DBVT
+SOT-23
+DBV
+5
+250
+180.0
+180.0
+18.0
+PACKAGE MATERIALS INFORMATION
+www.ti.com
+17-Feb-2018
+Pack Materials-Page 5
+
+===== PAGE 29 =====
+
+===== PAGE 30 =====
+
+===== PAGE 31 =====
+
+===== PAGE 32 =====
+www.ti.com
+PACKAGE OUTLINE
+C
+ TYP
+0.22
+0.08
+0.25
+3.0
+2.6
+2X 0.95
+1.9
+1.45 MAX
+ TYP
+0.15
+0.00
+5X 0.5
+0.3
+ TYP
+0.6
+0.3
+ TYP
+8
+0
+1.9
+A
+3.05
+2.75
+B
+1.75
+1.45
+(1.1)
+SOT-23 - 1.45 mm max height
+DBV0005A
+SMALL OUTLINE TRANSISTOR
+4214839/C   04/2017
+NOTES: 
+ 
+1. All linear dimensions are in millimeters. Any dimensions in parenthesis are for reference only. Dimensioning and tolerancing
+    per ASME Y14.5M.
+2. This drawing is subject to change without notice.
+3. Refernce JEDEC MO-178.
+0.2
+C A B
+1
+3
+4
+5
+2
+INDEX AREA
+PIN 1
+GAGE PLANE
+SEATING PLANE
+0.1 C
+SCALE  4.000
+
+===== PAGE 33 =====
+www.ti.com
+EXAMPLE BOARD LAYOUT
+0.07 MAX
+ARROUND
+0.07 MIN
+ARROUND
+5X (1.1)
+5X (0.6)
+(2.6)
+(1.9)
+2X (0.95)
+(R0.05) TYP
+4214839/C   04/2017
+SOT-23 - 1.45 mm max height
+DBV0005A
+SMALL OUTLINE TRANSISTOR
+NOTES: (continued)
+ 
+4. Publication IPC-7351 may have alternate designs. 
+5. Solder mask tolerances between and around signal pads can vary based on board fabrication site.
+ 
+SYMM
+LAND PATTERN EXAMPLE
+EXPOSED METAL SHOWN
+SCALE:15X
+PKG
+1
+3
+4
+5
+2
+SOLDER MASK
+OPENING
+METAL UNDER
+SOLDER MASK
+SOLDER MASK
+DEFINED
+EXPOSED METAL
+METAL
+SOLDER MASK
+OPENING
+NON SOLDER MASK
+DEFINED
+(PREFERRED)
+SOLDER MASK DETAILS
+EXPOSED METAL
+
+===== PAGE 34 =====
+www.ti.com
+EXAMPLE STENCIL DESIGN
+(2.6)
+(1.9)
+2X(0.95)
+5X (1.1)
+5X (0.6)
+(R0.05) TYP
+SOT-23 - 1.45 mm max height
+DBV0005A
+SMALL OUTLINE TRANSISTOR
+4214839/C   04/2017
+NOTES: (continued)
+ 
+6. Laser cutting apertures with trapezoidal walls and rounded corners may offer better paste release. IPC-7525 may have alternate
+     design recommendations. 
+7. Board assembly site may have different recommendations for stencil design.
+ 
+SOLDER PASTE EXAMPLE
+BASED ON 0.125 mm THICK STENCIL
+SCALE:15X
+SYMM
+PKG
+1
+3
+4
+5
+2
+
+===== PAGE 35 =====
+IMPORTANT NOTICE
+Texas Instruments Incorporated (TI) reserves the right to make corrections, enhancements, improvements and other changes to its
+semiconductor products and services per JESD46, latest issue, and to discontinue any product or service per JESD48, latest issue. Buyers
+should obtain the latest relevant information before placing orders and should verify that such information is current and complete.
+TI’s published terms of sale for semiconductor products (http://www.ti.com/sc/docs/stdterms.htm) apply to the sale of packaged integrated
+circuit products that TI has qualified and released to market. Additional terms may apply to the use or sale of other types of TI products and
+services.
+Reproduction of significant portions of TI information in TI data sheets is permissible only if reproduction is without alteration and is
+accompanied by all associated warranties, conditions, limitations, and notices. TI is not responsible or liable for such reproduced
+documentation. Information of third parties may be subject to additional restrictions. Resale of TI products or services with statements
+different from or beyond the parameters stated by TI for that product or service voids all express and any implied warranties for the
+associated TI product or service and is an unfair and deceptive business practice. TI is not responsible or liable for any such statements.
+Buyers and others who are developing systems that incorporate TI products (collectively, “Designers”) understand and agree that Designers
+remain responsible for using their independent analysis, evaluation and judgment in designing their applications and that Designers have
+full and exclusive responsibility to assure the safety of Designers' applications and compliance of their applications (and of all TI products
+used in or for Designers’ applications) with all applicable regulations, laws and other applicable requirements. Designer represents that, with
+respect to their applications, Designer has all the necessary expertise to create and implement safeguards that (1) anticipate dangerous
+consequences of failures, (2) monitor failures and their consequences, and (3) lessen the likelihood of failures that might cause harm and
+take appropriate actions. Designer agrees that prior to using or distributing any applications that include TI products, Designer will
+thoroughly test such applications and the functionality of such TI products as used in such applications.
+TI’s provision of technical, application or other design advice, quality characterization, reliability data or other services or information,
+including, but not limited to, reference designs and materials relating to evaluation modules, (collectively, “TI Resources”) are intended to
+assist designers who are developing applications that incorporate TI products; by downloading, accessing or using TI Resources in any
+way, Designer (individually or, if Designer is acting on behalf of a company, Designer’s company) agrees to use any particular TI Resource
+solely for this purpose and subject to the terms of this Notice.
+TI’s provision of TI Resources does not expand or otherwise alter TI’s applicable published warranties or warranty disclaimers for TI
+products, and no additional obligations or liabilities arise from TI providing such TI Resources. TI reserves the right to make corrections,
+enhancements, improvements and other changes to its TI Resources. TI has not conducted any testing other than that specifically
+described in the published documentation for a particular TI Resource.
+Designer is authorized to use, copy and modify any individual TI Resource only in connection with the development of applications that
+include the TI product(s) identified in such TI Resource. NO OTHER LICENSE, EXPRESS OR IMPLIED, BY ESTOPPEL OR OTHERWISE
+TO ANY OTHER TI INTELLECTUAL PROPERTY RIGHT, AND NO LICENSE TO ANY TECHNOLOGY OR INTELLECTUAL PROPERTY
+RIGHT OF TI OR ANY THIRD PARTY IS GRANTED HEREIN, including but not limited to any patent right, copyright, mask work right, or
+other intellectual property right relating to any combination, machine, or process in which TI products or services are used. Information
+regarding or referencing third-party products or services does not constitute a license to use such products or services, or a warranty or
+endorsement thereof. Use of TI Resources may require a license from a third party under the patents or other intellectual property of the
+third party, or a license from TI under the patents or other intellectual property of TI.
+TI RESOURCES ARE PROVIDED “AS IS” AND WITH ALL FAULTS. TI DISCLAIMS ALL OTHER WARRANTIES OR
+REPRESENTATIONS, EXPRESS OR IMPLIED, REGARDING RESOURCES OR USE THEREOF, INCLUDING BUT NOT LIMITED TO
+ACCURACY OR COMPLETENESS, TITLE, ANY EPIDEMIC FAILURE WARRANTY AND ANY IMPLIED WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT OF ANY THIRD PARTY INTELLECTUAL
+PROPERTY RIGHTS. TI SHALL NOT BE LIABLE FOR AND SHALL NOT DEFEND OR INDEMNIFY DESIGNER AGAINST ANY CLAIM,
+INCLUDING BUT NOT LIMITED TO ANY INFRINGEMENT CLAIM THAT RELATES TO OR IS BASED ON ANY COMBINATION OF
+PRODUCTS EVEN IF DESCRIBED IN TI RESOURCES OR OTHERWISE. IN NO EVENT SHALL TI BE LIABLE FOR ANY ACTUAL,
+DIRECT, SPECIAL, COLLATERAL, INDIRECT, PUNITIVE, INCIDENTAL, CONSEQUENTIAL OR EXEMPLARY DAMAGES IN
+CONNECTION WITH OR ARISING OUT OF TI RESOURCES OR USE THEREOF, AND REGARDLESS OF WHETHER TI HAS BEEN
+ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
+Unless TI has explicitly designated an individual product as meeting the requirements of a particular industry standard (e.g., ISO/TS 16949
+and ISO 26262), TI is not responsible for any failure to meet such industry standard requirements.
+Where TI specifically promotes products as facilitating functional safety or as compliant with industry functional safety standards, such
+products are intended to help enable customers to design and create their own applications that meet applicable functional safety standards
+and requirements. Using products in an application does not by itself establish any safety features in the application. Designers must
+ensure compliance with safety-related requirements and standards applicable to their applications. Designer may not use any TI products in
+life-critical medical equipment unless authorized officers of the parties have executed a special contract specifically governing such use.
+Life-critical medical equipment is medical equipment where failure of such equipment would cause serious bodily injury or death (e.g., life
+support, pacemakers, defibrillators, heart pumps, neurostimulators, and implantables). Such equipment includes, without limitation, all
+medical devices identified by the U.S. Food and Drug Administration as Class III devices and equivalent classifications outside the U.S.
+TI may expressly designate certain products as completing a particular qualification (e.g., Q100, Military Grade, or Enhanced Product).
+Designers agree that it has the necessary expertise to select the product with the appropriate qualification designation for their applications
+and that proper product selection is at Designers’ own risk. Designers are solely responsible for compliance with all legal and regulatory
+requirements in connection with such selection.
+Designer will fully indemnify TI and its representatives against any damages, costs, losses, and/or liabilities arising out of Designer’s non-
+compliance with the terms and provisions of this Notice.
+Mailing Address: Texas Instruments, Post Office Box 655303, Dallas, Texas 75265
+Copyright © 2018, Texas Instruments Incorporated
