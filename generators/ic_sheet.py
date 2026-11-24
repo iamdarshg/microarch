@@ -68,7 +68,7 @@ class Part:
         dx, dy = self.outward(number)
         ex, ey = snap(px + dx * stub), snap(py + dy * stub)
         if (ex, ey) != (snap(px), snap(py)):
-            self.S.wire(px, py, ex, ey)
+            self.S.wire(px, py, ex, ey, net=net)
         self.nets[number] = net
         k = kind or nets.net_kind(net)
         if k == "gnd":
@@ -87,28 +87,36 @@ class Part:
         px, py = self.at(number)
         self.S.no_connect(snap(px), snap(py))
 
-    def spine(self, numbers, net, dist=6.35, size=K.FONT, gnd_at_end=None):
-        """Tie a GROUP of same-net pins to one vertical bus and label it once.
+    def spine(self, numbers, net, dist=6.35, size=K.FONT, gnd_at_end=None,
+              tag=None):
+        """Tie a GROUP of same-net pins to one bus and label it once.
 
         This is how a human draws a BGA power bank: twenty `VCC_DDR` pins do not
         get twenty rail labels, they get short stubs onto a spine with one label
-        at the top. It is also the only readable way to handle 26 VSS balls.
+        at the end. It is also the only readable way to handle 26 VSS balls.
 
-        The spine is emitted as a CHAIN of segments with a junction at every tap,
-        never as one long wire with taps in its middle -- KiCad does not connect
-        a junction that lies inside a wire (evidence in
-        `sch_idioms.Sheet.decouple`). Each stub is orthogonal to the spine, so
-        no stub can accidentally overlap another pin's.
+        Two rules make it safe, and both were learned from a real short:
 
-        `gnd_at_end` places a power symbol at the far end of the spine instead
-        of a label, which is what ground banks want.
+        * The spine is a CHAIN of segments with a junction at every tap, never
+          one long wire with taps in its middle -- KiCad does not connect a
+          junction that lies inside a wire.
+        * The label tail points AWAY FROM THE BODY, never along the spine axis.
+          Growing the tail along the spine runs it into the stub row of the next
+          group on the same edge: on sheet 02 the `VCC_DDR` tail reached
+          y=130.81, which is the row of the `GND` ball A9, and shorted the whole
+          DDR rail to ground.
         """
-        # group the pins by the direction their wire leaves in
+        # Normalize the tag exactly like Sch.record() does, or the same net
+        # spelled "power:GND" here and "GND" there looks like two nets touching.
+        tag = tag or (net or gnd_at_end)
+        if tag and tag.startswith("power:"):
+            tag = tag.split(":", 1)[1]
         groups = {}
         for n in numbers:
             px, py = self.at(n)
             dx, dy = self.outward(n)
             groups.setdefault((dx, dy), []).append((snap(px), snap(py)))
+
         out = []
         for (dx, dy), pts in sorted(groups.items()):
             if dx:                                  # pins on a vertical side
@@ -118,18 +126,29 @@ class Part:
                 assert len(set(taps)) == len(taps), \
                     f"{self.ref}: two pins on the same row, spine would overlap"
                 for (px, py), y in zip(pts, taps):
-                    self.S.wire(px, py, sx, y)
+                    self.S.wire(px, py, sx, y, net=tag)
                     self.S.junction(sx, y)
                 for a, b in zip(taps, taps[1:]):
-                    self.S.wire(sx, a, sx, b)
-                # the label / symbol goes past the last tap, clear of the body
-                ly = snap(taps[-1] + 2.54 * (1 if taps[-1] > taps[0] else -1))
-                self.S.wire(sx, taps[-1], sx, ly)
+                    self.S.wire(sx, a, sx, b, net=tag)
+                # label on a short tail pointing away from the body
+                ex = snap(sx + dx * 2.54)
+                end = None
+                for ty in (taps[-1], taps[0]):
+                    if not self._foreign(sx, ty, ex, ty, tag):
+                        end = ty
+                        break
+                assert end is not None, (
+                    f"{self.ref}: no clear end for spine {tag} at x={sx}; "
+                    f"taps {taps[0]}..{taps[-1]}")
+                self.S.wire(sx, end, ex, end, net=tag)
                 if gnd_at_end:
-                    self.S.pwr(gnd_at_end, sx, ly, rot=0)
+                    self.S.pwr(gnd_at_end, ex, end, rot=0)
                 else:
-                    self.S.global_label(net, sx, ly, rot=90, shape="input",
-                                        justify="left", size=size)
+                    self.S.global_label(net, ex, end,
+                                        rot=0 if dx > 0 else 180,
+                                        shape="input",
+                                        justify="left" if dx > 0 else "right",
+                                        size=size)
             else:                                   # pins on a horizontal edge
                 pts.sort(key=lambda p: p[0])
                 sy = snap(pts[0][1] + dy * dist)
@@ -137,19 +156,37 @@ class Part:
                 assert len(set(taps)) == len(taps), \
                     f"{self.ref}: two pins on the same column"
                 for (px, py), x in zip(pts, taps):
-                    self.S.wire(px, py, x, sy)
+                    self.S.wire(px, py, x, sy, net=tag)
                     self.S.junction(x, sy)
                 for a, b in zip(taps, taps[1:]):
-                    self.S.wire(a, sy, b, sy)
-                lx = snap(taps[-1] + 2.54 * (1 if taps[-1] > taps[0] else -1))
-                self.S.wire(taps[-1], sy, lx, sy)
+                    self.S.wire(a, sy, b, sy, net=tag)
+                ey = snap(sy + dy * 2.54)
+                end = None
+                for tx in (taps[-1], taps[0]):
+                    if not self._foreign(tx, sy, tx, ey, tag):
+                        end = tx
+                        break
+                assert end is not None, (
+                    f"{self.ref}: no clear end for spine {tag} at y={sy}")
+                self.S.wire(end, sy, end, ey, net=tag)
                 if gnd_at_end:
-                    self.S.pwr(gnd_at_end, lx, sy, rot=0)
+                    self.S.pwr(gnd_at_end, end, ey, rot=0)
                 else:
-                    self.S.global_label(net, lx, sy, rot=0, shape="input",
-                                        justify="left", size=size)
+                    self.S.global_label(net, end, ey,
+                                        rot=90 if dy < 0 else 270,
+                                        shape="input", justify="left",
+                                        size=size)
             out.append((dx, dy, len(pts)))
         return out
+
+    def _foreign(self, x1, y1, x2, y2, tag):
+        """Would this segment touch an element of a different net?"""
+        for ax1, ay1, ax2, ay2, na in self.S._segs:
+            if na == tag:
+                continue
+            if K.seg_intersect((x1, y1, x2, y2), (ax1, ay1, ax2, ay2)):
+                return True
+        return False
 
     def wire(self, netmap, nc=(), gnd_sym="power:GND", skip=()):
         """Label every pin from `netmap`; no-connect the ones in `nc`."""
@@ -196,7 +233,7 @@ class Res:
         dx, dy = dir_of(self._angles[number], self.rot, self.mirror)
         ex, ey = snap(px + dx * stub), snap(py + dy * stub)
         if (ex, ey) != (snap(px), snap(py)):
-            self.S.wire(px, py, ex, ey)
+            self.S.wire(px, py, ex, ey, net=net)
         k = nets.net_kind(net)
         if k == "gnd":
             self.S.pwr("power:GND", ex, ey, rot=0)

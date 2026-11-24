@@ -284,14 +284,12 @@ NEW_SPINE = '''    def spine(self, numbers, net, dist=6.35, size=K.FONT, gnd_at_
 '''
 src = src[:i] + NEW_SPINE + src[j:]
 
-# Part.label draws the pin stub: tag it so the invariant can see it.
-OLD_PL = '''        ex, ey = snap(px + dx * stub), snap(py + dy * stub)
-        if (ex, ey) != (snap(px), snap(py)):
-            self.S.wire(px, py, ex, ey)'''
-NEW_PL = '''        ex, ey = snap(px + dx * stub), snap(py + dy * stub)
-        if (ex, ey) != (snap(px), snap(py)):
-            self.S.wire(px, py, ex, ey, net=net)'''
-assert src.count(OLD_PL) == 1, "Part.label stub anchor not unique"
+# Part.label / Res.label draw the pin stub: tag it with the net so the
+# invariant can see it. Both classes use the identical two lines, so replace
+# every occurrence rather than anchoring on one.
+OLD_PL = "            self.S.wire(px, py, ex, ey)\n"
+NEW_PL = "            self.S.wire(px, py, ex, ey, net=net)\n"
+assert src.count(OLD_PL) == 2, "expected 2 pin-stub wire calls, got %d" % src.count(OLD_PL)
 src = src.replace(OLD_PL, NEW_PL)
 
 io.open(IC_PATH, "w", encoding="utf-8").write(src)

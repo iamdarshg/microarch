@@ -169,6 +169,20 @@ def is_ground(pin_name: str) -> bool:
     return pin_name.startswith(("VSS", "AVSS", "TVSS"))
 
 
+# SoC pin name -> net name, where the two deliberately differ. The RK3562
+# brings the DDR reference out on DDR_VREFOUT (ball 1C9) while the DRAMs' VREFCA
+# and VREFDQ land on DDR_VREF: one physical net, so alias at the SoC pin or the
+# netlist shows a floating VREFOUT and two orphan VREF pins.
+PIN_NET_ALIAS = {
+    "DDR_VREFOUT": "DDR_VREF",
+}
+
+
+def pin_net(pin_name: str) -> str:
+    """The net a SoC pin belongs to, after any deliberate alias."""
+    return PIN_NET_ALIAS.get(pin_name, pin_name)
+
+
 # --------------------------------------------------------------------------
 # Net classification -- used by the schematic idioms to decide label vs symbol
 # --------------------------------------------------------------------------

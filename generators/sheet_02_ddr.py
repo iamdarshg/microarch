@@ -76,7 +76,7 @@ def build(sch):
         elif nets.rail_for(nm):
             soc_map[num] = nets.rail_for(nm)
         else:
-            soc_map[num] = nm
+            soc_map[num] = nets.pin_net(nm)
     assert len(soc_map) == 76
 
     # The 165 VSS/rail balls are handled as spines, not per-pin labels.
@@ -90,39 +90,46 @@ def build(sch):
     soc.spine(soc_gnd, None, dist=8.89, gnd_at_end="power:GND")
 
     # -------------------------------------------------------------- the DRAMs
-    d1x, d1y = 260.0, 110.0
-    d2x, d2y = 260.0, 250.0
-    d1 = Part(S, DDR, "U201", "MT41K512M16VRP-107 IT:P", d1x, d1y,
-              footprint=DDR_FP,
-              description="8Gbit x16 DDR3L-1600, single-rank TwinDie")
-    d2 = Part(S, DDR, "U202", "MT41K512M16VRP-107 IT:P", d2x, d2y,
-              footprint=DDR_FP,
-              description="8Gbit x16 DDR3L-1600, single-rank TwinDie")
-
-    for dev, part in ((0, d1), (1, d2)):
+    # All FOUR units are placed: unit 1 is the 39-ball power bank, unit 2 is
+    # ADDR/CMD (35), units 3/4 are the two DQ byte-lane halves (11 + 11).
+    # Placing only unit 1 was a real bug once -- 57 of 96 balls went missing
+    # while the sheet still looked finished. `verify_02.py` is the guard.
+    def place_ddr(ref, x, ytop, dev):
+        units = K.pin_units("ddr", "MT41K512M16VRP")
         m = nets.ddr_device_nets(dev)
-        # ball -> signal via the transcribed map, signal -> net via nets.py
-        wire = {}
-        for num in part.pins:
-            row, col = num[0], int(num[1:])
-            sig = ddr_ballmap.BALLS[row][col]
-            if sig == "NC":
-                continue
-            assert sig in m, f"{num} {sig} has no net"
-            wire[num] = m[sig]
-        nc = [n for n in part.pins
-              if ddr_ballmap.BALLS[n[0]][int(n[1:])] == "NC"]
-        # power/ground spines, signals and straps labelled pin by pin
-        gnd = [p for p, n in wire.items() if n == "GND"]
-        vdd = [p for p, n in wire.items() if n == "VCC_DDR"]
-        rest = {p: n for p, n in wire.items()
-                if n not in ("GND", "VCC_DDR")}
-        for p, n in rest.items():
-            part.label(p, n)
-        for p in nc:
-            part.nc(p)
-        part.spine(vdd, "VCC_DDR", dist=6.35)
-        part.spine(gnd, None, dist=8.89, gnd_at_end="power:GND")
+        rows = ((1, ytop), (2, ytop + 80.0), (3, ytop + 130.0),
+                (4, ytop + 155.0))
+        for unit, y in rows:
+            p = Part(S, DDR, ref, "MT41K512M16VRP-107 IT:P", x, y,
+                     unit=unit, footprint=DDR_FP,
+                     description="8Gbit x16 DDR3L-1600, single-rank TwinDie")
+            wire, nc = {}, []
+            for num in p.pins:
+                sig = ddr_ballmap.BALLS[num[0]][int(num[1:])]
+                if sig == "NC":
+                    nc.append(num)
+                else:
+                    assert sig in m, "%s %s has no net" % (num, sig)
+                    wire[num] = m[sig]
+            gnd = [q for q, n in wire.items() if n == "GND"]
+            vdd = [q for q, n in wire.items() if n == "VCC_DDR"]
+            for q, n in wire.items():
+                if n not in ("GND", "VCC_DDR"):
+                    p.label(q, n)
+            for q in nc:
+                p.nc(q)
+            if vdd:
+                p.spine(vdd, "VCC_DDR", dist=6.35)
+            if gnd:
+                p.spine(gnd, None, dist=8.89, gnd_at_end="power:GND")
+            mapped = len(gnd) + len(vdd) + len(nc) + sum(
+                1 for n in wire.values() if n not in ("GND", "VCC_DDR"))
+            assert mapped == len(p.pins), "%s u%d: %d of %d" % (
+                ref, unit, mapped, len(p.pins))
+        return S
+
+    place_ddr("U201", 250.0, 75.0, 0)
+    place_ddr("U202", 420.0, 75.0, 1)
 
     # ------------------------------------------------- single-rank straps
     # CS1N high, ODT1 low. Both exist on the SoC and must not float: a floating
@@ -191,6 +198,33 @@ def build(sch):
            40.0, 406.0, size=1.016, italic=True)
     S.text("board-specific SI decision, see docs/decisions.md D4.",
            40.0, 410.0, size=1.016, italic=True)
+
+    # ------------------------------------------------- VTT termination bank
+    # Populated only for SI bring-up: 40.2 R 1% from every CA/CTL net to VTT
+    # pulls the fly-by to 0.675 V, killing the undershoot that a bare DDR3L
+    # point-to-point bus shows at 1600 MT/s. DNP by default (the EVB has no
+    # VTT rail at all) -- see docs/decisions.md D4 for the trade.
+    S.section("VTT termination bank  (DNP - fit for eye-scan bring-up)",
+              300.0, 330.0)
+    _ca = sorted({v for v in nets.ddr_device_nets(0).values()
+                  if v.startswith(("DDR3_A", "DDR3_BA", "DDR3_RAS", "DDR3_CAS",
+                                   "DDR3_WEN", "DDR3_CLK", "DDR3_CKE",
+                                   "DDR3_CS0", "DDR3_ODT0", "DDR3_RESET"))})
+    assert len(_ca) == 28, len(_ca)
+    for _i, _net in enumerate(_ca):
+        _col, _row = divmod(_i, 14)
+        _x = 300.0 + _col * 62.0
+        _y = 344.0 + _row * 7.62
+        _r = Res(S, "R", "R2%02d" % (10 + _i), "40.2R 1pct DNP", _x, _y, rot=90)
+        _r.both(_net, "VTT")
+    S.text("28 x 40.2 R 1pct to VTT on A0-15, BA0-2, RASN, CASN, WEN, CLK,"
+           " CKE, CS0N, ODT0, RESETN.", 300.0, 452.0, size=1.016, italic=True)
+    S.text("DNP: fit only if the 1600 MT/s eye-scan shows undershoot. Without"
+           " them VTT is loaded by its",
+           300.0, 456.0, size=1.016, italic=True)
+    S.text("own 30uF bulk and nothing else, which the TPS51200 handles."
+           " See docs/decisions.md D4.",
+           300.0, 460.0, size=1.016, italic=True)
 
     # --------------------------------------------------- layout targets note
     S.section("Layout targets  (ours, not vendor-published)", 420.0, 380.0)

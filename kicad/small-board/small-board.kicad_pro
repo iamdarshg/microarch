@@ -3,6 +3,71 @@
     "filename": "small-board.kicad_pro",
     "version": 1
   },
-  "sheets": [],
-  "board": {}
+  "sheets": [
+    [
+      "13_powerin.kicad_sch",
+      ""
+    ],
+    [
+      "03_pmic.kicad_sch",
+      ""
+    ],
+    [
+      "01_soc.kicad_sch",
+      ""
+    ],
+    [
+      "02_ddr.kicad_sch",
+      ""
+    ],
+    [
+      "05_emmc.kicad_sch",
+      ""
+    ],
+    [
+      "06_wifi.kicad_sch",
+      ""
+    ],
+    [
+      "07_halow.kicad_sch",
+      ""
+    ],
+    [
+      "08_usb.kicad_sch",
+      ""
+    ],
+    [
+      "09_display.kicad_sch",
+      ""
+    ],
+    [
+      "10_camera.kicad_sch",
+      ""
+    ],
+    [
+      "11_audio.kicad_sch",
+      ""
+    ],
+    [
+      "12_gpio.kicad_sch",
+      ""
+    ],
+    [
+      "04_charger.kicad_sch",
+      ""
+    ]
+  ],
+  "board": {},
+  "libraries": {
+    "pinned_footprint_libs": [],
+    "pinned_symbol_libs": []
+  },
+  "schematic": {
+    "legacy_lib_dir": "../parts",
+    "legacy_lib_list": [],
+    "page_layout_descr_file": ""
+  },
+  "pcbnew": {
+    "page_layout_descr_file": ""
+  }
 }

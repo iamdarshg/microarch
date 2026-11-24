@@ -31,6 +31,40 @@ GRID = 1.27
 _NS = uuid.UUID("6f9619ff-8b86-d011-b42d-00c04fc964ff")
 
 
+def _on_seg(sx1, sy1, sx2, sy2, px, py, tol=1e-6):
+    """Is (px, py) on the axis-aligned segment? Handles zero-length points."""
+    if abs(sx1 - sx2) < tol and abs(sy1 - sy2) < tol:
+        return abs(px - sx1) < tol and abs(py - sy1) < tol
+    if abs(sx1 - sx2) < tol:
+        return abs(px - sx1) < tol and \
+            min(sy1, sy2) - tol <= py <= max(sy1, sy2) + tol
+    if abs(sy1 - sy2) < tol:
+        return abs(py - sy1) < tol and \
+            min(sx1, sx2) - tol <= px <= max(sx1, sx2) + tol
+    return False
+
+
+def seg_intersect(a, b, tol=1e-6):
+    """Do two axis-aligned segments share any point (endpoints included)?"""
+    ax1, ay1, ax2, ay2 = a
+    bx1, by1, bx2, by2 = b
+    if _on_seg(ax1, ay1, ax2, ay2, bx1, by1, tol) or \
+       _on_seg(ax1, ay1, ax2, ay2, bx2, by2, tol) or \
+       _on_seg(bx1, by1, bx2, by2, ax1, ay1, tol) or \
+       _on_seg(bx1, by1, bx2, by2, ax2, ay2, tol):
+        return True
+    # a crossing needs one vertical and one horizontal
+    a_v = abs(ax1 - ax2) < tol
+    b_v = abs(bx1 - bx2) < tol
+    if a_v and not b_v:
+        return min(bx1, bx2) - tol <= ax1 <= max(bx1, bx2) + tol and \
+            min(ay1, ay2) - tol <= by1 <= max(ay1, ay2) + tol
+    if b_v and not a_v:
+        return min(ax1, ax2) - tol <= bx1 <= max(ax1, ax2) + tol and \
+            min(by1, by2) - tol <= ay1 <= max(by1, by2) + tol
+    return False
+
+
 def uid(seed: str) -> str:
     """Deterministic UUID: same seed, same file, every run."""
     return str(uuid.uuid5(_NS, seed))
@@ -167,6 +201,33 @@ def pin_units(libname: str, name: str) -> dict[int, dict[str, tuple]]:
     return out
 
 
+def pin_names(libname: str, name: str) -> dict[str, str]:
+    """Pin number -> pin NAME for a whole symbol (all units flattened).
+
+    A sheet that has to find "every VCCn input" or "the pin called SWOUT1"
+    cannot do it from coordinates alone, and hard-coding pin numbers is how a
+    schematic ends up driving the wrong ball. Names are the datasheet's own, so
+    filtering by name is the check that survives a symbol regeneration.
+    """
+    blk = resolve_extends(libname, name)
+    out: dict[str, str] = {}
+    for m in re.finditer(
+        r"\(pin \w+ \w+\s*\(at ([\-\d.]+) ([\-\d.]+) (\d+)\)\s*"
+        r"\(length ([\-\d.]+)\)(?:(?!\(pin ).)*?\(name \"([^\"]*)\""
+        r"(?:(?!\(pin ).)*?\(number \"([^\"]+)\"",
+        blk,
+        re.S,
+    ):
+        _x, _y, _ang, _ln, pname, num = m.groups()
+        out[num] = pname
+    return out
+
+
+def pin_name(libname: str, name: str, num: str) -> str:
+    """Pin number -> pin name, for one pin. Raises KeyError if it does not exist."""
+    return pin_names(libname, name)[str(num)]
+
+
 def lib_props(libname: str, name: str) -> dict:
     """Property name -> (x, y, rot, hide) as the library defines it.
 
@@ -266,6 +327,9 @@ class Sch:
         self._refs: dict[str, int] = {}
         self.root_uuid = root_uuid
         self._pages: dict[str, str] = {}
+        # (x1, y1, x2, y2, net) for every drawn element, so that
+        # check_foreign() can prove two nets never touch (see _patch_spine.py)
+        self._segs: list[tuple[float, float, float, float, str | None]] = []
 
     # -- helpers -----------------------------------------------------------
     def _seed(self, kind: str) -> str:
@@ -298,9 +362,54 @@ class Sch:
         return round(x + dx, 4), round(y + dy, 4)
 
     # -- elements ----------------------------------------------------------
-    def wire(self, x1, y1, x2, y2):
+    def record(self, x1, y1, x2, y2, net):
+        """Remember a drawn element so check_foreign() can inspect it.
+
+        The tag is normalized through the same `power:` stripping that `pwr()`
+        uses, otherwise a caller passing "power:GND" and another passing "GND"
+        look like two nets touching when they are the same net.
+        """
+        if net is not None:
+            tag = net.split(":", 1)[1] if net.startswith("power:") else net
+            self._segs.append((round(x1, 4), round(y1, 4),
+                               round(x2, 4), round(y2, 4), tag))
+
+    def check_foreign(self, tol=1e-6):
+        """Every pair of DIFFERENT-net elements that share a point.
+
+        Two nets touching anywhere is a short circuit, so this is a valid gate
+        for every sheet. Returned as (net_a, net_b, x, y) tuples.
+        """
+        bad = []
+        n = len(self._segs)
+        for a in range(n):
+            ax1, ay1, ax2, ay2, na = self._segs[a]
+            for b in range(a + 1, n):
+                bx1, by1, bx2, by2, nb = self._segs[b]
+                if na == nb:
+                    continue
+                if seg_intersect((ax1, ay1, ax2, ay2), (bx1, by1, bx2, by2)):
+                    bad.append((na, nb, ax1, ay1))
+        return bad
+
+    def assert_no_foreign(self, where=""):
+        bad = self.check_foreign()
+        if bad:
+            lines = ["%s: %d net-to-net shorts" % (where or "sheet", len(bad))]
+            seen = set()
+            for na, nb, x, y in bad:
+                key = (na, nb)
+                if key in seen:
+                    continue
+                seen.add(key)
+                lines.append("  %s touches %s near (%s, %s)" % (na, nb, x, y))
+            raise AssertionError("\n".join(lines))
+        return len(self._segs)
+
+    def wire(self, x1, y1, x2, y2, net=None):
         assert (snap(x1), snap(y1)) == (round(x1, 4), round(y1, 4)), \
             f"wire endpoint off grid: {(x1, y1)}"
+        self.record(x1, y1, x2, y2, net)
         self.parts.append(
             f"\t(wire\n\t\t(pts\n\t\t\t(xy {fmt(x1)} {fmt(y1)}) (xy {fmt(x2)} {fmt(y2)})\n\t\t)\n"
             f"\t\t(stroke\n\t\t\t(width 0)\n\t\t\t(type default)\n\t\t)\n"
@@ -339,6 +448,7 @@ class Sch:
             f'\t\t(uuid "{uid(self._seed("nc"))}")\n\t)')
 
     def label(self, name, x, y, rot=0, size=FONT, justify="left bottom"):
+        self.record(x, y, x, y, name)
         self.parts.append(
             f'\t(label "{name}"\n\t\t(at {fmt(x)} {fmt(y)} {rot})\n'
             f"\t\t(effects\n\t\t\t(font\n\t\t\t\t(size {fmt(size)} {fmt(size)})\n\t\t\t)\n"
@@ -347,6 +457,7 @@ class Sch:
 
     def global_label(self, name, x, y, rot=0, shape="bidirectional", size=FONT,
                      justify="left"):
+        self.record(x, y, x, y, name)
         self.parts.append(
             f'\t(global_label "{name}"\n\t\t(shape {shape})\n\t\t(at {fmt(x)} {fmt(y)} {rot})\n'
             f"\t\t(fields_autoplaced yes)\n"
@@ -483,6 +594,7 @@ class Sch:
         "power:+1V8" once produced, silently, a lookup of "power:power:+1V8").
         """
         name = net.split(":", 1)[1] if net.startswith("power:") else net
+        self.record(x, y, x, y, name)
         self.comp("power:" + name, f"#PWR{self._next_pwr():03d}", name, x, y,
                   rot, mirror, hide_value=False)
 
