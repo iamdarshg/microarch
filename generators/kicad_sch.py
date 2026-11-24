@@ -168,23 +168,28 @@ def pin_geometry(libname: str, name: str) -> dict[str, tuple[float, float]]:
 def xform(sx: float, sy: float, rot: int, mirror: str | None) -> tuple[float, float]:
     """Transform a symbol-space point to schematic-space offsets.
 
-    KiCad's rules, calibrated against a netlist round-trip: symbol Y points up,
-    schematic Y points down, rotation is counter-clockwise on screen.
+    KiCad's rules, verified by netlist round-trip (`generators/test_xform.py`,
+    12/12 combos): symbol Y points up and schematic Y points down; rotation is
+    counter-clockwise *on screen*; and -- the part that is easy to get wrong --
+    the mirror is applied in SCREEN space AFTER the rotation, not to the symbol
+    coordinates before it. Doing it before swaps pin 1 and pin 2 at 90/270.
     """
-    if mirror == "x":          # flip about the X axis (vertical flip on screen)
-        sy = -sy
-    elif mirror == "y":        # flip about the Y axis (horizontal flip on screen)
-        sx = -sx
     r = rot % 360
     if r == 0:
-        return sx, -sy
-    if r == 90:
-        return -sy, -sx
-    if r == 180:
-        return -sx, sy
-    if r == 270:
-        return sy, sx
-    raise ValueError(rot)
+        dx, dy = sx, -sy
+    elif r == 90:
+        dx, dy = -sy, -sx
+    elif r == 180:
+        dx, dy = -sx, sy
+    elif r == 270:
+        dx, dy = sy, sx
+    else:
+        raise ValueError(rot)
+    if mirror == "x":          # vertical flip on screen
+        dy = -dy
+    elif mirror == "y":        # horizontal flip on screen
+        dx = -dx
+    return dx, dy
 
 
 # --------------------------------------------------------------------------
