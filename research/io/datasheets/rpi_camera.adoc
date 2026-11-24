@@ -1,0 +1,13 @@
+﻿include::camera/intro.adoc[]
+
+include::camera/legacy-camera-modules.adoc[]
+
+include::camera/hardware-specification.adoc[]
+
+include::camera/ir-filter.adoc[]
+
+//..include::camera/night-vision.adoc[]
+
+include::camera/mechanical-drawings.adoc[]
+
+include::camera/pinouts.adoc[]

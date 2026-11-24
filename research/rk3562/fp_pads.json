@@ -1,0 +1,4784 @@
+{
+"pads": [
+{
+"name": "A1",
+"type": "smd",
+"shape": "circle",
+"x": -6.5,
+"y": -6.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "A2",
+"type": "smd",
+"shape": "circle",
+"x": -6.0,
+"y": -6.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "A3",
+"type": "smd",
+"shape": "circle",
+"x": -5.5,
+"y": -6.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "A4",
+"type": "smd",
+"shape": "circle",
+"x": -5.0,
+"y": -6.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "A6",
+"type": "smd",
+"shape": "circle",
+"x": -4.0,
+"y": -6.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "A8",
+"type": "smd",
+"shape": "circle",
+"x": -3.0,
+"y": -6.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "A10",
+"type": "smd",
+"shape": "circle",
+"x": -2.0,
+"y": -6.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "A12",
+"type": "smd",
+"shape": "circle",
+"x": -1.0,
+"y": -6.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "A13",
+"type": "smd",
+"shape": "circle",
+"x": -0.5,
+"y": -6.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "A15",
+"type": "smd",
+"shape": "circle",
+"x": 0.5,
+"y": -6.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "A16",
+"type": "smd",
+"shape": "circle",
+"x": 1.0,
+"y": -6.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "A18",
+"type": "smd",
+"shape": "circle",
+"x": 2.0,
+"y": -6.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "A20",
+"type": "smd",
+"shape": "circle",
+"x": 3.0,
+"y": -6.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "A22",
+"type": "smd",
+"shape": "circle",
+"x": 4.0,
+"y": -6.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "A24",
+"type": "smd",
+"shape": "circle",
+"x": 5.0,
+"y": -6.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "A25",
+"type": "smd",
+"shape": "circle",
+"x": 5.5,
+"y": -6.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "A26",
+"type": "smd",
+"shape": "circle",
+"x": 6.0,
+"y": -6.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "A27",
+"type": "smd",
+"shape": "circle",
+"x": 6.5,
+"y": -6.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "B1",
+"type": "smd",
+"shape": "circle",
+"x": -6.5,
+"y": -6.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "B2",
+"type": "smd",
+"shape": "circle",
+"x": -6.0,
+"y": -6.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "B3",
+"type": "smd",
+"shape": "circle",
+"x": -5.5,
+"y": -6.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "B4",
+"type": "smd",
+"shape": "circle",
+"x": -5.0,
+"y": -6.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "B5",
+"type": "smd",
+"shape": "circle",
+"x": -4.5,
+"y": -6.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "B6",
+"type": "smd",
+"shape": "circle",
+"x": -4.0,
+"y": -6.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "B7",
+"type": "smd",
+"shape": "circle",
+"x": -3.5,
+"y": -6.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "B8",
+"type": "smd",
+"shape": "circle",
+"x": -3.0,
+"y": -6.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "B9",
+"type": "smd",
+"shape": "circle",
+"x": -2.5,
+"y": -6.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "B10",
+"type": "smd",
+"shape": "circle",
+"x": -2.0,
+"y": -6.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "B11",
+"type": "smd",
+"shape": "circle",
+"x": -1.5,
+"y": -6.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "B12",
+"type": "smd",
+"shape": "circle",
+"x": -1.0,
+"y": -6.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "B13",
+"type": "smd",
+"shape": "circle",
+"x": -0.5,
+"y": -6.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "B14",
+"type": "smd",
+"shape": "circle",
+"x": 0.0,
+"y": -6.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "B15",
+"type": "smd",
+"shape": "circle",
+"x": 0.5,
+"y": -6.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "B16",
+"type": "smd",
+"shape": "circle",
+"x": 1.0,
+"y": -6.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "B17",
+"type": "smd",
+"shape": "circle",
+"x": 1.5,
+"y": -6.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "B18",
+"type": "smd",
+"shape": "circle",
+"x": 2.0,
+"y": -6.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "B19",
+"type": "smd",
+"shape": "circle",
+"x": 2.5,
+"y": -6.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "B20",
+"type": "smd",
+"shape": "circle",
+"x": 3.0,
+"y": -6.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "B21",
+"type": "smd",
+"shape": "circle",
+"x": 3.5,
+"y": -6.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "B22",
+"type": "smd",
+"shape": "circle",
+"x": 4.0,
+"y": -6.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "B23",
+"type": "smd",
+"shape": "circle",
+"x": 4.5,
+"y": -6.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "B24",
+"type": "smd",
+"shape": "circle",
+"x": 5.0,
+"y": -6.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "B25",
+"type": "smd",
+"shape": "circle",
+"x": 5.5,
+"y": -6.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "B26",
+"type": "smd",
+"shape": "circle",
+"x": 6.0,
+"y": -6.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "B27",
+"type": "smd",
+"shape": "circle",
+"x": 6.5,
+"y": -6.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "C1",
+"type": "smd",
+"shape": "circle",
+"x": -6.5,
+"y": -5.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "C2",
+"type": "smd",
+"shape": "circle",
+"x": -6.0,
+"y": -5.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "C3",
+"type": "smd",
+"shape": "circle",
+"x": -5.5,
+"y": -5.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "C4",
+"type": "smd",
+"shape": "circle",
+"x": -5.0,
+"y": -5.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "C5",
+"type": "smd",
+"shape": "circle",
+"x": -4.5,
+"y": -5.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "C6",
+"type": "smd",
+"shape": "circle",
+"x": -4.0,
+"y": -5.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "C7",
+"type": "smd",
+"shape": "circle",
+"x": -3.5,
+"y": -5.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "C8",
+"type": "smd",
+"shape": "circle",
+"x": -3.0,
+"y": -5.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "C9",
+"type": "smd",
+"shape": "circle",
+"x": -2.5,
+"y": -5.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "C10",
+"type": "smd",
+"shape": "circle",
+"x": -2.0,
+"y": -5.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "C11",
+"type": "smd",
+"shape": "circle",
+"x": -1.5,
+"y": -5.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "C12",
+"type": "smd",
+"shape": "circle",
+"x": -1.0,
+"y": -5.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "C13",
+"type": "smd",
+"shape": "circle",
+"x": -0.5,
+"y": -5.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "C14",
+"type": "smd",
+"shape": "circle",
+"x": 0.0,
+"y": -5.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "C15",
+"type": "smd",
+"shape": "circle",
+"x": 0.5,
+"y": -5.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "C16",
+"type": "smd",
+"shape": "circle",
+"x": 1.0,
+"y": -5.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "C17",
+"type": "smd",
+"shape": "circle",
+"x": 1.5,
+"y": -5.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "C18",
+"type": "smd",
+"shape": "circle",
+"x": 2.0,
+"y": -5.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "C19",
+"type": "smd",
+"shape": "circle",
+"x": 2.5,
+"y": -5.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "C20",
+"type": "smd",
+"shape": "circle",
+"x": 3.0,
+"y": -5.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "C21",
+"type": "smd",
+"shape": "circle",
+"x": 3.5,
+"y": -5.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "C22",
+"type": "smd",
+"shape": "circle",
+"x": 4.0,
+"y": -5.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "C23",
+"type": "smd",
+"shape": "circle",
+"x": 4.5,
+"y": -5.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "C24",
+"type": "smd",
+"shape": "circle",
+"x": 5.0,
+"y": -5.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "C25",
+"type": "smd",
+"shape": "circle",
+"x": 5.5,
+"y": -5.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "C26",
+"type": "smd",
+"shape": "circle",
+"x": 6.0,
+"y": -5.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "C27",
+"type": "smd",
+"shape": "circle",
+"x": 6.5,
+"y": -5.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "D1",
+"type": "smd",
+"shape": "circle",
+"x": -6.5,
+"y": -5.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "D2",
+"type": "smd",
+"shape": "circle",
+"x": -6.0,
+"y": -5.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "D3",
+"type": "smd",
+"shape": "circle",
+"x": -5.5,
+"y": -5.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "D25",
+"type": "smd",
+"shape": "circle",
+"x": 5.5,
+"y": -5.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "D26",
+"type": "smd",
+"shape": "circle",
+"x": 6.0,
+"y": -5.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "E1",
+"type": "smd",
+"shape": "circle",
+"x": -6.5,
+"y": -4.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "E2",
+"type": "smd",
+"shape": "circle",
+"x": -6.0,
+"y": -4.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "E3",
+"type": "smd",
+"shape": "circle",
+"x": -5.5,
+"y": -4.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "E25",
+"type": "smd",
+"shape": "circle",
+"x": 5.5,
+"y": -4.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "E26",
+"type": "smd",
+"shape": "circle",
+"x": 6.0,
+"y": -4.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "E27",
+"type": "smd",
+"shape": "circle",
+"x": 6.5,
+"y": -4.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "F2",
+"type": "smd",
+"shape": "circle",
+"x": -6.0,
+"y": -4.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "F3",
+"type": "smd",
+"shape": "circle",
+"x": -5.5,
+"y": -4.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "F25",
+"type": "smd",
+"shape": "circle",
+"x": 5.5,
+"y": -4.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "F26",
+"type": "smd",
+"shape": "circle",
+"x": 6.0,
+"y": -4.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "G1",
+"type": "smd",
+"shape": "circle",
+"x": -6.5,
+"y": -3.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "G2",
+"type": "smd",
+"shape": "circle",
+"x": -6.0,
+"y": -3.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "G3",
+"type": "smd",
+"shape": "circle",
+"x": -5.5,
+"y": -3.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "G25",
+"type": "smd",
+"shape": "circle",
+"x": 5.5,
+"y": -3.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "G26",
+"type": "smd",
+"shape": "circle",
+"x": 6.0,
+"y": -3.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "G27",
+"type": "smd",
+"shape": "circle",
+"x": 6.5,
+"y": -3.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "H2",
+"type": "smd",
+"shape": "circle",
+"x": -6.0,
+"y": -3.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "H3",
+"type": "smd",
+"shape": "circle",
+"x": -5.5,
+"y": -3.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "H25",
+"type": "smd",
+"shape": "circle",
+"x": 5.5,
+"y": -3.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "H26",
+"type": "smd",
+"shape": "circle",
+"x": 6.0,
+"y": -3.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "H27",
+"type": "smd",
+"shape": "circle",
+"x": 6.5,
+"y": -3.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "J1",
+"type": "smd",
+"shape": "circle",
+"x": -6.5,
+"y": -2.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "J2",
+"type": "smd",
+"shape": "circle",
+"x": -6.0,
+"y": -2.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "J3",
+"type": "smd",
+"shape": "circle",
+"x": -5.5,
+"y": -2.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "J25",
+"type": "smd",
+"shape": "circle",
+"x": 5.5,
+"y": -2.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "J26",
+"type": "smd",
+"shape": "circle",
+"x": 6.0,
+"y": -2.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "K2",
+"type": "smd",
+"shape": "circle",
+"x": -6.0,
+"y": -2.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "K3",
+"type": "smd",
+"shape": "circle",
+"x": -5.5,
+"y": -2.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "K25",
+"type": "smd",
+"shape": "circle",
+"x": 5.5,
+"y": -2.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "K26",
+"type": "smd",
+"shape": "circle",
+"x": 6.0,
+"y": -2.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "K27",
+"type": "smd",
+"shape": "circle",
+"x": 6.5,
+"y": -2.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "L1",
+"type": "smd",
+"shape": "circle",
+"x": -6.5,
+"y": -1.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "L2",
+"type": "smd",
+"shape": "circle",
+"x": -6.0,
+"y": -1.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "L3",
+"type": "smd",
+"shape": "circle",
+"x": -5.5,
+"y": -1.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "L25",
+"type": "smd",
+"shape": "circle",
+"x": 5.5,
+"y": -1.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "L26",
+"type": "smd",
+"shape": "circle",
+"x": 6.0,
+"y": -1.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "M2",
+"type": "smd",
+"shape": "circle",
+"x": -6.0,
+"y": -1.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "M3",
+"type": "smd",
+"shape": "circle",
+"x": -5.5,
+"y": -1.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "M25",
+"type": "smd",
+"shape": "circle",
+"x": 5.5,
+"y": -1.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "M26",
+"type": "smd",
+"shape": "circle",
+"x": 6.0,
+"y": -1.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "M27",
+"type": "smd",
+"shape": "circle",
+"x": 6.5,
+"y": -1.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "N1",
+"type": "smd",
+"shape": "circle",
+"x": -6.5,
+"y": -0.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "N2",
+"type": "smd",
+"shape": "circle",
+"x": -6.0,
+"y": -0.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "N3",
+"type": "smd",
+"shape": "circle",
+"x": -5.5,
+"y": -0.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "N25",
+"type": "smd",
+"shape": "circle",
+"x": 5.5,
+"y": -0.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "N26",
+"type": "smd",
+"shape": "circle",
+"x": 6.0,
+"y": -0.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "P2",
+"type": "smd",
+"shape": "circle",
+"x": -6.0,
+"y": -0.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "P3",
+"type": "smd",
+"shape": "circle",
+"x": -5.5,
+"y": -0.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "P25",
+"type": "smd",
+"shape": "circle",
+"x": 5.5,
+"y": -0.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "P26",
+"type": "smd",
+"shape": "circle",
+"x": 6.0,
+"y": -0.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "P27",
+"type": "smd",
+"shape": "circle",
+"x": 6.5,
+"y": -0.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "R1",
+"type": "smd",
+"shape": "circle",
+"x": -6.5,
+"y": 0.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "R2",
+"type": "smd",
+"shape": "circle",
+"x": -6.0,
+"y": 0.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "R3",
+"type": "smd",
+"shape": "circle",
+"x": -5.5,
+"y": 0.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "R25",
+"type": "smd",
+"shape": "circle",
+"x": 5.5,
+"y": 0.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "R26",
+"type": "smd",
+"shape": "circle",
+"x": 6.0,
+"y": 0.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "T2",
+"type": "smd",
+"shape": "circle",
+"x": -6.0,
+"y": 1.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "T3",
+"type": "smd",
+"shape": "circle",
+"x": -5.5,
+"y": 1.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "T25",
+"type": "smd",
+"shape": "circle",
+"x": 5.5,
+"y": 1.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "T26",
+"type": "smd",
+"shape": "circle",
+"x": 6.0,
+"y": 1.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "T27",
+"type": "smd",
+"shape": "circle",
+"x": 6.5,
+"y": 1.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "U1",
+"type": "smd",
+"shape": "circle",
+"x": -6.5,
+"y": 1.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "U2",
+"type": "smd",
+"shape": "circle",
+"x": -6.0,
+"y": 1.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "U3",
+"type": "smd",
+"shape": "circle",
+"x": -5.5,
+"y": 1.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "U25",
+"type": "smd",
+"shape": "circle",
+"x": 5.5,
+"y": 1.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "U26",
+"type": "smd",
+"shape": "circle",
+"x": 6.0,
+"y": 1.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "V2",
+"type": "smd",
+"shape": "circle",
+"x": -6.0,
+"y": 2.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "V3",
+"type": "smd",
+"shape": "circle",
+"x": -5.5,
+"y": 2.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "V25",
+"type": "smd",
+"shape": "circle",
+"x": 5.5,
+"y": 2.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "V26",
+"type": "smd",
+"shape": "circle",
+"x": 6.0,
+"y": 2.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "V27",
+"type": "smd",
+"shape": "circle",
+"x": 6.5,
+"y": 2.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "W1",
+"type": "smd",
+"shape": "circle",
+"x": -6.5,
+"y": 2.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "W2",
+"type": "smd",
+"shape": "circle",
+"x": -6.0,
+"y": 2.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "W3",
+"type": "smd",
+"shape": "circle",
+"x": -5.5,
+"y": 2.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "W25",
+"type": "smd",
+"shape": "circle",
+"x": 5.5,
+"y": 2.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "W26",
+"type": "smd",
+"shape": "circle",
+"x": 6.0,
+"y": 2.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "Y2",
+"type": "smd",
+"shape": "circle",
+"x": -6.0,
+"y": 3.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "Y3",
+"type": "smd",
+"shape": "circle",
+"x": -5.5,
+"y": 3.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "Y25",
+"type": "smd",
+"shape": "circle",
+"x": 5.5,
+"y": 3.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "Y26",
+"type": "smd",
+"shape": "circle",
+"x": 6.0,
+"y": 3.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "Y27",
+"type": "smd",
+"shape": "circle",
+"x": 6.5,
+"y": 3.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AA1",
+"type": "smd",
+"shape": "circle",
+"x": -6.5,
+"y": 3.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AA2",
+"type": "smd",
+"shape": "circle",
+"x": -6.0,
+"y": 3.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AA3",
+"type": "smd",
+"shape": "circle",
+"x": -5.5,
+"y": 3.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AA25",
+"type": "smd",
+"shape": "circle",
+"x": 5.5,
+"y": 3.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AA26",
+"type": "smd",
+"shape": "circle",
+"x": 6.0,
+"y": 3.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AA27",
+"type": "smd",
+"shape": "circle",
+"x": 6.5,
+"y": 3.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AB2",
+"type": "smd",
+"shape": "circle",
+"x": -6.0,
+"y": 4.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AB3",
+"type": "smd",
+"shape": "circle",
+"x": -5.5,
+"y": 4.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AB25",
+"type": "smd",
+"shape": "circle",
+"x": 5.5,
+"y": 4.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AB26",
+"type": "smd",
+"shape": "circle",
+"x": 6.0,
+"y": 4.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AB27",
+"type": "smd",
+"shape": "circle",
+"x": 6.5,
+"y": 4.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AC1",
+"type": "smd",
+"shape": "circle",
+"x": -6.5,
+"y": 4.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AC2",
+"type": "smd",
+"shape": "circle",
+"x": -6.0,
+"y": 4.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AC3",
+"type": "smd",
+"shape": "circle",
+"x": -5.5,
+"y": 4.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AC26",
+"type": "smd",
+"shape": "circle",
+"x": 6.0,
+"y": 4.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AC27",
+"type": "smd",
+"shape": "circle",
+"x": 6.5,
+"y": 4.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AD1",
+"type": "smd",
+"shape": "circle",
+"x": -6.5,
+"y": 5.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AD2",
+"type": "smd",
+"shape": "circle",
+"x": -6.0,
+"y": 5.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AD3",
+"type": "smd",
+"shape": "circle",
+"x": -5.5,
+"y": 5.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AD25",
+"type": "smd",
+"shape": "circle",
+"x": 5.5,
+"y": 5.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AD26",
+"type": "smd",
+"shape": "circle",
+"x": 6.0,
+"y": 5.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AD27",
+"type": "smd",
+"shape": "circle",
+"x": 6.5,
+"y": 5.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AE1",
+"type": "smd",
+"shape": "circle",
+"x": -6.5,
+"y": 5.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AE2",
+"type": "smd",
+"shape": "circle",
+"x": -6.0,
+"y": 5.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AE3",
+"type": "smd",
+"shape": "circle",
+"x": -5.5,
+"y": 5.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AE4",
+"type": "smd",
+"shape": "circle",
+"x": -5.0,
+"y": 5.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AE5",
+"type": "smd",
+"shape": "circle",
+"x": -4.5,
+"y": 5.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AE6",
+"type": "smd",
+"shape": "circle",
+"x": -4.0,
+"y": 5.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AE7",
+"type": "smd",
+"shape": "circle",
+"x": -3.5,
+"y": 5.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AE8",
+"type": "smd",
+"shape": "circle",
+"x": -3.0,
+"y": 5.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AE9",
+"type": "smd",
+"shape": "circle",
+"x": -2.5,
+"y": 5.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AE10",
+"type": "smd",
+"shape": "circle",
+"x": -2.0,
+"y": 5.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AE11",
+"type": "smd",
+"shape": "circle",
+"x": -1.5,
+"y": 5.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AE12",
+"type": "smd",
+"shape": "circle",
+"x": -1.0,
+"y": 5.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AE13",
+"type": "smd",
+"shape": "circle",
+"x": -0.5,
+"y": 5.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AE14",
+"type": "smd",
+"shape": "circle",
+"x": 0.0,
+"y": 5.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AE15",
+"type": "smd",
+"shape": "circle",
+"x": 0.5,
+"y": 5.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AE16",
+"type": "smd",
+"shape": "circle",
+"x": 1.0,
+"y": 5.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AE17",
+"type": "smd",
+"shape": "circle",
+"x": 1.5,
+"y": 5.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AE18",
+"type": "smd",
+"shape": "circle",
+"x": 2.0,
+"y": 5.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AE19",
+"type": "smd",
+"shape": "circle",
+"x": 2.5,
+"y": 5.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AE20",
+"type": "smd",
+"shape": "circle",
+"x": 3.0,
+"y": 5.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AE21",
+"type": "smd",
+"shape": "circle",
+"x": 3.5,
+"y": 5.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AE22",
+"type": "smd",
+"shape": "circle",
+"x": 4.0,
+"y": 5.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AE23",
+"type": "smd",
+"shape": "circle",
+"x": 4.5,
+"y": 5.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AE24",
+"type": "smd",
+"shape": "circle",
+"x": 5.0,
+"y": 5.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AE25",
+"type": "smd",
+"shape": "circle",
+"x": 5.5,
+"y": 5.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AE26",
+"type": "smd",
+"shape": "circle",
+"x": 6.0,
+"y": 5.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AE27",
+"type": "smd",
+"shape": "circle",
+"x": 6.5,
+"y": 5.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AF1",
+"type": "smd",
+"shape": "circle",
+"x": -6.5,
+"y": 6.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AF2",
+"type": "smd",
+"shape": "circle",
+"x": -6.0,
+"y": 6.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AF3",
+"type": "smd",
+"shape": "circle",
+"x": -5.5,
+"y": 6.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AF4",
+"type": "smd",
+"shape": "circle",
+"x": -5.0,
+"y": 6.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AF5",
+"type": "smd",
+"shape": "circle",
+"x": -4.5,
+"y": 6.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AF6",
+"type": "smd",
+"shape": "circle",
+"x": -4.0,
+"y": 6.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AF7",
+"type": "smd",
+"shape": "circle",
+"x": -3.5,
+"y": 6.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AF8",
+"type": "smd",
+"shape": "circle",
+"x": -3.0,
+"y": 6.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AF9",
+"type": "smd",
+"shape": "circle",
+"x": -2.5,
+"y": 6.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AF10",
+"type": "smd",
+"shape": "circle",
+"x": -2.0,
+"y": 6.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AF11",
+"type": "smd",
+"shape": "circle",
+"x": -1.5,
+"y": 6.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AF12",
+"type": "smd",
+"shape": "circle",
+"x": -1.0,
+"y": 6.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AF13",
+"type": "smd",
+"shape": "circle",
+"x": -0.5,
+"y": 6.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AF14",
+"type": "smd",
+"shape": "circle",
+"x": 0.0,
+"y": 6.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AF15",
+"type": "smd",
+"shape": "circle",
+"x": 0.5,
+"y": 6.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AF16",
+"type": "smd",
+"shape": "circle",
+"x": 1.0,
+"y": 6.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AF17",
+"type": "smd",
+"shape": "circle",
+"x": 1.5,
+"y": 6.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AF18",
+"type": "smd",
+"shape": "circle",
+"x": 2.0,
+"y": 6.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AF19",
+"type": "smd",
+"shape": "circle",
+"x": 2.5,
+"y": 6.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AF20",
+"type": "smd",
+"shape": "circle",
+"x": 3.0,
+"y": 6.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AF21",
+"type": "smd",
+"shape": "circle",
+"x": 3.5,
+"y": 6.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AF22",
+"type": "smd",
+"shape": "circle",
+"x": 4.0,
+"y": 6.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AF23",
+"type": "smd",
+"shape": "circle",
+"x": 4.5,
+"y": 6.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AF24",
+"type": "smd",
+"shape": "circle",
+"x": 5.0,
+"y": 6.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AF25",
+"type": "smd",
+"shape": "circle",
+"x": 5.5,
+"y": 6.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AF26",
+"type": "smd",
+"shape": "circle",
+"x": 6.0,
+"y": 6.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AF27",
+"type": "smd",
+"shape": "circle",
+"x": 6.5,
+"y": 6.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AG1",
+"type": "smd",
+"shape": "circle",
+"x": -6.5,
+"y": 6.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AG2",
+"type": "smd",
+"shape": "circle",
+"x": -6.0,
+"y": 6.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AG3",
+"type": "smd",
+"shape": "circle",
+"x": -5.5,
+"y": 6.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AG4",
+"type": "smd",
+"shape": "circle",
+"x": -5.0,
+"y": 6.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AG5",
+"type": "smd",
+"shape": "circle",
+"x": -4.5,
+"y": 6.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AG6",
+"type": "smd",
+"shape": "circle",
+"x": -4.0,
+"y": 6.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AG7",
+"type": "smd",
+"shape": "circle",
+"x": -3.5,
+"y": 6.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AG8",
+"type": "smd",
+"shape": "circle",
+"x": -3.0,
+"y": 6.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AG9",
+"type": "smd",
+"shape": "circle",
+"x": -2.5,
+"y": 6.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AG10",
+"type": "smd",
+"shape": "circle",
+"x": -2.0,
+"y": 6.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AG11",
+"type": "smd",
+"shape": "circle",
+"x": -1.5,
+"y": 6.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AG12",
+"type": "smd",
+"shape": "circle",
+"x": -1.0,
+"y": 6.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AG13",
+"type": "smd",
+"shape": "circle",
+"x": -0.5,
+"y": 6.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AG14",
+"type": "smd",
+"shape": "circle",
+"x": 0.0,
+"y": 6.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AG15",
+"type": "smd",
+"shape": "circle",
+"x": 0.5,
+"y": 6.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AG17",
+"type": "smd",
+"shape": "circle",
+"x": 1.5,
+"y": 6.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AG19",
+"type": "smd",
+"shape": "circle",
+"x": 2.5,
+"y": 6.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AG21",
+"type": "smd",
+"shape": "circle",
+"x": 3.5,
+"y": 6.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AG23",
+"type": "smd",
+"shape": "circle",
+"x": 4.5,
+"y": 6.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AG24",
+"type": "smd",
+"shape": "circle",
+"x": 5.0,
+"y": 6.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AG25",
+"type": "smd",
+"shape": "circle",
+"x": 5.5,
+"y": 6.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AG26",
+"type": "smd",
+"shape": "circle",
+"x": 6.0,
+"y": 6.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "AG27",
+"type": "smd",
+"shape": "circle",
+"x": 6.5,
+"y": 6.5,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1A1",
+"type": "smd",
+"shape": "circle",
+"x": -4.55,
+"y": -4.55,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1A2",
+"type": "smd",
+"shape": "circle",
+"x": -3.9,
+"y": -4.55,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1A3",
+"type": "smd",
+"shape": "circle",
+"x": -3.25,
+"y": -4.55,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1A4",
+"type": "smd",
+"shape": "circle",
+"x": -2.6,
+"y": -4.55,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1A5",
+"type": "smd",
+"shape": "circle",
+"x": -1.95,
+"y": -4.55,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1A6",
+"type": "smd",
+"shape": "circle",
+"x": -1.3,
+"y": -4.55,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1A7",
+"type": "smd",
+"shape": "circle",
+"x": -0.65,
+"y": -4.55,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1A8",
+"type": "smd",
+"shape": "circle",
+"x": -0.0,
+"y": -4.55,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1A9",
+"type": "smd",
+"shape": "circle",
+"x": 0.65,
+"y": -4.55,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1A10",
+"type": "smd",
+"shape": "circle",
+"x": 1.3,
+"y": -4.55,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1A11",
+"type": "smd",
+"shape": "circle",
+"x": 1.95,
+"y": -4.55,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1A12",
+"type": "smd",
+"shape": "circle",
+"x": 2.6,
+"y": -4.55,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1A13",
+"type": "smd",
+"shape": "circle",
+"x": 3.25,
+"y": -4.55,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1A14",
+"type": "smd",
+"shape": "circle",
+"x": 3.9,
+"y": -4.55,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1A15",
+"type": "smd",
+"shape": "circle",
+"x": 4.55,
+"y": -4.55,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1B1",
+"type": "smd",
+"shape": "circle",
+"x": -4.55,
+"y": -3.9,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1C1",
+"type": "smd",
+"shape": "circle",
+"x": -4.55,
+"y": -3.25,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1B2",
+"type": "smd",
+"shape": "circle",
+"x": -3.9,
+"y": -3.9,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1B3",
+"type": "smd",
+"shape": "circle",
+"x": -3.25,
+"y": -3.9,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1B4",
+"type": "smd",
+"shape": "circle",
+"x": -2.6,
+"y": -3.9,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1B5",
+"type": "smd",
+"shape": "circle",
+"x": -1.95,
+"y": -3.9,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1B6",
+"type": "smd",
+"shape": "circle",
+"x": -1.3,
+"y": -3.9,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1B7",
+"type": "smd",
+"shape": "circle",
+"x": -0.65,
+"y": -3.9,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1B8",
+"type": "smd",
+"shape": "circle",
+"x": -0.0,
+"y": -3.9,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1B9",
+"type": "smd",
+"shape": "circle",
+"x": 0.65,
+"y": -3.9,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1B10",
+"type": "smd",
+"shape": "circle",
+"x": 1.3,
+"y": -3.9,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1B11",
+"type": "smd",
+"shape": "circle",
+"x": 1.95,
+"y": -3.9,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1B12",
+"type": "smd",
+"shape": "circle",
+"x": 2.6,
+"y": -3.9,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1B13",
+"type": "smd",
+"shape": "circle",
+"x": 3.25,
+"y": -3.9,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1B14",
+"type": "smd",
+"shape": "circle",
+"x": 3.9,
+"y": -3.9,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1B15",
+"type": "smd",
+"shape": "circle",
+"x": 4.55,
+"y": -3.9,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1C2",
+"type": "smd",
+"shape": "circle",
+"x": -3.9,
+"y": -3.25,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1C3",
+"type": "smd",
+"shape": "circle",
+"x": -3.25,
+"y": -3.25,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1C4",
+"type": "smd",
+"shape": "circle",
+"x": -2.6,
+"y": -3.25,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1C5",
+"type": "smd",
+"shape": "circle",
+"x": -1.95,
+"y": -3.25,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1C6",
+"type": "smd",
+"shape": "circle",
+"x": -1.3,
+"y": -3.25,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1C7",
+"type": "smd",
+"shape": "circle",
+"x": -0.65,
+"y": -3.25,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1C9",
+"type": "smd",
+"shape": "circle",
+"x": 0.65,
+"y": -3.25,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1C10",
+"type": "smd",
+"shape": "circle",
+"x": 1.3,
+"y": -3.25,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1C11",
+"type": "smd",
+"shape": "circle",
+"x": 1.95,
+"y": -3.25,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1C12",
+"type": "smd",
+"shape": "circle",
+"x": 2.6,
+"y": -3.25,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1C13",
+"type": "smd",
+"shape": "circle",
+"x": 3.25,
+"y": -3.25,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1C14",
+"type": "smd",
+"shape": "circle",
+"x": 3.9,
+"y": -3.25,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1C15",
+"type": "smd",
+"shape": "circle",
+"x": 4.55,
+"y": -3.25,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1D1",
+"type": "smd",
+"shape": "circle",
+"x": -4.55,
+"y": -2.6,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1D2",
+"type": "smd",
+"shape": "circle",
+"x": -3.9,
+"y": -2.6,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1D3",
+"type": "smd",
+"shape": "circle",
+"x": -3.25,
+"y": -2.6,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1D4",
+"type": "smd",
+"shape": "circle",
+"x": -2.6,
+"y": -2.6,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1D6",
+"type": "smd",
+"shape": "circle",
+"x": -1.3,
+"y": -2.6,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1D7",
+"type": "smd",
+"shape": "circle",
+"x": -0.65,
+"y": -2.6,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1D8",
+"type": "smd",
+"shape": "circle",
+"x": -0.0,
+"y": -2.6,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1D9",
+"type": "smd",
+"shape": "circle",
+"x": 0.65,
+"y": -2.6,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1D10",
+"type": "smd",
+"shape": "circle",
+"x": 1.3,
+"y": -2.6,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1D11",
+"type": "smd",
+"shape": "circle",
+"x": 1.95,
+"y": -2.6,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1D12",
+"type": "smd",
+"shape": "circle",
+"x": 2.6,
+"y": -2.6,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1D13",
+"type": "smd",
+"shape": "circle",
+"x": 3.25,
+"y": -2.6,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1D14",
+"type": "smd",
+"shape": "circle",
+"x": 3.9,
+"y": -2.6,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1D15",
+"type": "smd",
+"shape": "circle",
+"x": 4.55,
+"y": -2.6,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1E1",
+"type": "smd",
+"shape": "circle",
+"x": -4.55,
+"y": -1.95,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1E2",
+"type": "smd",
+"shape": "circle",
+"x": -3.9,
+"y": -1.95,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1E3",
+"type": "smd",
+"shape": "circle",
+"x": -3.25,
+"y": -1.95,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1E4",
+"type": "smd",
+"shape": "circle",
+"x": -2.6,
+"y": -1.95,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1E5",
+"type": "smd",
+"shape": "circle",
+"x": -1.95,
+"y": -1.95,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1E6",
+"type": "smd",
+"shape": "circle",
+"x": -1.3,
+"y": -1.95,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1E7",
+"type": "smd",
+"shape": "circle",
+"x": -0.65,
+"y": -1.95,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1E8",
+"type": "smd",
+"shape": "circle",
+"x": -0.0,
+"y": -1.95,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1E9",
+"type": "smd",
+"shape": "circle",
+"x": 0.65,
+"y": -1.95,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1E10",
+"type": "smd",
+"shape": "circle",
+"x": 1.3,
+"y": -1.95,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1E11",
+"type": "smd",
+"shape": "circle",
+"x": 1.95,
+"y": -1.95,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1E12",
+"type": "smd",
+"shape": "circle",
+"x": 2.6,
+"y": -1.95,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1E13",
+"type": "smd",
+"shape": "circle",
+"x": 3.25,
+"y": -1.95,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1E14",
+"type": "smd",
+"shape": "circle",
+"x": 3.9,
+"y": -1.95,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1E15",
+"type": "smd",
+"shape": "circle",
+"x": 4.55,
+"y": -1.95,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1F1",
+"type": "smd",
+"shape": "circle",
+"x": -4.55,
+"y": -1.3,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1F2",
+"type": "smd",
+"shape": "circle",
+"x": -3.9,
+"y": -1.3,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1F3",
+"type": "smd",
+"shape": "circle",
+"x": -3.25,
+"y": -1.3,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1F4",
+"type": "smd",
+"shape": "circle",
+"x": -2.6,
+"y": -1.3,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1F5",
+"type": "smd",
+"shape": "circle",
+"x": -1.95,
+"y": -1.3,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1F7",
+"type": "smd",
+"shape": "circle",
+"x": -0.65,
+"y": -1.3,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1F9",
+"type": "smd",
+"shape": "circle",
+"x": 0.65,
+"y": -1.3,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1F10",
+"type": "smd",
+"shape": "circle",
+"x": 1.3,
+"y": -1.3,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1F11",
+"type": "smd",
+"shape": "circle",
+"x": 1.95,
+"y": -1.3,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1F12",
+"type": "smd",
+"shape": "circle",
+"x": 2.6,
+"y": -1.3,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1F13",
+"type": "smd",
+"shape": "circle",
+"x": 3.25,
+"y": -1.3,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1F14",
+"type": "smd",
+"shape": "circle",
+"x": 3.9,
+"y": -1.3,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1F15",
+"type": "smd",
+"shape": "circle",
+"x": 4.55,
+"y": -1.3,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1G1",
+"type": "smd",
+"shape": "circle",
+"x": -4.55,
+"y": -0.65,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1G2",
+"type": "smd",
+"shape": "circle",
+"x": -3.9,
+"y": -0.65,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1G3",
+"type": "smd",
+"shape": "circle",
+"x": -3.25,
+"y": -0.65,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1G4",
+"type": "smd",
+"shape": "circle",
+"x": -2.6,
+"y": -0.65,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1G5",
+"type": "smd",
+"shape": "circle",
+"x": -1.95,
+"y": -0.65,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1G6",
+"type": "smd",
+"shape": "circle",
+"x": -1.3,
+"y": -0.65,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1G7",
+"type": "smd",
+"shape": "circle",
+"x": -0.65,
+"y": -0.65,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1G8",
+"type": "smd",
+"shape": "circle",
+"x": -0.0,
+"y": -0.65,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1G9",
+"type": "smd",
+"shape": "circle",
+"x": 0.65,
+"y": -0.65,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1G10",
+"type": "smd",
+"shape": "circle",
+"x": 1.3,
+"y": -0.65,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1G11",
+"type": "smd",
+"shape": "circle",
+"x": 1.95,
+"y": -0.65,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1G12",
+"type": "smd",
+"shape": "circle",
+"x": 2.6,
+"y": -0.65,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1G13",
+"type": "smd",
+"shape": "circle",
+"x": 3.25,
+"y": -0.65,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1G14",
+"type": "smd",
+"shape": "circle",
+"x": 3.9,
+"y": -0.65,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1G15",
+"type": "smd",
+"shape": "circle",
+"x": 4.55,
+"y": -0.65,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1H1",
+"type": "smd",
+"shape": "circle",
+"x": -4.55,
+"y": 0.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1H2",
+"type": "smd",
+"shape": "circle",
+"x": -3.9,
+"y": 0.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1H3",
+"type": "smd",
+"shape": "circle",
+"x": -3.25,
+"y": 0.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1H4",
+"type": "smd",
+"shape": "circle",
+"x": -2.6,
+"y": 0.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1H5",
+"type": "smd",
+"shape": "circle",
+"x": -1.95,
+"y": 0.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1H6",
+"type": "smd",
+"shape": "circle",
+"x": -1.3,
+"y": 0.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1H7",
+"type": "smd",
+"shape": "circle",
+"x": -0.65,
+"y": 0.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1H8",
+"type": "smd",
+"shape": "circle",
+"x": -0.0,
+"y": 0.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1H9",
+"type": "smd",
+"shape": "circle",
+"x": 0.65,
+"y": 0.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1H10",
+"type": "smd",
+"shape": "circle",
+"x": 1.3,
+"y": 0.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1H11",
+"type": "smd",
+"shape": "circle",
+"x": 1.95,
+"y": 0.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1H12",
+"type": "smd",
+"shape": "circle",
+"x": 2.6,
+"y": 0.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1H13",
+"type": "smd",
+"shape": "circle",
+"x": 3.25,
+"y": 0.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1H14",
+"type": "smd",
+"shape": "circle",
+"x": 3.9,
+"y": 0.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1H15",
+"type": "smd",
+"shape": "circle",
+"x": 4.55,
+"y": 0.0,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1J1",
+"type": "smd",
+"shape": "circle",
+"x": -4.55,
+"y": 0.65,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1J2",
+"type": "smd",
+"shape": "circle",
+"x": -3.9,
+"y": 0.65,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1J3",
+"type": "smd",
+"shape": "circle",
+"x": -3.25,
+"y": 0.65,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1J4",
+"type": "smd",
+"shape": "circle",
+"x": -2.6,
+"y": 0.65,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1J5",
+"type": "smd",
+"shape": "circle",
+"x": -1.95,
+"y": 0.65,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1J6",
+"type": "smd",
+"shape": "circle",
+"x": -1.3,
+"y": 0.65,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1J7",
+"type": "smd",
+"shape": "circle",
+"x": -0.65,
+"y": 0.65,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1J8",
+"type": "smd",
+"shape": "circle",
+"x": -0.0,
+"y": 0.65,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1J9",
+"type": "smd",
+"shape": "circle",
+"x": 0.65,
+"y": 0.65,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1J10",
+"type": "smd",
+"shape": "circle",
+"x": 1.3,
+"y": 0.65,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1J11",
+"type": "smd",
+"shape": "circle",
+"x": 1.95,
+"y": 0.65,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1J12",
+"type": "smd",
+"shape": "circle",
+"x": 2.6,
+"y": 0.65,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1J13",
+"type": "smd",
+"shape": "circle",
+"x": 3.25,
+"y": 0.65,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1J14",
+"type": "smd",
+"shape": "circle",
+"x": 3.9,
+"y": 0.65,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1J15",
+"type": "smd",
+"shape": "circle",
+"x": 4.55,
+"y": 0.65,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1K1",
+"type": "smd",
+"shape": "circle",
+"x": -4.55,
+"y": 1.3,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1K2",
+"type": "smd",
+"shape": "circle",
+"x": -3.9,
+"y": 1.3,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1K3",
+"type": "smd",
+"shape": "circle",
+"x": -3.25,
+"y": 1.3,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1K4",
+"type": "smd",
+"shape": "circle",
+"x": -2.6,
+"y": 1.3,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1K5",
+"type": "smd",
+"shape": "circle",
+"x": -1.95,
+"y": 1.3,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1K6",
+"type": "smd",
+"shape": "circle",
+"x": -1.3,
+"y": 1.3,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1K7",
+"type": "smd",
+"shape": "circle",
+"x": -0.65,
+"y": 1.3,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1K8",
+"type": "smd",
+"shape": "circle",
+"x": -0.0,
+"y": 1.3,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1K9",
+"type": "smd",
+"shape": "circle",
+"x": 0.65,
+"y": 1.3,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1K10",
+"type": "smd",
+"shape": "circle",
+"x": 1.3,
+"y": 1.3,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1K11",
+"type": "smd",
+"shape": "circle",
+"x": 1.95,
+"y": 1.3,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1K12",
+"type": "smd",
+"shape": "circle",
+"x": 2.6,
+"y": 1.3,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1K13",
+"type": "smd",
+"shape": "circle",
+"x": 3.25,
+"y": 1.3,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1K14",
+"type": "smd",
+"shape": "circle",
+"x": 3.9,
+"y": 1.3,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1K15",
+"type": "smd",
+"shape": "circle",
+"x": 4.55,
+"y": 1.3,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1L1",
+"type": "smd",
+"shape": "circle",
+"x": -4.55,
+"y": 1.95,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1L2",
+"type": "smd",
+"shape": "circle",
+"x": -3.9,
+"y": 1.95,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1L3",
+"type": "smd",
+"shape": "circle",
+"x": -3.25,
+"y": 1.95,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1L4",
+"type": "smd",
+"shape": "circle",
+"x": -2.6,
+"y": 1.95,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1L5",
+"type": "smd",
+"shape": "circle",
+"x": -1.95,
+"y": 1.95,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1L6",
+"type": "smd",
+"shape": "circle",
+"x": -1.3,
+"y": 1.95,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1L7",
+"type": "smd",
+"shape": "circle",
+"x": -0.65,
+"y": 1.95,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1L8",
+"type": "smd",
+"shape": "circle",
+"x": -0.0,
+"y": 1.95,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1L9",
+"type": "smd",
+"shape": "circle",
+"x": 0.65,
+"y": 1.95,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1L10",
+"type": "smd",
+"shape": "circle",
+"x": 1.3,
+"y": 1.95,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1L11",
+"type": "smd",
+"shape": "circle",
+"x": 1.95,
+"y": 1.95,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1L12",
+"type": "smd",
+"shape": "circle",
+"x": 2.6,
+"y": 1.95,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1L13",
+"type": "smd",
+"shape": "circle",
+"x": 3.25,
+"y": 1.95,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1L14",
+"type": "smd",
+"shape": "circle",
+"x": 3.9,
+"y": 1.95,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1L15",
+"type": "smd",
+"shape": "circle",
+"x": 4.55,
+"y": 1.95,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1M1",
+"type": "smd",
+"shape": "circle",
+"x": -4.55,
+"y": 2.6,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1M2",
+"type": "smd",
+"shape": "circle",
+"x": -3.9,
+"y": 2.6,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1M3",
+"type": "smd",
+"shape": "circle",
+"x": -3.25,
+"y": 2.6,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1M4",
+"type": "smd",
+"shape": "circle",
+"x": -2.6,
+"y": 2.6,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1M5",
+"type": "smd",
+"shape": "circle",
+"x": -1.95,
+"y": 2.6,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1M6",
+"type": "smd",
+"shape": "circle",
+"x": -1.3,
+"y": 2.6,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1M7",
+"type": "smd",
+"shape": "circle",
+"x": -0.65,
+"y": 2.6,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1M8",
+"type": "smd",
+"shape": "circle",
+"x": -0.0,
+"y": 2.6,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1M9",
+"type": "smd",
+"shape": "circle",
+"x": 0.65,
+"y": 2.6,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1M10",
+"type": "smd",
+"shape": "circle",
+"x": 1.3,
+"y": 2.6,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1M11",
+"type": "smd",
+"shape": "circle",
+"x": 1.95,
+"y": 2.6,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1M12",
+"type": "smd",
+"shape": "circle",
+"x": 2.6,
+"y": 2.6,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1M13",
+"type": "smd",
+"shape": "circle",
+"x": 3.25,
+"y": 2.6,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1M14",
+"type": "smd",
+"shape": "circle",
+"x": 3.9,
+"y": 2.6,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1M15",
+"type": "smd",
+"shape": "circle",
+"x": 4.55,
+"y": 2.6,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1N1",
+"type": "smd",
+"shape": "circle",
+"x": -4.55,
+"y": 3.25,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1N2",
+"type": "smd",
+"shape": "circle",
+"x": -3.9,
+"y": 3.25,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1N3",
+"type": "smd",
+"shape": "circle",
+"x": -3.25,
+"y": 3.25,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1N4",
+"type": "smd",
+"shape": "circle",
+"x": -2.6,
+"y": 3.25,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1N5",
+"type": "smd",
+"shape": "circle",
+"x": -1.95,
+"y": 3.25,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1N6",
+"type": "smd",
+"shape": "circle",
+"x": -1.3,
+"y": 3.25,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1N7",
+"type": "smd",
+"shape": "circle",
+"x": -0.65,
+"y": 3.25,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1N8",
+"type": "smd",
+"shape": "circle",
+"x": -0.0,
+"y": 3.25,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1N9",
+"type": "smd",
+"shape": "circle",
+"x": 0.65,
+"y": 3.25,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1N10",
+"type": "smd",
+"shape": "circle",
+"x": 1.3,
+"y": 3.25,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1N11",
+"type": "smd",
+"shape": "circle",
+"x": 1.95,
+"y": 3.25,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1N12",
+"type": "smd",
+"shape": "circle",
+"x": 2.6,
+"y": 3.25,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1N13",
+"type": "smd",
+"shape": "circle",
+"x": 3.25,
+"y": 3.25,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1N14",
+"type": "smd",
+"shape": "circle",
+"x": 3.9,
+"y": 3.25,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1N15",
+"type": "smd",
+"shape": "circle",
+"x": 4.55,
+"y": 3.25,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1P1",
+"type": "smd",
+"shape": "circle",
+"x": -4.55,
+"y": 3.9,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1P2",
+"type": "smd",
+"shape": "circle",
+"x": -3.9,
+"y": 3.9,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1P3",
+"type": "smd",
+"shape": "circle",
+"x": -3.25,
+"y": 3.9,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1P4",
+"type": "smd",
+"shape": "circle",
+"x": -2.6,
+"y": 3.9,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1P5",
+"type": "smd",
+"shape": "circle",
+"x": -1.95,
+"y": 3.9,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1P6",
+"type": "smd",
+"shape": "circle",
+"x": -1.3,
+"y": 3.9,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1P7",
+"type": "smd",
+"shape": "circle",
+"x": -0.65,
+"y": 3.9,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1P8",
+"type": "smd",
+"shape": "circle",
+"x": -0.0,
+"y": 3.9,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1P9",
+"type": "smd",
+"shape": "circle",
+"x": 0.65,
+"y": 3.9,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1P10",
+"type": "smd",
+"shape": "circle",
+"x": 1.3,
+"y": 3.9,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1P11",
+"type": "smd",
+"shape": "circle",
+"x": 1.95,
+"y": 3.9,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1P12",
+"type": "smd",
+"shape": "circle",
+"x": 2.6,
+"y": 3.9,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1P13",
+"type": "smd",
+"shape": "circle",
+"x": 3.25,
+"y": 3.9,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1P14",
+"type": "smd",
+"shape": "circle",
+"x": 3.9,
+"y": 3.9,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1P15",
+"type": "smd",
+"shape": "circle",
+"x": 4.55,
+"y": 3.9,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1R1",
+"type": "smd",
+"shape": "circle",
+"x": -4.55,
+"y": 4.55,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1R2",
+"type": "smd",
+"shape": "circle",
+"x": -3.9,
+"y": 4.55,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1R3",
+"type": "smd",
+"shape": "circle",
+"x": -3.25,
+"y": 4.55,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1R4",
+"type": "smd",
+"shape": "circle",
+"x": -2.6,
+"y": 4.55,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1R5",
+"type": "smd",
+"shape": "circle",
+"x": -1.95,
+"y": 4.55,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1R6",
+"type": "smd",
+"shape": "circle",
+"x": -1.3,
+"y": 4.55,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1R7",
+"type": "smd",
+"shape": "circle",
+"x": -0.65,
+"y": 4.55,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1R8",
+"type": "smd",
+"shape": "circle",
+"x": -0.0,
+"y": 4.55,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1R9",
+"type": "smd",
+"shape": "circle",
+"x": 0.65,
+"y": 4.55,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1R10",
+"type": "smd",
+"shape": "circle",
+"x": 1.3,
+"y": 4.55,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1R11",
+"type": "smd",
+"shape": "circle",
+"x": 1.95,
+"y": 4.55,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1R12",
+"type": "smd",
+"shape": "circle",
+"x": 2.6,
+"y": 4.55,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1R13",
+"type": "smd",
+"shape": "circle",
+"x": 3.25,
+"y": 4.55,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1R14",
+"type": "smd",
+"shape": "circle",
+"x": 3.9,
+"y": 4.55,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+},
+{
+"name": "1R15",
+"type": "smd",
+"shape": "circle",
+"x": 4.55,
+"y": 4.55,
+"w": 0.24,
+"h": 0.24,
+"layers": "F.Cu F.Paste F.Mask"
+}
+]
+}

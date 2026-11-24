@@ -1,0 +1,7361 @@
+[
+ {
+  "ball": "A1",
+  "x": -6.5,
+  "y": -6.5,
+  "zone": "outer",
+  "row": 0,
+  "col": 1,
+  "pin": "VSS_A1",
+  "cls": "GND",
+  "mux": [
+   "VSS_A1"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "A2",
+  "x": -6.0,
+  "y": -6.5,
+  "zone": "outer",
+  "row": 0,
+  "col": 2,
+  "pin": "DDR_DM1_A/DDR4_DMU_A/LPDDR4_DM1_A/DDR3_DM1/LPDDR3_DM1",
+  "cls": "DDR",
+  "mux": [
+   "DDR_DM1_A",
+   "DDR4_DMU_A",
+   "LPDDR4_DM1_A",
+   "DDR3_DM1",
+   "LPDDR3_DM1"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "A3",
+  "x": -5.5,
+  "y": -6.5,
+  "zone": "outer",
+  "row": 0,
+  "col": 3,
+  "pin": "DDR_DQ14_A/DDR4_DQU2_A/LPDDR4_DQ14_A/DDR3_DQ11/LPDDR3_DQ11",
+  "cls": "DDR",
+  "mux": [
+   "DDR_DQ14_A",
+   "DDR4_DQU2_A",
+   "LPDDR4_DQ14_A",
+   "DDR3_DQ11",
+   "LPDDR3_DQ11"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "A4",
+  "x": -5.0,
+  "y": -6.5,
+  "zone": "outer",
+  "row": 0,
+  "col": 4,
+  "pin": "DDR_DQ12_A/DDR4_DQU0_A/LPDDR4_DQ12_A/DDR3_DQ13/LPDDR3_DQ12",
+  "cls": "DDR",
+  "mux": [
+   "DDR_DQ12_A",
+   "DDR4_DQU0_A",
+   "LPDDR4_DQ12_A",
+   "DDR3_DQ13",
+   "LPDDR3_DQ12"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "A6",
+  "x": -4.0,
+  "y": -6.5,
+  "zone": "outer",
+  "row": 0,
+  "col": 6,
+  "pin": "DDR_DQ6_A/DDR4_DQL7_A/LPDDR4_DQ6_A/DDR3_DQ7/LPDDR3_DQ25",
+  "cls": "DDR",
+  "mux": [
+   "DDR_DQ6_A",
+   "DDR4_DQL7_A",
+   "LPDDR4_DQ6_A",
+   "DDR3_DQ7",
+   "LPDDR3_DQ25"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "A8",
+  "x": -3.0,
+  "y": -6.5,
+  "zone": "outer",
+  "row": 0,
+  "col": 8,
+  "pin": "DDR_DQ2_A/DDR4_DQL0_A/LPDDR4_DQ2_A/DDR3_DQ2/LPDDR3_DQ31",
+  "cls": "DDR",
+  "mux": [
+   "DDR_DQ2_A",
+   "DDR4_DQL0_A",
+   "LPDDR4_DQ2_A",
+   "DDR3_DQ2",
+   "LPDDR3_DQ31"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "A10",
+  "x": -2.0,
+  "y": -6.5,
+  "zone": "outer",
+  "row": 0,
+  "col": 10,
+  "pin": "AC2/DDR4_A2/LPDDR4_A1_A/DDR3_A4/LPDDR3_A6",
+  "cls": "DDR",
+  "mux": [
+   "AC2",
+   "DDR4_A2",
+   "LPDDR4_A1_A",
+   "DDR3_A4",
+   "LPDDR3_A6"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "A12",
+  "x": -1.0,
+  "y": -6.5,
+  "zone": "outer",
+  "row": 0,
+  "col": 12,
+  "pin": "VSS_A12",
+  "cls": "GND",
+  "mux": [
+   "VSS_A12"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "A13",
+  "x": -0.5,
+  "y": -6.5,
+  "zone": "outer",
+  "row": 0,
+  "col": 13,
+  "pin": "AC23/DDR4_CLK0P/LPDDR4_CLKN_A/DDR3_CLKP/LPDDR3_CLKP",
+  "cls": "DDR",
+  "mux": [
+   "AC23",
+   "DDR4_CLK0P",
+   "LPDDR4_CLKN_A",
+   "DDR3_CLKP",
+   "LPDDR3_CLKP"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "A15",
+  "x": 0.5,
+  "y": -6.5,
+  "zone": "outer",
+  "row": 0,
+  "col": 15,
+  "pin": "AC0/DDR4_A0/LPDDR4_CLKN_B/DDR3_A9",
+  "cls": "DDR",
+  "mux": [
+   "AC0",
+   "DDR4_A0",
+   "LPDDR4_CLKN_B",
+   "DDR3_A9"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "A16",
+  "x": 1.0,
+  "y": -6.5,
+  "zone": "outer",
+  "row": 0,
+  "col": 16,
+  "pin": "VSS_A16",
+  "cls": "GND",
+  "mux": [
+   "VSS_A16"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "A18",
+  "x": 2.0,
+  "y": -6.5,
+  "zone": "outer",
+  "row": 0,
+  "col": 18,
+  "pin": "AC6/DDR4_A6/LPDDR4_A1_B/DDR3_A14/LPDDR3_A1",
+  "cls": "DDR",
+  "mux": [
+   "AC6",
+   "DDR4_A6",
+   "LPDDR4_A1_B",
+   "DDR3_A14",
+   "LPDDR3_A1"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "A20",
+  "x": 3.0,
+  "y": -6.5,
+  "zone": "outer",
+  "row": 0,
+  "col": 20,
+  "pin": "DDR_DQ2_B/DDR4_DQU1_B/LPDDR4_DQ2_B/DDR3_DQ22/LPDDR3_DQ16",
+  "cls": "DDR",
+  "mux": [
+   "DDR_DQ2_B",
+   "DDR4_DQU1_B",
+   "LPDDR4_DQ2_B",
+   "DDR3_DQ22",
+   "LPDDR3_DQ16"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "A22",
+  "x": 4.0,
+  "y": -6.5,
+  "zone": "outer",
+  "row": 0,
+  "col": 22,
+  "pin": "DDR_DQ7_B/DDR4_DQU6_B/LPDDR4_DQ7_B/DDR3_DQ17/LPDDR3_DQ22",
+  "cls": "DDR",
+  "mux": [
+   "DDR_DQ7_B",
+   "DDR4_DQU6_B",
+   "LPDDR4_DQ7_B",
+   "DDR3_DQ17",
+   "LPDDR3_DQ22"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "A24",
+  "x": 5.0,
+  "y": -6.5,
+  "zone": "outer",
+  "row": 0,
+  "col": 24,
+  "pin": "DDR_DQ12_B/DDR4_DQL5_B/LPDDR4_DQ12_B/DDR3_DQ25/LPDDR3_DQ3",
+  "cls": "DDR",
+  "mux": [
+   "DDR_DQ12_B",
+   "DDR4_DQL5_B",
+   "LPDDR4_DQ12_B",
+   "DDR3_DQ25",
+   "LPDDR3_DQ3"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "A25",
+  "x": 5.5,
+  "y": -6.5,
+  "zone": "outer",
+  "row": 0,
+  "col": 25,
+  "pin": "DDR_DQ14_B/DDR4_DQL1_B/LPDDR4_DQ14_B/DDR3_DQ27/LPDDR3_DQ4",
+  "cls": "DDR",
+  "mux": [
+   "DDR_DQ14_B",
+   "DDR4_DQL1_B",
+   "LPDDR4_DQ14_B",
+   "DDR3_DQ27",
+   "LPDDR3_DQ4"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "A26",
+  "x": 6.0,
+  "y": -6.5,
+  "zone": "outer",
+  "row": 0,
+  "col": 26,
+  "pin": "DDR_DM1_B/DDR4_DML_B/LPDDR4_DM1_B/DDR3_DM3/LPDDR3_DM0",
+  "cls": "DDR",
+  "mux": [
+   "DDR_DM1_B",
+   "DDR4_DML_B",
+   "LPDDR4_DM1_B",
+   "DDR3_DM3",
+   "LPDDR3_DM0"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "A27",
+  "x": 6.5,
+  "y": -6.5,
+  "zone": "outer",
+  "row": 0,
+  "col": 27,
+  "pin": "VSS_A27",
+  "cls": "GND",
+  "mux": [
+   "VSS_A27"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "B1",
+  "x": -6.5,
+  "y": -6.0,
+  "zone": "outer",
+  "row": 1,
+  "col": 1,
+  "pin": "DDR_DQ10_A/DDR4_DQU3_A/LPDDR4_DQ10_A/DDR3_DQ12/LPDDR3_DQ15",
+  "cls": "DDR",
+  "mux": [
+   "DDR_DQ10_A",
+   "DDR4_DQU3_A",
+   "LPDDR4_DQ10_A",
+   "DDR3_DQ12",
+   "LPDDR3_DQ15"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "B2",
+  "x": -6.0,
+  "y": -6.0,
+  "zone": "outer",
+  "row": 1,
+  "col": 2,
+  "pin": "DDR_DQ11_A/DDR4_DQU7_A/LPDDR4_DQ11_A/DDR3_DQ8/LPDDR3_DQ14",
+  "cls": "DDR",
+  "mux": [
+   "DDR_DQ11_A",
+   "DDR4_DQU7_A",
+   "LPDDR4_DQ11_A",
+   "DDR3_DQ8",
+   "LPDDR3_DQ14"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "B3",
+  "x": -5.5,
+  "y": -6.0,
+  "zone": "outer",
+  "row": 1,
+  "col": 3,
+  "pin": "DDR_DQ15_A/DDR4_DQU6_A/LPDDR4_DQ15_A/DDR3_DQ9/LPDDR3_DQ10",
+  "cls": "DDR",
+  "mux": [
+   "DDR_DQ15_A",
+   "DDR4_DQU6_A",
+   "LPDDR4_DQ15_A",
+   "DDR3_DQ9",
+   "LPDDR3_DQ10"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "B4",
+  "x": -5.0,
+  "y": -6.0,
+  "zone": "outer",
+  "row": 1,
+  "col": 4,
+  "pin": "DDR_DQ13_A/DDR4_DQU4_A/LPDDR4_DQ13_A/DDR3_DQ15/LPDDR3_DQ8",
+  "cls": "DDR",
+  "mux": [
+   "DDR_DQ13_A",
+   "DDR4_DQU4_A",
+   "LPDDR4_DQ13_A",
+   "DDR3_DQ15",
+   "LPDDR3_DQ8"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "B5",
+  "x": -4.5,
+  "y": -6.0,
+  "zone": "outer",
+  "row": 1,
+  "col": 5,
+  "pin": "DDR_DQ5_A/DDR4_DQL1_A/LPDDR4_DQ5_A/DDR3_DQ3/LPDDR3_DQ28",
+  "cls": "DDR",
+  "mux": [
+   "DDR_DQ5_A",
+   "DDR4_DQL1_A",
+   "LPDDR4_DQ5_A",
+   "DDR3_DQ3",
+   "LPDDR3_DQ28"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "B6",
+  "x": -4.0,
+  "y": -6.0,
+  "zone": "outer",
+  "row": 1,
+  "col": 6,
+  "pin": "DDR_DQ0_A/DDR4_DQL6_A/LPDDR4_DQ0_A/DDR3_DQ0/LPDDR3_DQ30",
+  "cls": "DDR",
+  "mux": [
+   "DDR_DQ0_A",
+   "DDR4_DQL6_A",
+   "LPDDR4_DQ0_A",
+   "DDR3_DQ0",
+   "LPDDR3_DQ30"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "B7",
+  "x": -3.5,
+  "y": -6.0,
+  "zone": "outer",
+  "row": 1,
+  "col": 7,
+  "pin": "DDR_DM0_A/DDR4_DML_A/LPDDR4_DM0_A/DDR3_DM0/LPDDR3_DM3",
+  "cls": "DDR",
+  "mux": [
+   "DDR_DM0_A",
+   "DDR4_DML_A",
+   "LPDDR4_DM0_A",
+   "DDR3_DM0",
+   "LPDDR3_DM3"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "B8",
+  "x": -3.0,
+  "y": -6.0,
+  "zone": "outer",
+  "row": 1,
+  "col": 8,
+  "pin": "DDR_DQ1_A/DDR4_DQL2_A/LPDDR4_DQ1_A/DDR3_DQ4/LPDDR3_DQ26",
+  "cls": "DDR",
+  "mux": [
+   "DDR_DQ1_A",
+   "DDR4_DQL2_A",
+   "LPDDR4_DQ1_A",
+   "DDR3_DQ4",
+   "LPDDR3_DQ26"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "B9",
+  "x": -2.5,
+  "y": -6.0,
+  "zone": "outer",
+  "row": 1,
+  "col": 9,
+  "pin": "AC8/DDR4_A8/LPDDR4_ODT0_CA_A/DDR3_A7/LPDDR3_A9",
+  "cls": "DDR",
+  "mux": [
+   "AC8",
+   "DDR4_A8",
+   "LPDDR4_ODT0_CA_A",
+   "DDR3_A7",
+   "LPDDR3_A9"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "B10",
+  "x": -2.0,
+  "y": -6.0,
+  "zone": "outer",
+  "row": 1,
+  "col": 10,
+  "pin": "AC11/DDR4_A11/LPDDR4_A0_A/DDR3_A6/LPDDR3_A8",
+  "cls": "DDR",
+  "mux": [
+   "AC11",
+   "DDR4_A11",
+   "LPDDR4_A0_A",
+   "DDR3_A6",
+   "LPDDR3_A8"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "B11",
+  "x": -1.5,
+  "y": -6.0,
+  "zone": "outer",
+  "row": 1,
+  "col": 11,
+  "pin": "AC3/DDR4_A3/LPDDR4_CS0N_A/DDR3_ODT1/LPDDR3_ODT0",
+  "cls": "DDR",
+  "mux": [
+   "AC3",
+   "DDR4_A3",
+   "LPDDR4_CS0N_A",
+   "DDR3_ODT1",
+   "LPDDR3_ODT0"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "B12",
+  "x": -1.0,
+  "y": -6.0,
+  "zone": "outer",
+  "row": 1,
+  "col": 12,
+  "pin": "AC25/DDR4_CS0N/LPDDR4_CKE1_A/DDR3_A3",
+  "cls": "DDR",
+  "mux": [
+   "AC25",
+   "DDR4_CS0N",
+   "LPDDR4_CKE1_A",
+   "DDR3_A3"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "B13",
+  "x": -0.5,
+  "y": -6.0,
+  "zone": "outer",
+  "row": 1,
+  "col": 13,
+  "pin": "AC24/DDR4_CLK0N/LPDDR4_CLKP_A/DDR3_CLKN/LPDDR3_CLKN",
+  "cls": "DDR",
+  "mux": [
+   "AC24",
+   "DDR4_CLK0N",
+   "LPDDR4_CLKP_A",
+   "DDR3_CLKN",
+   "LPDDR3_CLKN"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "B14",
+  "x": 0.0,
+  "y": -6.0,
+  "zone": "outer",
+  "row": 1,
+  "col": 14,
+  "pin": "VSS_B14",
+  "cls": "GND",
+  "mux": [
+   "VSS_B14"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "B15",
+  "x": 0.5,
+  "y": -6.0,
+  "zone": "outer",
+  "row": 1,
+  "col": 15,
+  "pin": "AC9/DDR4_A9/LPDDR4_CLKP_B/DDR3_A13",
+  "cls": "DDR",
+  "mux": [
+   "AC9",
+   "DDR4_A9",
+   "LPDDR4_CLKP_B",
+   "DDR3_A13"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "B16",
+  "x": 1.0,
+  "y": -6.0,
+  "zone": "outer",
+  "row": 1,
+  "col": 16,
+  "pin": "AC17/DDR4_ACTN/LPDDR4_CKE1_B/DDR3_CASN/LPDDR3_CS1N",
+  "cls": "DDR",
+  "mux": [
+   "AC17",
+   "DDR4_ACTN",
+   "LPDDR4_CKE1_B",
+   "DDR3_CASN",
+   "LPDDR3_CS1N"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "B17",
+  "x": 1.5,
+  "y": -6.0,
+  "zone": "outer",
+  "row": 1,
+  "col": 17,
+  "pin": "AC28/DDR4_ODT1/LPDDR4_CS0N_B/DDR3_CS0N/LPDDR3_A2",
+  "cls": "DDR",
+  "mux": [
+   "AC28",
+   "DDR4_ODT1",
+   "LPDDR4_CS0N_B",
+   "DDR3_CS0N",
+   "LPDDR3_A2"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "B18",
+  "x": 2.0,
+  "y": -6.0,
+  "zone": "outer",
+  "row": 1,
+  "col": 18,
+  "pin": "AC7/DDR4_A7/LPDDR4_A0_B/DDR3_A5/LPDDR3_A0",
+  "cls": "DDR",
+  "mux": [
+   "AC7",
+   "DDR4_A7",
+   "LPDDR4_A0_B",
+   "DDR3_A5",
+   "LPDDR3_A0"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "B19",
+  "x": 2.5,
+  "y": -6.0,
+  "zone": "outer",
+  "row": 1,
+  "col": 19,
+  "pin": "AC13/DDR4_A13/LPDDR4_ODT0_CA_B/DDR3_A8/LPDDR3_ODT1",
+  "cls": "DDR",
+  "mux": [
+   "AC13",
+   "DDR4_A13",
+   "LPDDR4_ODT0_CA_B",
+   "DDR3_A8",
+   "LPDDR3_ODT1"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "B20",
+  "x": 3.0,
+  "y": -6.0,
+  "zone": "outer",
+  "row": 1,
+  "col": 20,
+  "pin": "DDR_DQ1_B/DDR4_DQU3_B/LPDDR4_DQ1_B/DDR3_DQ20/LPDDR3_DQ21",
+  "cls": "DDR",
+  "mux": [
+   "DDR_DQ1_B",
+   "DDR4_DQU3_B",
+   "LPDDR4_DQ1_B",
+   "DDR3_DQ20",
+   "LPDDR3_DQ21"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "B21",
+  "x": 3.5,
+  "y": -6.0,
+  "zone": "outer",
+  "row": 1,
+  "col": 21,
+  "pin": "DDR_DM0_B/DDR4_DMU_B/LPDDR4_DM0_B/DDR3_DM2/LPDDR3_DM2",
+  "cls": "DDR",
+  "mux": [
+   "DDR_DM0_B",
+   "DDR4_DMU_B",
+   "LPDDR4_DM0_B",
+   "DDR3_DM2",
+   "LPDDR3_DM2"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "B22",
+  "x": 4.0,
+  "y": -6.0,
+  "zone": "outer",
+  "row": 1,
+  "col": 22,
+  "pin": "DDR_DQ0_B/DDR4_DQU7_B/LPDDR4_DQ0_B/DDR3_DQ16/LPDDR3_DQ17",
+  "cls": "DDR",
+  "mux": [
+   "DDR_DQ0_B",
+   "DDR4_DQU7_B",
+   "LPDDR4_DQ0_B",
+   "DDR3_DQ16",
+   "LPDDR3_DQ17"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "B23",
+  "x": 4.5,
+  "y": -6.0,
+  "zone": "outer",
+  "row": 1,
+  "col": 23,
+  "pin": "DDR_DQ5_B/DDR4_DQU4_B/LPDDR4_DQ5_B/DDR3_DQ23/LPDDR3_DQ19",
+  "cls": "DDR",
+  "mux": [
+   "DDR_DQ5_B",
+   "DDR4_DQU4_B",
+   "LPDDR4_DQ5_B",
+   "DDR3_DQ23",
+   "LPDDR3_DQ19"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "B24",
+  "x": 5.0,
+  "y": -6.0,
+  "zone": "outer",
+  "row": 1,
+  "col": 24,
+  "pin": "DDR_DQ13_B/DDR4_DQL7_B/LPDDR4_DQ13_B/DDR3_DQ31/LPDDR3_DQ5",
+  "cls": "DDR",
+  "mux": [
+   "DDR_DQ13_B",
+   "DDR4_DQL7_B",
+   "LPDDR4_DQ13_B",
+   "DDR3_DQ31",
+   "LPDDR3_DQ5"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "B25",
+  "x": 5.5,
+  "y": -6.0,
+  "zone": "outer",
+  "row": 1,
+  "col": 25,
+  "pin": "DDR_DQ15_B/DDR4_DQL3_B/LPDDR4_DQ15_B/DDR3_DQ29/LPDDR3_DQ7",
+  "cls": "DDR",
+  "mux": [
+   "DDR_DQ15_B",
+   "DDR4_DQL3_B",
+   "LPDDR4_DQ15_B",
+   "DDR3_DQ29",
+   "LPDDR3_DQ7"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "B26",
+  "x": 6.0,
+  "y": -6.0,
+  "zone": "outer",
+  "row": 1,
+  "col": 26,
+  "pin": "DDR_DQ11_B/DDR4_DQL6_B/LPDDR4_DQ11_B/DDR3_DQ24/LPDDR3_DQ6",
+  "cls": "DDR",
+  "mux": [
+   "DDR_DQ11_B",
+   "DDR4_DQL6_B",
+   "LPDDR4_DQ11_B",
+   "DDR3_DQ24",
+   "LPDDR3_DQ6"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "B27",
+  "x": 6.5,
+  "y": -6.0,
+  "zone": "outer",
+  "row": 1,
+  "col": 27,
+  "pin": "DDR_DQ10_B/DDR4_DQL2_B/LPDDR4_DQ10_B/DDR3_DQ28/LPDDR3_DQ2",
+  "cls": "DDR",
+  "mux": [
+   "DDR_DQ10_B",
+   "DDR4_DQL2_B",
+   "LPDDR4_DQ10_B",
+   "DDR3_DQ28",
+   "LPDDR3_DQ2"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "C1",
+  "x": -6.5,
+  "y": -5.5,
+  "zone": "outer",
+  "row": 2,
+  "col": 1,
+  "pin": "DDR_DQ9_A/DDR4_DQU5_A/LPDDR4_DQ9_A/DDR3_DQ10/LPDDR3_DQ13",
+  "cls": "DDR",
+  "mux": [
+   "DDR_DQ9_A",
+   "DDR4_DQU5_A",
+   "LPDDR4_DQ9_A",
+   "DDR3_DQ10",
+   "LPDDR3_DQ13"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "C2",
+  "x": -6.0,
+  "y": -5.5,
+  "zone": "outer",
+  "row": 2,
+  "col": 2,
+  "pin": "DDR_DQ8_A/DDR4_DQU1_A/LPDDR4_DQ8_A/DDR3_DQ14/LPDDR3_DQ9",
+  "cls": "DDR",
+  "mux": [
+   "DDR_DQ8_A",
+   "DDR4_DQU1_A",
+   "LPDDR4_DQ8_A",
+   "DDR3_DQ14",
+   "LPDDR3_DQ9"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "C3",
+  "x": -5.5,
+  "y": -5.5,
+  "zone": "outer",
+  "row": 2,
+  "col": 3,
+  "pin": "VSS_C3",
+  "cls": "GND",
+  "mux": [
+   "VSS_C3"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "C4",
+  "x": -5.0,
+  "y": -5.5,
+  "zone": "outer",
+  "row": 2,
+  "col": 4,
+  "pin": "VSS_C4",
+  "cls": "GND",
+  "mux": [
+   "VSS_C4"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "C5",
+  "x": -4.5,
+  "y": -5.5,
+  "zone": "outer",
+  "row": 2,
+  "col": 5,
+  "pin": "DDR_DQ4_A/DDR4_DQL5_A/LPDDR4_DQ4_A/DDR3_DQ1/LPDDR3_DQ24",
+  "cls": "DDR",
+  "mux": [
+   "DDR_DQ4_A",
+   "DDR4_DQL5_A",
+   "LPDDR4_DQ4_A",
+   "DDR3_DQ1",
+   "LPDDR3_DQ24"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "C6",
+  "x": -4.0,
+  "y": -5.5,
+  "zone": "outer",
+  "row": 2,
+  "col": 6,
+  "pin": "DDR_DQ7_A/DDR4_DQL3_A/LPDDR4_DQ7_A/DDR3_DQ5/LPDDR3_DQ29",
+  "cls": "DDR",
+  "mux": [
+   "DDR_DQ7_A",
+   "DDR4_DQL3_A",
+   "LPDDR4_DQ7_A",
+   "DDR3_DQ5",
+   "LPDDR3_DQ29"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "C7",
+  "x": -3.5,
+  "y": -5.5,
+  "zone": "outer",
+  "row": 2,
+  "col": 7,
+  "pin": "VSS_C7",
+  "cls": "GND",
+  "mux": [
+   "VSS_C7"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "C8",
+  "x": -3.0,
+  "y": -5.5,
+  "zone": "outer",
+  "row": 2,
+  "col": 8,
+  "pin": "DDR_DQ3_A/DDR4_DQL4_A/LPDDR4_DQ3_A/DDR3_DQ6/LPDDR3_DQ27",
+  "cls": "DDR",
+  "mux": [
+   "DDR_DQ3_A",
+   "DDR4_DQL4_A",
+   "LPDDR4_DQ3_A",
+   "DDR3_DQ6",
+   "LPDDR3_DQ27"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "C9",
+  "x": -2.5,
+  "y": -5.5,
+  "zone": "outer",
+  "row": 2,
+  "col": 9,
+  "pin": "VSS_C9",
+  "cls": "GND",
+  "mux": [
+   "VSS_C9"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "C10",
+  "x": -2.0,
+  "y": -5.5,
+  "zone": "outer",
+  "row": 2,
+  "col": 10,
+  "pin": "AC15/DDR4_A15_CASN/LPDDR4_A2_A/DDR3_A0/LPDDR3_A7",
+  "cls": "DDR",
+  "mux": [
+   "AC15",
+   "DDR4_A15_CASN",
+   "LPDDR4_A2_A",
+   "DDR3_A0",
+   "LPDDR3_A7"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "C11",
+  "x": -1.5,
+  "y": -5.5,
+  "zone": "outer",
+  "row": 2,
+  "col": 11,
+  "pin": "AC26/DDR4_CS1N/LPDDR4_CS1N_A/DDR3_CS1N/LPDDR3_A5",
+  "cls": "DDR",
+  "mux": [
+   "AC26",
+   "DDR4_CS1N",
+   "LPDDR4_CS1N_A",
+   "DDR3_CS1N",
+   "LPDDR3_A5"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "C12",
+  "x": -1.0,
+  "y": -5.5,
+  "zone": "outer",
+  "row": 2,
+  "col": 12,
+  "pin": "AC22/DDR4_CKE0/LPDDR4_CKE0_A/DDR3_CKE/LPDDR3_CKE",
+  "cls": "DDR",
+  "mux": [
+   "AC22",
+   "DDR4_CKE0",
+   "LPDDR4_CKE0_A",
+   "DDR3_CKE",
+   "LPDDR3_CKE"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "C13",
+  "x": -0.5,
+  "y": -5.5,
+  "zone": "outer",
+  "row": 2,
+  "col": 13,
+  "pin": "VSS_C13",
+  "cls": "GND",
+  "mux": [
+   "VSS_C13"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "C14",
+  "x": 0.0,
+  "y": -5.5,
+  "zone": "outer",
+  "row": 2,
+  "col": 14,
+  "pin": "VSS_C14",
+  "cls": "GND",
+  "mux": [
+   "VSS_C14"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "C15",
+  "x": 0.5,
+  "y": -5.5,
+  "zone": "outer",
+  "row": 2,
+  "col": 15,
+  "pin": "VSS_C15",
+  "cls": "GND",
+  "mux": [
+   "VSS_C15"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "C16",
+  "x": 1.0,
+  "y": -5.5,
+  "zone": "outer",
+  "row": 2,
+  "col": 16,
+  "pin": "AC10/DDR4_A10/LPDDR4_CKE0_B/DDR3_A10/LPDDR3_CS0N",
+  "cls": "DDR",
+  "mux": [
+   "AC10",
+   "DDR4_A10",
+   "LPDDR4_CKE0_B",
+   "DDR3_A10",
+   "LPDDR3_CS0N"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "C17",
+  "x": 1.5,
+  "y": -5.5,
+  "zone": "outer",
+  "row": 2,
+  "col": 17,
+  "pin": "AC27/DDR4_ODT0/LPDDR4_CS1N_B/DDR3_ODT0/LPDDR3_A4",
+  "cls": "DDR",
+  "mux": [
+   "AC27",
+   "DDR4_ODT0",
+   "LPDDR4_CS1N_B",
+   "DDR3_ODT0",
+   "LPDDR3_A4"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "C18",
+  "x": 2.0,
+  "y": -5.5,
+  "zone": "outer",
+  "row": 2,
+  "col": 18,
+  "pin": "AC18/DDR4_BA0/LPDDR4_A2_B/DDR3_A1/LPDDR3_A3",
+  "cls": "DDR",
+  "mux": [
+   "AC18",
+   "DDR4_BA0",
+   "LPDDR4_A2_B",
+   "DDR3_A1",
+   "LPDDR3_A3"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "C19",
+  "x": 2.5,
+  "y": -5.5,
+  "zone": "outer",
+  "row": 2,
+  "col": 19,
+  "pin": "VSS_C19",
+  "cls": "GND",
+  "mux": [
+   "VSS_C19"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "C20",
+  "x": 3.0,
+  "y": -5.5,
+  "zone": "outer",
+  "row": 2,
+  "col": 20,
+  "pin": "DDR_DQ3_B/DDR4_DQU5_B/LPDDR4_DQ3_B/DDR3_DQ18/LPDDR3_DQ20",
+  "cls": "DDR",
+  "mux": [
+   "DDR_DQ3_B",
+   "DDR4_DQU5_B",
+   "LPDDR4_DQ3_B",
+   "DDR3_DQ18",
+   "LPDDR3_DQ20"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "C21",
+  "x": 3.5,
+  "y": -5.5,
+  "zone": "outer",
+  "row": 2,
+  "col": 21,
+  "pin": "VSS_C21",
+  "cls": "GND",
+  "mux": [
+   "VSS_C21"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "C22",
+  "x": 4.0,
+  "y": -5.5,
+  "zone": "outer",
+  "row": 2,
+  "col": 22,
+  "pin": "DDR_DQ6_B/DDR4_DQU2_B/LPDDR4_DQ6_B/DDR3_DQ19/LPDDR3_DQ18",
+  "cls": "DDR",
+  "mux": [
+   "DDR_DQ6_B",
+   "DDR4_DQU2_B",
+   "LPDDR4_DQ6_B",
+   "DDR3_DQ19",
+   "LPDDR3_DQ18"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "C23",
+  "x": 4.5,
+  "y": -5.5,
+  "zone": "outer",
+  "row": 2,
+  "col": 23,
+  "pin": "DDR_DQ4_B/DDR4_DQU0_B/LPDDR4_DQ4_B/DDR3_DQ21/LPDDR3_DQ23",
+  "cls": "DDR",
+  "mux": [
+   "DDR_DQ4_B",
+   "DDR4_DQU0_B",
+   "LPDDR4_DQ4_B",
+   "DDR3_DQ21",
+   "LPDDR3_DQ23"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "C24",
+  "x": 5.0,
+  "y": -5.5,
+  "zone": "outer",
+  "row": 2,
+  "col": 24,
+  "pin": "VSS_C24",
+  "cls": "GND",
+  "mux": [
+   "VSS_C24"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "C25",
+  "x": 5.5,
+  "y": -5.5,
+  "zone": "outer",
+  "row": 2,
+  "col": 25,
+  "pin": "VSS_C25",
+  "cls": "GND",
+  "mux": [
+   "VSS_C25"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "C26",
+  "x": 6.0,
+  "y": -5.5,
+  "zone": "outer",
+  "row": 2,
+  "col": 26,
+  "pin": "DDR_DQ8_B/DDR4_DQL0_B/LPDDR4_DQ8_B/DDR3_DQ26/LPDDR3_DQ0",
+  "cls": "DDR",
+  "mux": [
+   "DDR_DQ8_B",
+   "DDR4_DQL0_B",
+   "LPDDR4_DQ8_B",
+   "DDR3_DQ26",
+   "LPDDR3_DQ0"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "C27",
+  "x": 6.5,
+  "y": -5.5,
+  "zone": "outer",
+  "row": 2,
+  "col": 27,
+  "pin": "DDR_DQ9_B/DDR4_DQL4_B/LPDDR4_DQ9_B/DDR3_DQ30/LPDDR3_DQ1",
+  "cls": "DDR",
+  "mux": [
+   "DDR_DQ9_B",
+   "DDR4_DQL4_B",
+   "LPDDR4_DQ9_B",
+   "DDR3_DQ30",
+   "LPDDR3_DQ1"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "D1",
+  "x": -6.5,
+  "y": -5.0,
+  "zone": "outer",
+  "row": 3,
+  "col": 1,
+  "pin": "I2S1_SDO0_M1/CAM_CLK3_OUT/UART8_RTSN_M0/SPI0_CLK_M1/PWM13_M1/GPIO3_B5_d",
+  "cls": "AUDIO",
+  "mux": [
+   "I2S1_SDO0_M1",
+   "CAM_CLK3_OUT",
+   "UART8_RTSN_M0",
+   "SPI0_CLK_M1",
+   "PWM13_M1",
+   "GPIO3_B5_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "D2",
+  "x": -6.0,
+  "y": -5.0,
+  "zone": "outer",
+  "row": 3,
+  "col": 2,
+  "pin": "VSS_D2",
+  "cls": "GND",
+  "mux": [
+   "VSS_D2"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "D3",
+  "x": -5.5,
+  "y": -5.0,
+  "zone": "outer",
+  "row": 3,
+  "col": 3,
+  "pin": "I2C5_SDA_M0/ISP_FLASH_TRIGOUT/UART9_RX_M1/GPIO3_C3_d",
+  "cls": "I2C",
+  "mux": [
+   "I2C5_SDA_M0",
+   "ISP_FLASH_TRIGOUT",
+   "UART9_RX_M1",
+   "GPIO3_C3_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "D25",
+  "x": 5.5,
+  "y": -5.0,
+  "zone": "outer",
+  "row": 3,
+  "col": 25,
+  "pin": "SARADC0_IN4",
+  "cls": "PMU",
+  "mux": [
+   "SARADC0_IN4"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "D26",
+  "x": 6.0,
+  "y": -5.0,
+  "zone": "outer",
+  "row": 3,
+  "col": 26,
+  "pin": "SARADC0_BOOT",
+  "cls": "PMU",
+  "mux": [
+   "SARADC0_BOOT"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "E1",
+  "x": -6.5,
+  "y": -4.5,
+  "zone": "outer",
+  "row": 4,
+  "col": 1,
+  "pin": "I2C5_SCL_M0/ISP_PRELIGHT_TRIGOUT/UART9_TX_M1/GPIO3_C2_d",
+  "cls": "I2C",
+  "mux": [
+   "I2C5_SCL_M0",
+   "ISP_PRELIGHT_TRIGOUT",
+   "UART9_TX_M1",
+   "GPIO3_C2_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "E2",
+  "x": -6.0,
+  "y": -4.5,
+  "zone": "outer",
+  "row": 4,
+  "col": 2,
+  "pin": "I2S1_SDI0_M1/ISP_FLASH_TRIGIN/UART3_RTSN_M1/GPIO3_C1_d",
+  "cls": "AUDIO",
+  "mux": [
+   "I2S1_SDI0_M1",
+   "ISP_FLASH_TRIGIN",
+   "UART3_RTSN_M1",
+   "GPIO3_C1_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "E3",
+  "x": -5.5,
+  "y": -4.5,
+  "zone": "outer",
+  "row": 4,
+  "col": 3,
+  "pin": "VSS_E3",
+  "cls": "GND",
+  "mux": [
+   "VSS_E3"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "E25",
+  "x": 5.5,
+  "y": -4.5,
+  "zone": "outer",
+  "row": 4,
+  "col": 25,
+  "pin": "SARADC0_IN2",
+  "cls": "PMU",
+  "mux": [
+   "SARADC0_IN2"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "E26",
+  "x": 6.0,
+  "y": -4.5,
+  "zone": "outer",
+  "row": 4,
+  "col": 26,
+  "pin": "SARADC0_IN5",
+  "cls": "PMU",
+  "mux": [
+   "SARADC0_IN5"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "E27",
+  "x": 6.5,
+  "y": -4.5,
+  "zone": "outer",
+  "row": 4,
+  "col": 27,
+  "pin": "SARADC0_IN6",
+  "cls": "PMU",
+  "mux": [
+   "SARADC0_IN6"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "F2",
+  "x": -6.0,
+  "y": -4.0,
+  "zone": "outer",
+  "row": 5,
+  "col": 2,
+  "pin": "I2S1_LRCK_M1/CAM_CLK2_OUT/UART8_CTSN_M0/SPI0_MOSI_M1/PWM12_M1/GPIO3_B4_d",
+  "cls": "AUDIO",
+  "mux": [
+   "I2S1_LRCK_M1",
+   "CAM_CLK2_OUT",
+   "UART8_CTSN_M0",
+   "SPI0_MOSI_M1",
+   "PWM12_M1",
+   "GPIO3_B4_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "F3",
+  "x": -5.5,
+  "y": -4.0,
+  "zone": "outer",
+  "row": 5,
+  "col": 3,
+  "pin": "VSS_F3",
+  "cls": "GND",
+  "mux": [
+   "VSS_F3"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "F25",
+  "x": 5.5,
+  "y": -4.0,
+  "zone": "outer",
+  "row": 5,
+  "col": 25,
+  "pin": "SARADC0_IN7",
+  "cls": "PMU",
+  "mux": [
+   "SARADC0_IN7"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "F26",
+  "x": 6.0,
+  "y": -4.0,
+  "zone": "outer",
+  "row": 5,
+  "col": 26,
+  "pin": "SARADC0_IN1",
+  "cls": "PMU",
+  "mux": [
+   "SARADC0_IN1"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "G1",
+  "x": -6.5,
+  "y": -3.5,
+  "zone": "outer",
+  "row": 6,
+  "col": 1,
+  "pin": "I2S1_SCLK_M1/CAM_CLK1_OUT_M0/UART8_RX_M0/GPIO3_B3_d",
+  "cls": "AUDIO",
+  "mux": [
+   "I2S1_SCLK_M1",
+   "CAM_CLK1_OUT_M0",
+   "UART8_RX_M0",
+   "GPIO3_B3_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "G2",
+  "x": -6.0,
+  "y": -3.5,
+  "zone": "outer",
+  "row": 6,
+  "col": 2,
+  "pin": "I2S1_SDO2_M1/I2S1_SDI2_M1/UART3_TX_M1/SPI0_CSN0_M1/I2C4_SDA_M0/GPIO3_B7_d",
+  "cls": "AUDIO",
+  "mux": [
+   "I2S1_SDO2_M1",
+   "I2S1_SDI2_M1",
+   "UART3_TX_M1",
+   "SPI0_CSN0_M1",
+   "I2C4_SDA_M0",
+   "GPIO3_B7_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "G3",
+  "x": -5.5,
+  "y": -3.5,
+  "zone": "outer",
+  "row": 6,
+  "col": 3,
+  "pin": "I2S1_SDO1_M1/I2S1_SDI3_M1/UART3_CTSN_M1/SPI0_CSN1_M1/I2C4_SCL_M0/GPIO3_B6_d",
+  "cls": "AUDIO",
+  "mux": [
+   "I2S1_SDO1_M1",
+   "I2S1_SDI3_M1",
+   "UART3_CTSN_M1",
+   "SPI0_CSN1_M1",
+   "I2C4_SCL_M0",
+   "GPIO3_B6_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "G25",
+  "x": 5.5,
+  "y": -3.5,
+  "zone": "outer",
+  "row": 6,
+  "col": 25,
+  "pin": "VSS_G25",
+  "cls": "GND",
+  "mux": [
+   "VSS_G25"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "G26",
+  "x": 6.0,
+  "y": -3.5,
+  "zone": "outer",
+  "row": 6,
+  "col": 26,
+  "pin": "SARADC0_IN3",
+  "cls": "PMU",
+  "mux": [
+   "SARADC0_IN3"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "G27",
+  "x": 6.5,
+  "y": -3.5,
+  "zone": "outer",
+  "row": 6,
+  "col": 27,
+  "pin": "VSS_G27",
+  "cls": "GND",
+  "mux": [
+   "VSS_G27"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "H2",
+  "x": -6.0,
+  "y": -3.0,
+  "zone": "outer",
+  "row": 7,
+  "col": 2,
+  "pin": "I2S1_SDO3_M1/I2S1_SDI1_M1/UART3_RX_M1/SPI0_MISO_M1/GPIO3_C0_d",
+  "cls": "AUDIO",
+  "mux": [
+   "I2S1_SDO3_M1",
+   "I2S1_SDI1_M1",
+   "UART3_RX_M1",
+   "SPI0_MISO_M1",
+   "GPIO3_C0_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "H3",
+  "x": -5.5,
+  "y": -3.0,
+  "zone": "outer",
+  "row": 7,
+  "col": 3,
+  "pin": "I2S1_MCLK_M1/CAM_CLK0_OUT_M0/UART8_TX_M0/GPIO3_B2_d",
+  "cls": "AUDIO",
+  "mux": [
+   "I2S1_MCLK_M1",
+   "CAM_CLK0_OUT_M0",
+   "UART8_TX_M0",
+   "GPIO3_B2_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "H25",
+  "x": 5.5,
+  "y": -3.0,
+  "zone": "outer",
+  "row": 7,
+  "col": 25,
+  "pin": "EMMC_D2/FSPI_D2/GPIO1_A2_u",
+  "cls": "EMMC",
+  "mux": [
+   "EMMC_D2",
+   "FSPI_D2",
+   "GPIO1_A2_u"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "H26",
+  "x": 6.0,
+  "y": -3.0,
+  "zone": "outer",
+  "row": 7,
+  "col": 26,
+  "pin": "EMMC_D6/GPIO1_A6_u",
+  "cls": "EMMC",
+  "mux": [
+   "EMMC_D6",
+   "GPIO1_A6_u"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "H27",
+  "x": 6.5,
+  "y": -3.0,
+  "zone": "outer",
+  "row": 7,
+  "col": 27,
+  "pin": "EMMC_D7/GPIO1_A7_u",
+  "cls": "EMMC",
+  "mux": [
+   "EMMC_D7",
+   "GPIO1_A7_u"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "J1",
+  "x": -6.5,
+  "y": -2.5,
+  "zone": "outer",
+  "row": 8,
+  "col": 1,
+  "pin": "I2S0_SDO1_M0/I2S0_SDI3_M0/PDM_CLK0_M0/PCIE20_CLKREQN_M1/UART5_TX_M1/GPIO3_A6_d",
+  "cls": "AUDIO",
+  "mux": [
+   "I2S0_SDO1_M0",
+   "I2S0_SDI3_M0",
+   "PDM_CLK0_M0",
+   "PCIE20_CLKREQN_M1",
+   "UART5_TX_M1",
+   "GPIO3_A6_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "J2",
+  "x": -6.0,
+  "y": -2.5,
+  "zone": "outer",
+  "row": 8,
+  "col": 2,
+  "pin": "I2S0_SDI0_M0/PDM_SDI0_M0/GPIO3_B1_d",
+  "cls": "AUDIO",
+  "mux": [
+   "I2S0_SDI0_M0",
+   "PDM_SDI0_M0",
+   "GPIO3_B1_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "J3",
+  "x": -5.5,
+  "y": -2.5,
+  "zone": "outer",
+  "row": 8,
+  "col": 3,
+  "pin": "VSS_J3",
+  "cls": "GND",
+  "mux": [
+   "VSS_J3"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "J25",
+  "x": 5.5,
+  "y": -2.5,
+  "zone": "outer",
+  "row": 8,
+  "col": 25,
+  "pin": "EMMC_D0/FSPI_D0/GPIO1_A0_u",
+  "cls": "EMMC",
+  "mux": [
+   "EMMC_D0",
+   "FSPI_D0",
+   "GPIO1_A0_u"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "J26",
+  "x": 6.0,
+  "y": -2.5,
+  "zone": "outer",
+  "row": 8,
+  "col": 26,
+  "pin": "EMMC_D1/FSPI_D1/GPIO1_A1_u",
+  "cls": "EMMC",
+  "mux": [
+   "EMMC_D1",
+   "FSPI_D1",
+   "GPIO1_A1_u"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "K2",
+  "x": -6.0,
+  "y": -2.0,
+  "zone": "outer",
+  "row": 9,
+  "col": 2,
+  "pin": "I2S0_MCLK_M0/UART2_CTSN_M1/PDM_CLK1_M0/GPIO3_A2_d",
+  "cls": "AUDIO",
+  "mux": [
+   "I2S0_MCLK_M0",
+   "UART2_CTSN_M1",
+   "PDM_CLK1_M0",
+   "GPIO3_A2_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "K3",
+  "x": -5.5,
+  "y": -2.0,
+  "zone": "outer",
+  "row": 9,
+  "col": 3,
+  "pin": "I2S0_SDO0_M0/PWM9_M0/GPIO3_A5_d",
+  "cls": "AUDIO",
+  "mux": [
+   "I2S0_SDO0_M0",
+   "PWM9_M0",
+   "GPIO3_A5_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "K25",
+  "x": 5.5,
+  "y": -2.0,
+  "zone": "outer",
+  "row": 9,
+  "col": 25,
+  "pin": "EMMC_D5/GPIO1_A5_u",
+  "cls": "EMMC",
+  "mux": [
+   "EMMC_D5",
+   "GPIO1_A5_u"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "K26",
+  "x": 6.0,
+  "y": -2.0,
+  "zone": "outer",
+  "row": 9,
+  "col": 26,
+  "pin": "EMMC_D4/GPIO1_A4_u",
+  "cls": "EMMC",
+  "mux": [
+   "EMMC_D4",
+   "GPIO1_A4_u"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "K27",
+  "x": 6.5,
+  "y": -2.0,
+  "zone": "outer",
+  "row": 9,
+  "col": 27,
+  "pin": "EMMC_D3/FSPI_D3/GPIO1_A3_u",
+  "cls": "EMMC",
+  "mux": [
+   "EMMC_D3",
+   "FSPI_D3",
+   "GPIO1_A3_u"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "L1",
+  "x": -6.5,
+  "y": -1.5,
+  "zone": "outer",
+  "row": 10,
+  "col": 1,
+  "pin": "I2S0_LRCK_M0/PWM8_M0/GPIO3_A4_d",
+  "cls": "AUDIO",
+  "mux": [
+   "I2S0_LRCK_M0",
+   "PWM8_M0",
+   "GPIO3_A4_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "L2",
+  "x": -6.0,
+  "y": -1.5,
+  "zone": "outer",
+  "row": 10,
+  "col": 2,
+  "pin": "I2S0_SDO2_M0/I2S0_SDI2_M0/PDM_SDI2_M0/PCIE20_WAKEN_M1/UART5_RX_M1/GPIO3_A7_d",
+  "cls": "AUDIO",
+  "mux": [
+   "I2S0_SDO2_M0",
+   "I2S0_SDI2_M0",
+   "PDM_SDI2_M0",
+   "PCIE20_WAKEN_M1",
+   "UART5_RX_M1",
+   "GPIO3_A7_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "L3",
+  "x": -5.5,
+  "y": -1.5,
+  "zone": "outer",
+  "row": 10,
+  "col": 3,
+  "pin": "I2S0_SCLK_M0/UART2_RTSN_M1/GPIO3_A3_d",
+  "cls": "AUDIO",
+  "mux": [
+   "I2S0_SCLK_M0",
+   "UART2_RTSN_M1",
+   "GPIO3_A3_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "L25",
+  "x": 5.5,
+  "y": -1.5,
+  "zone": "outer",
+  "row": 10,
+  "col": 25,
+  "pin": "VSS_L25",
+  "cls": "GND",
+  "mux": [
+   "VSS_L25"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "L26",
+  "x": 6.0,
+  "y": -1.5,
+  "zone": "outer",
+  "row": 10,
+  "col": 26,
+  "pin": "EMMC_STRB/FSPI_CSN1/GPIO1_B2_d",
+  "cls": "EMMC",
+  "mux": [
+   "EMMC_STRB",
+   "FSPI_CSN1",
+   "GPIO1_B2_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "M2",
+  "x": -6.0,
+  "y": -1.0,
+  "zone": "outer",
+  "row": 11,
+  "col": 2,
+  "pin": "VO_LCDC_HSYNC/I2S1_SDO1_M0/UART9_CTSN_M0/SPI2_CSN1_M0/I2C1_SCL_M1/UART3_TX_M0/GPIO4_B4_d",
+  "cls": "VIDEO",
+  "mux": [
+   "VO_LCDC_HSYNC",
+   "I2S1_SDO1_M0",
+   "UART9_CTSN_M0",
+   "SPI2_CSN1_M0",
+   "I2C1_SCL_M1",
+   "UART3_TX_M0",
+   "GPIO4_B4_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "M3",
+  "x": -5.5,
+  "y": -1.0,
+  "zone": "outer",
+  "row": 11,
+  "col": 3,
+  "pin": "VO_LCDC_VSYNC/I2S1_SDO2_M0/UART9_RTSN_M0/SPI2_CSN0_M0/I2C1_SDA_M1/UART3_RX_M0/GPIO4_B5_d",
+  "cls": "VIDEO",
+  "mux": [
+   "VO_LCDC_VSYNC",
+   "I2S1_SDO2_M0",
+   "UART9_RTSN_M0",
+   "SPI2_CSN0_M0",
+   "I2C1_SDA_M1",
+   "UART3_RX_M0",
+   "GPIO4_B5_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "M25",
+  "x": 5.5,
+  "y": -1.0,
+  "zone": "outer",
+  "row": 11,
+  "col": 25,
+  "pin": "EMMC_CLK/FSPI_CLK/GPIO1_B1_d",
+  "cls": "EMMC",
+  "mux": [
+   "EMMC_CLK",
+   "FSPI_CLK",
+   "GPIO1_B1_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "M26",
+  "x": 6.0,
+  "y": -1.0,
+  "zone": "outer",
+  "row": 11,
+  "col": 26,
+  "pin": "EMMC_CMD/FSPI_CSN0/GPIO1_B0_u",
+  "cls": "EMMC",
+  "mux": [
+   "EMMC_CMD",
+   "FSPI_CSN0",
+   "GPIO1_B0_u"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "M27",
+  "x": 6.5,
+  "y": -1.0,
+  "zone": "outer",
+  "row": 11,
+  "col": 27,
+  "pin": "VSS_M27",
+  "cls": "GND",
+  "mux": [
+   "VSS_M27"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "N1",
+  "x": -6.5,
+  "y": -0.5,
+  "zone": "outer",
+  "row": 12,
+  "col": 1,
+  "pin": "VO_LCDC_D3/I2S1_MCLK_M0/UART7_TX_M0/GPIO3_C4_d",
+  "cls": "VIDEO",
+  "mux": [
+   "VO_LCDC_D3",
+   "I2S1_MCLK_M0",
+   "UART7_TX_M0",
+   "GPIO3_C4_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "N2",
+  "x": -6.0,
+  "y": -0.5,
+  "zone": "outer",
+  "row": 12,
+  "col": 2,
+  "pin": "VO_LCDC_D4/I2S1_SCLK_M0/UART4_CTSN_M0/PWM14_M0/GPIO3_C5_d",
+  "cls": "VIDEO",
+  "mux": [
+   "VO_LCDC_D4",
+   "I2S1_SCLK_M0",
+   "UART4_CTSN_M0",
+   "PWM14_M0",
+   "GPIO3_C5_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "N3",
+  "x": -5.5,
+  "y": -0.5,
+  "zone": "outer",
+  "row": 12,
+  "col": 3,
+  "pin": "VO_LCDC_DEN/I2S1_SDO3_M0/UART3_CTSN_M0/SPI2_CLK_M0/GPIO4_B6_d",
+  "cls": "VIDEO",
+  "mux": [
+   "VO_LCDC_DEN",
+   "I2S1_SDO3_M0",
+   "UART3_CTSN_M0",
+   "SPI2_CLK_M0",
+   "GPIO4_B6_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "N25",
+  "x": 5.5,
+  "y": -0.5,
+  "zone": "outer",
+  "row": 12,
+  "col": 25,
+  "pin": "SDMMC0_D2/JTAG_CPU_MCU_TCK_M1/UART5_CTSN_M0/SPI1_CSN1_M1/PWM10_M0/DSM_AUD_RP/GPIO1_B5_u",
+  "cls": "SDIO",
+  "mux": [
+   "SDMMC0_D2",
+   "JTAG_CPU_MCU_TCK_M1",
+   "UART5_CTSN_M0",
+   "SPI1_CSN1_M1",
+   "PWM10_M0",
+   "DSM_AUD_RP",
+   "GPIO1_B5_u"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "N26",
+  "x": 6.0,
+  "y": -0.5,
+  "zone": "outer",
+  "row": 12,
+  "col": 26,
+  "pin": "SDMMC0_D3/JTAG_CPU_MCU_TMS_M1/UART5_RTSN_M0/SPI1_CSN0_M1/PWM11_M0/DSM_AUD_RN/GPIO1_B6_u",
+  "cls": "SDIO",
+  "mux": [
+   "SDMMC0_D3",
+   "JTAG_CPU_MCU_TMS_M1",
+   "UART5_RTSN_M0",
+   "SPI1_CSN0_M1",
+   "PWM11_M0",
+   "DSM_AUD_RN",
+   "GPIO1_B6_u"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "P2",
+  "x": -6.0,
+  "y": -0.0,
+  "zone": "outer",
+  "row": 13,
+  "col": 2,
+  "pin": "VO_LCDC_D6/I2S1_SDO0_M0/UART7_RX_M0/GPIO3_C7_d",
+  "cls": "VIDEO",
+  "mux": [
+   "VO_LCDC_D6",
+   "I2S1_SDO0_M0",
+   "UART7_RX_M0",
+   "GPIO3_C7_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "P3",
+  "x": -5.5,
+  "y": -0.0,
+  "zone": "outer",
+  "row": 13,
+  "col": 3,
+  "pin": "VO_LCDC_D5/I2S1_LRCK_M0/UART4_RTSN_M0/PWM15_M0/GPIO3_C6_d",
+  "cls": "VIDEO",
+  "mux": [
+   "VO_LCDC_D5",
+   "I2S1_LRCK_M0",
+   "UART4_RTSN_M0",
+   "PWM15_M0",
+   "GPIO3_C6_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "P25",
+  "x": 5.5,
+  "y": -0.0,
+  "zone": "outer",
+  "row": 13,
+  "col": 25,
+  "pin": "SDMMC0_CMD/SPDIF_TX_M2/UART5_RX_M0/GPIO1_B7_u",
+  "cls": "SDIO",
+  "mux": [
+   "SDMMC0_CMD",
+   "SPDIF_TX_M2",
+   "UART5_RX_M0",
+   "GPIO1_B7_u"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "P26",
+  "x": 6.0,
+  "y": -0.0,
+  "zone": "outer",
+  "row": 13,
+  "col": 26,
+  "pin": "VSS_P26",
+  "cls": "GND",
+  "mux": [
+   "VSS_P26"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "P27",
+  "x": 6.5,
+  "y": -0.0,
+  "zone": "outer",
+  "row": 13,
+  "col": 27,
+  "pin": "SDMMC0_CLK/TEST_CLK_OUT/UART5_TX_M0/SPI1_CLK_M1/GPIO1_C0_d",
+  "cls": "SDIO",
+  "mux": [
+   "SDMMC0_CLK",
+   "TEST_CLK_OUT",
+   "UART5_TX_M0",
+   "SPI1_CLK_M1",
+   "GPIO1_C0_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "R1",
+  "x": -6.5,
+  "y": 0.5,
+  "zone": "outer",
+  "row": 14,
+  "col": 1,
+  "pin": "VO_LCDC_D10/I2S1_SDI1_M0/UART4_RX_M0/UART3_RTSN_M0/GPIO3_D1_d",
+  "cls": "VIDEO",
+  "mux": [
+   "VO_LCDC_D10",
+   "I2S1_SDI1_M0",
+   "UART4_RX_M0",
+   "UART3_RTSN_M0",
+   "GPIO3_D1_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "R2",
+  "x": -6.0,
+  "y": 0.5,
+  "zone": "outer",
+  "row": 14,
+  "col": 2,
+  "pin": "VO_LCDC_D11/I2S1_SDI2_M0/UART7_CTSN_M0/SPI2_MISO_M0/I2C2_SCL_M1/GPIO3_D2_d",
+  "cls": "VIDEO",
+  "mux": [
+   "VO_LCDC_D11",
+   "I2S1_SDI2_M0",
+   "UART7_CTSN_M0",
+   "SPI2_MISO_M0",
+   "I2C2_SCL_M1",
+   "GPIO3_D2_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "R3",
+  "x": -5.5,
+  "y": 0.5,
+  "zone": "outer",
+  "row": 14,
+  "col": 3,
+  "pin": "VO_LCDC_D7/I2S1_SDI0_M0/UART4_TX_M0/GPIO3_D0_d",
+  "cls": "VIDEO",
+  "mux": [
+   "VO_LCDC_D7",
+   "I2S1_SDI0_M0",
+   "UART4_TX_M0",
+   "GPIO3_D0_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "R25",
+  "x": 5.5,
+  "y": 0.5,
+  "zone": "outer",
+  "row": 14,
+  "col": 25,
+  "pin": "SDMMC0_D0/UART0_RX_M1/UART7_RX_M1/SPI1_MOSI_M1/DSM_AUD_LP/GPIO1_B3_u",
+  "cls": "SDIO",
+  "mux": [
+   "SDMMC0_D0",
+   "UART0_RX_M1",
+   "UART7_RX_M1",
+   "SPI1_MOSI_M1",
+   "DSM_AUD_LP",
+   "GPIO1_B3_u"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "R26",
+  "x": 6.0,
+  "y": 0.5,
+  "zone": "outer",
+  "row": 14,
+  "col": 26,
+  "pin": "SDMMC0_D1/UART0_TX_M1/UART7_TX_M1/SPI1_MISO_M1/DSM_AUD_LN/GPIO1_B4_u",
+  "cls": "SDIO",
+  "mux": [
+   "SDMMC0_D1",
+   "UART0_TX_M1",
+   "UART7_TX_M1",
+   "SPI1_MISO_M1",
+   "DSM_AUD_LN",
+   "GPIO1_B4_u"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "T2",
+  "x": -6.0,
+  "y": 1.0,
+  "zone": "outer",
+  "row": 15,
+  "col": 2,
+  "pin": "VO_LCDC_D17/ETH_CLK_25M_OUT_M0/CAM_CLK0_OUT_M1/I2S2_SCLK_M1/PDM_CLK1_M1/GPIO4_B1_d",
+  "cls": "VIDEO",
+  "mux": [
+   "VO_LCDC_D17",
+   "ETH_CLK_25M_OUT_M0",
+   "CAM_CLK0_OUT_M1",
+   "I2S2_SCLK_M1",
+   "PDM_CLK1_M1",
+   "GPIO4_B1_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "T3",
+  "x": -5.5,
+  "y": 1.0,
+  "zone": "outer",
+  "row": 15,
+  "col": 3,
+  "pin": "VO_LCDC_D12/I2S1_SDI3_M0/UART7_RTSN_M0/SPI2_MOSI_M0/I2C2_SDA_M1/GPIO3_D3_d",
+  "cls": "VIDEO",
+  "mux": [
+   "VO_LCDC_D12",
+   "I2S1_SDI3_M0",
+   "UART7_RTSN_M0",
+   "SPI2_MOSI_M0",
+   "I2C2_SDA_M1",
+   "GPIO3_D3_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "T25",
+  "x": 5.5,
+  "y": 1.0,
+  "zone": "outer",
+  "row": 15,
+  "col": 25,
+  "pin": "SDMMC1_D2/RGMII_TXCLK_M1/I2S0_SDO0_M1/PWM10_M1/GPIO1_C3_d",
+  "cls": "SDIO",
+  "mux": [
+   "SDMMC1_D2",
+   "RGMII_TXCLK_M1",
+   "I2S0_SDO0_M1",
+   "PWM10_M1",
+   "GPIO1_C3_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "T26",
+  "x": 6.0,
+  "y": 1.0,
+  "zone": "outer",
+  "row": 15,
+  "col": 26,
+  "pin": "SDMMC1_D3/RGMII_RXD2_M1/I2S0_LRCK_M1/PWM11_M1/GPIO1_C4_d",
+  "cls": "SDIO",
+  "mux": [
+   "SDMMC1_D3",
+   "RGMII_RXD2_M1",
+   "I2S0_LRCK_M1",
+   "PWM11_M1",
+   "GPIO1_C4_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "T27",
+  "x": 6.5,
+  "y": 1.0,
+  "zone": "outer",
+  "row": 15,
+  "col": 27,
+  "pin": "SDMMC1_CMD/RGMII_RXD3_M1/I2S0_SCLK_M1/PWM0_M1/GPIO1_C5_d",
+  "cls": "SDIO",
+  "mux": [
+   "SDMMC1_CMD",
+   "RGMII_RXD3_M1",
+   "I2S0_SCLK_M1",
+   "PWM0_M1",
+   "GPIO1_C5_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "U1",
+  "x": -6.5,
+  "y": 1.5,
+  "zone": "outer",
+  "row": 16,
+  "col": 1,
+  "pin": "VO_LCDC_CLK/RGMII_CLK_M0/CAM_CLK1_OUT_M1/PDM_CLK0_M1/GPIO4_B7_d",
+  "cls": "VIDEO",
+  "mux": [
+   "VO_LCDC_CLK",
+   "RGMII_CLK_M0",
+   "CAM_CLK1_OUT_M1",
+   "PDM_CLK0_M1",
+   "GPIO4_B7_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "U2",
+  "x": -6.0,
+  "y": 1.5,
+  "zone": "outer",
+  "row": 16,
+  "col": 2,
+  "pin": "VO_LCDC_D21/RGMII_RXCLK_M0/I2S2_LRCK_M1/PWM12_M0/GPIO4_A1_d",
+  "cls": "VIDEO",
+  "mux": [
+   "VO_LCDC_D21",
+   "RGMII_RXCLK_M0",
+   "I2S2_LRCK_M1",
+   "PWM12_M0",
+   "GPIO4_A1_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "U3",
+  "x": -5.5,
+  "y": 1.5,
+  "zone": "outer",
+  "row": 16,
+  "col": 3,
+  "pin": "VSS_U3",
+  "cls": "GND",
+  "mux": [
+   "VSS_U3"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "U25",
+  "x": 5.5,
+  "y": 1.5,
+  "zone": "outer",
+  "row": 16,
+  "col": 25,
+  "pin": "SDMMC1_CLK/RGMII_RXCLK_M1/I2S0_MCLK_M1/PWM1_M1/GPIO1_C6_d",
+  "cls": "SDIO",
+  "mux": [
+   "SDMMC1_CLK",
+   "RGMII_RXCLK_M1",
+   "I2S0_MCLK_M1",
+   "PWM1_M1",
+   "GPIO1_C6_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "U26",
+  "x": 6.0,
+  "y": 1.5,
+  "zone": "outer",
+  "row": 16,
+  "col": 26,
+  "pin": "SDMMC1_D0/RGMII_TXD2_M1/I2S0_SDI0_M1/PWM8_M1/GPIO1_C1_d",
+  "cls": "SDIO",
+  "mux": [
+   "SDMMC1_D0",
+   "RGMII_TXD2_M1",
+   "I2S0_SDI0_M1",
+   "PWM8_M1",
+   "GPIO1_C1_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "V2",
+  "x": -6.0,
+  "y": 2.0,
+  "zone": "outer",
+  "row": 17,
+  "col": 2,
+  "pin": "VO_LCDC_D9/RGMII_RXDV_M0/UART1_RTSN_M1/PDM_SDI0_M1/UART6_TX_M1/GPIO4_A7_d",
+  "cls": "VIDEO",
+  "mux": [
+   "VO_LCDC_D9",
+   "RGMII_RXDV_M0",
+   "UART1_RTSN_M1",
+   "PDM_SDI0_M1",
+   "UART6_TX_M1",
+   "GPIO4_A7_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "V3",
+  "x": -5.5,
+  "y": 2.0,
+  "zone": "outer",
+  "row": 17,
+  "col": 3,
+  "pin": "VO_LCDC_D16/RGMII_RXER_M0/UART1_CTSN_M1/PDM_SDI1_M1/UART6_RX_M1/GPIO4_B0_d",
+  "cls": "VIDEO",
+  "mux": [
+   "VO_LCDC_D16",
+   "RGMII_RXER_M0",
+   "UART1_CTSN_M1",
+   "PDM_SDI1_M1",
+   "UART6_RX_M1",
+   "GPIO4_B0_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "V25",
+  "x": 5.5,
+  "y": 2.0,
+  "zone": "outer",
+  "row": 17,
+  "col": 25,
+  "pin": "SDMMC1_D1/RGMII_TXD3_M1/I2S0_SDI1_M1/PWM9_M1/GPIO1_C2_d",
+  "cls": "SDIO",
+  "mux": [
+   "SDMMC1_D1",
+   "RGMII_TXD3_M1",
+   "I2S0_SDI1_M1",
+   "PWM9_M1",
+   "GPIO1_C2_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "V26",
+  "x": 6.0,
+  "y": 2.0,
+  "zone": "outer",
+  "row": 17,
+  "col": 26,
+  "pin": "SDMMC1_DETN/RGMII_MDIO_M1/PWM3_M1/I2C5_SDA_M1/RMII_MDIO/GPIO1_D0_d",
+  "cls": "SDIO",
+  "mux": [
+   "SDMMC1_DETN",
+   "RGMII_MDIO_M1",
+   "PWM3_M1",
+   "I2C5_SDA_M1",
+   "RMII_MDIO",
+   "GPIO1_D0_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "V27",
+  "x": 6.5,
+  "y": 2.0,
+  "zone": "outer",
+  "row": 17,
+  "col": 27,
+  "pin": "I2S2_LRCK_M0/RGMII_RXDV_M1/UART4_TX_M1/SPI2_CSN0_M1/RMII_RXDV_CRS/GPIO1_D6_d",
+  "cls": "AUDIO",
+  "mux": [
+   "I2S2_LRCK_M0",
+   "RGMII_RXDV_M1",
+   "UART4_TX_M1",
+   "SPI2_CSN0_M1",
+   "RMII_RXDV_CRS",
+   "GPIO1_D6_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "W1",
+  "x": -6.5,
+  "y": 2.5,
+  "zone": "outer",
+  "row": 18,
+  "col": 1,
+  "pin": "VO_LCDC_D8/RGMII_RXD1_M0/UART1_RX_M1/PDM_SDI3_M1/I2C3_SDA_M1/GPIO4_A6_d",
+  "cls": "VIDEO",
+  "mux": [
+   "VO_LCDC_D8",
+   "RGMII_RXD1_M0",
+   "UART1_RX_M1",
+   "PDM_SDI3_M1",
+   "I2C3_SDA_M1",
+   "GPIO4_A6_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "W2",
+  "x": -6.0,
+  "y": 2.5,
+  "zone": "outer",
+  "row": 18,
+  "col": 2,
+  "pin": "VO_LCDC_D19/RGMII_RXD2_M0/UART8_CTSN_M1/SPI1_CSN0_M0/GPIO3_D7_d",
+  "cls": "VIDEO",
+  "mux": [
+   "VO_LCDC_D19",
+   "RGMII_RXD2_M0",
+   "UART8_CTSN_M1",
+   "SPI1_CSN0_M0",
+   "GPIO3_D7_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "W3",
+  "x": -5.5,
+  "y": 2.5,
+  "zone": "outer",
+  "row": 18,
+  "col": 3,
+  "pin": "VO_LCDC_D1/RGMII_RXD0_M0/UART1_TX_M1/PDM_SDI2_M1/I2C3_SCL_M1/GPIO4_A5_d",
+  "cls": "VIDEO",
+  "mux": [
+   "VO_LCDC_D1",
+   "RGMII_RXD0_M0",
+   "UART1_TX_M1",
+   "PDM_SDI2_M1",
+   "I2C3_SCL_M1",
+   "GPIO4_A5_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "W25",
+  "x": 5.5,
+  "y": 2.5,
+  "zone": "outer",
+  "row": 18,
+  "col": 25,
+  "pin": "I2S2_MCLK_M0/ETH_CLK_25M_OUT_M1/CLK1_32K_OUT/SPI2_CLK_M1/I2S0_SDO3_M1/GPIO2_A1_d",
+  "cls": "AUDIO",
+  "mux": [
+   "I2S2_MCLK_M0",
+   "ETH_CLK_25M_OUT_M1",
+   "CLK1_32K_OUT",
+   "SPI2_CLK_M1",
+   "I2S0_SDO3_M1",
+   "GPIO2_A1_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "W26",
+  "x": 6.0,
+  "y": 2.5,
+  "zone": "outer",
+  "row": 18,
+  "col": 26,
+  "pin": "I2S2_SCLK_M0/RGMII_CLK_M1/UART4_RX_M1/SPI2_CSN1_M1/RMII_CLK/GPIO1_D5_d",
+  "cls": "AUDIO",
+  "mux": [
+   "I2S2_SCLK_M0",
+   "RGMII_CLK_M1",
+   "UART4_RX_M1",
+   "SPI2_CSN1_M1",
+   "RMII_CLK",
+   "GPIO1_D5_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "Y2",
+  "x": -6.0,
+  "y": 3.0,
+  "zone": "outer",
+  "row": 19,
+  "col": 2,
+  "pin": "VO_LCDC_D15/RGMII_TXCLK_M0/I2S2_MCLK_M1/SPI1_CLK_M0/GPIO3_D6_d",
+  "cls": "VIDEO",
+  "mux": [
+   "VO_LCDC_D15",
+   "RGMII_TXCLK_M0",
+   "I2S2_MCLK_M1",
+   "SPI1_CLK_M0",
+   "GPIO3_D6_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "Y3",
+  "x": -5.5,
+  "y": 3.0,
+  "zone": "outer",
+  "row": 19,
+  "col": 3,
+  "pin": "VO_LCDC_D20/RGMII_RXD3_M0/UART8_RTSN_M1/SPI1_CSN1_M0/GPIO4_A0_d",
+  "cls": "VIDEO",
+  "mux": [
+   "VO_LCDC_D20",
+   "RGMII_RXD3_M0",
+   "UART8_RTSN_M1",
+   "SPI1_CSN1_M0",
+   "GPIO4_A0_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "Y25",
+  "x": 5.5,
+  "y": 3.0,
+  "zone": "outer",
+  "row": 19,
+  "col": 25,
+  "pin": "UART1_RX_M0/RGMII_TXD0_M1/I2S0_SDO1_M1/PWM4_M1/RMII_TXD0/GPIO1_D1_d",
+  "cls": "DEBUG",
+  "mux": [
+   "UART1_RX_M0",
+   "RGMII_TXD0_M1",
+   "I2S0_SDO1_M1",
+   "PWM4_M1",
+   "RMII_TXD0",
+   "GPIO1_D1_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "Y26",
+  "x": 6.0,
+  "y": 3.0,
+  "zone": "outer",
+  "row": 19,
+  "col": 26,
+  "pin": "UART1_TX_M0/RGMII_TXD1_M1/I2S0_SDO2_M1/PWM5_M1/RMII_TXD1/GPIO1_D2_d",
+  "cls": "DEBUG",
+  "mux": [
+   "UART1_TX_M0",
+   "RGMII_TXD1_M1",
+   "I2S0_SDO2_M1",
+   "PWM5_M1",
+   "RMII_TXD1",
+   "GPIO1_D2_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "Y27",
+  "x": 6.5,
+  "y": 3.0,
+  "zone": "outer",
+  "row": 19,
+  "col": 27,
+  "pin": "UART1_CTSN_M0/RGMII_RXD0_M1/I2S0_SDI3_M1/PWM7_M1/RMII_RXD0/GPIO1_D4_d",
+  "cls": "DEBUG",
+  "mux": [
+   "UART1_CTSN_M0",
+   "RGMII_RXD0_M1",
+   "I2S0_SDI3_M1",
+   "PWM7_M1",
+   "RMII_RXD0",
+   "GPIO1_D4_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AA1",
+  "x": -6.5,
+  "y": 3.5,
+  "zone": "outer",
+  "row": 20,
+  "col": 1,
+  "pin": "VO_LCDC_D22/RGMII_TXD0_M0/UART6_CTSN_M1/SPI1_MOSI_M0/GPIO4_A2_d",
+  "cls": "VIDEO",
+  "mux": [
+   "VO_LCDC_D22",
+   "RGMII_TXD0_M0",
+   "UART6_CTSN_M1",
+   "SPI1_MOSI_M0",
+   "GPIO4_A2_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AA2",
+  "x": -6.0,
+  "y": 3.5,
+  "zone": "outer",
+  "row": 20,
+  "col": 2,
+  "pin": "VO_LCDC_D23/RGMII_TXD1_M0/UART6_RTSN_M1/SPI1_MISO_M0/GPIO4_A3_d",
+  "cls": "VIDEO",
+  "mux": [
+   "VO_LCDC_D23",
+   "RGMII_TXD1_M0",
+   "UART6_RTSN_M1",
+   "SPI1_MISO_M0",
+   "GPIO4_A3_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AA3",
+  "x": -5.5,
+  "y": 3.5,
+  "zone": "outer",
+  "row": 20,
+  "col": 3,
+  "pin": "VO_LCDC_D0/RGMII_TXEN_M0/PWM13_M0/GPIO4_A4_d",
+  "cls": "VIDEO",
+  "mux": [
+   "VO_LCDC_D0",
+   "RGMII_TXEN_M0",
+   "PWM13_M0",
+   "GPIO4_A4_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AA25",
+  "x": 5.5,
+  "y": 3.5,
+  "zone": "outer",
+  "row": 20,
+  "col": 25,
+  "pin": "UART1_RTSN_M0/RGMII_TXEN_M1/I2S0_SDI2_M1/PWM6_M1/RMII_TXEN/GPIO1_D3_d",
+  "cls": "DEBUG",
+  "mux": [
+   "UART1_RTSN_M0",
+   "RGMII_TXEN_M1",
+   "I2S0_SDI2_M1",
+   "PWM6_M1",
+   "RMII_TXEN",
+   "GPIO1_D3_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AA26",
+  "x": 6.0,
+  "y": 3.5,
+  "zone": "outer",
+  "row": 20,
+  "col": 26,
+  "pin": "AVSS2_AA26",
+  "cls": "GND",
+  "mux": [
+   "AVSS2_AA26"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AA27",
+  "x": 6.5,
+  "y": 3.5,
+  "zone": "outer",
+  "row": 20,
+  "col": 27,
+  "pin": "VSS_AA27",
+  "cls": "GND",
+  "mux": [
+   "VSS_AA27"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AB2",
+  "x": -6.0,
+  "y": 4.0,
+  "zone": "outer",
+  "row": 21,
+  "col": 2,
+  "pin": "VO_LCDC_D14/RGMII_TXD3_M0/UART8_RX_M1/I2S2_SDO_M1/GPIO3_D5_d",
+  "cls": "VIDEO",
+  "mux": [
+   "VO_LCDC_D14",
+   "RGMII_TXD3_M0",
+   "UART8_RX_M1",
+   "I2S2_SDO_M1",
+   "GPIO3_D5_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AB3",
+  "x": -5.5,
+  "y": 4.0,
+  "zone": "outer",
+  "row": 21,
+  "col": 3,
+  "pin": "VO_LCDC_D13/RGMII_TXD2_M0/UART8_TX_M1/I2S2_SDI_M1/GPIO3_D4_d",
+  "cls": "VIDEO",
+  "mux": [
+   "VO_LCDC_D13",
+   "RGMII_TXD2_M0",
+   "UART8_TX_M1",
+   "I2S2_SDI_M1",
+   "GPIO3_D4_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AB25",
+  "x": 5.5,
+  "y": 4.0,
+  "zone": "outer",
+  "row": 21,
+  "col": 25,
+  "pin": "AVSS2_AB25",
+  "cls": "GND",
+  "mux": [
+   "AVSS2_AB25"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AB26",
+  "x": 6.0,
+  "y": 4.0,
+  "zone": "outer",
+  "row": 21,
+  "col": 26,
+  "pin": "USB30_OTG0_SSRXP/PCIE20_RXDP",
+  "cls": "USB",
+  "mux": [
+   "USB30_OTG0_SSRXP",
+   "PCIE20_RXDP"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AB27",
+  "x": 6.5,
+  "y": 4.0,
+  "zone": "outer",
+  "row": 21,
+  "col": 27,
+  "pin": "USB30_OTG0_SSRXN/PCIE20_RXDN",
+  "cls": "USB",
+  "mux": [
+   "USB30_OTG0_SSRXN",
+   "PCIE20_RXDN"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AC1",
+  "x": -6.5,
+  "y": 4.5,
+  "zone": "outer",
+  "row": 22,
+  "col": 1,
+  "pin": "VO_LCDC_D2/RGMII_MDC_M0/UART9_TX_M0/GPIO4_B2_d",
+  "cls": "VIDEO",
+  "mux": [
+   "VO_LCDC_D2",
+   "RGMII_MDC_M0",
+   "UART9_TX_M0",
+   "GPIO4_B2_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AC2",
+  "x": -6.0,
+  "y": 4.5,
+  "zone": "outer",
+  "row": 22,
+  "col": 2,
+  "pin": "VO_LCDC_D18/RGMII_MDIO_M0/UART9_RX_M0/GPIO4_B3_d",
+  "cls": "VIDEO",
+  "mux": [
+   "VO_LCDC_D18",
+   "RGMII_MDIO_M0",
+   "UART9_RX_M0",
+   "GPIO4_B3_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AC3",
+  "x": -5.5,
+  "y": 4.5,
+  "zone": "outer",
+  "row": 22,
+  "col": 3,
+  "pin": "AVSS1_AC3",
+  "cls": "GND",
+  "mux": [
+   "AVSS1_AC3"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AC26",
+  "x": 6.0,
+  "y": 4.5,
+  "zone": "outer",
+  "row": 22,
+  "col": 26,
+  "pin": "PCIE20_REFCLKP",
+  "cls": "PCIE",
+  "mux": [
+   "PCIE20_REFCLKP"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AC27",
+  "x": 6.5,
+  "y": 4.5,
+  "zone": "outer",
+  "row": 22,
+  "col": 27,
+  "pin": "PCIE20_REFCLKN",
+  "cls": "PCIE",
+  "mux": [
+   "PCIE20_REFCLKN"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AD1",
+  "x": -6.5,
+  "y": 5.0,
+  "zone": "outer",
+  "row": 23,
+  "col": 1,
+  "pin": "MIPI_CSI_RX1_D3P",
+  "cls": "MIPI_CSI",
+  "mux": [
+   "MIPI_CSI_RX1_D3P"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AD2",
+  "x": -6.0,
+  "y": 5.0,
+  "zone": "outer",
+  "row": 23,
+  "col": 2,
+  "pin": "MIPI_CSI_RX1_D3N",
+  "cls": "MIPI_CSI",
+  "mux": [
+   "MIPI_CSI_RX1_D3N"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AD3",
+  "x": -5.5,
+  "y": 5.0,
+  "zone": "outer",
+  "row": 23,
+  "col": 3,
+  "pin": "AVSS1_AD3",
+  "cls": "GND",
+  "mux": [
+   "AVSS1_AD3"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AD25",
+  "x": 5.5,
+  "y": 5.0,
+  "zone": "outer",
+  "row": 23,
+  "col": 25,
+  "pin": "AVSS2_AD25",
+  "cls": "GND",
+  "mux": [
+   "AVSS2_AD25"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AD26",
+  "x": 6.0,
+  "y": 5.0,
+  "zone": "outer",
+  "row": 23,
+  "col": 26,
+  "pin": "USB30_OTG0_SSTXP/PCIE20_TXDP",
+  "cls": "USB",
+  "mux": [
+   "USB30_OTG0_SSTXP",
+   "PCIE20_TXDP"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AD27",
+  "x": 6.5,
+  "y": 5.0,
+  "zone": "outer",
+  "row": 23,
+  "col": 27,
+  "pin": "USB30_OTG0_SSTXN/PCIE20_TXDN",
+  "cls": "USB",
+  "mux": [
+   "USB30_OTG0_SSTXN",
+   "PCIE20_TXDN"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AE1",
+  "x": -6.5,
+  "y": 5.5,
+  "zone": "outer",
+  "row": 24,
+  "col": 1,
+  "pin": "MIPI_CSI_RX1_D2P",
+  "cls": "MIPI_CSI",
+  "mux": [
+   "MIPI_CSI_RX1_D2P"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AE2",
+  "x": -6.0,
+  "y": 5.5,
+  "zone": "outer",
+  "row": 24,
+  "col": 2,
+  "pin": "AVSS1_AE2",
+  "cls": "GND",
+  "mux": [
+   "AVSS1_AE2"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AE3",
+  "x": -5.5,
+  "y": 5.5,
+  "zone": "outer",
+  "row": 24,
+  "col": 3,
+  "pin": "AVSS1_AE3",
+  "cls": "GND",
+  "mux": [
+   "AVSS1_AE3"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AE4",
+  "x": -5.0,
+  "y": 5.5,
+  "zone": "outer",
+  "row": 24,
+  "col": 4,
+  "pin": "AVSS1_AE4",
+  "cls": "GND",
+  "mux": [
+   "AVSS1_AE4"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AE5",
+  "x": -4.5,
+  "y": 5.5,
+  "zone": "outer",
+  "row": 24,
+  "col": 5,
+  "pin": "AVSS1_AE5",
+  "cls": "GND",
+  "mux": [
+   "AVSS1_AE5"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AE6",
+  "x": -4.0,
+  "y": 5.5,
+  "zone": "outer",
+  "row": 24,
+  "col": 6,
+  "pin": "AVSS1_AE6",
+  "cls": "GND",
+  "mux": [
+   "AVSS1_AE6"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AE7",
+  "x": -3.5,
+  "y": 5.5,
+  "zone": "outer",
+  "row": 24,
+  "col": 7,
+  "pin": "AVSS1_AE7",
+  "cls": "GND",
+  "mux": [
+   "AVSS1_AE7"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AE8",
+  "x": -3.0,
+  "y": 5.5,
+  "zone": "outer",
+  "row": 24,
+  "col": 8,
+  "pin": "AVSS1_AE8",
+  "cls": "GND",
+  "mux": [
+   "AVSS1_AE8"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AE9",
+  "x": -2.5,
+  "y": 5.5,
+  "zone": "outer",
+  "row": 24,
+  "col": 9,
+  "pin": "AVSS1_AE9",
+  "cls": "GND",
+  "mux": [
+   "AVSS1_AE9"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AE10",
+  "x": -2.0,
+  "y": 5.5,
+  "zone": "outer",
+  "row": 24,
+  "col": 10,
+  "pin": "AVSS1_AE10",
+  "cls": "GND",
+  "mux": [
+   "AVSS1_AE10"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AE11",
+  "x": -1.5,
+  "y": 5.5,
+  "zone": "outer",
+  "row": 24,
+  "col": 11,
+  "pin": "AVSS1_AE11",
+  "cls": "GND",
+  "mux": [
+   "AVSS1_AE11"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AE12",
+  "x": -1.0,
+  "y": 5.5,
+  "zone": "outer",
+  "row": 24,
+  "col": 12,
+  "pin": "AVSS1_AE12",
+  "cls": "GND",
+  "mux": [
+   "AVSS1_AE12"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AE13",
+  "x": -0.5,
+  "y": 5.5,
+  "zone": "outer",
+  "row": 24,
+  "col": 13,
+  "pin": "AVSS1_AE13",
+  "cls": "GND",
+  "mux": [
+   "AVSS1_AE13"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AE14",
+  "x": 0.0,
+  "y": 5.5,
+  "zone": "outer",
+  "row": 24,
+  "col": 14,
+  "pin": "AVSS1_AE14",
+  "cls": "GND",
+  "mux": [
+   "AVSS1_AE14"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AE15",
+  "x": 0.5,
+  "y": 5.5,
+  "zone": "outer",
+  "row": 24,
+  "col": 15,
+  "pin": "I2C2_SDA_M0/PCIE20_WAKEN_M0/GPIO0_B6_d",
+  "cls": "I2C",
+  "mux": [
+   "I2C2_SDA_M0",
+   "PCIE20_WAKEN_M0",
+   "GPIO0_B6_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AE16",
+  "x": 1.0,
+  "y": 5.5,
+  "zone": "outer",
+  "row": 24,
+  "col": 16,
+  "pin": "UART2_RTSN_M0/PWM0_M0/SPI0_CLK_M0/GPIO0_C3_d",
+  "cls": "CLK",
+  "mux": [
+   "UART2_RTSN_M0",
+   "PWM0_M0",
+   "SPI0_CLK_M0",
+   "GPIO0_C3_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AE17",
+  "x": 1.5,
+  "y": 5.5,
+  "zone": "outer",
+  "row": 24,
+  "col": 17,
+  "pin": "I2C1_SCL_M0/GPIO0_B3_d",
+  "cls": "I2C",
+  "mux": [
+   "I2C1_SCL_M0",
+   "GPIO0_B3_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AE18",
+  "x": 2.0,
+  "y": 5.5,
+  "zone": "outer",
+  "row": 24,
+  "col": 18,
+  "pin": "UART6_RTSN_M0/PWM2_M0/SPI0_MISO_M0/GPIO0_C5_d",
+  "cls": "DEBUG",
+  "mux": [
+   "UART6_RTSN_M0",
+   "PWM2_M0",
+   "SPI0_MISO_M0",
+   "GPIO0_C5_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AE19",
+  "x": 2.5,
+  "y": 5.5,
+  "zone": "outer",
+  "row": 24,
+  "col": 19,
+  "pin": "UART6_RX_M0/GPIO0_C7_d",
+  "cls": "DEBUG",
+  "mux": [
+   "UART6_RX_M0",
+   "GPIO0_C7_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AE20",
+  "x": 3.0,
+  "y": 5.5,
+  "zone": "outer",
+  "row": 24,
+  "col": 20,
+  "pin": "UART0_TX_M0/JTAG_CPU_MCU_TCK_M0/GPIO0_D1_u",
+  "cls": "DEBUG",
+  "mux": [
+   "UART0_TX_M0",
+   "JTAG_CPU_MCU_TCK_M0",
+   "GPIO0_D1_u"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AE21",
+  "x": 3.5,
+  "y": 5.5,
+  "zone": "outer",
+  "row": 24,
+  "col": 21,
+  "pin": "VSS_AE21",
+  "cls": "GND",
+  "mux": [
+   "VSS_AE21"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AE22",
+  "x": 4.0,
+  "y": 5.5,
+  "zone": "outer",
+  "row": 24,
+  "col": 22,
+  "pin": "SDMMC0_PWREN/I2C4_SCL_M1/PMU_DEBUG/GPIO0_A5_d",
+  "cls": "SDIO",
+  "mux": [
+   "SDMMC0_PWREN",
+   "I2C4_SCL_M1",
+   "PMU_DEBUG",
+   "GPIO0_A5_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AE23",
+  "x": 4.5,
+  "y": 5.5,
+  "zone": "outer",
+  "row": 24,
+  "col": 23,
+  "pin": "I2C0_SDA/GPIO0_B2_d",
+  "cls": "I2C",
+  "mux": [
+   "I2C0_SDA",
+   "GPIO0_B2_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AE24",
+  "x": 5.0,
+  "y": 5.5,
+  "zone": "outer",
+  "row": 24,
+  "col": 24,
+  "pin": "REF_CLK_OUT/GPIO0_A0_d",
+  "cls": "CLK",
+  "mux": [
+   "REF_CLK_OUT",
+   "GPIO0_A0_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AE25",
+  "x": 5.5,
+  "y": 5.5,
+  "zone": "outer",
+  "row": 24,
+  "col": 25,
+  "pin": "VSS_AE25",
+  "cls": "GND",
+  "mux": [
+   "VSS_AE25"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AE26",
+  "x": 6.0,
+  "y": 5.5,
+  "zone": "outer",
+  "row": 24,
+  "col": 26,
+  "pin": "USB20_HOST1_DM",
+  "cls": "USB",
+  "mux": [
+   "USB20_HOST1_DM"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AE27",
+  "x": 6.5,
+  "y": 5.5,
+  "zone": "outer",
+  "row": 24,
+  "col": 27,
+  "pin": "USB20_HOST1_DP",
+  "cls": "USB",
+  "mux": [
+   "USB20_HOST1_DP"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AF1",
+  "x": -6.5,
+  "y": 6.0,
+  "zone": "outer",
+  "row": 25,
+  "col": 1,
+  "pin": "MIPI_CSI_RX1_D2N",
+  "cls": "MIPI_CSI",
+  "mux": [
+   "MIPI_CSI_RX1_D2N"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AF2",
+  "x": -6.0,
+  "y": 6.0,
+  "zone": "outer",
+  "row": 25,
+  "col": 2,
+  "pin": "MIPI_CSI_RX1_CLK0P",
+  "cls": "MIPI_CSI",
+  "mux": [
+   "MIPI_CSI_RX1_CLK0P"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AF3",
+  "x": -5.5,
+  "y": 6.0,
+  "zone": "outer",
+  "row": 25,
+  "col": 3,
+  "pin": "MIPI_CSI_RX1_D1P",
+  "cls": "MIPI_CSI",
+  "mux": [
+   "MIPI_CSI_RX1_D1P"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AF4",
+  "x": -5.0,
+  "y": 6.0,
+  "zone": "outer",
+  "row": 25,
+  "col": 4,
+  "pin": "MIPI_CSI_RX1_D0P",
+  "cls": "MIPI_CSI",
+  "mux": [
+   "MIPI_CSI_RX1_D0P"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AF5",
+  "x": -4.5,
+  "y": 6.0,
+  "zone": "outer",
+  "row": 25,
+  "col": 5,
+  "pin": "MIPI_CSI_RX0_D3P",
+  "cls": "MIPI_CSI",
+  "mux": [
+   "MIPI_CSI_RX0_D3P"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AF6",
+  "x": -4.0,
+  "y": 6.0,
+  "zone": "outer",
+  "row": 25,
+  "col": 6,
+  "pin": "MIPI_CSI_RX0_D2P",
+  "cls": "MIPI_CSI",
+  "mux": [
+   "MIPI_CSI_RX0_D2P"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AF7",
+  "x": -3.5,
+  "y": 6.0,
+  "zone": "outer",
+  "row": 25,
+  "col": 7,
+  "pin": "MIPI_CSI_RX0_CLK0P",
+  "cls": "MIPI_CSI",
+  "mux": [
+   "MIPI_CSI_RX0_CLK0P"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AF8",
+  "x": -3.0,
+  "y": 6.0,
+  "zone": "outer",
+  "row": 25,
+  "col": 8,
+  "pin": "MIPI_CSI_RX0_D1P",
+  "cls": "MIPI_CSI",
+  "mux": [
+   "MIPI_CSI_RX0_D1P"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AF9",
+  "x": -2.5,
+  "y": 6.0,
+  "zone": "outer",
+  "row": 25,
+  "col": 9,
+  "pin": "MIPI_CSI_RX0_D0P",
+  "cls": "MIPI_CSI",
+  "mux": [
+   "MIPI_CSI_RX0_D0P"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AF10",
+  "x": -2.0,
+  "y": 6.0,
+  "zone": "outer",
+  "row": 25,
+  "col": 10,
+  "pin": "MIPI_DSI_TX_D3N/LVDS_TX_D3N",
+  "cls": "MIPI_DSI",
+  "mux": [
+   "MIPI_DSI_TX_D3N",
+   "LVDS_TX_D3N"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AF11",
+  "x": -1.5,
+  "y": 6.0,
+  "zone": "outer",
+  "row": 25,
+  "col": 11,
+  "pin": "MIPI_DSI_TX_D2P/LVDS_TX_D2P",
+  "cls": "MIPI_DSI",
+  "mux": [
+   "MIPI_DSI_TX_D2P",
+   "LVDS_TX_D2P"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AF12",
+  "x": -1.0,
+  "y": 6.0,
+  "zone": "outer",
+  "row": 25,
+  "col": 12,
+  "pin": "MIPI_DSI_TX_CLKN/LVDS_TX_CLKN",
+  "cls": "MIPI_DSI",
+  "mux": [
+   "MIPI_DSI_TX_CLKN",
+   "LVDS_TX_CLKN"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AF13",
+  "x": -0.5,
+  "y": 6.0,
+  "zone": "outer",
+  "row": 25,
+  "col": 13,
+  "pin": "MIPI_DSI_TX_D1P/LVDS_TX_D1P",
+  "cls": "MIPI_DSI",
+  "mux": [
+   "MIPI_DSI_TX_D1P",
+   "LVDS_TX_D1P"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AF14",
+  "x": 0.0,
+  "y": 6.0,
+  "zone": "outer",
+  "row": 25,
+  "col": 14,
+  "pin": "MIPI_DSI_TX_D0N/LVDS_TX_D0N",
+  "cls": "MIPI_DSI",
+  "mux": [
+   "MIPI_DSI_TX_D0N",
+   "LVDS_TX_D0N"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AF15",
+  "x": 0.5,
+  "y": 6.0,
+  "zone": "outer",
+  "row": 25,
+  "col": 15,
+  "pin": "SPI0_CSN1_M0/PWM4_M0/CPU_AVS/SPDIF_TX_M1/GPIO0_B7_d",
+  "cls": "SPI",
+  "mux": [
+   "SPI0_CSN1_M0",
+   "PWM4_M0",
+   "CPU_AVS",
+   "SPDIF_TX_M1",
+   "GPIO0_B7_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AF16",
+  "x": 1.0,
+  "y": 6.0,
+  "zone": "outer",
+  "row": 25,
+  "col": 16,
+  "pin": "I2C2_SCL_M0/PCIE20_PERSTN_M0/GPIO0_B5_d",
+  "cls": "I2C",
+  "mux": [
+   "I2C2_SCL_M0",
+   "PCIE20_PERSTN_M0",
+   "GPIO0_B5_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AF17",
+  "x": 1.5,
+  "y": 6.0,
+  "zone": "outer",
+  "row": 25,
+  "col": 17,
+  "pin": "UART2_TX_M0/PWM7_M0/GPU_AVS/GPIO0_C0_d",
+  "cls": "DEBUG",
+  "mux": [
+   "UART2_TX_M0",
+   "PWM7_M0",
+   "GPU_AVS",
+   "GPIO0_C0_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AF18",
+  "x": 2.0,
+  "y": 6.0,
+  "zone": "outer",
+  "row": 25,
+  "col": 18,
+  "pin": "I2C1_SDA_M0/GPIO0_B4_d",
+  "cls": "I2C",
+  "mux": [
+   "I2C1_SDA_M0",
+   "GPIO0_B4_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AF19",
+  "x": 2.5,
+  "y": 6.0,
+  "zone": "outer",
+  "row": 25,
+  "col": 19,
+  "pin": "UART6_TX_M0/GPIO0_C6_d",
+  "cls": "DEBUG",
+  "mux": [
+   "UART6_TX_M0",
+   "GPIO0_C6_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AF20",
+  "x": 3.0,
+  "y": 6.0,
+  "zone": "outer",
+  "row": 25,
+  "col": 20,
+  "pin": "UART0_RX_M0/JTAG_CPU_MCU_TMS_M0/GPIO0_D0_u",
+  "cls": "DEBUG",
+  "mux": [
+   "UART0_RX_M0",
+   "JTAG_CPU_MCU_TMS_M0",
+   "GPIO0_D0_u"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AF21",
+  "x": 3.5,
+  "y": 6.0,
+  "zone": "outer",
+  "row": 25,
+  "col": 21,
+  "pin": "CLK_32K_IN/CLK0_32K_OUT/PCIE20_BUTTONRSTN/GPIO0_B0_d",
+  "cls": "CLK",
+  "mux": [
+   "CLK_32K_IN",
+   "CLK0_32K_OUT",
+   "PCIE20_BUTTONRSTN",
+   "GPIO0_B0_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AF22",
+  "x": 4.0,
+  "y": 6.0,
+  "zone": "outer",
+  "row": 25,
+  "col": 22,
+  "pin": "PWR_CTRL1/GPIO0_A3_u",
+  "cls": "PMU",
+  "mux": [
+   "PWR_CTRL1",
+   "GPIO0_A3_u"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AF23",
+  "x": 4.5,
+  "y": 6.0,
+  "zone": "outer",
+  "row": 25,
+  "col": 23,
+  "pin": "PWR_CTRL0/TSADC_SHUT_M1/GPIO0_A2_d",
+  "cls": "PMU",
+  "mux": [
+   "PWR_CTRL0",
+   "TSADC_SHUT_M1",
+   "GPIO0_A2_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AF24",
+  "x": 5.0,
+  "y": 6.0,
+  "zone": "outer",
+  "row": 25,
+  "col": 24,
+  "pin": "VSS_AF24",
+  "cls": "GND",
+  "mux": [
+   "VSS_AF24"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AF25",
+  "x": 5.5,
+  "y": 6.0,
+  "zone": "outer",
+  "row": 25,
+  "col": 25,
+  "pin": "OSC_SOC_XOUT",
+  "cls": "CLK",
+  "mux": [
+   "OSC_SOC_XOUT"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AF26",
+  "x": 6.0,
+  "y": 6.0,
+  "zone": "outer",
+  "row": 25,
+  "col": 26,
+  "pin": "USB30_OTG0_DM",
+  "cls": "USB",
+  "mux": [
+   "USB30_OTG0_DM"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AF27",
+  "x": 6.5,
+  "y": 6.0,
+  "zone": "outer",
+  "row": 25,
+  "col": 27,
+  "pin": "USB30_OTG0_DP",
+  "cls": "USB",
+  "mux": [
+   "USB30_OTG0_DP"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AG1",
+  "x": -6.5,
+  "y": 6.5,
+  "zone": "outer",
+  "row": 26,
+  "col": 1,
+  "pin": "AVSS1_AG1",
+  "cls": "GND",
+  "mux": [
+   "AVSS1_AG1"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AG2",
+  "x": -6.0,
+  "y": 6.5,
+  "zone": "outer",
+  "row": 26,
+  "col": 2,
+  "pin": "MIPI_CSI_RX1_CLK0N",
+  "cls": "MIPI_CSI",
+  "mux": [
+   "MIPI_CSI_RX1_CLK0N"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AG3",
+  "x": -5.5,
+  "y": 6.5,
+  "zone": "outer",
+  "row": 26,
+  "col": 3,
+  "pin": "MIPI_CSI_RX1_D1N",
+  "cls": "MIPI_CSI",
+  "mux": [
+   "MIPI_CSI_RX1_D1N"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AG4",
+  "x": -5.0,
+  "y": 6.5,
+  "zone": "outer",
+  "row": 26,
+  "col": 4,
+  "pin": "MIPI_CSI_RX1_D0N",
+  "cls": "MIPI_CSI",
+  "mux": [
+   "MIPI_CSI_RX1_D0N"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AG5",
+  "x": -4.5,
+  "y": 6.5,
+  "zone": "outer",
+  "row": 26,
+  "col": 5,
+  "pin": "MIPI_CSI_RX0_D3N",
+  "cls": "MIPI_CSI",
+  "mux": [
+   "MIPI_CSI_RX0_D3N"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AG6",
+  "x": -4.0,
+  "y": 6.5,
+  "zone": "outer",
+  "row": 26,
+  "col": 6,
+  "pin": "MIPI_CSI_RX0_D2N",
+  "cls": "MIPI_CSI",
+  "mux": [
+   "MIPI_CSI_RX0_D2N"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AG7",
+  "x": -3.5,
+  "y": 6.5,
+  "zone": "outer",
+  "row": 26,
+  "col": 7,
+  "pin": "MIPI_CSI_RX0_CLK0N",
+  "cls": "MIPI_CSI",
+  "mux": [
+   "MIPI_CSI_RX0_CLK0N"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AG8",
+  "x": -3.0,
+  "y": 6.5,
+  "zone": "outer",
+  "row": 26,
+  "col": 8,
+  "pin": "MIPI_CSI_RX0_D1N",
+  "cls": "MIPI_CSI",
+  "mux": [
+   "MIPI_CSI_RX0_D1N"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AG9",
+  "x": -2.5,
+  "y": 6.5,
+  "zone": "outer",
+  "row": 26,
+  "col": 9,
+  "pin": "MIPI_CSI_RX0_D0N",
+  "cls": "MIPI_CSI",
+  "mux": [
+   "MIPI_CSI_RX0_D0N"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AG10",
+  "x": -2.0,
+  "y": 6.5,
+  "zone": "outer",
+  "row": 26,
+  "col": 10,
+  "pin": "MIPI_DSI_TX_D3P/LVDS_TX_D3P",
+  "cls": "MIPI_DSI",
+  "mux": [
+   "MIPI_DSI_TX_D3P",
+   "LVDS_TX_D3P"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AG11",
+  "x": -1.5,
+  "y": 6.5,
+  "zone": "outer",
+  "row": 26,
+  "col": 11,
+  "pin": "MIPI_DSI_TX_D2N/LVDS_TX_D2N",
+  "cls": "MIPI_DSI",
+  "mux": [
+   "MIPI_DSI_TX_D2N",
+   "LVDS_TX_D2N"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AG12",
+  "x": -1.0,
+  "y": 6.5,
+  "zone": "outer",
+  "row": 26,
+  "col": 12,
+  "pin": "MIPI_DSI_TX_CLKP/LVDS_TX_CLKP",
+  "cls": "MIPI_DSI",
+  "mux": [
+   "MIPI_DSI_TX_CLKP",
+   "LVDS_TX_CLKP"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AG13",
+  "x": -0.5,
+  "y": 6.5,
+  "zone": "outer",
+  "row": 26,
+  "col": 13,
+  "pin": "MIPI_DSI_TX_D1N/LVDS_TX_D1N",
+  "cls": "MIPI_DSI",
+  "mux": [
+   "MIPI_DSI_TX_D1N",
+   "LVDS_TX_D1N"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AG14",
+  "x": 0.0,
+  "y": 6.5,
+  "zone": "outer",
+  "row": 26,
+  "col": 14,
+  "pin": "MIPI_DSI_TX_D0P/LVDS_TX_D0P",
+  "cls": "MIPI_DSI",
+  "mux": [
+   "MIPI_DSI_TX_D0P",
+   "LVDS_TX_D0P"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AG15",
+  "x": 0.5,
+  "y": 6.5,
+  "zone": "outer",
+  "row": 26,
+  "col": 15,
+  "pin": "VSS_AG15",
+  "cls": "GND",
+  "mux": [
+   "VSS_AG15"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AG17",
+  "x": 1.5,
+  "y": 6.5,
+  "zone": "outer",
+  "row": 26,
+  "col": 17,
+  "pin": "UART2_CTSN_M0/PWM5_M0/SPI0_CSN0_M0/GPIO0_C2_d",
+  "cls": "DEBUG",
+  "mux": [
+   "UART2_CTSN_M0",
+   "PWM5_M0",
+   "SPI0_CSN0_M0",
+   "GPIO0_C2_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AG19",
+  "x": 2.5,
+  "y": 6.5,
+  "zone": "outer",
+  "row": 26,
+  "col": 19,
+  "pin": "UART6_CTSN_M0/PWM1_M0/SPI0_MOSI_M0/GPIO0_C4_d",
+  "cls": "DEBUG",
+  "mux": [
+   "UART6_CTSN_M0",
+   "PWM1_M0",
+   "SPI0_MOSI_M0",
+   "GPIO0_C4_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AG21",
+  "x": 3.5,
+  "y": 6.5,
+  "zone": "outer",
+  "row": 26,
+  "col": 21,
+  "pin": "PWM3_M0/GPIO0_A7_d",
+  "cls": "PWM",
+  "mux": [
+   "PWM3_M0",
+   "GPIO0_A7_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AG23",
+  "x": 4.5,
+  "y": 6.5,
+  "zone": "outer",
+  "row": 26,
+  "col": 23,
+  "pin": "I2C0_SCL/GPIO0_B1_d",
+  "cls": "I2C",
+  "mux": [
+   "I2C0_SCL",
+   "GPIO0_B1_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AG24",
+  "x": 5.0,
+  "y": 6.5,
+  "zone": "outer",
+  "row": 26,
+  "col": 24,
+  "pin": "PCIE20_CLKREQN_M0/GPIO0_A6_d",
+  "cls": "PCIE",
+  "mux": [
+   "PCIE20_CLKREQN_M0",
+   "GPIO0_A6_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AG25",
+  "x": 5.5,
+  "y": 6.5,
+  "zone": "outer",
+  "row": 26,
+  "col": 25,
+  "pin": "OSC_SOC_XIN",
+  "cls": "CLK",
+  "mux": [
+   "OSC_SOC_XIN"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AG26",
+  "x": 6.0,
+  "y": 6.5,
+  "zone": "outer",
+  "row": 26,
+  "col": 26,
+  "pin": "VSS_AG26",
+  "cls": "GND",
+  "mux": [
+   "VSS_AG26"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "AG27",
+  "x": 6.5,
+  "y": 6.5,
+  "zone": "outer",
+  "row": 26,
+  "col": 27,
+  "pin": "AVSS2_AG27",
+  "cls": "GND",
+  "mux": [
+   "AVSS2_AG27"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1R1",
+  "x": -4.55,
+  "y": 4.55,
+  "zone": "inner",
+  "row": 0,
+  "col": 1,
+  "pin": "AVSS1_1R1",
+  "cls": "GND",
+  "mux": [
+   "AVSS1_1R1"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1R2",
+  "x": -3.9,
+  "y": 4.55,
+  "zone": "inner",
+  "row": 0,
+  "col": 2,
+  "pin": "AVSS1_1R2",
+  "cls": "GND",
+  "mux": [
+   "AVSS1_1R2"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1R3",
+  "x": -3.25,
+  "y": 4.55,
+  "zone": "inner",
+  "row": 0,
+  "col": 3,
+  "pin": "MIPI_CSI_RX1_CLK1N",
+  "cls": "MIPI_CSI",
+  "mux": [
+   "MIPI_CSI_RX1_CLK1N"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1R4",
+  "x": -2.6,
+  "y": 4.55,
+  "zone": "inner",
+  "row": 0,
+  "col": 4,
+  "pin": "AVSS1_1R4",
+  "cls": "GND",
+  "mux": [
+   "AVSS1_1R4"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1R5",
+  "x": -1.95,
+  "y": 4.55,
+  "zone": "inner",
+  "row": 0,
+  "col": 5,
+  "pin": "AVSS1_1R5",
+  "cls": "GND",
+  "mux": [
+   "AVSS1_1R5"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1R6",
+  "x": -1.3,
+  "y": 4.55,
+  "zone": "inner",
+  "row": 0,
+  "col": 6,
+  "pin": "AVSS1_1R6",
+  "cls": "GND",
+  "mux": [
+   "AVSS1_1R6"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1R7",
+  "x": -0.65,
+  "y": 4.55,
+  "zone": "inner",
+  "row": 0,
+  "col": 7,
+  "pin": "MIPI_CSI_RX0_CLK1N",
+  "cls": "MIPI_CSI",
+  "mux": [
+   "MIPI_CSI_RX0_CLK1N"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1R8",
+  "x": -0.0,
+  "y": 4.55,
+  "zone": "inner",
+  "row": 0,
+  "col": 8,
+  "pin": "AVSS1_1R8",
+  "cls": "GND",
+  "mux": [
+   "AVSS1_1R8"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1R9",
+  "x": 0.65,
+  "y": 4.55,
+  "zone": "inner",
+  "row": 0,
+  "col": 9,
+  "pin": "AVSS1_1R9",
+  "cls": "GND",
+  "mux": [
+   "AVSS1_1R9"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1R10",
+  "x": 1.3,
+  "y": 4.55,
+  "zone": "inner",
+  "row": 0,
+  "col": 10,
+  "pin": "AVSS1_1R10",
+  "cls": "GND",
+  "mux": [
+   "AVSS1_1R10"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1R11",
+  "x": 1.95,
+  "y": 4.55,
+  "zone": "inner",
+  "row": 0,
+  "col": 11,
+  "pin": "UART2_RX_M0/PWM6_M0/NPU_AVS/GPIO0_C1_d",
+  "cls": "DEBUG",
+  "mux": [
+   "UART2_RX_M0",
+   "PWM6_M0",
+   "NPU_AVS",
+   "GPIO0_C1_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1R12",
+  "x": 2.6,
+  "y": 4.55,
+  "zone": "inner",
+  "row": 0,
+  "col": 12,
+  "pin": "VSS_1R12",
+  "cls": "GND",
+  "mux": [
+   "VSS_1R12"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1R13",
+  "x": 3.25,
+  "y": 4.55,
+  "zone": "inner",
+  "row": 0,
+  "col": 13,
+  "pin": "TSADC_SHUT_M0/TSADC_SHUT_ORG/GPIO0_A1_z",
+  "cls": "PMU",
+  "mux": [
+   "TSADC_SHUT_M0",
+   "TSADC_SHUT_ORG",
+   "GPIO0_A1_z"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1R14",
+  "x": 3.9,
+  "y": 4.55,
+  "zone": "inner",
+  "row": 0,
+  "col": 14,
+  "pin": "VSS_1R14",
+  "cls": "GND",
+  "mux": [
+   "VSS_1R14"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1R15",
+  "x": 4.55,
+  "y": 4.55,
+  "zone": "inner",
+  "row": 0,
+  "col": 15,
+  "pin": "SDMMC0_DETN/I2C4_SDA_M1/GPIO0_A4_u",
+  "cls": "SDIO",
+  "mux": [
+   "SDMMC0_DETN",
+   "I2C4_SDA_M1",
+   "GPIO0_A4_u"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1P1",
+  "x": -4.55,
+  "y": 3.9,
+  "zone": "inner",
+  "row": 1,
+  "col": 1,
+  "pin": "AVSS1_1P1",
+  "cls": "GND",
+  "mux": [
+   "AVSS1_1P1"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1P2",
+  "x": -3.9,
+  "y": 3.9,
+  "zone": "inner",
+  "row": 1,
+  "col": 2,
+  "pin": "AVSS1_1P2",
+  "cls": "GND",
+  "mux": [
+   "AVSS1_1P2"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1P3",
+  "x": -3.25,
+  "y": 3.9,
+  "zone": "inner",
+  "row": 1,
+  "col": 3,
+  "pin": "MIPI_CSI_RX1_CLK1P",
+  "cls": "MIPI_CSI",
+  "mux": [
+   "MIPI_CSI_RX1_CLK1P"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1P4",
+  "x": -2.6,
+  "y": 3.9,
+  "zone": "inner",
+  "row": 1,
+  "col": 4,
+  "pin": "AVSS1_1P4",
+  "cls": "GND",
+  "mux": [
+   "AVSS1_1P4"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1P5",
+  "x": -1.95,
+  "y": 3.9,
+  "zone": "inner",
+  "row": 1,
+  "col": 5,
+  "pin": "AVSS1_1P5",
+  "cls": "GND",
+  "mux": [
+   "AVSS1_1P5"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1P6",
+  "x": -1.3,
+  "y": 3.9,
+  "zone": "inner",
+  "row": 1,
+  "col": 6,
+  "pin": "AVSS1_1P6",
+  "cls": "GND",
+  "mux": [
+   "AVSS1_1P6"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1P7",
+  "x": -0.65,
+  "y": 3.9,
+  "zone": "inner",
+  "row": 1,
+  "col": 7,
+  "pin": "MIPI_CSI_RX0_CLK1P",
+  "cls": "MIPI_CSI",
+  "mux": [
+   "MIPI_CSI_RX0_CLK1P"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1P8",
+  "x": -0.0,
+  "y": 3.9,
+  "zone": "inner",
+  "row": 1,
+  "col": 8,
+  "pin": "AVSS1_1P8",
+  "cls": "GND",
+  "mux": [
+   "AVSS1_1P8"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1P9",
+  "x": 0.65,
+  "y": 3.9,
+  "zone": "inner",
+  "row": 1,
+  "col": 9,
+  "pin": "AVSS1_1P9",
+  "cls": "GND",
+  "mux": [
+   "AVSS1_1P9"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1P10",
+  "x": 1.3,
+  "y": 3.9,
+  "zone": "inner",
+  "row": 1,
+  "col": 10,
+  "pin": "AVSS1_1P10",
+  "cls": "GND",
+  "mux": [
+   "AVSS1_1P10"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1P11",
+  "x": 1.95,
+  "y": 3.9,
+  "zone": "inner",
+  "row": 1,
+  "col": 11,
+  "pin": "VSS_1P11",
+  "cls": "GND",
+  "mux": [
+   "VSS_1P11"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1P12",
+  "x": 2.6,
+  "y": 3.9,
+  "zone": "inner",
+  "row": 1,
+  "col": 12,
+  "pin": "nPOR",
+  "cls": "OTHER",
+  "mux": [
+   "nPOR"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1P13",
+  "x": 3.25,
+  "y": 3.9,
+  "zone": "inner",
+  "row": 1,
+  "col": 13,
+  "pin": "VSS_1P13",
+  "cls": "GND",
+  "mux": [
+   "VSS_1P13"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1P14",
+  "x": 3.9,
+  "y": 3.9,
+  "zone": "inner",
+  "row": 1,
+  "col": 14,
+  "pin": "USB30_OTG0_VBUSDET",
+  "cls": "USB",
+  "mux": [
+   "USB30_OTG0_VBUSDET"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1P15",
+  "x": 4.55,
+  "y": 3.9,
+  "zone": "inner",
+  "row": 1,
+  "col": 15,
+  "pin": "USB30_OTG0_ID",
+  "cls": "USB",
+  "mux": [
+   "USB30_OTG0_ID"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1N1",
+  "x": -4.55,
+  "y": 3.25,
+  "zone": "inner",
+  "row": 2,
+  "col": 1,
+  "pin": "VSS_1N1",
+  "cls": "GND",
+  "mux": [
+   "VSS_1N1"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1N2",
+  "x": -3.9,
+  "y": 3.25,
+  "zone": "inner",
+  "row": 2,
+  "col": 2,
+  "pin": "VSS_1N2",
+  "cls": "GND",
+  "mux": [
+   "VSS_1N2"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1N3",
+  "x": -3.25,
+  "y": 3.25,
+  "zone": "inner",
+  "row": 2,
+  "col": 3,
+  "pin": "VSS_1N3",
+  "cls": "GND",
+  "mux": [
+   "VSS_1N3"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1N4",
+  "x": -2.6,
+  "y": 3.25,
+  "zone": "inner",
+  "row": 2,
+  "col": 4,
+  "pin": "VSS_1N4",
+  "cls": "GND",
+  "mux": [
+   "VSS_1N4"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1N5",
+  "x": -1.95,
+  "y": 3.25,
+  "zone": "inner",
+  "row": 2,
+  "col": 5,
+  "pin": "AVSS1_1N5",
+  "cls": "GND",
+  "mux": [
+   "AVSS1_1N5"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1N6",
+  "x": -1.3,
+  "y": 3.25,
+  "zone": "inner",
+  "row": 2,
+  "col": 6,
+  "pin": "AVSS1_1N6",
+  "cls": "GND",
+  "mux": [
+   "AVSS1_1N6"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1N7",
+  "x": -0.65,
+  "y": 3.25,
+  "zone": "inner",
+  "row": 2,
+  "col": 7,
+  "pin": "AVSS1_1N7",
+  "cls": "GND",
+  "mux": [
+   "AVSS1_1N7"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1N8",
+  "x": -0.0,
+  "y": 3.25,
+  "zone": "inner",
+  "row": 2,
+  "col": 8,
+  "pin": "AVSS1_1N8",
+  "cls": "GND",
+  "mux": [
+   "AVSS1_1N8"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1N9",
+  "x": 0.65,
+  "y": 3.25,
+  "zone": "inner",
+  "row": 2,
+  "col": 9,
+  "pin": "MIPI_DSI_TX/LVDS_TX_AVDD_1V8",
+  "cls": "MIPI_DSI",
+  "mux": [
+   "MIPI_DSI_TX",
+   "LVDS_TX_AVDD_1V8"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1N10",
+  "x": 1.3,
+  "y": 3.25,
+  "zone": "inner",
+  "row": 2,
+  "col": 10,
+  "pin": "AVSS1_1N10",
+  "cls": "GND",
+  "mux": [
+   "AVSS1_1N10"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1N11",
+  "x": 1.95,
+  "y": 3.25,
+  "zone": "inner",
+  "row": 2,
+  "col": 11,
+  "pin": "VSS_1N11",
+  "cls": "GND",
+  "mux": [
+   "VSS_1N11"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1N12",
+  "x": 2.6,
+  "y": 3.25,
+  "zone": "inner",
+  "row": 2,
+  "col": 12,
+  "pin": "VSS_1N12",
+  "cls": "GND",
+  "mux": [
+   "VSS_1N12"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1N13",
+  "x": 3.25,
+  "y": 3.25,
+  "zone": "inner",
+  "row": 2,
+  "col": 13,
+  "pin": "TVSS",
+  "cls": "OTHER",
+  "mux": [
+   "TVSS"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1N14",
+  "x": 3.9,
+  "y": 3.25,
+  "zone": "inner",
+  "row": 2,
+  "col": 14,
+  "pin": "AVSS2_1N14",
+  "cls": "GND",
+  "mux": [
+   "AVSS2_1N14"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1N15",
+  "x": 4.55,
+  "y": 3.25,
+  "zone": "inner",
+  "row": 2,
+  "col": 15,
+  "pin": "AVSS2_1N15",
+  "cls": "GND",
+  "mux": [
+   "AVSS2_1N15"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1M1",
+  "x": -4.55,
+  "y": 2.6,
+  "zone": "inner",
+  "row": 3,
+  "col": 1,
+  "pin": "I2C3_SCL_M0/UART2_TX_M1/PDM_SDI3_M0/UART5_CTSN_M1/GPIO3_A0_d",
+  "cls": "I2C",
+  "mux": [
+   "I2C3_SCL_M0",
+   "UART2_TX_M1",
+   "PDM_SDI3_M0",
+   "UART5_CTSN_M1",
+   "GPIO3_A0_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1M2",
+  "x": -3.9,
+  "y": 2.6,
+  "zone": "inner",
+  "row": 3,
+  "col": 2,
+  "pin": "I2S0_SDO3_M0/I2S0_SDI1_M0/PDM_SDI1_M0/PCIE20_PERSTN_M1/GPIO3_B0_d",
+  "cls": "AUDIO",
+  "mux": [
+   "I2S0_SDO3_M0",
+   "I2S0_SDI1_M0",
+   "PDM_SDI1_M0",
+   "PCIE20_PERSTN_M1",
+   "GPIO3_B0_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1M3",
+  "x": -3.25,
+  "y": 2.6,
+  "zone": "inner",
+  "row": 3,
+  "col": 3,
+  "pin": "VSS_1M3",
+  "cls": "GND",
+  "mux": [
+   "VSS_1M3"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1M4",
+  "x": -2.6,
+  "y": 2.6,
+  "zone": "inner",
+  "row": 3,
+  "col": 4,
+  "pin": "VCCIO6_1",
+  "cls": "POWER",
+  "mux": [
+   "VCCIO6_1"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1M5",
+  "x": -1.95,
+  "y": 2.6,
+  "zone": "inner",
+  "row": 3,
+  "col": 5,
+  "pin": "VSS_1M5",
+  "cls": "GND",
+  "mux": [
+   "VSS_1M5"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1M6",
+  "x": -1.3,
+  "y": 2.6,
+  "zone": "inner",
+  "row": 3,
+  "col": 6,
+  "pin": "AVSS1_1M6",
+  "cls": "GND",
+  "mux": [
+   "AVSS1_1M6"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1M7",
+  "x": -0.65,
+  "y": 2.6,
+  "zone": "inner",
+  "row": 3,
+  "col": 7,
+  "pin": "MIPI_CSI_RX1_AVDD_1V8",
+  "cls": "POWER",
+  "mux": [
+   "MIPI_CSI_RX1_AVDD_1V8"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1M8",
+  "x": -0.0,
+  "y": 2.6,
+  "zone": "inner",
+  "row": 3,
+  "col": 8,
+  "pin": "MIPI_CSI_RX0_AVDD_1V8",
+  "cls": "POWER",
+  "mux": [
+   "MIPI_CSI_RX0_AVDD_1V8"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1M9",
+  "x": 0.65,
+  "y": 2.6,
+  "zone": "inner",
+  "row": 3,
+  "col": 9,
+  "pin": "MIPI_DSI_TX/LVDS_TX_AVDD_0V9",
+  "cls": "MIPI_DSI",
+  "mux": [
+   "MIPI_DSI_TX",
+   "LVDS_TX_AVDD_0V9"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1M10",
+  "x": 1.3,
+  "y": 2.6,
+  "zone": "inner",
+  "row": 3,
+  "col": 10,
+  "pin": "SYSPLL_AVDD_0V9",
+  "cls": "POWER",
+  "mux": [
+   "SYSPLL_AVDD_0V9"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1M11",
+  "x": 1.95,
+  "y": 2.6,
+  "zone": "inner",
+  "row": 3,
+  "col": 11,
+  "pin": "PMU_VDD_LOGIC_0V9",
+  "cls": "POWER",
+  "mux": [
+   "PMU_VDD_LOGIC_0V9"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1M12",
+  "x": 2.6,
+  "y": 2.6,
+  "zone": "inner",
+  "row": 3,
+  "col": 12,
+  "pin": "PMUPLL_AVSS",
+  "cls": "PMU",
+  "mux": [
+   "PMUPLL_AVSS"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1M13",
+  "x": 3.25,
+  "y": 2.6,
+  "zone": "inner",
+  "row": 3,
+  "col": 13,
+  "pin": "PMUPLL_AVDD_0V9",
+  "cls": "PMU",
+  "mux": [
+   "PMUPLL_AVDD_0V9"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1M14",
+  "x": 3.9,
+  "y": 2.6,
+  "zone": "inner",
+  "row": 3,
+  "col": 14,
+  "pin": "USB_AVDD_3V3",
+  "cls": "POWER",
+  "mux": [
+   "USB_AVDD_3V3"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1M15",
+  "x": 4.55,
+  "y": 2.6,
+  "zone": "inner",
+  "row": 3,
+  "col": 15,
+  "pin": "USB_AVDD_1V8",
+  "cls": "POWER",
+  "mux": [
+   "USB_AVDD_1V8"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1L1",
+  "x": -4.55,
+  "y": 1.95,
+  "zone": "inner",
+  "row": 4,
+  "col": 1,
+  "pin": "I2C3_SDA_M0/UART2_RX_M1/SPDIF_TX_M0/UART5_RTSN_M1/GPIO3_A1_d",
+  "cls": "I2C",
+  "mux": [
+   "I2C3_SDA_M0",
+   "UART2_RX_M1",
+   "SPDIF_TX_M0",
+   "UART5_RTSN_M1",
+   "GPIO3_A1_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1L2",
+  "x": -3.9,
+  "y": 1.95,
+  "zone": "inner",
+  "row": 4,
+  "col": 2,
+  "pin": "SARADC1_IN5",
+  "cls": "PMU",
+  "mux": [
+   "SARADC1_IN5"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1L3",
+  "x": -3.25,
+  "y": 1.95,
+  "zone": "inner",
+  "row": 4,
+  "col": 3,
+  "pin": "VCCIO1",
+  "cls": "POWER",
+  "mux": [
+   "VCCIO1"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1L4",
+  "x": -2.6,
+  "y": 1.95,
+  "zone": "inner",
+  "row": 4,
+  "col": 4,
+  "pin": "VSS_1L4",
+  "cls": "GND",
+  "mux": [
+   "VSS_1L4"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1L5",
+  "x": -1.95,
+  "y": 1.95,
+  "zone": "inner",
+  "row": 4,
+  "col": 5,
+  "pin": "VCCIO6_2",
+  "cls": "POWER",
+  "mux": [
+   "VCCIO6_2"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1L6",
+  "x": -1.3,
+  "y": 1.95,
+  "zone": "inner",
+  "row": 4,
+  "col": 6,
+  "pin": "MIPI_CSI_RX1_AVDD_0V9",
+  "cls": "POWER",
+  "mux": [
+   "MIPI_CSI_RX1_AVDD_0V9"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1L7",
+  "x": -0.65,
+  "y": 1.95,
+  "zone": "inner",
+  "row": 4,
+  "col": 7,
+  "pin": "AVSS1_1L7",
+  "cls": "GND",
+  "mux": [
+   "AVSS1_1L7"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1L8",
+  "x": -0.0,
+  "y": 1.95,
+  "zone": "inner",
+  "row": 4,
+  "col": 8,
+  "pin": "MIPI_CSI_RX0_AVDD_0V9",
+  "cls": "POWER",
+  "mux": [
+   "MIPI_CSI_RX0_AVDD_0V9"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1L9",
+  "x": 0.65,
+  "y": 1.95,
+  "zone": "inner",
+  "row": 4,
+  "col": 9,
+  "pin": "AVSS1_1L9",
+  "cls": "GND",
+  "mux": [
+   "AVSS1_1L9"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1L10",
+  "x": 1.3,
+  "y": 1.95,
+  "zone": "inner",
+  "row": 4,
+  "col": 10,
+  "pin": "VSS_1L10",
+  "cls": "GND",
+  "mux": [
+   "VSS_1L10"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1L11",
+  "x": 1.95,
+  "y": 1.95,
+  "zone": "inner",
+  "row": 4,
+  "col": 11,
+  "pin": "PMUIO1",
+  "cls": "PMU",
+  "mux": [
+   "PMUIO1"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1L12",
+  "x": 2.6,
+  "y": 1.95,
+  "zone": "inner",
+  "row": 4,
+  "col": 12,
+  "pin": "PMUIO0",
+  "cls": "PMU",
+  "mux": [
+   "PMUIO0"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1L13",
+  "x": 3.25,
+  "y": 1.95,
+  "zone": "inner",
+  "row": 4,
+  "col": 13,
+  "pin": "PMUPLL_AVDD_1V8",
+  "cls": "PMU",
+  "mux": [
+   "PMUPLL_AVDD_1V8"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1L14",
+  "x": 3.9,
+  "y": 1.95,
+  "zone": "inner",
+  "row": 4,
+  "col": 14,
+  "pin": "USB_AVDD_0V9",
+  "cls": "POWER",
+  "mux": [
+   "USB_AVDD_0V9"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1L15",
+  "x": 4.55,
+  "y": 1.95,
+  "zone": "inner",
+  "row": 4,
+  "col": 15,
+  "pin": "AVSS2_1L15",
+  "cls": "GND",
+  "mux": [
+   "AVSS2_1L15"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1K1",
+  "x": -4.55,
+  "y": 1.3,
+  "zone": "inner",
+  "row": 5,
+  "col": 1,
+  "pin": "SARADC1_IN6",
+  "cls": "PMU",
+  "mux": [
+   "SARADC1_IN6"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1K2",
+  "x": -3.9,
+  "y": 1.3,
+  "zone": "inner",
+  "row": 5,
+  "col": 2,
+  "pin": "SARADC1_AVDD_1V8",
+  "cls": "POWER",
+  "mux": [
+   "SARADC1_AVDD_1V8"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1K3",
+  "x": -3.25,
+  "y": 1.3,
+  "zone": "inner",
+  "row": 5,
+  "col": 3,
+  "pin": "VCCIO5",
+  "cls": "POWER",
+  "mux": [
+   "VCCIO5"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1K4",
+  "x": -2.6,
+  "y": 1.3,
+  "zone": "inner",
+  "row": 5,
+  "col": 4,
+  "pin": "VSS_1K4",
+  "cls": "GND",
+  "mux": [
+   "VSS_1K4"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1K5",
+  "x": -1.95,
+  "y": 1.3,
+  "zone": "inner",
+  "row": 5,
+  "col": 5,
+  "pin": "VSS_1K5",
+  "cls": "GND",
+  "mux": [
+   "VSS_1K5"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1K6",
+  "x": -1.3,
+  "y": 1.3,
+  "zone": "inner",
+  "row": 5,
+  "col": 6,
+  "pin": "VSS_1K6",
+  "cls": "GND",
+  "mux": [
+   "VSS_1K6"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1K7",
+  "x": -0.65,
+  "y": 1.3,
+  "zone": "inner",
+  "row": 5,
+  "col": 7,
+  "pin": "VSS_1K7",
+  "cls": "GND",
+  "mux": [
+   "VSS_1K7"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1K8",
+  "x": -0.0,
+  "y": 1.3,
+  "zone": "inner",
+  "row": 5,
+  "col": 8,
+  "pin": "VSS_1K8",
+  "cls": "GND",
+  "mux": [
+   "VSS_1K8"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1K9",
+  "x": 0.65,
+  "y": 1.3,
+  "zone": "inner",
+  "row": 5,
+  "col": 9,
+  "pin": "VSS_1K9",
+  "cls": "GND",
+  "mux": [
+   "VSS_1K9"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1K10",
+  "x": 1.3,
+  "y": 1.3,
+  "zone": "inner",
+  "row": 5,
+  "col": 10,
+  "pin": "VDD_LOGIC_6",
+  "cls": "POWER",
+  "mux": [
+   "VDD_LOGIC_6"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1K11",
+  "x": 1.95,
+  "y": 1.3,
+  "zone": "inner",
+  "row": 5,
+  "col": 11,
+  "pin": "VSS_1K11",
+  "cls": "GND",
+  "mux": [
+   "VSS_1K11"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1K12",
+  "x": 2.6,
+  "y": 1.3,
+  "zone": "inner",
+  "row": 5,
+  "col": 12,
+  "pin": "VSS_1K12",
+  "cls": "GND",
+  "mux": [
+   "VSS_1K12"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1K13",
+  "x": 3.25,
+  "y": 1.3,
+  "zone": "inner",
+  "row": 5,
+  "col": 13,
+  "pin": "VSS_1K13",
+  "cls": "GND",
+  "mux": [
+   "VSS_1K13"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1K14",
+  "x": 3.9,
+  "y": 1.3,
+  "zone": "inner",
+  "row": 5,
+  "col": 14,
+  "pin": "MULTI_PHY_AVDD_0V9",
+  "cls": "OTHER",
+  "mux": [
+   "MULTI_PHY_AVDD_0V9"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1K15",
+  "x": 4.55,
+  "y": 1.3,
+  "zone": "inner",
+  "row": 5,
+  "col": 15,
+  "pin": "MULTI_PHY_AVDD_1V8",
+  "cls": "OTHER",
+  "mux": [
+   "MULTI_PHY_AVDD_1V8"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1J1",
+  "x": -4.55,
+  "y": 0.65,
+  "zone": "inner",
+  "row": 6,
+  "col": 1,
+  "pin": "SARADC1_IN1",
+  "cls": "PMU",
+  "mux": [
+   "SARADC1_IN1"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1J2",
+  "x": -3.9,
+  "y": 0.65,
+  "zone": "inner",
+  "row": 6,
+  "col": 2,
+  "pin": "SARADC1_IN3",
+  "cls": "PMU",
+  "mux": [
+   "SARADC1_IN3"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1J3",
+  "x": -3.25,
+  "y": 0.65,
+  "zone": "inner",
+  "row": 6,
+  "col": 3,
+  "pin": "VSS_1J3",
+  "cls": "GND",
+  "mux": [
+   "VSS_1J3"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1J4",
+  "x": -2.6,
+  "y": 0.65,
+  "zone": "inner",
+  "row": 6,
+  "col": 4,
+  "pin": "VSS_1J4",
+  "cls": "GND",
+  "mux": [
+   "VSS_1J4"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1J5",
+  "x": -1.95,
+  "y": 0.65,
+  "zone": "inner",
+  "row": 6,
+  "col": 5,
+  "pin": "VSS_1J5",
+  "cls": "GND",
+  "mux": [
+   "VSS_1J5"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1J6",
+  "x": -1.3,
+  "y": 0.65,
+  "zone": "inner",
+  "row": 6,
+  "col": 6,
+  "pin": "VDD_CPU_5",
+  "cls": "POWER",
+  "mux": [
+   "VDD_CPU_5"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1J7",
+  "x": -0.65,
+  "y": 0.65,
+  "zone": "inner",
+  "row": 6,
+  "col": 7,
+  "pin": "VDD_CPU_6",
+  "cls": "POWER",
+  "mux": [
+   "VDD_CPU_6"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1J8",
+  "x": -0.0,
+  "y": 0.65,
+  "zone": "inner",
+  "row": 6,
+  "col": 8,
+  "pin": "VSS_1J8",
+  "cls": "GND",
+  "mux": [
+   "VSS_1J8"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1J9",
+  "x": 0.65,
+  "y": 0.65,
+  "zone": "inner",
+  "row": 6,
+  "col": 9,
+  "pin": "VSS_1J9",
+  "cls": "GND",
+  "mux": [
+   "VSS_1J9"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1J10",
+  "x": 1.3,
+  "y": 0.65,
+  "zone": "inner",
+  "row": 6,
+  "col": 10,
+  "pin": "VDD_LOGIC_3",
+  "cls": "POWER",
+  "mux": [
+   "VDD_LOGIC_3"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1J11",
+  "x": 1.95,
+  "y": 0.65,
+  "zone": "inner",
+  "row": 6,
+  "col": 11,
+  "pin": "VDD_LOGIC_4",
+  "cls": "POWER",
+  "mux": [
+   "VDD_LOGIC_4"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1J12",
+  "x": 2.6,
+  "y": 0.65,
+  "zone": "inner",
+  "row": 6,
+  "col": 12,
+  "pin": "VDD_LOGIC_5",
+  "cls": "POWER",
+  "mux": [
+   "VDD_LOGIC_5"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1J13",
+  "x": 3.25,
+  "y": 0.65,
+  "zone": "inner",
+  "row": 6,
+  "col": 13,
+  "pin": "VSS_1J13",
+  "cls": "GND",
+  "mux": [
+   "VSS_1J13"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1J14",
+  "x": 3.9,
+  "y": 0.65,
+  "zone": "inner",
+  "row": 6,
+  "col": 14,
+  "pin": "SDMMC1_PWREN/RGMII_MDC_M1/PWM2_M1/I2C5_SCL_M1/RMII_MDC/GPIO1_C7_d",
+  "cls": "SDIO",
+  "mux": [
+   "SDMMC1_PWREN",
+   "RGMII_MDC_M1",
+   "PWM2_M1",
+   "I2C5_SCL_M1",
+   "RMII_MDC",
+   "GPIO1_C7_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1J15",
+  "x": 4.55,
+  "y": 0.65,
+  "zone": "inner",
+  "row": 6,
+  "col": 15,
+  "pin": "I2S2_SDI_M0/RGMII_RXER_M1/UART4_CTSN_M1/SPI2_MISO_M1/PWM15_M1/RMII_RXER/GPIO2_A0_d",
+  "cls": "AUDIO",
+  "mux": [
+   "I2S2_SDI_M0",
+   "RGMII_RXER_M1",
+   "UART4_CTSN_M1",
+   "SPI2_MISO_M1",
+   "PWM15_M1",
+   "RMII_RXER",
+   "GPIO2_A0_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1H1",
+  "x": -4.55,
+  "y": 0.0,
+  "zone": "inner",
+  "row": 7,
+  "col": 1,
+  "pin": "SARADC1_IN4",
+  "cls": "PMU",
+  "mux": [
+   "SARADC1_IN4"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1H2",
+  "x": -3.9,
+  "y": 0.0,
+  "zone": "inner",
+  "row": 7,
+  "col": 2,
+  "pin": "VSS_1H2",
+  "cls": "GND",
+  "mux": [
+   "VSS_1H2"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1H3",
+  "x": -3.25,
+  "y": 0.0,
+  "zone": "inner",
+  "row": 7,
+  "col": 3,
+  "pin": "VDD_NPU_4",
+  "cls": "POWER",
+  "mux": [
+   "VDD_NPU_4"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1H4",
+  "x": -2.6,
+  "y": 0.0,
+  "zone": "inner",
+  "row": 7,
+  "col": 4,
+  "pin": "VDD_NPU_5",
+  "cls": "POWER",
+  "mux": [
+   "VDD_NPU_5"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1H5",
+  "x": -1.95,
+  "y": 0.0,
+  "zone": "inner",
+  "row": 7,
+  "col": 5,
+  "pin": "VSS_1H5",
+  "cls": "GND",
+  "mux": [
+   "VSS_1H5"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1H6",
+  "x": -1.3,
+  "y": 0.0,
+  "zone": "inner",
+  "row": 7,
+  "col": 6,
+  "pin": "VDD_CPU_2",
+  "cls": "POWER",
+  "mux": [
+   "VDD_CPU_2"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1H7",
+  "x": -0.65,
+  "y": 0.0,
+  "zone": "inner",
+  "row": 7,
+  "col": 7,
+  "pin": "VDD_CPU_3",
+  "cls": "POWER",
+  "mux": [
+   "VDD_CPU_3"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1H8",
+  "x": -0.0,
+  "y": 0.0,
+  "zone": "inner",
+  "row": 7,
+  "col": 8,
+  "pin": "VDD_CPU_4",
+  "cls": "POWER",
+  "mux": [
+   "VDD_CPU_4"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1H9",
+  "x": 0.65,
+  "y": 0.0,
+  "zone": "inner",
+  "row": 7,
+  "col": 9,
+  "pin": "VSS_1H9",
+  "cls": "GND",
+  "mux": [
+   "VSS_1H9"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1H10",
+  "x": 1.3,
+  "y": 0.0,
+  "zone": "inner",
+  "row": 7,
+  "col": 10,
+  "pin": "VDD_LOGIC_2",
+  "cls": "POWER",
+  "mux": [
+   "VDD_LOGIC_2"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1H11",
+  "x": 1.95,
+  "y": 0.0,
+  "zone": "inner",
+  "row": 7,
+  "col": 11,
+  "pin": "VDD_LOGIC_MEM",
+  "cls": "POWER",
+  "mux": [
+   "VDD_LOGIC_MEM"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1H12",
+  "x": 2.6,
+  "y": 0.0,
+  "zone": "inner",
+  "row": 7,
+  "col": 12,
+  "pin": "VSS_1H12",
+  "cls": "GND",
+  "mux": [
+   "VSS_1H12"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1H13",
+  "x": 3.25,
+  "y": 0.0,
+  "zone": "inner",
+  "row": 7,
+  "col": 13,
+  "pin": "VSS_1H13",
+  "cls": "GND",
+  "mux": [
+   "VSS_1H13"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1H14",
+  "x": 3.9,
+  "y": 0.0,
+  "zone": "inner",
+  "row": 7,
+  "col": 14,
+  "pin": "VCCIO4",
+  "cls": "POWER",
+  "mux": [
+   "VCCIO4"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1H15",
+  "x": 4.55,
+  "y": 0.0,
+  "zone": "inner",
+  "row": 7,
+  "col": 15,
+  "pin": "I2S2_SDO_M0/RGMII_RXD1_M1/UART4_RTSN_M1/SPI2_MOSI_M1/PWM14_M1/RMII_RXD1/GPIO1_D7_d",
+  "cls": "AUDIO",
+  "mux": [
+   "I2S2_SDO_M0",
+   "RGMII_RXD1_M1",
+   "UART4_RTSN_M1",
+   "SPI2_MOSI_M1",
+   "PWM14_M1",
+   "RMII_RXD1",
+   "GPIO1_D7_d"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1G1",
+  "x": -4.55,
+  "y": -0.65,
+  "zone": "inner",
+  "row": 8,
+  "col": 1,
+  "pin": "SYSPLL_AVDD_1V8",
+  "cls": "POWER",
+  "mux": [
+   "SYSPLL_AVDD_1V8"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1G2",
+  "x": -3.9,
+  "y": -0.65,
+  "zone": "inner",
+  "row": 8,
+  "col": 2,
+  "pin": "VSS_1G2",
+  "cls": "GND",
+  "mux": [
+   "VSS_1G2"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1G3",
+  "x": -3.25,
+  "y": -0.65,
+  "zone": "inner",
+  "row": 8,
+  "col": 3,
+  "pin": "VDD_NPU_1",
+  "cls": "POWER",
+  "mux": [
+   "VDD_NPU_1"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1G4",
+  "x": -2.6,
+  "y": -0.65,
+  "zone": "inner",
+  "row": 8,
+  "col": 4,
+  "pin": "VDD_NPU_2",
+  "cls": "POWER",
+  "mux": [
+   "VDD_NPU_2"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1G5",
+  "x": -1.95,
+  "y": -0.65,
+  "zone": "inner",
+  "row": 8,
+  "col": 5,
+  "pin": "VDD_NPU_3",
+  "cls": "POWER",
+  "mux": [
+   "VDD_NPU_3"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1G6",
+  "x": -1.3,
+  "y": -0.65,
+  "zone": "inner",
+  "row": 8,
+  "col": 6,
+  "pin": "VSS_1G6",
+  "cls": "GND",
+  "mux": [
+   "VSS_1G6"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1G7",
+  "x": -0.65,
+  "y": -0.65,
+  "zone": "inner",
+  "row": 8,
+  "col": 7,
+  "pin": "VSS_1G7",
+  "cls": "GND",
+  "mux": [
+   "VSS_1G7"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1G8",
+  "x": -0.0,
+  "y": -0.65,
+  "zone": "inner",
+  "row": 8,
+  "col": 8,
+  "pin": "VDD_CPU_1",
+  "cls": "POWER",
+  "mux": [
+   "VDD_CPU_1"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1G9",
+  "x": 0.65,
+  "y": -0.65,
+  "zone": "inner",
+  "row": 8,
+  "col": 9,
+  "pin": "VSS_1G9",
+  "cls": "GND",
+  "mux": [
+   "VSS_1G9"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1G10",
+  "x": 1.3,
+  "y": -0.65,
+  "zone": "inner",
+  "row": 8,
+  "col": 10,
+  "pin": "VDD_LOGIC_1",
+  "cls": "POWER",
+  "mux": [
+   "VDD_LOGIC_1"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1G11",
+  "x": 1.95,
+  "y": -0.65,
+  "zone": "inner",
+  "row": 8,
+  "col": 11,
+  "pin": "VDD_GPU_5",
+  "cls": "POWER",
+  "mux": [
+   "VDD_GPU_5"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1G12",
+  "x": 2.6,
+  "y": -0.65,
+  "zone": "inner",
+  "row": 8,
+  "col": 12,
+  "pin": "VDD_GPU_6",
+  "cls": "POWER",
+  "mux": [
+   "VDD_GPU_6"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1G13",
+  "x": 3.25,
+  "y": -0.65,
+  "zone": "inner",
+  "row": 8,
+  "col": 13,
+  "pin": "VSS_1G13",
+  "cls": "GND",
+  "mux": [
+   "VSS_1G13"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1G14",
+  "x": 3.9,
+  "y": -0.65,
+  "zone": "inner",
+  "row": 8,
+  "col": 14,
+  "pin": "VSS_1G14",
+  "cls": "GND",
+  "mux": [
+   "VSS_1G14"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1G15",
+  "x": 4.55,
+  "y": -0.65,
+  "zone": "inner",
+  "row": 8,
+  "col": 15,
+  "pin": "VCCIO3",
+  "cls": "POWER",
+  "mux": [
+   "VCCIO3"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1F1",
+  "x": -4.55,
+  "y": -1.3,
+  "zone": "inner",
+  "row": 9,
+  "col": 1,
+  "pin": "SARADC1_IN0",
+  "cls": "PMU",
+  "mux": [
+   "SARADC1_IN0"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1F2",
+  "x": -3.9,
+  "y": -1.3,
+  "zone": "inner",
+  "row": 9,
+  "col": 2,
+  "pin": "SARADC1_IN2",
+  "cls": "PMU",
+  "mux": [
+   "SARADC1_IN2"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1F3",
+  "x": -3.25,
+  "y": -1.3,
+  "zone": "inner",
+  "row": 9,
+  "col": 3,
+  "pin": "VSS_1F3",
+  "cls": "GND",
+  "mux": [
+   "VSS_1F3"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1F4",
+  "x": -2.6,
+  "y": -1.3,
+  "zone": "inner",
+  "row": 9,
+  "col": 4,
+  "pin": "VSS_1F4",
+  "cls": "GND",
+  "mux": [
+   "VSS_1F4"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1F5",
+  "x": -1.95,
+  "y": -1.3,
+  "zone": "inner",
+  "row": 9,
+  "col": 5,
+  "pin": "VSS_1F5",
+  "cls": "GND",
+  "mux": [
+   "VSS_1F5"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1F7",
+  "x": -0.65,
+  "y": -1.3,
+  "zone": "inner",
+  "row": 9,
+  "col": 7,
+  "pin": "VSS_1F7",
+  "cls": "GND",
+  "mux": [
+   "VSS_1F7"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1F9",
+  "x": 0.65,
+  "y": -1.3,
+  "zone": "inner",
+  "row": 9,
+  "col": 9,
+  "pin": "VSS_1F9",
+  "cls": "GND",
+  "mux": [
+   "VSS_1F9"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1F10",
+  "x": 1.3,
+  "y": -1.3,
+  "zone": "inner",
+  "row": 9,
+  "col": 10,
+  "pin": "VSS_1F10",
+  "cls": "GND",
+  "mux": [
+   "VSS_1F10"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1F11",
+  "x": 1.95,
+  "y": -1.3,
+  "zone": "inner",
+  "row": 9,
+  "col": 11,
+  "pin": "VDD_GPU_2",
+  "cls": "POWER",
+  "mux": [
+   "VDD_GPU_2"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1F12",
+  "x": 2.6,
+  "y": -1.3,
+  "zone": "inner",
+  "row": 9,
+  "col": 12,
+  "pin": "VDD_GPU_3",
+  "cls": "POWER",
+  "mux": [
+   "VDD_GPU_3"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1F13",
+  "x": 3.25,
+  "y": -1.3,
+  "zone": "inner",
+  "row": 9,
+  "col": 13,
+  "pin": "VDD_GPU_4",
+  "cls": "POWER",
+  "mux": [
+   "VDD_GPU_4"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1F14",
+  "x": 3.9,
+  "y": -1.3,
+  "zone": "inner",
+  "row": 9,
+  "col": 14,
+  "pin": "VCCIO2",
+  "cls": "POWER",
+  "mux": [
+   "VCCIO2"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1F15",
+  "x": 4.55,
+  "y": -1.3,
+  "zone": "inner",
+  "row": 9,
+  "col": 15,
+  "pin": "VSS_1F15",
+  "cls": "GND",
+  "mux": [
+   "VSS_1F15"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1E1",
+  "x": -4.55,
+  "y": -1.95,
+  "zone": "inner",
+  "row": 10,
+  "col": 1,
+  "pin": "SARADC1_IN7",
+  "cls": "PMU",
+  "mux": [
+   "SARADC1_IN7"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1E2",
+  "x": -3.9,
+  "y": -1.95,
+  "zone": "inner",
+  "row": 10,
+  "col": 2,
+  "pin": "VSS_1E2",
+  "cls": "GND",
+  "mux": [
+   "VSS_1E2"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1E3",
+  "x": -3.25,
+  "y": -1.95,
+  "zone": "inner",
+  "row": 10,
+  "col": 3,
+  "pin": "DDRPHY_VDDQ_1",
+  "cls": "POWER",
+  "mux": [
+   "DDRPHY_VDDQ_1"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1E4",
+  "x": -2.6,
+  "y": -1.95,
+  "zone": "inner",
+  "row": 10,
+  "col": 4,
+  "pin": "DDRPHY_VDDQL_1",
+  "cls": "POWER",
+  "mux": [
+   "DDRPHY_VDDQL_1"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1E5",
+  "x": -1.95,
+  "y": -1.95,
+  "zone": "inner",
+  "row": 10,
+  "col": 5,
+  "pin": "DDRPHY_VDDQ_2",
+  "cls": "POWER",
+  "mux": [
+   "DDRPHY_VDDQ_2"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1E6",
+  "x": -1.3,
+  "y": -1.95,
+  "zone": "inner",
+  "row": 10,
+  "col": 6,
+  "pin": "DDRPHY_VDDQL_2",
+  "cls": "POWER",
+  "mux": [
+   "DDRPHY_VDDQL_2"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1E7",
+  "x": -0.65,
+  "y": -1.95,
+  "zone": "inner",
+  "row": 10,
+  "col": 7,
+  "pin": "DDRPHY_VDDQ_4",
+  "cls": "POWER",
+  "mux": [
+   "DDRPHY_VDDQ_4"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1E8",
+  "x": -0.0,
+  "y": -1.95,
+  "zone": "inner",
+  "row": 10,
+  "col": 8,
+  "pin": "DDRPHY_VDDQL_3",
+  "cls": "POWER",
+  "mux": [
+   "DDRPHY_VDDQL_3"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1E9",
+  "x": 0.65,
+  "y": -1.95,
+  "zone": "inner",
+  "row": 10,
+  "col": 9,
+  "pin": "DDRPHY_VDDQ_5",
+  "cls": "POWER",
+  "mux": [
+   "DDRPHY_VDDQ_5"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1E10",
+  "x": 1.3,
+  "y": -1.95,
+  "zone": "inner",
+  "row": 10,
+  "col": 10,
+  "pin": "DDRPHY_VDDQL_4",
+  "cls": "POWER",
+  "mux": [
+   "DDRPHY_VDDQL_4"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1E11",
+  "x": 1.95,
+  "y": -1.95,
+  "zone": "inner",
+  "row": 10,
+  "col": 11,
+  "pin": "VSS_1E11",
+  "cls": "GND",
+  "mux": [
+   "VSS_1E11"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1E12",
+  "x": 2.6,
+  "y": -1.95,
+  "zone": "inner",
+  "row": 10,
+  "col": 12,
+  "pin": "VDD_GPU_1",
+  "cls": "POWER",
+  "mux": [
+   "VDD_GPU_1"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1E13",
+  "x": 3.25,
+  "y": -1.95,
+  "zone": "inner",
+  "row": 10,
+  "col": 13,
+  "pin": "VSS_1E13",
+  "cls": "GND",
+  "mux": [
+   "VSS_1E13"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1E14",
+  "x": 3.9,
+  "y": -1.95,
+  "zone": "inner",
+  "row": 10,
+  "col": 14,
+  "pin": "SARADC0_AVDD_1V8",
+  "cls": "POWER",
+  "mux": [
+   "SARADC0_AVDD_1V8"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1E15",
+  "x": 4.55,
+  "y": -1.95,
+  "zone": "inner",
+  "row": 10,
+  "col": 15,
+  "pin": "OTP_VCC_1V8",
+  "cls": "PMU",
+  "mux": [
+   "OTP_VCC_1V8"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1D1",
+  "x": -4.55,
+  "y": -2.6,
+  "zone": "inner",
+  "row": 11,
+  "col": 1,
+  "pin": "VSS_1D1",
+  "cls": "GND",
+  "mux": [
+   "VSS_1D1"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1D2",
+  "x": -3.9,
+  "y": -2.6,
+  "zone": "inner",
+  "row": 11,
+  "col": 2,
+  "pin": "VSS_1D2",
+  "cls": "GND",
+  "mux": [
+   "VSS_1D2"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1D3",
+  "x": -3.25,
+  "y": -2.6,
+  "zone": "inner",
+  "row": 11,
+  "col": 3,
+  "pin": "VSS_1D3",
+  "cls": "GND",
+  "mux": [
+   "VSS_1D3"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1D4",
+  "x": -2.6,
+  "y": -2.6,
+  "zone": "inner",
+  "row": 11,
+  "col": 4,
+  "pin": "DDR_RZQ",
+  "cls": "DDR",
+  "mux": [
+   "DDR_RZQ"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1D6",
+  "x": -1.3,
+  "y": -2.6,
+  "zone": "inner",
+  "row": 11,
+  "col": 6,
+  "pin": "DDRPHY_VDDQ_3",
+  "cls": "POWER",
+  "mux": [
+   "DDRPHY_VDDQ_3"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1D7",
+  "x": -0.65,
+  "y": -2.6,
+  "zone": "inner",
+  "row": 11,
+  "col": 7,
+  "pin": "VSS_1D7",
+  "cls": "GND",
+  "mux": [
+   "VSS_1D7"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1D8",
+  "x": -0.0,
+  "y": -2.6,
+  "zone": "inner",
+  "row": 11,
+  "col": 8,
+  "pin": "VSS_1D8",
+  "cls": "GND",
+  "mux": [
+   "VSS_1D8"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1D9",
+  "x": 0.65,
+  "y": -2.6,
+  "zone": "inner",
+  "row": 11,
+  "col": 9,
+  "pin": "VSS_1D9",
+  "cls": "GND",
+  "mux": [
+   "VSS_1D9"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1D10",
+  "x": 1.3,
+  "y": -2.6,
+  "zone": "inner",
+  "row": 11,
+  "col": 10,
+  "pin": "VSS_1D10",
+  "cls": "GND",
+  "mux": [
+   "VSS_1D10"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1D11",
+  "x": 1.95,
+  "y": -2.6,
+  "zone": "inner",
+  "row": 11,
+  "col": 11,
+  "pin": "DDRPHY_VDDQ_6",
+  "cls": "POWER",
+  "mux": [
+   "DDRPHY_VDDQ_6"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1D12",
+  "x": 2.6,
+  "y": -2.6,
+  "zone": "inner",
+  "row": 11,
+  "col": 12,
+  "pin": "VSS_1D12",
+  "cls": "GND",
+  "mux": [
+   "VSS_1D12"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1D13",
+  "x": 3.25,
+  "y": -2.6,
+  "zone": "inner",
+  "row": 11,
+  "col": 13,
+  "pin": "VSS_1D13",
+  "cls": "GND",
+  "mux": [
+   "VSS_1D13"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1D14",
+  "x": 3.9,
+  "y": -2.6,
+  "zone": "inner",
+  "row": 11,
+  "col": 14,
+  "pin": "VSS_1D14",
+  "cls": "GND",
+  "mux": [
+   "VSS_1D14"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1D15",
+  "x": 4.55,
+  "y": -2.6,
+  "zone": "inner",
+  "row": 11,
+  "col": 15,
+  "pin": "VSS_1D15",
+  "cls": "GND",
+  "mux": [
+   "VSS_1D15"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1C1",
+  "x": -4.55,
+  "y": -3.25,
+  "zone": "inner",
+  "row": 12,
+  "col": 1,
+  "pin": "VSS_1C1",
+  "cls": "GND",
+  "mux": [
+   "VSS_1C1"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1C2",
+  "x": -3.9,
+  "y": -3.25,
+  "zone": "inner",
+  "row": 12,
+  "col": 2,
+  "pin": "VSS_1C2",
+  "cls": "GND",
+  "mux": [
+   "VSS_1C2"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1C3",
+  "x": -3.25,
+  "y": -3.25,
+  "zone": "inner",
+  "row": 12,
+  "col": 3,
+  "pin": "VSS_1C3",
+  "cls": "GND",
+  "mux": [
+   "VSS_1C3"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1C4",
+  "x": -2.6,
+  "y": -3.25,
+  "zone": "inner",
+  "row": 12,
+  "col": 4,
+  "pin": "VSS_1C4",
+  "cls": "GND",
+  "mux": [
+   "VSS_1C4"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1C5",
+  "x": -1.95,
+  "y": -3.25,
+  "zone": "inner",
+  "row": 12,
+  "col": 5,
+  "pin": "VSS_1C5",
+  "cls": "GND",
+  "mux": [
+   "VSS_1C5"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1C6",
+  "x": -1.3,
+  "y": -3.25,
+  "zone": "inner",
+  "row": 12,
+  "col": 6,
+  "pin": "VSS_1C6",
+  "cls": "GND",
+  "mux": [
+   "VSS_1C6"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1C7",
+  "x": -0.65,
+  "y": -3.25,
+  "zone": "inner",
+  "row": 12,
+  "col": 7,
+  "pin": "VSS_1C7",
+  "cls": "GND",
+  "mux": [
+   "VSS_1C7"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1C9",
+  "x": 0.65,
+  "y": -3.25,
+  "zone": "inner",
+  "row": 12,
+  "col": 9,
+  "pin": "DDR_VREFOUT",
+  "cls": "DDR",
+  "mux": [
+   "DDR_VREFOUT"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1C10",
+  "x": 1.3,
+  "y": -3.25,
+  "zone": "inner",
+  "row": 12,
+  "col": 10,
+  "pin": "VSS_1C10",
+  "cls": "GND",
+  "mux": [
+   "VSS_1C10"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1C11",
+  "x": 1.95,
+  "y": -3.25,
+  "zone": "inner",
+  "row": 12,
+  "col": 11,
+  "pin": "VSS_1C11",
+  "cls": "GND",
+  "mux": [
+   "VSS_1C11"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1C12",
+  "x": 2.6,
+  "y": -3.25,
+  "zone": "inner",
+  "row": 12,
+  "col": 12,
+  "pin": "VSS_1C12",
+  "cls": "GND",
+  "mux": [
+   "VSS_1C12"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1C13",
+  "x": 3.25,
+  "y": -3.25,
+  "zone": "inner",
+  "row": 12,
+  "col": 13,
+  "pin": "VSS_1C13",
+  "cls": "GND",
+  "mux": [
+   "VSS_1C13"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1C14",
+  "x": 3.9,
+  "y": -3.25,
+  "zone": "inner",
+  "row": 12,
+  "col": 14,
+  "pin": "VSS_1C14",
+  "cls": "GND",
+  "mux": [
+   "VSS_1C14"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1C15",
+  "x": 4.55,
+  "y": -3.25,
+  "zone": "inner",
+  "row": 12,
+  "col": 15,
+  "pin": "VSS_1C15",
+  "cls": "GND",
+  "mux": [
+   "VSS_1C15"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1B1",
+  "x": -4.55,
+  "y": -3.9,
+  "zone": "inner",
+  "row": 13,
+  "col": 1,
+  "pin": "DDR_DQS1N_A/DDR4_DQSU_N_A/LPDDR4_DQS1N_A/DDR3_DQS1N/LPDDR3_DQS1N",
+  "cls": "DDR",
+  "mux": [
+   "DDR_DQS1N_A",
+   "DDR4_DQSU_N_A",
+   "LPDDR4_DQS1N_A",
+   "DDR3_DQS1N",
+   "LPDDR3_DQS1N"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1B2",
+  "x": -3.9,
+  "y": -3.9,
+  "zone": "inner",
+  "row": 13,
+  "col": 2,
+  "pin": "VSS_1B2",
+  "cls": "GND",
+  "mux": [
+   "VSS_1B2"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1B3",
+  "x": -3.25,
+  "y": -3.9,
+  "zone": "inner",
+  "row": 13,
+  "col": 3,
+  "pin": "DDR_DQS0N_A/DDR4_DQSL_N_A/LPDDR4_DQS0N_A/DDR3_DQS0N/LPDDR3_DQS3N",
+  "cls": "DDR",
+  "mux": [
+   "DDR_DQS0N_A",
+   "DDR4_DQSL_N_A",
+   "LPDDR4_DQS0N_A",
+   "DDR3_DQS0N",
+   "LPDDR3_DQS3N"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1B4",
+  "x": -2.6,
+  "y": -3.9,
+  "zone": "inner",
+  "row": 13,
+  "col": 4,
+  "pin": "VSS_1B4",
+  "cls": "GND",
+  "mux": [
+   "VSS_1B4"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1B5",
+  "x": -1.95,
+  "y": -3.9,
+  "zone": "inner",
+  "row": 13,
+  "col": 5,
+  "pin": "VSS_1B5",
+  "cls": "GND",
+  "mux": [
+   "VSS_1B5"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1B6",
+  "x": -1.3,
+  "y": -3.9,
+  "zone": "inner",
+  "row": 13,
+  "col": 6,
+  "pin": "AC1/DDR4_A1/DDR3_A2",
+  "cls": "DDR",
+  "mux": [
+   "AC1",
+   "DDR4_A1",
+   "DDR3_A2"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1B7",
+  "x": -0.65,
+  "y": -3.9,
+  "zone": "inner",
+  "row": 13,
+  "col": 7,
+  "pin": "AC21/DDR4_BG1/LPDDR4_ODT1_CA_A/DDR3_BA2",
+  "cls": "DDR",
+  "mux": [
+   "AC21",
+   "DDR4_BG1",
+   "LPDDR4_ODT1_CA_A",
+   "DDR3_BA2"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1B8",
+  "x": -0.0,
+  "y": -3.9,
+  "zone": "inner",
+  "row": 13,
+  "col": 8,
+  "pin": "AC14/DDR4_A14_WEN/LPDDR4_A4_A/DDR3_A15",
+  "cls": "DDR",
+  "mux": [
+   "AC14",
+   "DDR4_A14_WEN",
+   "LPDDR4_A4_A",
+   "DDR3_A15"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1B9",
+  "x": 0.65,
+  "y": -3.9,
+  "zone": "inner",
+  "row": 13,
+  "col": 9,
+  "pin": "VSS_1B9",
+  "cls": "GND",
+  "mux": [
+   "VSS_1B9"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1B10",
+  "x": 1.3,
+  "y": -3.9,
+  "zone": "inner",
+  "row": 13,
+  "col": 10,
+  "pin": "AC20/DDR4_BG0/LPDDR4_ODT1_CA_B/DDR3_WEN",
+  "cls": "DDR",
+  "mux": [
+   "AC20",
+   "DDR4_BG0",
+   "LPDDR4_ODT1_CA_B",
+   "DDR3_WEN"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1B11",
+  "x": 1.95,
+  "y": -3.9,
+  "zone": "inner",
+  "row": 13,
+  "col": 11,
+  "pin": "AC29/DDR4_RESETN/LPDDR4_RESETN/DDR3_RESETN",
+  "cls": "DDR",
+  "mux": [
+   "AC29",
+   "DDR4_RESETN",
+   "LPDDR4_RESETN",
+   "DDR3_RESETN"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1B12",
+  "x": 2.6,
+  "y": -3.9,
+  "zone": "inner",
+  "row": 13,
+  "col": 12,
+  "pin": "VSS_1B12",
+  "cls": "GND",
+  "mux": [
+   "VSS_1B12"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1B13",
+  "x": 3.25,
+  "y": -3.9,
+  "zone": "inner",
+  "row": 13,
+  "col": 13,
+  "pin": "DDR_DQS0N_B/DDR4_DQSU_N_B/LPDDR4_DQS0N_B/DDR3_DQS2N/LPDDR3_DQS2N",
+  "cls": "DDR",
+  "mux": [
+   "DDR_DQS0N_B",
+   "DDR4_DQSU_N_B",
+   "LPDDR4_DQS0N_B",
+   "DDR3_DQS2N",
+   "LPDDR3_DQS2N"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1B14",
+  "x": 3.9,
+  "y": -3.9,
+  "zone": "inner",
+  "row": 13,
+  "col": 14,
+  "pin": "VSS_1B14",
+  "cls": "GND",
+  "mux": [
+   "VSS_1B14"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1B15",
+  "x": 4.55,
+  "y": -3.9,
+  "zone": "inner",
+  "row": 13,
+  "col": 15,
+  "pin": "DDR_DQS1N_B/DDR4_DQSL_N_B/LPDDR4_DQS1N_B/DDR3_DQS3N/LPDDR3_DQS0N",
+  "cls": "DDR",
+  "mux": [
+   "DDR_DQS1N_B",
+   "DDR4_DQSL_N_B",
+   "LPDDR4_DQS1N_B",
+   "DDR3_DQS3N",
+   "LPDDR3_DQS0N"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1A1",
+  "x": -4.55,
+  "y": -4.55,
+  "zone": "inner",
+  "row": 14,
+  "col": 1,
+  "pin": "DDR_DQS1P_A/DDR4_DQSU_P_A/LPDDR4_DQS1P_A/DDR3_DQS1P/LPDDR3_DQS1P",
+  "cls": "DDR",
+  "mux": [
+   "DDR_DQS1P_A",
+   "DDR4_DQSU_P_A",
+   "LPDDR4_DQS1P_A",
+   "DDR3_DQS1P",
+   "LPDDR3_DQS1P"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1A2",
+  "x": -3.9,
+  "y": -4.55,
+  "zone": "inner",
+  "row": 14,
+  "col": 2,
+  "pin": "VSS_1A2",
+  "cls": "GND",
+  "mux": [
+   "VSS_1A2"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1A3",
+  "x": -3.25,
+  "y": -4.55,
+  "zone": "inner",
+  "row": 14,
+  "col": 3,
+  "pin": "DDR_DQS0P_A/DDR4_DQSL_P_A/LPDDR4_DQS0P_A/DDR3_DQS0P/LPDDR3_DQS3P",
+  "cls": "DDR",
+  "mux": [
+   "DDR_DQS0P_A",
+   "DDR4_DQSL_P_A",
+   "LPDDR4_DQS0P_A",
+   "DDR3_DQS0P",
+   "LPDDR3_DQS3P"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1A4",
+  "x": -2.6,
+  "y": -4.55,
+  "zone": "inner",
+  "row": 14,
+  "col": 4,
+  "pin": "VSS_1A4",
+  "cls": "GND",
+  "mux": [
+   "VSS_1A4"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1A5",
+  "x": -1.95,
+  "y": -4.55,
+  "zone": "inner",
+  "row": 14,
+  "col": 5,
+  "pin": "VSS_1A5",
+  "cls": "GND",
+  "mux": [
+   "VSS_1A5"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1A6",
+  "x": -1.3,
+  "y": -4.55,
+  "zone": "inner",
+  "row": 14,
+  "col": 6,
+  "pin": "AC12/DDR4_A12/LPDDR4_A3_A/DDR3_BA0",
+  "cls": "DDR",
+  "mux": [
+   "AC12",
+   "DDR4_A12",
+   "LPDDR4_A3_A",
+   "DDR3_BA0"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1A7",
+  "x": -0.65,
+  "y": -4.55,
+  "zone": "inner",
+  "row": 14,
+  "col": 7,
+  "pin": "AC16/DDR4_A16_RASN/LPDDR4_A5_A/DDR3_RASN",
+  "cls": "DDR",
+  "mux": [
+   "AC16",
+   "DDR4_A16_RASN",
+   "LPDDR4_A5_A",
+   "DDR3_RASN"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1A8",
+  "x": -0.0,
+  "y": -4.55,
+  "zone": "inner",
+  "row": 14,
+  "col": 8,
+  "pin": "AC5/DDR4_A5/LPDDR4_A5_B/DDR3_A11",
+  "cls": "DDR",
+  "mux": [
+   "AC5",
+   "DDR4_A5",
+   "LPDDR4_A5_B",
+   "DDR3_A11"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1A9",
+  "x": 0.65,
+  "y": -4.55,
+  "zone": "inner",
+  "row": 14,
+  "col": 9,
+  "pin": "AC19/DDR4_BA1/LPDDR4_A4_B/DDR3_A12",
+  "cls": "DDR",
+  "mux": [
+   "AC19",
+   "DDR4_BA1",
+   "LPDDR4_A4_B",
+   "DDR3_A12"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1A10",
+  "x": 1.3,
+  "y": -4.55,
+  "zone": "inner",
+  "row": 14,
+  "col": 10,
+  "pin": "AC4/DDR4_A4/LPDDR4_A3_B/DDR3_BA1",
+  "cls": "DDR",
+  "mux": [
+   "AC4",
+   "DDR4_A4",
+   "LPDDR4_A3_B",
+   "DDR3_BA1"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1A11",
+  "x": 1.95,
+  "y": -4.55,
+  "zone": "inner",
+  "row": 14,
+  "col": 11,
+  "pin": "VSS_1A11",
+  "cls": "GND",
+  "mux": [
+   "VSS_1A11"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1A12",
+  "x": 2.6,
+  "y": -4.55,
+  "zone": "inner",
+  "row": 14,
+  "col": 12,
+  "pin": "VSS_1A12",
+  "cls": "GND",
+  "mux": [
+   "VSS_1A12"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1A13",
+  "x": 3.25,
+  "y": -4.55,
+  "zone": "inner",
+  "row": 14,
+  "col": 13,
+  "pin": "DDR_DQS0P_B/DDR4_DQSU_P_B/LPDDR4_DQS0P_B/DDR3_DQS2P/LPDDR3_DQS2P",
+  "cls": "DDR",
+  "mux": [
+   "DDR_DQS0P_B",
+   "DDR4_DQSU_P_B",
+   "LPDDR4_DQS0P_B",
+   "DDR3_DQS2P",
+   "LPDDR3_DQS2P"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1A14",
+  "x": 3.9,
+  "y": -4.55,
+  "zone": "inner",
+  "row": 14,
+  "col": 14,
+  "pin": "VSS_1A14",
+  "cls": "GND",
+  "mux": [
+   "VSS_1A14"
+  ],
+  "pad": 0.24
+ },
+ {
+  "ball": "1A15",
+  "x": 4.55,
+  "y": -4.55,
+  "zone": "inner",
+  "row": 14,
+  "col": 15,
+  "pin": "DDR_DQS1P_B/DDR4_DQSL_P_B/LPDDR4_DQS1P_B/DDR3_DQS3P/LPDDR3_DQS0P",
+  "cls": "DDR",
+  "mux": [
+   "DDR_DQS1P_B",
+   "DDR4_DQSL_P_B",
+   "LPDDR4_DQS1P_B",
+   "DDR3_DQS3P",
+   "LPDDR3_DQS0P"
+  ],
+  "pad": 0.24
+ }
+]

@@ -1,0 +1,505 @@
+=== PAGE 1 ===
+Product Specifications
+FET3562-C / FET3562J-C SoM Series
+Copyright © 2007-2026 Baoding Forlinx Embedded Co.,Ltd. All Rights Reserved www.forlinx.net
+FET3562-C / FET3562J-C SoM
+The FET3562 - C and FET3562J - C System-on-
+Modules (SoMs) utilize the Rockchip RK3562 and
+RK3562J processors, designed for industrial
+automation and consumer electronics. These
+processors include four ARM Cortex-A53 cores and
+an embedded 3D GPU, supporting OpenGL ES
+1.1/2.0/3.2, OpenCL 2.0, and Vulkan 1.1. A built-in
+2D hardware engine enhances display performance
+and ensures smooth operation. Board-to-board
+connection with a pluggable design for easy product
+installation and maintenance.
+It has undergone thorough testing in industrial
+environments by Forlinx Embedded Laboratory to
+ensure stability and reliability. 10 to 15 years
+longevity, ensuring a consistent supply over time.
+ Product Features:
+ 3 x 80Pin board-to-board connectors that lead out
+all the functions pins from the processor;
+ 22nm manufacturing process technology;
+ H.265 high - definition hardware decoding;
+ Display interfaces: LVDS, MIPI DSI, RGB;
+ Rich industrial bus interfaces: PCIe 2.1, USB 3.0,
+CAN, etc.
+FET3562J-C SoM
+4×A53
+CPU
+36×56 mm
+Compact Size
+1TOPS
+NPU
+Mali-G52-2EE
+GPU
+H.265@4Kp30
+Hardware
+High-Definition
+Decoding
+ SoM Parameter:
+Processor Rockchip RK3562J Rockchip RK3562
+ARM: 4×Cortex-A53@1.8GHz 4×Cortex-A53@2.0GHz
+NPU: 1TOPS INT8, supporting INT4/INT8/INT16/FP16
+GPU: Mali-G52-2EE, supporting OpenGL ES 1.1/2.0/3.2, OpenCL 2.0, Vulkan 1.0 and 1.1
+VPU:
+Hardware Encoding: H.264, 1920×1080@60fps
+Hardware Decoding: H.265, VP9, 4096×2304@30fps; H.264, 1920×1080@60fps
+RAM 1GB/2GB LPDDR4 1GB/2GB LPDDR4
+ROM 8GB/16GB eMMC 8GB/32GB eMMC
+Operating
+Temperature -40℃~+85℃ 0℃~+70℃
+Operating Voltage DC 5V
+Connection Board-to-board connector (3 × 80Pin, pin pitch 0.5mm, combined height 2.0mm)
+=== PAGE 2 ===
+FET3562-C/FET3562J-C SoMs
+Copyright © 2007-2026 Baoding Forlinx Embedded Co.,Ltd. All Rights Reserved www.forlinx.net
+ SoM Function Parameters:
+Function Quantity Parameter
+MIPI DSI ≤1 Supports 1 x MIPI DSI TX, 4-lanes,
+resolution up to 2048×1080@60Hz;
+MIPIDSI and LVDS
+share multiplexed
+interfaces and can
+only be used one at a
+time;
+Supports up
+to 1 x
+display
+output at
+the same
+time.
+LVDS ≤1 Supports VESA/JEIDA LVDS data format
+with resolution up to 800× 1280 @ 60Hz;
+RGB ≤1 Supports RGB888 format, with resolution up to 2048×1080@60Hz;
+MIPI CSI 4
+MIPI_CSI_RX0 and MIPI_CSI_RX1 share two ports;
+Each port supports 4 lanes, with a maximum speed of 2.5 Gbps per
+lane;
+A single port can also be split into two 2-lane ports.
+Supports up
+to 4 x
+camera
+inputs
+Audio /
+It has a built-in codec that directly outputs audio analog signals with a sampling
+rate of 48KHz to 192Khz. It includes a mono Class-D speaker output at 1.3W, a
+stereo headphone output for a 32Ω load, and two single-ended microphone inputs.
+SAI ≤3
+SAI0~SAI2 support I2S/PCM/TDM audio protocols with a resolution of 8 to 32 bits
+and a maximum sample rate of 192 kHz.
+SAI0 is occupied by the SoM and routed to its internal Codec.
+PDM ≤1 Maximum 8 channels with a master receive mode and sample rates up to 192 kHz.
+SPDIF ≤1
+Supports packing two 16-bit audio data words into a single 32-bit wide location.
+Supports stereo audio data output in two-phase format.
+Supports 16/20/24-bit audio data transmission in linear PCM mode.
+Supports non-linear PCM transmission.
+SD Card 1 Compatible with SDIO 3.0 protocol, 4bits data bit width
+SDIO ≤1 Compatible with SDIO 3.0 protocol, 4bits data bit width
+Ethernet ≤2 Supports one RGMII (10/100/1000 Mbps auto-negotiation) and one RMII (10/100
+Mbps auto-negotiation).
+USB2.0 1 Supports 1 x USB2.0 HOST, up to 480Mbps
+USB3.0 ≤1 Supports USB 3.0 Host/Device modes,
+backward compatible with USB 2.0.
+USB 3.0 pins are multiplexed with
+PCIe 2.1; only one interface can be
+used at a time.
+When PCIe 2.1 is selected, the USB
+2.0 functionality within the USB 3.0
+controller remains available.
+PCIe2.1 ≤1 Can only operate in RC mode; supports
+single-channel only, 5 Gbps
+UART(1) ≤10 UART0 to UART9 support 5/6/7/8-bit serial data transmission/reception. All
+support flow control mode (except UART0). Maximum baud rate is 4 Mbps.
+CAN ≤2 Supports CAN2.0B, data rate up to 1Mbps
+SPI ≤3 Supports both master and slave mode
+I2C ≤5 I2C1 to I2C5 support 7-bit and 10-bit addressing modes.
+Support Standard mode (100 kbit/s) and Fast mode (400 kbit/s).
+PWM ≤16 Supports 16 on-chip PWM channels with interrupt capability.
+=== PAGE 3 ===
+FET3562-C/FET3562J-C SoMs
+Copyright © 2007-2026 Baoding Forlinx Embedded Co.,Ltd. All Rights Reserved www.forlinx.net
+Each embeds a 32-bit timer/counter.
+Supports capture mode, continuous mode, and one-shot mode.
+ADC(2) ≤16
+2 x SAR ADC.
+Each unit has 8 single-ended input channels.
+10-bit resolution.
+Maximum sampling rate: 1 MS/s (Mega Samples per second).
+GPIO ≤79 GPIO has interface multiplexing, which is the theoretical maximum
+Note:
+ The parameters in the table are based on hardware design or theoretical CPU values;
+ UART0 is the debug serial port; it is not recommended for use with other functions;
+ SARADC0_BOOT and SARADC0_IN1 are related to system boot-up; it is not recommended to use
+them as standard ADCs.
+ Appearance & Dimensions:
+Height after installation
+* Note: The dimensional tolerance is ±0.2mm.
+ Software Support:
+OS Linux 5.10 + Qt 5.15, Linux 6.1 + Qt 5.15, Forlinx Desktop 22.04, Android 14, Debian 11 (in
+development), AMP (in development)
+Flashing
+method
+• USB OTG
+•TF card
+56mm
+36mm
+4.8mm
+*
+2.0mm
+*
+=== PAGE 4 ===
+FET3562-C/FET3562J-C SoMs
+Copyright © 2007-2026 Baoding Forlinx Embedded Co.,Ltd. All Rights Reserved www.forlinx.net
+OS Support List:
+Product CPU Clock RAM ROM Temperature
+Range Linux 5.10 Linux 6.1
+Forlinx
+Desktop
+22.04
+Android
+14
+FET3562J-C 1.8GHz 1GB 8GB -40℃~+85℃ Support Supported Not Supported Not
+Supported
+FET3562J-C 1.8GHz 2GB 16GB -40℃~+85℃ Supported Supported Supported Supported
+FET3562-C 2.0GHz 1GB 8GB 0℃~+70℃ Supported Supported Not Supported Not
+Supported
+FET3562-C 2.0GHz 2GB 32GB 0℃~+70℃ Supported Supported Supported Supported
+ Peripheral Support List:
+Linux 5.10
+Drive
+Support List
+Interface Function Solution
+SDIO Wi-Fi/Bluetooth 6221A-SRC
+I2S Audio Chip RK809, 16bits~32bits, maximum sampling rate 192 kHz
+I2C RTC chip PCF8563 and RX8010
+I2C Capacitive
+touch GT928, FT5x06
+MIPI DSI
+7-inch
+capacitive
+touchscreen
+FIT-LCD7.0_MIPI V2.1 V3.0, FT5x06 capacitive touch,
+resolution 1024×600
+LVDS
+10.1-inch
+capacitive touch
+screen
+FIT_LVDS_10.1_C, GT928 capacitive touchscreen,
+resolution 1280×800
+MIPI CSI Camera OV13855, OV5645, IMX415
+USB 4G module EC20, Mini PCI-e package
+USB USB to 4-port
+serial port USB-TO-4-UARTS
+PCIe PCIE card E1000E, RTL8125
+RGMII Gigabit Ethernet YT8521SH-CA
+RMII 100 Mbps
+Ethernet YT8512H
+CAN General
+PWM General
+ADC General
+SPI General
+UART General
+GPIO General
+Linux 6.1 SDIO Wi-Fi/Bluetooth 6221A-SRC
+=== PAGE 5 ===
+FET3562-C/FET3562J-C SoMs
+Copyright © 2007-2026 Baoding Forlinx Embedded Co.,Ltd. All Rights Reserved www.forlinx.net
+Drive
+Support List
+I2S Audio Chip RK809, 16bits~32bits, maximum sampling rate 192 kHz
+I2C RTC chip PCF8563 and RX8010
+I2C Capacitive
+touch GT928, FT5x06
+MIPI DSI
+7-inch
+capacitive
+touchscreen
+FIT-LCD7.0_MIPI V2.1 V3.0, FT5x06 capacitive touch,
+resolution 1024×600
+LVDS
+10.1-inch
+capacitive touch
+screen
+FIT_LVDS_10.1_C, GT928 capacitive touchscreen,
+resolution 1280×800
+MIPI CSI Camera OV13855, OV5645, IMX415
+USB 4G module EC20, Mini PCI-e package
+USB USB to 4-port
+serial port USB-TO-4-UARTS
+PCIe PCIE card E1000E, RTL8125
+RGMII Gigabit Ethernet YT8521SH-CA
+RMII 100 Mbps
+Ethernet YT8512H
+CAN General
+PWM General
+ADC General
+SPI General
+UART General
+GPIO General
+Forlinx
+Desktop 22.
+04
+Drive
+Support List
+Interface Function Solution
+SDIO Wi-Fi/Bluetooth 6221A-SRC
+I2S Audio Chip RK809, 16bits~32bits, maximum sampling rate 192 kHz
+I2C RTC chip PCF8563 and RX8010
+I2C Capacitive
+touch GT928, FT5x06
+MIPI DSI
+7-inch
+capacitive
+touchscreen
+FIT-LCD7.0_MIPI V2.1 V3.0, FT5x06 capacitive touch,
+resolution 1024×600
+LVDS
+10.1-inch
+capacitive touch
+screen
+FIT_LVDS_10.1_C, GT928 capacitive touchscreen,
+resolution 1280×800
+MIPI CSI Camera OV13855, OV5645, IMX415
+USB 4G module EC20, Mini PCI-e package
+USB USB to 4-port
+serial port USB-TO-4-UARTS
+PCIe PCIE card E1000E, RTL8125
+RGMII Gigabit Ethernet YT8521SH-CA
+=== PAGE 6 ===
+FET3562-C/FET3562J-C SoMs
+Copyright © 2007-2026 Baoding Forlinx Embedded Co.,Ltd. All Rights Reserved www.forlinx.net
+RMII 100 Mbps
+Ethernet YT8512H
+CAN General
+PWM General
+ADC General
+SPI General
+UART General
+GPIO General
+Android 14.0
+Drive Support
+List
+Interface Function Solution
+SDIO Wi-Fi/Bluetooth 6221A-SRC
+I2S Audio Chip RK809, 16-bit to 32-bit, max. sampling rate 192 kHz
+I2C RTC Chip PCF8563 and RX8010
+I2C Capacitive Touch GT928, FT5x06
+MIPI DSI 7-inch Capacitive
+Touch Screen
+FIT-LCD7.0_MIPI V2.1/V3.0, FT5x06 capacitive touch,
+resolution 1024×600
+LVDS
+10.1-inch
+Capacitive Touch
+Screen
+FIT_LVDS_10.1_C, GT928 capacitive touch, resolution
+1280×800
+MIPI CSI Camera OV13855, OV5645, IMX415
+USB 4G Module EC20, Mini PCI-e package
+USB USB-to-4-Port
+Serial USB-TO-4-UARTS
+PCIe PCIe Network
+Card E1000E, RTL8125
+RGMII Gigabit Ethernet YT8521SH-CA
+RMII Fast Ethernet
+(100 Mbps) YT8512H
+CAN General
+PWM General
+ADC General
+SPI General
+UART General
+GPIO General
+=== PAGE 7 ===
+FET3562-C/FET3562J-C SoMs
+Copyright © 2007-2026 Baoding Forlinx Embedded Co.,Ltd. All Rights Reserved www.forlinx.net
+ Product Materials:
+Linux 5.10
+Documentation List:
+User Manual, User Compilation Guide, Module Support List, System Image,
+Source Code, Test Program, File System, Driver Tools, Download Tools,
+Flashing/Burn-in Tools, Application Note.
+Linux 6.1
+Documentation List:
+User Manual, User Compilation Guide, Module Support List, System Image,
+Source Code, Test Program, File System, Driver Tools, Download Tools,
+Flashing/Burn-in Tools, Application Note.
+Forlinx Desktop 22.04
+Documentation List:
+User Manual, User Compilation Guide, Module Support List, System Image,
+Source Code, Test Program, File System, Driver Tools, Download Tools,
+Flashing/Burn-in Tools, Application Note.
+Hardware
+Documentation List:
+Hardware Manual, Pin Multiplexing Reference Table, Carrier Board DXF File,
+Carrier Board PDF Schematic, Carrier Board PCB Source Files.
+Note: The documentation will be gradually provided and enriched after the product is released.
+ Ordering Model List:
+Specification: Core CPU Clock RAM ROM Temperature
+Range
+Supply
+FET3562J-
+C+181GSE8GIxx: xx
+4×A53 1.8 GHz 1GB 8GB -40℃~+85℃ Mass
+Production
+FET3562J-
+C+182GSE16GIxx:
+xx
+4×A53 1.8 GHz 2GB 16GB -40℃~+85℃ Mass
+Production
+FET3562J-
+C+184GSE32GIxx:
+xx
+4×A53 1.8 GHz 4GB 32GB -40℃~+85℃ Plan
+FET3562-
+C+201GSE8GCxx:
+xx
+4×A53 2.0 GHz 1GB 8GB 0℃~+70℃ Mass
+Production
+FET3562-
+C+202GSE32GCxx:
+xx
+4×A53 2.0 GHz 2GB 32GB 0℃~+70℃ Mass
+Production
+FET3562-
+C+204GSE32GCxx:
+xx
+4×A53 2.0 GHz 4GB 32GB 0℃~+70℃ Plan
+=== PAGE 8 ===
+FET3562-C/FET3562J-C SoMs
+Copyright © 2007-2026 Baoding Forlinx Embedded Co.,Ltd. All Rights Reserved www.forlinx.net
+ SoM Naming Rules:
+A B - C + D E F G H I J : K L
+This table describes SoM number terms to define its characteristics (e.g., CPU, frequency, temperature grade, version).
+Field Field
+Description Value Description
+A Product Line
+Identification
+FET Forlinx Embedded SoM
+FL Forlinx Embedded All in One Panel
+B CPU Name 3562 Commercial level
+3562J Industrial Level
+- Segment
+Identification -
+C Connection C Board to board connector
++ Segment
+Identification + The configuration parameter section follows this identifier.
+D CPU Clock
+(Max.)
+20 2.0 GHz
+18 1.8 GHz
+E RAM Capacity
+(Unit: Byte)
+1G 1GB
+2G 2GB
+4G 4GB
+F Single ROM
+Type SE eMMC
+G
+Single ROM
+Capacity
+(Unit: Byte)
+8G 8GB
+16G 16GB
+32G 32GB
+H Running
+temperature
+C 0 to 70℃ Commercial-grade
+I -40 to 85℃ Industrial-grade
+I Configuration
+No. A~Z
+If the D ~ H field values of each product are the same, the field values
+are the same, in ascending order according to the configuration
+release time
+J PCB Version
+10 V1.0
+11 V1.1
+xx Vx.x
+: Separator : This symbol is followed by the internal identification of the
+manufacturer, which has no effect on the use.
+KL
+Internal
+Identification of
+the Manufacturer
+xx This is the internal identification of the manufacturer and has no
+impact on the use.
+=== PAGE 9 ===
+FET3562-C/FET3562J-C SoMs
+Copyright © 2007-2026 Baoding Forlinx Embedded Co.,Ltd. All Rights Reserved www.forlinx.net
+ Development Board:
+
+=== PAGE 10 ===
+FET3562-C/FET3562J-C SoMs
+Copyright © 2007-2026 Baoding Forlinx Embedded Co.,Ltd. All Rights Reserved www.forlinx.net
+ Development Board Function Parameters:
+Function Quantity Parameter
+MIPI DSI 1 4-lane MIPI-DSI Screen, support
+capacitive touch and backlight adjustment MIPI DSI and LVDS share multiplexed
+interfaces and can only be used one at a
+time.LVDS 1
+4-lane LVDS, supports capacitive
+touchscreens, supports backlight
+brightness adjustment
+MIPI-CSI 3 Led out from the FPC socket, 4lanes+ 2lanes+ 2lanes
+Audio / Mono speaker output, Class D, 1.3W; stereo headphone output, 32 ohms load;
+headphone recording + on-board microphone recording.
+Wi-Fi 1 Single-antenna 2.4 GHz & 5 GHz
+Wi-Fi Dual-band 1×1 802.11ac+Bluetooth 4.2Bluetooth 1
+Ethernet 2 Standard RJ45 sockets, one 100 Mbps port and one 1 Gbps port
+USB2.0 3 USB HUB output; master mode only
+USB3.0 1 You can switch between master and slave
+modes.
+USB 3.0 pins are multiplexed with
+PCIe 2.1; only one interface can be
+used at a time.
+When PCIe 2.1 is selected, the USB 2.0
+functionality within the USB 3.0
+controller remains available.
+PCIe 1 PCIe 2.1, operates in RC mode only,
+supports single-lane only, 5 Gbps
+CAN 2 Supports CAN2.0B, electrical quarantine
+SPI 1 Routed out via horn socket
+4G 1 4G module supporting Mini PCI-e interface, including USB2.0 communication
+signal
+TF Card 1 Data rate up to SDR104;
+PWM 1 Connect the display to adjust the backlight brightness
+ADC 13 Led out from the pin header and can be connected to the on-board sliding rheostat
+KEY ADC 4 1 x SARADC, four buttons are routed out
+RTC 1 On-board CR2032 battery, keep going when power is off
+USER
+GPIO 1 User GPIO, button input + LED output
+RS485 2 Electrical quarantine UART9 is used for both debugging and
+RS485; a DIP switch is used to select
+one or the other.
+UART
+Debug 2
+Integrated into a single Type-C port,
+enabling connection to a PC for
+debugging.
+JTAG
+Debug 1
+Note: The parameters in the table are based on hardware design or theoretical CPU values.
+=== PAGE 11 ===
+FET3562-C/FET3562J-C SoMs
+Copyright © 2007-2026 Baoding Forlinx Embedded Co.,Ltd. All Rights Reserved www.forlinx.net
+ Power Consumption:
+Number Item
+SoM Consumption Development Board
+Power (including SoM)
+Power consumptionPower
+Voltage (V)
+Power
+(V)
+Power
+Voltage (V) Power (V)
+1 No-load startup peak power 5V 1.7W 12V 2.8W
+2 No-load standby power 5V 0.5W 12V 1.8W
+3 CPU+GPU+Memory+eMMC pressure test 5V 2.2W 12V 3.2W
+4 7-inch LCD screen + 4G + U disk + video
+decoding 5V 1.8W 12V 7.3W
+5 SoM Power off 5V 0.7mW / /
+6 SoM Sleep 5V 97mW / /
+Note: The parameters in the table are the theoretical values of hardware design or CPU. For reference only.

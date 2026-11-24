@@ -1,0 +1,783 @@
+# C262671_JUSHUO_AFC01-S30FCA-00.pdf
+# pages=10
+
+
+===== PAGE 1 =====
+ 深圳市钜硕电子有限公司
+承 认 书
+ SPECIFICATIONS FOR APPROVAL
+客    户:
+CUSTOMER:
+品       名:
+DESCRIPTION:
+料   号: 
+PART NO:
+核 准
+APPROVAL
+吴 佩 隽     
+贺 文 超     
+王 成 铎
+◎联 系 人:
+CONTACT PERSON
+◎公 司 电 话：0755-27220896
+COMPANY TELEGRAMS
+◎公 司 地 址：广东省深圳市松岗镇下山门钜硕工业园
+COMPANY ADDRESS
+◎公 司 官 网：http://www.jushuo.net.cn
+COMPANY WEBSITE
+ 客 户 确 认
+CUSTOMER APPROVAL
+工 程
+PROJECT
+品 保
+Q A
+工 程
+ PROJECT
+品 保
+Q A
+承   认  印
+ACKNOWLEDGMENT SEAL
+核 准
+APPROVAL
+本 司 确 认
+TRX  APPROVAL
+FPC连接器 0.5mm间距翻盖下接H2.0  
+◎手 机:
+MOBILE PHONE
+◎邮 箱：
+E-MAIL
+SHENZHEN JUSHUO ELECTRONICS CO.,LTD
+AFC01-S**FCC-00 （小批可用管装）  
+AFC01-S**FCA-00 （批货推荐卷装）   
+
+===== PAGE 2 =====
+AFC01-S**FCA-00
+深圳市钜硕电子有限公司 
+SHENZHEN JUSHUO ELECTRONICS CO.,LTD
+F  C
+2024/05/18
+张德成
+幸坤新
+程红玉
+产品实拍图：
+1
+
+===== PAGE 3 =====
+深圳市钜硕电子有限公司
+SHENZHEN JUSHUO ELECTRONICS CO.,LTD
+AFC01-S**FCA-00
+2024/05/18
+2024/05/18
+张德成
+ 程红玉
+幸坤新
+包装实拍图：
+
+===== PAGE 4 =====
+深圳市钜硕电子有限公司
+SHENZHEN JUSHUO ELECTRONICS CO.,LTD
+第 1 页 共 4 页
+产  品  规  格  书 
+本规格书适用于：0.5 mm间距柔性扁平电缆连接器（有锁式） 
+产品名称 Product Name
+产品型号Part Number
+FFC/FPC 扁平电缆连接器 
+【3】定格 RATINGS
+项目  Item
+规
+格
+Requirement
+最大容许电压 
+Rated Voltage(MAX) 
+50V 
+最大容许电流 
+Rated Current(MAX) 
+0.5A 
+[AC/DC(有效值 
+Virtual value)50Hz] 
+使用温度范围 
+Ambient temperature Range 
+-45℃ ～ +85℃
+AFC01-S**FCA-00
+   This specification covers the 0.5mm pitch FPC/FFC connectors（series 
+locking）
+【2】产品名称及型号 PRODUCT NAME AND PART NUMBER
+PRODUCT SPECIFICATION
+【1】适用范围 SCOPE 
+
+===== PAGE 5 =====
+深圳市钜硕电子有限公司
+SHENZHEN JUSHUO ELECTRONICS CO.,LTD
+第 2 页 共 4 页
+4.1 电气性能 Electrical Performance
+项目 Item 
+条  件
+  Test Condition 
+规格 Requirement 
+4.1.1 
+接触电阻
+Contact 
+Resistance 
+适合FPC/FFC 嵌合；开放电压20mV 以下；短
+路电流10mA 的状态下测定。 
+Mate applicable FPC/FFC and measure by dry 
+circuit，20mV MAX，10mA. 
+≤20 mΩMAX
+4.1.2 
+绝缘电阻
+Insulation 
+Resistance 
+适合FPC/FFC 嵌合；相邻端子间或端子与地面
+间加DC 500V 下测定。 
+Mate applicable FPC/FFC and apply 500V DC 
+between adjacent terminal or ground. 
+500MΩMIN 
+4.1.3 
+耐电压
+Dielectric 
+适合FPC/FFC 嵌合；相邻端子间或端子与地面
+间加AC 200V（有效值）历时1 分钟下测定。
+Mate applicable FPC/FFC and apply 200V AC
+（virtual value）for 1minute between adjacent 
+terminal or ground. 
+无击穿现象
+No Breakdown 
+4.2 机械性能 Mechanical Performance
+项目 Item 
+条  件
+  Test Condition 
+规格 Requirement 
+4.2.1 
+锁紧力及拔出力
+Locking 
+and 
+Withdrawal Force 
+适合0.3mm 厚的FFC；用每分钟25±3mm
+的速度；平行地插入、锁紧、拔出。
+Insert and extract applicable FFC at the speed 
+rate of 25±3mm/minute. 
+锁紧力 Locking 
+1.96*n  (N)  MAX 
+拔出力 Withdrawal 
+0.49*n  (N)  MIN 
+4.2.2 
+端子保持力
+Terminal  
+/Housing 
+Retention Force 
+以用每分钟25±3mm 的速度平行向外拉 
+Pull the terminal at the speed rate of 25±
+3mm per minute 
+3.92N  MIN 
+4.3 环境和其他性能 Environmental Performance and Others 
+项目 Item 
+条  件
+  Test Condition 
+规格 Requirement 
+4.3.1 
+重复插拔
+Repeated 
+Insertion and 
+Withdrawal 
+无通电状态；以10 次/分钟的速度插拔
+20 次 
+Insertion and withdrawal actuator up to 
+20 cycles at the speed rate of less than 10 
+cycles/minute 
+接触抵抗
+Contact 
+Resistance 
+60 mΩ
+MAX 
+4.3.2 
+温度上升
+Temperature 
+Rise 
+适合FPC/FFC 嵌合；最大容许电流通
+电，温度测定。（UL 498） 
+Carrying rated current load.（UL 498） 
+温度上升
+Temperature 
+Rise 
+30 ℃MAX 
+【4】性能 PERFORMANCE
+
+===== PAGE 6 =====
+深圳市钜硕电子有限公司
+SHENZHEN JUSHUO ELECTRONICS CO.,LTD
+第 3 页 共 4 页
+项目 Item 
+条  件
+  Test Condition 
+规格 Requirement 
+外观
+Appearance 
+无损坏
+No Damage 
+接触抵抗
+Contact 
+Resistance 
+60 mΩ
+MAX 
+4.3.3 
+耐振动性
+Vibration 
+DC 1mA 通电状态下；嵌合轴沿XYZ
+三个方向振动；振幅1.5mm；频率
+10-55-10Hz/分；历时2 小时
+Amplitude：1.5mm P-P
+Sweep time：10-55-10Hz in 1 minute
+Duration：2 hours in each X.Y.Z. axes
+瞬断
+Discontinuity 
+1 ms MAX. 
+外观
+Appearance 
+无损坏
+No Damage 
+4.3.4 
+耐冲击性
+Shock 
+DC 1mA 通电状态下；嵌合轴沿相互垂
+直的6 个方向；以490m/s2{50G}冲击；
+各3 次 
+490m/s2{50G}，3 strokes in each X.Y.Z. 
+axes.  
+瞬断
+Discontinuity 
+1 ms MAX. 
+外观
+Appearance 
+无损坏
+No Damage 
+4.3.5 
+耐热性
+Heat 
+Resistance 
+适合FPC/FFC 嵌合；85±2℃的空气中；
+放置96 小时；再回到室温中放置1-2
+小时
+85±2℃，96 hour 
+接触抵抗
+Contact 
+Resistance 
+60 mΩ
+MAX 
+外观
+Appearance 
+无损坏
+No Damage 
+4.3.6 
+耐寒性
+Cold 
+Resistance 
+适合FPC/FFC 嵌合；-40±2℃的空气中；
+放置96 小时；再回到室温中放置1-2
+小时
+-40±2℃，96 hour
+接触抵抗
+Contact 
+Resistance 
+60 mΩ
+MAX 
+外观
+Appearance 
+无损坏
+No Damage 
+接触抵抗
+Contact 
+Resistance 
+60 mΩ
+MAX 
+耐电压
+Dielectric 
+Strength 
+必须满足
+4.1.3 
+Must meet 
+4.1.3 
+4.3.7 
+耐湿性
+Humidity 
+适合FPC/FFC 嵌合；40±2℃、相对湿
+度90-95%的空气中；放置96 小时；再
+回到室温中0.5 小时内测定 
+Temperature：40±2℃
+Relative Humidity：90-95% 
+Duration：96 Hours
+绝缘抵抗
+Insulation 
+Resistance 
+20 MΩ
+MIN 
+外观
+Appearance 
+无损坏
+No Damage 
+4.3.8 
+温度循环
+Temperature 
+Cycling 
+适合 FPC/FFC 嵌合；-45±2℃ 30 分
+钟；常温常湿 10-15 分钟；85±2℃ 30
+分钟；常温常湿 10-15 分钟，循环 5 
+次。 5 cycles of： 
+ 30 minutes
+a ) -45±2℃
+b ) 85±2℃ 
+ 30 minutes
+接触抵抗
+Contact 
+Resistance 
+60 mΩ
+MAX 
+
+===== PAGE 7 =====
+深圳市钜硕电子有限公司
+SHENZHEN JUSHUO ELECTRONICS CO.,LTD
+第 4 页 共 4 页
+项目 Item 
+条  件
+  Test Condition 
+规格 Requirement 
+外观
+Appearance 
+无损坏、腐蚀
+No Damage 
+4.3.9 
+耐盐雾性
+Salt Spray 
+适合FPC/FFC 嵌合；35±2℃、5±1%
+的盐水喷雾48 小时；试验后常温水
+洗；再室温干燥。
+48±4 hours exposure to a salt spray 
+from the 5±1% solution at 35±2℃. 
+接触抵抗
+Contact 
+Resistance 
+60 mΩ
+MAX 
+4.3.10 
+耐亚硫酸
+SO2 Gas 
+适合FPC/FFC 嵌合；40±2℃、50±
+5ppm 的亚硫酸中放置24 小时 
+24 hours exposure to 50±5ppm. SO2 
+gas at 40±2℃. 
+接触抵抗
+Contact 
+Resistance 
+60 mΩ
+MAX 
+外观
+Appearance 
+无损坏
+No Damage 
+4.3.11 
+耐氨性
+NH3 Gas 
+适合FPC/FFC 嵌合；浓度为28%的氨
+水容器中；放置40 分钟。
+40 minutes exposure to NH3 gas 
+evaporating 
+from 
+28% 
+Ammonia 
+solution 
+接触抵抗
+Contact 
+Resistance 
+60 mΩ
+MAX 
+4.3.12 
+可焊性
+Solder ability 
+端子前端基准面 0.2mm 处浸入 235±
+5℃的锡槽中；历时 2±0.5 sec。 
+Soldering Time：2±0.5 sec. 
+Soldering Temperature：235±5℃0.2 
+mm from terminal tip
+沾敷性
+Solder 
+Wetting 
+沾敷面积
+95%以上 
+4.3.13 
+耐焊接热
+Resistance to 
+Soldering heat 
+端子前端基准面 0.2mm 处浸入 260±
+5℃的锡槽中；历时 5±0.5 sec。 
+Soldering Time：5±0.5 sec. 
+Soldering Temperature：260±5℃0.2 
+mm from terminal tip
+外观
+Appearance 
+无损坏、变形
+No Damage 
+(     ) ：参考规格 Reference Standard 
+{     } ：参考单位 Reference Unit 
+【5】外观形状、寸法及材质PRODUCT SHAPE,DIMENSIONS AND MATERIALS 
+图面参照 Refer to the drawing.
+名 称  NAME
+材 质
+MATERIALS
+主体 Main body 
+LCP(本色)   UL 94V-0 
+锁扣 Housing  Lock 
+LCP(黑色)   UL 94V-0 
+端子 Sit uip 
+磷青铜  Phosphor Bronze 
+焊片 Contact  
+磷青铜  Phosphor Bronze 
+备注 Remark 
+金属表面镀金/镀锡 Metal Gold Plated/Tinning
+
+===== PAGE 8 =====
+ 地点：深圳市宝安区松岗街道广深路480号
+制程界限名称：System Default for Reflow
+ 温度设置 (摄氏度)
+温区
+1
+2
+3
+4
+5
+6
+上温区
+180
+190
+200
+230
+250
+265
+下温区
+180
+190
+200
+230
+250
+265
+传送带速度 (英寸/分):    40.0
+ 温度曲线是由 KIC 科技所得
+ KIC 
+ San Diego, CA USA
+ 电话:  +1-858-673-6050
+ 传真:  +1-858-673-0085
+ www.kicthermal.com
+ tech@kicmail.com
+ 描述:
+ 制程界限:
+ 锡膏:
+ System Default for Reflow
+ 统计数名称
+ 最低界限
+ 最高界限
+ 单位
+ 最高温度上升斜率 (目标=1.5)
+ 0
+ 3
+ 度/秒
+ (计算斜率的时间距离= 30 秒)
+ 恒温时间140-170摄氏度
+ 50
+ 90
+ 秒
+ 回流以上时间 - 183摄氏度
+ 30
+ 90
+ 秒
+ 最高温度
+ 205
+ 225
+ 度 摄氏度
+PWI= 458%
+     <TC2>
+     <TC3>
+     <TC4>
+ 温差
+最高上升斜率
+        恒温时间140至170C                     回流时间/183C             
+最高温度
+1.85
+23%
+69.43
+-3%
+190.00
+433%
+260.78
+458%
+1.66
+11%
+65.91
+-20%
+177.80
+393%
+259.31
+443%
+2.02
+34%
+73.66
+18%
+183.16
+411%
+260.34
+453%
+0.36
+7.75
+12.20
+1.47
+ 秒
+ 0
+ 100
+ 200
+ 300
+ 400
+摄氏度
+0
+50
+100
+150
+200
+250
+300
+Z1 
+Z2 
+Z3 
+Z4 
+Z5 
+Z6 
+深圳市钜硕电子有限公司 
+SHENZHEN JUSHUO ELECTRONICS CO.,LTD
+ 公司名称：深圳市钜硕电子有限公司
+炉子名称：066
+6635
+
+===== PAGE 9 =====
+产品料号：适用于所有
+FPC&WAFER连接器系列
+版本：A
+作业流程
+作业过程描述
+控制要点/参数/条件
+检验频率
+作业者/
+检验者
+管制界限值
+检测方法
+判
+定
+级
+别
+处理方式
+开　始
+进料检验
+原材料、零部件料号、规格
+MIL-STD-
+105E
+IQC
+依工程图
+/SOP/SIP
+目视/送实验
+室检测
+2&3
+允收/退货/挑选/
+特采
+投入物料
+原材料、零部件料号、规格
+每批物料
+线长/IPQC
+生产任务单/BOM
+目视/送实验
+室检测
+1
+退货
+冲压/成型生产
+尺寸/外观/功能/装配等
+抽检/自检
+2模/1H
+作业员
+/IPQC
+依工程图
+/SOP/SIP
+目视/测试/测
+量/装配
+1
+标示隔离/重工/报
+废
+外观
+外观/尺寸/功能
+全检
+两模/1H
+作业员
+/IPQC
+依工程图
+/SOP/SIP
+目视/测量
+1
+标示隔离/重工
+包装入库
+标示日期/班次/小心运输
+袋 /每批
+作业员
+/IPQC
+入库单
+目视
+1
+调整
+投入物料
+零部件料号/规格
+每批物料
+线长/IPQC
+生产任务单/BOM
+目视/送实验
+室检测
+1
+退货/挑选/特采
+裁切端子
+端子无变形/氧化等
+自检
+作业员
+作业指导书
+目视
+0
+调整
+自动机插端/手工插端
+端子无变形/铆合尺寸/折料带端
+子无变形
+2模/1H
+作业员
+/IPQC
+依工程图
+/SOP/SIP
+目视/测量
+1
+调机
+装配塑胶
+装配到位/无缺料/毛边/堵孔/断
+裂/混料/错位/保持力
+2模/1H
+作业员
+/IPQC
+依工程图
+/SOP/SIP
+目视/送实验
+室检测
+1
+标示隔离/重工/报
+废
+装配焊片
+装配到位/毛边/堵孔/断裂/混料
+/脱落
+2模/1H
+作业员
+/IPQC
+依工程图
+/SOP/SIP
+目视/送实验
+室检测
+1
+标示隔离/重工/报
+废
+核准：幸坤新
+审核：刘朋飞
+制订：陈艳
+QC工程图
+深圳市钜硕电子有限公司 
+SHENZHEN JUSHUO ELECTRONICS CO.,LTD
+产品描述：FPC&WAFER连接器系列
+编号及版本:JS-SIP-0075-01
+制定日期:2024/05/18
+
+===== PAGE 10 =====
+产品料号：适用于所有
+FPC&WAFER连接器系列
+版本：A
+作业流程
+作业过程描述
+控制要点/参数/条件
+检验频率
+作业者/检
+验者
+管制界限值
+检测方法
+判定
+级别
+处理方式
+初检
+无缺料/毛边/堵孔/色差/高低针
+/混料/斜针/缺针/电镀不良等
+全检
+FQC
+作业指导书
+目视/测量
+0
+标示隔离/重工
+入管
+无混料/少数/多装等
+自检
+作业员
+作业指导书
+目视
+0
+重工
+总检
+无缺料/毛边/堵孔/色差/高低针
+/混料/斜针/缺针/电镀不良等
+全检
+FQC
+作业指导书
+目视/测量
+0
+标示隔离/重工
+OQC抽检
+无缺料/毛边/堵孔/色差/高低针
+/混料/斜针/缺针/电镀不良等
+抽检
+OQC
+SIP/SOP/MIL-
+STD-105E II
+目视/测量
+0
+标示隔离/重工
+包装入库
+分清每批日期/搬运/轻放
+每批
+作业员
+入库单
+目视
+0
+调整
+出货检验
+合格标签内容/出货内容
+每批
+OQC
+作业指导书
+目视
+1
+标示隔离/重工
+完　成
+备注:
+判定级别:
+作业流程符号:
+0.作业员自检
+开始/终止
+物料投入
+1.线长/IPQC/IPQC线长
+作业
+存储
+2.工程师/课长/经理
+检验/测试
+3.副总/总经理
+核准： 
+审核：刘朋飞
+制订：陈艳
+QC工程图
+产品描述：FPC&WAFER连接器系列
+编号及版本:JS-SIP-0075-02
+制定日期:2024/05/18
+1.每次开始生产调机及换料后必须进行首件检验,数量为两模。工程图面标示“▼”的尺寸全量测；耐温测试、焊锡性测试、功能测试等。
+2.插入力、拔出力及保持力请参见工程图及规格书
+深圳市钜硕电子有限公司 
+SHENZHEN JUSHUO ELECTRONICS CO.,LTD
+幸坤新
