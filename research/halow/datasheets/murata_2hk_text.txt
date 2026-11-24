@@ -1,0 +1,109 @@
+===== PAGE 1 =====
+ 
+ 
+www.murata.com  
+Contents are subject to change without notice. 
+ 
+Product Brief 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+© 2024  Murata Manufacturing Co., Ltd  •  Type 2HK / Type 2HL Product Brief 
+Wireless Connectivity Module 
+Metal shielded long range system on module 
+Ultra-low power Wi-Fi system. 
+Wi-Fi HaLowTM 11ah SISO  
+Features 
+ 
+IEEE 802.11ah, 1×1, Up to 4 MHz channel bandwidth 
+Up to 15Mbps PHY data rate 
+ 
+Dual SKU for (2HK: High power mode and 2HL: Low power mode) 
+ 
+Low power Legacy PS, WMM-PS, Non-TIM supported 
+ 
+Wi-Fi security: WPA2/WPA3  
+ 
+Chipset: NRC7394 
+ 
+Processor: ArmTM CortexTM-M Core 
+ 
+Supports three operating mode 
+ 
+FCC/ISED/MIC/CE/NCC/RMA(AU/NZ) ‘reference’ certified 
+ 
+Flexible Solution for IoT 
+ 
+For home appliances, home automation, healthcare &wearables, 
+security cam, enterprise applications, agriculture, building 
+automation, industrial automation, Drones and robotics, smart grid, 
+access control. 
+ 
+IP native application friendly 
+ 
+Battery operation with advanced sleep features 
+ 
+Embedded RTOS 
+For more details: product page 
+Type 2HK Type 2HL Specifications 
+Murata P/N 
+LBWA0ZZ2HK, 
+LBWA0ZZ2HL 
+Technology 
+Wi-Fi HaLow TM 
+Chipset 
+NRC7394 
+Wi-Fi Specification 
+802.11 ah 
+Frequency 
+840MHz - 940MHz 
+Operating mode 
+RCP mode (Hosted) 
+NCP mode (AT command) 
+Standalone (Open MCU) 
+Target Operating System  
+Linux, RTOS 
+Wi-Fi Interface 
+HSPI, UART 
+Peripherals 
+1x SPI, 2x UART, 2x I2C, 
+2ch 10 bit ADC and GPIOs 
+Single Operating Voltage (V) 
+3.14V - 3.63V (Typ. 3.3V) 
+Digital I/O Supply Voltage (V) 
+1.8V/ 3.3V 
+Operating Temp. Range (°C) 
+-40 to +85 
+Regulatory Certification 
+FCC/ISED/MIC/CE/NCC/R
+MA(AU/NZ) 
+Low sleep power consumption 
+2.5uA 
+Maximum sleep year 
+5 years 
+Description 
+Type 2HK and Type 2HL are the advanced long range S1G Wi-Fi HaLowTM 
+system on module based on NEWRACOM NRC7394 chipset which supports Wi-
+Fi 802.11ah SISO, designed specially to meet the connectivity needs of Internet 
+of Things (IoT). With its exceptional range, low power consumption, Type 2HK 
+and Type 2HL are the ideal solution for enabling a wide range of IoT 
+applications. Its capability to connect. Moreover, Wi-Fi HaLowTM incorporates 
+advanced power-saving features, significantly reducing power consumption 
+and greatly extending the battery life of connected devices. 
+With fully integrated power amplifiers, the Type 2HK offers a robust output of 
+up to 23dBm and the Type 2HL offers 16dBm providing sufficient power for a 
+wide range of IoT applications. 
+The Type 2HK / Type 2HL's standalone mode support enables the execution of 
+a wide range of IoT applications on embedded ARM Cortex-M3. Additionally, 
+the availability of numerous sample applications simplifies the development of 
+new IoT application programs 
+More details: Murata Type 2HK product page, Murata Type 2HL product page 
+ 
+            Type 2HK / Type 2HL Module 
+Size: 19.0 x 13.9 x 2.42 mm 
+LGA package 

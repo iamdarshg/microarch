@@ -1,0 +1,460 @@
+
+===== page 1 =====
+W634GU6RB 
+ 
+32M  8 BANKS  16 BIT DDR3L SDRAM 
+Publication Release Date: Jul. 06, 2023 
+Revision: A01 
+- 1 - 
+Table of Contents- 
+1. 
+GENERAL DESCRIPTION ................................................................................................................... 5 
+2. 
+FEATURES ........................................................................................................................................... 5 
+3. 
+ORDER INFORMATION ....................................................................................................................... 6 
+4. 
+KEY PARAMETERS ............................................................................................................................. 7 
+5. 
+BALL CONFIGURATION ...................................................................................................................... 9 
+6. 
+BALL DESCRIPTION .......................................................................................................................... 10 
+7. 
+BLOCK DIAGRAM .............................................................................................................................. 12 
+8. 
+FUNCTIONAL DESCRIPTION ............................................................................................................ 13 
+8.1 
+Basic Functionality .............................................................................................................................. 13 
+8.2 
+RESET and Initialization Procedure .................................................................................................... 13 
+8.2.1 
+Power-up Initialization Sequence ..................................................................................... 13 
+8.2.2 
+Reset Initialization with Stable Power .............................................................................. 15 
+8.3 
+Programming the Mode Registers ....................................................................................................... 16 
+8.3.1 
+Mode Register MR0 ......................................................................................................... 18 
+8.3.1.1 
+Burst Length, Type and Order ................................................................................ 19 
+8.3.1.2 
+CAS Latency........................................................................................................... 19 
+8.3.1.3 
+Test Mode............................................................................................................... 20 
+8.3.1.4 
+DLL Reset............................................................................................................... 20 
+8.3.1.5 
+Write Recovery ....................................................................................................... 20 
+8.3.1.6 
+Precharge PD DLL ................................................................................................. 20 
+8.3.2 
+Mode Register MR1 ......................................................................................................... 21 
+8.3.2.1 
+DLL Enable/Disable ................................................................................................ 21 
+8.3.2.2 
+Output Driver Impedance Control ........................................................................... 22 
+8.3.2.3 
+ODT RTT Values .................................................................................................... 22 
+8.3.2.4 
+Additive Latency (AL) ............................................................................................. 22 
+8.3.2.5 
+Write leveling .......................................................................................................... 22 
+8.3.2.6 
+Output Disable ........................................................................................................ 22 
+8.3.3 
+Mode Register MR2 ......................................................................................................... 23 
+8.3.3.1 
+Partial Array Self Refresh (PASR) .......................................................................... 24 
+8.3.3.2 
+CAS Write Latency (CWL) ...................................................................................... 24 
+8.3.3.3 
+Auto Self Refresh (ASR) and Self Refresh Temperature (SRT) ............................. 24 
+8.3.3.4 
+Extended Temperature Usage................................................................................ 24 
+8.3.3.5 
+Dynamic ODT (Rtt_WR) ......................................................................................... 25 
+8.3.4 
+Mode Register MR3 ......................................................................................................... 26 
+8.3.4.1 
+Multi Purpose Register (MPR) ................................................................................ 26 
+8.4 
+No OPeration (NOP) Command .......................................................................................................... 27 
+8.5 
+Deselect Command ............................................................................................................................. 27 
+8.6 
+DLL-off Mode ...................................................................................................................................... 27 
+8.7 
+DLL on/off switching procedure ........................................................................................................... 28 
+8.7.1 
+DLL “on” to DLL “off” Procedure ....................................................................................... 28 
+8.7.2 
+DLL “off” to DLL “on” Procedure ....................................................................................... 29 
+8.8 
+Input clock frequency change ............................................................................................................. 30 
+8.8.1 
+Frequency change during Self-Refresh............................................................................ 30 
+8.8.2 
+Frequency change during Precharge Power-down .......................................................... 30 
+8.9 
+Write Leveling ..................................................................................................................................... 32 
+
+===== page 2 =====
+W634GU6RB 
+ 
+ 
+Publication Release Date: Jul. 06, 2023 
+Revision: A01 
+- 2 - 
+8.9.1 
+DRAM setting for write leveling & DRAM termination function in that mode .................... 33 
+8.9.2 
+Write Leveling Procedure ................................................................................................. 33 
+8.9.3 
+Write Leveling Mode Exit ................................................................................................. 35 
+8.10 
+Multi Purpose Register ........................................................................................................................ 36 
+8.10.1 
+MPR Functional Description ............................................................................................. 37 
+8.10.2 
+MPR Register Address Definition ..................................................................................... 38 
+8.10.3 
+Relevant Timing Parameters ............................................................................................ 38 
+8.10.4 
+Protocol Example ............................................................................................................. 38 
+8.11 
+ACTIVE Command .............................................................................................................................. 44 
+8.12 
+PRECHARGE Command .................................................................................................................... 44 
+8.13 
+READ Operation ................................................................................................................................. 45 
+8.13.1 
+READ Burst Operation ..................................................................................................... 45 
+8.13.2 
+READ Timing Definitions .................................................................................................. 46 
+8.13.2.1 
+READ Timing; Clock to Data Strobe relationship .................................................... 47 
+8.13.2.2 
+READ Timing; Data Strobe to Data relationship ..................................................... 48 
+8.13.2.3 
+tLZ(DQS), tLZ(DQ), tHZ(DQS), tHZ(DQ) Calculation ............................................. 49 
+8.13.2.4 
+tRPRE Calculation .................................................................................................. 50 
+8.13.2.5 
+tRPST Calculation .................................................................................................. 50 
+8.13.2.6 
+Burst Read Operation followed by a Precharge...................................................... 56 
+8.14 
+WRITE Operation ................................................................................................................................ 58 
+8.14.1 
+DDR3L Burst Operation ................................................................................................... 58 
+8.14.2 
+WRITE Timing Violations ................................................................................................. 58 
+8.14.2.1 
+Motivation ............................................................................................................... 58 
+8.14.2.2 
+Data Setup and Hold Violations .............................................................................. 58 
+8.14.2.3 
+Strobe to Strobe and Strobe to Clock Violations ..................................................... 58 
+8.14.2.4 
+Write Timing Parameters ........................................................................................ 58 
+8.14.3 
+Write Data Mask............................................................................................................... 59 
+8.14.4 
+tWPRE Calculation........................................................................................................... 60 
+8.14.5 
+tWPST Calculation ........................................................................................................... 60 
+8.15 
+Refresh Command .............................................................................................................................. 67 
+8.16 
+Self-Refresh Operation ....................................................................................................................... 69 
+8.17 
+Power-Down Modes ............................................................................................................................ 71 
+8.17.1 
+Power-Down Entry and Exit ............................................................................................. 71 
+8.17.2 
+Power-Down clarifications - Case 1 ................................................................................. 77 
+8.17.3 
+Power-Down clarifications - Case 2 ................................................................................. 77 
+8.17.4 
+Power-Down clarifications - Case 3 ................................................................................. 78 
+8.18 
+ZQ Calibration Commands .................................................................................................................. 79 
+8.18.1 
+ZQ Calibration Description ............................................................................................... 79 
+8.18.2 
+ZQ Calibration Timing ...................................................................................................... 80 
+8.18.3 
+ZQ External Resistor Value, Tolerance, and Capacitive loading ...................................... 80 
+8.19 
+On-Die Termination (ODT) .................................................................................................................. 81 
+8.19.1 
+ODT Mode Register and ODT Truth Table ...................................................................... 81 
+8.19.2 
+Synchronous ODT Mode .................................................................................................. 82 
+8.19.2.1 
+ODT Latency and Posted ODT ............................................................................... 82 
+8.19.2.2 
+Timing Parameters ................................................................................................. 82 
+8.19.2.3 
+ODT during Reads .................................................................................................. 84 
+8.19.3 
+Dynamic ODT .................................................................................................................. 85 
+8.19.3.1 
+Functional Description: ........................................................................................... 85 
+8.19.3.2 
+ODT Timing Diagrams ............................................................................................ 86 
+
+===== page 3 =====
+W634GU6RB 
+ 
+ 
+Publication Release Date: Jul. 06, 2023 
+Revision: A01 
+- 3 - 
+8.19.4 
+Asynchronous ODT Mode ................................................................................................ 90 
+8.19.4.1 
+Synchronous to Asynchronous ODT Mode Transitions .......................................... 91 
+8.19.4.2 
+Synchronous to Asynchronous ODT Mode Transition during Power-Down Entry .. 91 
+8.19.4.3 
+Asynchronous to Synchronous ODT Mode Transition during Power-Down Exit..... 94 
+8.19.4.4 
+Asynchronous to Synchronous ODT Mode during short CKE high and short CKE low 
+periods 
+95 
+9. 
+OPERATION MODE ........................................................................................................................... 96 
+9.1 
+Command Truth Table ........................................................................................................................ 96 
+9.2 
+CKE Truth Table ................................................................................................................................. 98 
+9.3 
+Simplified State Diagram ..................................................................................................................... 99 
+10. 
+ELECTRICAL CHARACTERISTICS ................................................................................................. 100 
+10.1 
+Absolute Maximum Ratings .............................................................................................................. 100 
+10.2 
+Operating Temperature Condition ..................................................................................................... 100 
+10.3 
+DC & AC Operating Conditions ......................................................................................................... 100 
+10.3.1 
+Recommended DC Operating Conditions ...................................................................... 100 
+10.4 
+Input and Output Leakage Currents .................................................................................................. 101 
+10.5 
+Interface Test Conditions .................................................................................................................. 101 
+10.6 
+DC and AC Input Measurement Levels ............................................................................................. 102 
+10.6.1 
+DC and AC Input Levels for Single-Ended Command and Address Signals .................. 102 
+10.6.2 
+DC and AC Input Levels for Single-Ended Data Signals ................................................ 103 
+10.6.3 
+Differential swing requirements for clock (CK - CK#) and strobe (DQS - DQS#) ........... 105 
+10.6.4 
+Single-ended requirements for differential signals ......................................................... 107 
+10.6.5 
+Differential Input Cross Point Voltage ............................................................................ 108 
+10.6.6 
+Slew Rate Definitions for Single-Ended Input Signals .................................................... 109 
+10.6.7 
+Slew Rate Definitions for Differential Input Signals ........................................................ 109 
+10.7 
+DC and AC Output Measurement Levels .......................................................................................... 110 
+10.7.1 
+Output Slew Rate Definition and Requirements ............................................................. 110 
+10.7.1.1 
+Single Ended Output Slew Rate ........................................................................... 111 
+10.7.1.2 
+Differential Output Slew Rate ............................................................................... 112 
+10.8 
+Output Driver DC Electrical Characteristics ...................................................................................... 113 
+10.8.1 
+Output Driver Temperature and Voltage sensitivity ........................................................ 115 
+10.9 
+On-Die Termination (ODT) Levels and Characteristics ..................................................................... 116 
+10.9.1 
+ODT Levels and I-V Characteristics ............................................................................... 116 
+10.9.2 
+ODT DC Electrical Characteristics ................................................................................. 117 
+10.9.3 
+ODT Temperature and Voltage sensitivity ..................................................................... 117 
+10.9.4 
+Design guide lines for RTTPU and RTTPD ....................................................................... 118 
+10.10 
+ODT Timing Definitions............................................................................................................ 119 
+10.10.1 
+Test Load for ODT Timings ............................................................................................ 119 
+10.10.2 
+ODT Timing Definitions .................................................................................................. 119 
+10.11 
+Input/Output Capacitance ........................................................................................................ 123 
+10.12 
+Overshoot and Undershoot Specifications............................................................................... 124 
+10.12.1 
+AC Overshoot /Undershoot Specification for Address and Control Pins: ....................... 124 
+10.12.2 
+AC Overshoot /Undershoot Specification for Clock, Data, Strobe and Mask Pins: ........ 124 
+10.13 
+IDD and IDDQ Specification Parameters and Test Conditions ................................................ 125 
+10.13.1 
+IDD and IDDQ Measurement Conditions ....................................................................... 125 
+10.13.2 
+IDD Current Specifications ............................................................................................. 135 
+10.14 
+Clock Specification .................................................................................................................. 136 
+10.15 
+Speed Bins .............................................................................................................................. 137 
+10.15.1 
+DDR3L-1066 Speed Bin and Operating Conditions ....................................................... 137 
+10.15.2 
+DDR3L-1333 Speed Bin and Operating Conditions ....................................................... 138 
+
+===== page 4 =====
+W634GU6RB 
+ 
+ 
+Publication Release Date: Jul. 06, 2023 
+Revision: A01 
+- 4 - 
+10.15.3 
+DDR3L-1600 Speed Bin and Operating Conditions ....................................................... 139 
+10.15.4 
+DDR3L-1866 Speed Bin and Operating Conditions ....................................................... 140 
+10.15.5 
+DDR3L-2133 Speed Bin and Operating Conditions ....................................................... 141 
+10.15.6 
+Speed Bin General Notes .............................................................................................. 142 
+10.16 
+AC Characteristics ................................................................................................................... 143 
+10.16.1 
+AC Timing and Operating Condition for DDR3L-2133/1866 speed ................................ 143 
+10.16.2 
+AC Timing and Operating Condition for DDR3L-1600/1333 speed ................................ 147 
+10.16.3 
+AC Timing and Operating Condition for DDR3L-1066 speed ......................................... 151 
+10.16.4 
+Timing Parameter Notes ................................................................................................ 155 
+10.16.5 
+Address / Command Setup, Hold and Derating ............................................................. 158 
+10.16.6 
+Data Setup, Hold and Slew Rate Derating ..................................................................... 167 
+11. 
+Backward Compatible to 1.5V DDR3 SDRAM VDD/VDDQ Requirements ....................................... 172 
+11.1 
+Input/Output Functional ..................................................................................................................... 172 
+11.2 
+Recommended DC Operating Conditions - DDR3L (1.35V) operation .............................................. 172 
+11.3 
+Recommended DC Operating Conditions - DDR3 (1.5V) operation.................................................. 172 
+11.4 
+VDD/VDDQ Voltage Switch between DDR3L and DDR3 .................................................................. 172 
+12. 
+PACKAGE SPECIFICATION ............................................................................................................ 174 
+13. 
+REVISION HISTORY ........................................................................................................................ 175 
+ 
+
+===== page 5 =====
+W634GU6RB 
+ 
+ 
+Publication Release Date: Jul. 06, 2023 
+Revision: A01 
+- 5 - 
+1. GENERAL DESCRIPTION 
+The W634GU6RB is a 4G bits DDR3L SDRAM, organized as 33,554,432 words  8 banks  16 bits. 
+This device achieves high speed transfer rates up to 2133 MT/s (DDR3L-2133) for various applications. 
+This device is sorted into the following speed grades: -09, -11, -12, 09I, 11I, 12I, 09J, 11J and 12J. 
+The -09 ,09I and 09J speed grades are compliant to the DDR3-2133L (14-14-14) specification (The 09I 
+industrial grade which is guaranteed to support -40°C ≤ TCASE ≤ 95°C, the 09J industrial plus grade 
+which is guaranteed to support -40°C ≤ TCASE ≤ 105°C). 
+The -11 ,11I and 11J speed grades are compliant to the DDR3L-1866 (13-13-13) specification (The 11I 
+industrial grade which is guaranteed to support -40°C ≤ TCASE ≤ 95°C, the 11J industrial plus grade 
+which is guaranteed to support -40°C ≤ TCASE ≤ 105°C). 
+The -12, 12I and 12J speed grades are compliant to the DDR3L-1600 (11-11-11) specification (The 12I 
+industrial grade which is guaranteed to support -40°C ≤ TCASE ≤ 95°C, the 12J industrial plus grade 
+which is guaranteed to support -40°C ≤ TCASE ≤ 105°C). 
+The W634GU6RB is designed to comply with the following key DDR3L SDRAM features such as 
+posted CAS#, programmable CAS# Write Latency (CWL), ZQ calibration, on die termination and 
+asynchronous reset. All of the control and address inputs are synchronized with a pair of externally 
+supplied differential clocks. Inputs are latched at the cross point of differential clocks (CK rising and 
+CK# falling). All I/Os are synchronized with a differential DQS-DQS# pair in a source synchronous 
+fashion. 
+2. FEATURES 
+⚫ Power Supply: 1.35V (typ.), VDD, VDDQ = 1.283V to 1.45V 
+⚫ Backward compatible to VDD, VDDQ = 1.5V ± 0.075V 
+⚫ Double Data Rate architecture: two data transfers per clock cycle 
+⚫ Eight internal banks for concurrent operation 
+⚫ 8 bit prefetch architecture 
+⚫ CAS Latency: 5, 6, 7, 8, 9, 10, 11, 13 and 14 
+⚫ Burst length 8 (BL8) and burst chop 4 (BC4) modes: fixed via mode register (MRS) or selectable On-
+The-Fly (OTF) 
+⚫ Programmable read burst ordering: interleaved or nibble sequential 
+⚫ Bi-directional, differential data strobes (DQS and DQS#) are transmitted / received with data 
+⚫ Edge-aligned with read data and center-aligned with write data 
+⚫ DLL aligns DQ and DQS transitions with clock 
+⚫ Differential clock inputs (CK and CK#) 
+⚫ Commands entered on each positive CK edge, data and data mask are referenced to both edges of 
+a differential data strobe pair (double data rate) 
+⚫ Posted CAS with programmable additive latency (AL = 0, CL - 1 and CL - 2) for improved command, 
+address and data bus efficiency 
+⚫ Read Latency = Additive Latency plus CAS Latency (RL = AL + CL) 
+⚫ Auto-precharge operation for read and write bursts 
+⚫ Refresh, Self-Refresh, Auto Self-refresh (ASR) and Partial array self refresh (PASR) 
+⚫ Precharged Power Down and Active Power Down 
+
+===== page 6 =====
+W634GU6RB 
+ 
+ 
+Publication Release Date: Jul. 06, 2023 
+Revision: A01 
+- 6 - 
+⚫ Data masks (DM) for write data 
+⚫ Programmable CAS Write Latency (CWL) per operating frequency 
+⚫ Write Latency WL = AL + CWL 
+⚫ Multi purpose register (MPR) for readout a predefined system timing calibration bit sequence 
+⚫ System level timing calibration support via write leveling and MPR read pattern 
+⚫ ZQ Calibration for output driver and ODT using external reference resistor to ground 
+⚫ Asynchronous RESET# pin for Power-up initialization sequence and reset function 
+⚫ Programmable on-die termination (ODT) for data, data mask and differential strobe pairs 
+⚫ Dynamic ODT mode for improved signal integrity and preselectable termination impedances during 
+writes 
+⚫ 2K Byte page size 
+⚫ Packaged in VFBGA 96 Ball (7.5 x13 mm2 with thickness of 1.0 mm) - (Window BGA Type), using 
+lead free materials with RoHS compliant 
+3. ORDER INFORMATION 
+Part Number 
+Speed Grade 
+Operating Temperature 
+W634GU6RB-09 
+DDR3L-2133 (14-14-14) 
+0°C ≤ TCASE ≤ 95°C 
+W634GU6RB09I 
+DDR3L-2133 (14-14-14) 
+-40°C ≤ TCASE ≤ 95°C 
+W634GU6RB09J 
+DDR3L-2133 (14-14-14) 
+-40°C ≤ TCASE ≤ 105°C 
+W634GU6RB-11 
+DDR3L-1866 (13-13-13) 
+0°C ≤ TCASE ≤ 95°C 
+W634GU6RB11I 
+DDR3L-1866 (13-13-13) 
+-40°C ≤ TCASE ≤ 95°C 
+W634GU6RB11J 
+DDR3L-1866 (13-13-13) 
+-40°C ≤ TCASE ≤ 105°C 
+W634GU6RB-12 
+DDR3L-1600 (11-11-11) 
+0°C ≤ TCASE ≤ 95°C 
+W634GU6RB12I 
+DDR3L-1600 (11-11-11) 
+-40°C ≤ TCASE ≤ 95°C 
+W634GU6RB12J 
+DDR3L-1600 (11-11-11) 
+-40°C ≤ TCASE ≤ 105°C 
+ 

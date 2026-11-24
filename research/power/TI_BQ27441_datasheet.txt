@@ -1,0 +1,2598 @@
+
+===== PAGE 1 =====
+ 
+SCL 
+SRN 
+ 
+VSYS 
+ 
+Coulomb 
+Bus 
+SDA 
+Counter 
+ 
+GPOUT 
+BIN 
+CPU 
+ 
+ 
+ADC 
+SRP 
+ 
+ 
+ 
+PACKP 
+ 
+ 
+ 
+Li -Ion 
+Cell 
+ 
+  
+LDO 
+ 
+VDD 
+VSS 
+ 
+ 
+ 
+T 
+ 
+PACKN 
+Protection 
+IC 
+ 
+NFET    NFET     
+ 
+1.8 V 
+BAT
+Battery Pack
+I2C
+0 47 µF
+.
+1 µF
+Product
+Folder
+Sample &
+Buy
+Technical
+Documents
+Tools &
+Software
+Support &
+Community
+bq27441-G1
+SLUSBH1C –NOVEMBER 2013–REVISED DECEMBER 2014
+bq27441-G1 System-Side Impedance Track™Fuel Gauge
+1
+Features
+2
+Applications
+1•
+Single Series Cell Li-Ion Battery Fuel Gauge
+•
+Smartphones, Feature Phones, and Tablets
+•
+Digital Still and Video Cameras
+–
+Resides on System Board
+•
+Handheld Terminals
+–
+Supports Embedded or Removable Batteries
+•
+MP3 or Multimedia Players
+–
+Powered Directly from Battery with Integrated
+LDO
+3
+Description
+–
+Supports a Low-Value External Sense Resistor
+The Texas Instruments bq27441-G1 fuel gauge is a
+(10 mΩ)
+microcontroller peripheral that provides system-side
+•
+Battery Fuel Gauging Based on Patented
+fuel
+gauging
+for
+single-cell
+Li-Ion
+batteries.
+The
+Impedance Track™Technology
+device
+requires
+minimal
+user
+configuration
+and
+–
+Reports Remaining Capacity and State-of-
+system microcontroller firmware development.
+Charge (SOC) with Smoothing Filter
+The
+bq27441-G1
+battery
+fuel
+gauge
+uses
+the
+–
+Automatically Adjusts for Battery Aging, Self-
+patented
+Impedance
+Track™
+algorithm
+for
+fuel
+discharge, Temperature, and Rate Changes
+gauging, and provides information such as remaining
+battery
+capacity
+(mAh),
+state-of-charge
+(%), and
+–
+Battery State-of-Health (Aging) Estimation
+battery voltage (mV).
+•
+Microcontroller Peripheral Supports:
+Battery fuel gauging with the bq27441-G1 fuel gauge
+–
+400-kHz I2C Serial Interface
+requires connections only to PACK+ (P+) and PACK–
+–
+Configurable SOC Interrupt or
+(P–) for a removable battery pack or embedded
+Battery Low Digital Output Warning
+battery circuit. The tiny, 12-pin, 2.50 mm × 4.00 mm,
+–
+Internal Temperature Sensor or
+small outline no-lead (SON) package is ideal for
+Host-Reported Temperature
+space-constrained applications.
+Device Information(1)
+PART NUMBER
+PACKAGE
+BODY SIZE (NOM)
+bq27441-G1
+VSON (12)
+2.50 mm × 4.00 mm
+(1)
+For all available packages, see the orderable addendum at
+the end of the datasheet.
+4
+Simplified Schematic
+1
+An IMPORTANT NOTICE at the end of this data sheet addresses availability, warranty, changes, use in safety-critical applications,
+intellectual property matters and other important disclaimers. PRODUCTION DATA.
+
+===== PAGE 2 =====
+bq27441-G1
+SLUSBH1C –NOVEMBER 2013–REVISED DECEMBER 2014
+www.ti.com
+Table of Contents
+8.12
+SHUTDOWN and WAKE-UP Timing ...................... 9
+1
+Features.................................................................. 1
+8.13
+Typical Characteristics............................................ 9
+2
+Applications ........................................................... 1
+9
+Detailed Description ............................................ 10
+3
+Description ............................................................. 1
+9.1
+Overview ................................................................. 10
+4
+Simplified Schematic............................................. 1
+9.2
+Functional Block Diagram ....................................... 10
+5
+Revision History..................................................... 2
+9.3
+Feature Description................................................. 10
+6
+Device Comparison Table..................................... 3
+9.4
+Device Functional Modes........................................ 11
+7
+Pin Configuration and Functions......................... 4
+9.5
+Programming........................................................... 11
+8
+Specifications......................................................... 5
+10
+Application and Implementation........................ 15
+8.1
+Absolute Maximum Ratings ...................................... 5
+10.1
+Application Information.......................................... 15
+8.2
+ESD Ratings.............................................................. 5
+10.2
+Typical Applications .............................................. 15
+8.3
+Recommended Operating Conditions...................... 5
+11
+Power Supply Recommendation ....................... 18
+8.4
+Thermal Information.................................................. 5
+11.1
+Power Supply Decoupling..................................... 18
+8.5
+Supply Current......................................................... 6
+12
+Layout................................................................... 18
+8.6
+Digital Input and Output DC Characteristics............ 6
+12.1
+Layout Guidelines ................................................. 18
+8.7
+LDO Regulator, Wake-up, and Auto-Shutdown DC
+12.2
+Layout Example .................................................... 19
+Characteristics ........................................................... 7
+13
+Device and Documentation Support ................. 20
+8.8
+LDO Regulator, Wake-up, and Auto-shutdown AC
+Characteristics ........................................................... 7
+13.1
+Documentation Support ........................................ 20
+8.9
+ADC (Temperature and Cell Measurement)
+13.2
+Trademarks........................................................... 20
+Characteristics ........................................................... 7
+13.3
+Electrostatic Discharge Caution............................ 20
+8.10
+Integrating ADC (Coulomb Counter) Characteristics
+13.4
+Glossary................................................................ 20
+................................................................................... 7
+14
+Mechanical, Packaging, and Orderable
+8.11
+I2C-Compatible Interface Communication Timing
+Information ........................................................... 20
+Characteristics ........................................................... 8
+5
+Revision History
+Changes from Revision B (August 2014) to Revision C
+Page
+•
+Changed simplified schematic by adding two 1 µF capacitors ............................................................................................. 1
+•
+Added description for connecting 1-µF capacitor .................................................................................................................. 4
+•
+Added information for connecting GPOUT ............................................................................................................................ 4
+•
+Changed Handling Ratings to ESD Ratings........................................................................................................................... 5
+•
+Changed connection description for BAT pin ...................................................................................................................... 18
+•
+Changed recommend to required......................................................................................................................................... 18
+•
+Added arrow to C BAT from text............................................................................................................................................. 19
+Changes from Revision A (January 2014) to Revision B
+Page
+•
+Added Handling Ratings table, Feature Description section, Device Functional Modes, Application and
+Implementation section, Power Supply Recommendations section, Layout section, Device and Documentation
+Support section, and Mechanical, Packaging, and Orderable Information section ............................................................... 1
+•
+Changed LiMnO4 to LiCoO2.................................................................................................................................................... 4
+•
+Updated BAT pin description ................................................................................................................................................. 4
+•
+Updated BIN pin description .................................................................................................................................................. 4
+•
+Updated GPOUT pin description ........................................................................................................................................... 4
+•
+Updated SRN and SRP pin descriptions................................................................................................................................ 4
+•
+Changed the Ilkg parameters .................................................................................................................................................. 6
+2
+Submit Documentation Feedback
+Copyright © 2013–2014, Texas Instruments Incorporated
+Product Folder Links: bq27441-G1
+
+===== PAGE 3 =====
+bq27441-G1
+www.ti.com
+SLUSBH1C –NOVEMBER 2013–REVISED DECEMBER 2014
+Changes from Original (November 2013) to Revision A
+Page
+•
+Changed the device status from Product Preview to Production Data .................................................................................. 1
+6
+Device Comparison Table
+FIRMWARE
+PART NUMBER
+BATTERY TYPE
+CHEM_ID (1)
+DM_CODE (2)
+VERSION (3)
+bq27441DRZR-G1A
+LiCoO2
+0x0128
+0x48
+(4.2 V maximum charge)
+bq27441DRZT-G1A
+1.09
+(0x0109)
+bq27441DRZR-G1B
+LiCoO2
+0x0312
+0x58
+(4.3 to 4.35 V maximum charge)
+bq27441DRZT-G1B
+(1)
+See the CHEM_ID subcommand to confirm the battery chemistry type.
+(2)
+See the DM_CODE subcommand to confirm the Data Memory code.
+(3)
+See the FW_VERSION subcommand to confirm the firmware version.
+Copyright © 2013–2014, Texas Instruments Incorporated
+Submit Documentation Feedback
+3
+Product Folder Links: bq27441-G1
+
+===== PAGE 4 =====
+GPOUT
+BIN
+bq27441-G1
+SLUSBH1C –NOVEMBER 2013–REVISED DECEMBER 2014
+www.ti.com
+7
+Pin Configuration and Functions
+Pin Functions
+PIN
+TYPE(1)
+DESCRIPTION
+NAME
+NUMBER
+LDO regulator input and battery voltage measurement input. Kelvin sense connect to positive
+BAT
+6
+PI, AI
+battery terminal (PACKP). Connect a capacitor (1 µF) between BAT and VSS. Place the capacitor
+close to the gauge.
+Battery insertion detection input. If OpConfig [BI_PU_EN] = 1 (default), a logic low on the pin is
+detected as battery insertion. For a removable pack, the BIN pin can be connected to VSS
+through a pulldown resistor on the pack, typically the 10-kΩ thermistor; the system board should
+use a 1.8-MΩ pullup resistor to VDD to ensure the BIN pin is high when a battery is removed. If
+the battery is embedded in the system, it is recommended to leave [BI_PU_EN] = 1 and use a
+BIN
+10
+DI
+10-kΩ pulldown resistor from BIN to VSS. If [BI_PU_EN] = 0, then the host must inform the gauge
+of battery insertion and removal with the BAT_INSERT and BAT_REMOVE subcommands. A 10-
+kΩ pulldown resistor should be placed between BIN and VSS, even if this pin is unused.
+NOTE: The BIN pin must not be shorted directly to VCC or VSS and any pullup resistor on the BIN
+pin must be connected only to VDD and not an external voltage rail.
+This open-drain output can be configured to indicate BAT_LOW when the OpConfig
+[BATLOWEN] bit is set. By default [BATLOWEN] is cleared and this pin performs an interrupt
+function (SOC_INT) by pulsing for specific events, such as a change in state-of-charge. Signal
+GPOUT
+12
+DO
+polarity for these functions is controlled by the [GPIOPOL] configuration bit. This pin should not
+be left floating, even if unused; therefore, a 10-kΩ pullup resistor is recommended. If the device
+is in shutdown mode, then toggling GPOUT will make the gauge exit shutdown. Therefore, it is
+recommended to connect GPOUT to a GPIO of the host MCU.
+NC
+4, 9, 11
+—
+No internal connection. May be left floating or tied to VSS.
+SCL
+2
+DIO
+Slave I2C serial bus for communication with system (Master). Open-drain pins. Use with external
+10-kΩpullup resistors (typical) for each pin. If the external pullup resistors will be disconnected
+from these pins during normal operation, recommend using external 1-MΩpulldown resistors to
+SDA
+1
+DIO
+VSS at each pin to avoid floating inputs.
+SRN
+7
+AI
+Coulomb counter differential inputs expecting an external 10 mΩ, 1% sense resistor in the high-
+side current path. Kelvin sense connect SRP to the positive battery terminal (PACKP) side of the
+external sense resistor. Kelvin sense connect SRN to the other side of the external sense
+SRP
+8
+AI
+resistor, the positive connection to the system (VSYS). See the Simplified Schematic. No
+calibration is required. The fuel gauge is pre-calibrated for a standard 10 mΩ, 1% sense resistor.
+1.8-V regulator output. Decouple with 0.47-μF ceramic capacitor to VSS. This pin is not intended
+VDD
+5
+PO
+to provide power for other devices in the system.
+VSS
+3
+PI
+Ground pin
+(1)
+IO = Digital input-output, AI = Analog input, P = Power connection
+4
+Submit Documentation Feedback
+Copyright © 2013–2014, Texas Instruments Incorporated
+Product Folder Links: bq27441-G1
+
+===== PAGE 5 =====
+bq27441-G1
+www.ti.com
+SLUSBH1C –NOVEMBER 2013–REVISED DECEMBER 2014
+8
+Specifications
+8.1
+Absolute Maximum Ratings
+over operating free-air temperature range (unless otherwise noted)(1)
+MIN
+MAX
+UNIT
+VBAT
+BAT pin input voltage range
+–0.3
+6
+V
+SRP and SRN pins input voltage range
+–0.3
+VBAT + 0.3
+V
+VSR
+Differential voltage across SRP and SRN. ABS(SRP – SRN)
+2
+V
+VDD
+VDD pin supply voltage range (LDO output)
+–0.3
+2
+V
+VIOD
+Open-drain IO pins (SDA, SCL)
+–0.3
+6
+V
+VIOPP
+Push-pull IO pins (BIN)
+–0.3
+VDD + 0.3
+V
+TA
+Operating free-air temperature range
+–40
+85
+°C
+Storage temperature, Tstg
+–65
+150
+°C
+(1)
+Stresses beyond those listed under "absolute maximum ratings" may cause permanent damage to the device. These are stress ratings
+only, and functional operation of the device at these or any other conditions beyond those indicated under "recommended operating
+conditions" is not implied. Exposure to absolute-maximum-rated conditions for extended periods may affect device reliability.
+8.2
+ESD Ratings
+VALUE
+UNIT
+Human body model (HBM), per ANSI/ESDA/JEDEC JS-001(1)
+±1500
+V(ESD)
+Electrostatic discharge
+V
+Charged-device model (CDM), per JEDEC specification JESD22-
+±250
+C101(2)
+(1)
+JEDEC document JEP155 states that 500-V HBM allows safe manufacturing with a standard ESD control process.
+(2)
+JEDEC document JEP157 states that 250-V CDM allows safe manufacturing with a standard ESD control process.
+8.3
+Recommended Operating Conditions
+TA = 30°C and VREGIN = VBAT = 3.6 V (unless otherwise noted)
+MIN
+TYP
+MAX
+UNIT
+External input capacitor for internal LDO
+CBAT
+(1)
+0.1
+μF
+Nominal capacitor values specified.
+between BAT and VSS
+Recommend a 5% ceramic X5R-type
+External output capacitor for internal LDO
+capacitor located close to the device.
+CLDO18
+(1)
+0.47
+μF
+between VDD and VSS
+External pullup voltage for open-drain
+VPU
+(1)
+1.62
+3.6
+V
+pins (SDA, SCL, GPOUT)
+(1)
+Specified by design. Not production tested.
+8.4
+Thermal Information
+THERMAL METRIC
+DRZ (12 PINS)
+UNIT
+RθJA
+Junction-to-ambient thermal resistance
+64.1
+RθJCtop
+Junction-to-case (top) thermal resistance
+59.8
+RθJB
+Junction-to-board thermal resistance
+52.7
+°C/W
+ψJT
+Junction-to-top characterization parameter
+0.3
+ψJB
+Junction-to-board characterization parameter
+28.3
+RθJCbot
+Junction-to-case (bottom) thermal resistance
+2.4
+Copyright © 2013–2014, Texas Instruments Incorporated
+Submit Documentation Feedback
+5
+Product Folder Links: bq27441-G1
+
+===== PAGE 6 =====
+bq27441-G1
+SLUSBH1C –NOVEMBER 2013–REVISED DECEMBER 2014
+www.ti.com
+8.5
+Supply Current
+TA = 30°C and VREGIN = VBAT = 3.6V (unless otherwise noted)
+PARAMETER
+TEST CONDITIONS
+MIN
+TYP
+MAX
+UNIT
+ICC(1)
+NORMAL mode current
+ILOAD > Sleep Current(2)
+93
+μA
+ISLP(1)
+SLEEP mode current
+ILOAD < Sleep Current(2)
+21
+μA
+IHIB(1)
+HIBERNATE mode current
+ILOAD < Hibernate Current(2)
+9
+μA
+Fuel gauge in host commanded
+ISD(1)
+SHUTDOWN mode current
+SHUTDOWN mode.
+0.6
+μA
+(LDO regulator output disabled)
+(1)
+Specified by design. Not production tested.
+(2)
+Wake Comparator Disabled.
+8.6
+Digital Input and Output DC Characteristics
+TA = –40°C to 85°C, typical values at TA = 30°C and VREGIN = 3.6 V (unless otherwise noted)(Force Note1)(1)
+PARAMETER
+TEST CONDITIONS
+MIN
+TYP
+MAX
+UNIT
+VIH(OD)
+Input voltage, high(2)
+External pullup resistor to VPU
+VPU × 0.7
+V
+VIH(PP)
+Input voltage, high (3)
+1.4
+V
+VIL
+Input voltage, low(2) (3)
+0.6
+V
+VOL
+Output voltage, low(2)
+0.6
+V
+IOH
+Output source current, high(2)
+0.5
+mA
+IOL(OD)
+Output sink current, low(2)
+–3
+mA
+CIN(1)
+Input capacitance(2)(3)
+5
+pF
+Input leakage current
+0.1
+(SCL, SDA, BIN)
+Ilkg
+μA
+Input leakage current (GPOUT)
+1
+(1)
+Specified by design. Not production tested.
+(2)
+Open Drain pins: (SCL, SDA, GPOUT)
+(3)
+Push-Pull pin: (BIN)
+6
+Submit Documentation Feedback
+Copyright © 2013–2014, Texas Instruments Incorporated
+Product Folder Links: bq27441-G1
+
+===== PAGE 7 =====
+bq27441-G1
+www.ti.com
+SLUSBH1C –NOVEMBER 2013–REVISED DECEMBER 2014
+8.7
+LDO Regulator, Wake-up, and Auto-Shutdown DC Characteristics
+TA = –40°C to 85°C, typical values at TA = 30°C and VREGIN = 3.6 V (unless otherwise noted)(Force Note1)(1)
+PARAMETER
+TEST CONDITIONS
+MIN
+TYP
+MAX
+UNIT
+VBAT
+BAT pin regulator input
+2.45
+4.5
+V
+VDD
+Regulator output voltage
+1.8
+V
+VBAT undervoltage lock-out
+UVLOIT+
+2
+V
+LDO wake-up rising threshold
+VBAT undervoltage lock-out
+UVLOIT–
+1.95
+V
+LDO auto-shutdown falling threshold
+GPOUT (input) LDO Wake-up rising
+LDO Wake-up from SHUTDOWN
+VWU+(1)
+1.2
+V
+edge threshold(2)
+mode
+(1)
+Specified by design. Not production tested.
+(2)
+If the device is commanded to SHUTDOWN via I2C with VBAT > UVLOIT+, a wake-up rising edge trigger is required on GPOUT.
+8.8
+LDO Regulator, Wake-up, and Auto-shutdown AC Characteristics
+TA = –40°C to 85°C, typical values at TA = 30°C and VREGIN = 3.6 V (unless otherwise noted)
+PARAMETER
+TEST CONDITIONS
+MIN
+TYP
+MAX
+UNIT
+Time delay from SHUTDOWN
+tSHDN(1)
+SHUTDOWN entry time
+250
+ms
+command to LDO output disable.
+Minimum low time of GPOUT (input)
+tSHUP(1)
+SHUTDOWN GPOUT low time
+10
+μs
+in SHUTDOWN before WAKEUP
+tVDD(1)
+Initial VDD output delay
+13
+ms
+Time delay from rising edge of
+tWUVDD(1)
+Wake-up VDD output delay
+GPOUT (input) to nominal VDD
+8
+ms
+output.
+Time delay from rising edge of
+tPUCD
+Power-up communication delay
+REGIN to the Active state. Includes
+250
+ms
+firmware initialization time.
+(1)
+Specified by design. Not production tested.
+8.9
+ADC (Temperature and Cell Measurement) Characteristics
+TA = –40°C to 85°C; typical values at TA = 30°C and VREGIN = 3.6 V (unless otherwise noted) (Force Note1)(1)
+PARAMETER
+TEST CONDITIONS
+MIN
+TYP
+MAX
+UNIT
+VIN(BAT)
+BAT pin voltage measurement range
+Voltage divider enabled
+2.45
+4.5
+V
+tADC_CONV
+Conversion time
+125
+ms
+Effective resolution
+15
+bits
+(1)
+Specified by design. Not tested in production.
+8.10
+Integrating ADC (Coulomb Counter) Characteristics
+TA = –40°C to 85°C; typical values at TA = 30°C and VREGIN = 3.6 V (unless otherwise noted)(Force Note1)(1)
+PARAMETER
+TEST CONDITIONS
+MIN
+TYP
+MAX
+UNIT
+VSR
+Input voltage range from BAT to
+BAT ± 25
+mV
+SRX pins
+tSR_CONV
+Conversion time
+Single conversion
+1
+s
+Effective Resolution
+Single conversion
+16
+bits
+(1)
+Specified by design. Not tested in production.
+Copyright © 2013–2014, Texas Instruments Incorporated
+Submit Documentation Feedback
+7
+Product Folder Links: bq27441-G1
+
+===== PAGE 8 =====
+tSU(STA)
+SCL
+SDA
+tw(H)
+tw(L)
+tf
+tr
+t(BUF)
+tr
+td(STA)
+REPEATED
+START
+th(DAT)
+tsu(DAT)
+tf
+tsu(STOP)
+STOP
+START
+bq27441-G1
+SLUSBH1C –NOVEMBER 2013–REVISED DECEMBER 2014
+www.ti.com
+8.11
+I2C-Compatible Interface Communication Timing Characteristics
+TA = –40°C to 85°C; typical values at TA = 30°C and VREGIN = 3.6 V (unless otherwise noted) (Force Note1)(1)
+MIN
+TYP
+MAX
+UNIT
+Standard Mode (100 kHz)
+td(STA)
+Start to first falling edge of SCL
+4
+μs
+tw(L)
+SCL pulse duration (low)
+4.7
+μs
+tw(H)
+SCL pulse duration (high)
+4
+μs
+tsu(STA)
+Setup for repeated start
+4.7
+μs
+tsu(DAT)
+Data setup time
+Host drives SDA
+250
+ns
+th(DAT)
+Data hold time
+Host drives SDA
+0
+ns
+tsu(STOP)
+Setup time for stop
+4
+μs
+t(BUF)
+Bus free time between stop and start Includes Command Waiting Time
+66
+μs
+tf
+SCL or SDA fall time(1)
+300
+ns
+tr
+SCL or SDA rise time(1)
+300
+ns
+fSCL
+Clock frequency(2)
+100
+kHz
+Fast Mode (400 kHz)
+td(STA)
+Start to first falling edge of SCL
+600
+ns
+tw(L)
+SCL pulse duration (low)
+1300
+ns
+tw(H)
+SCL pulse duration (high)
+600
+ns
+tsu(STA)
+Setup for repeated start
+600
+ns
+tsu(DAT)
+Data setup time
+Host drives SDA
+100
+ns
+th(DAT)
+Data hold time
+Host drives SDA
+0
+ns
+tsu(STOP)
+Setup time for stop
+600
+ns
+t(BUF)
+Bus free time between stop and start Includes Command Waiting Time
+66
+μs
+tf
+SCL or SDA fall time(1)
+300
+ns
+tr
+SCL or SDA rise time(1)
+300
+ns
+fSCL
+Clock frequency(2)
+400
+kHz
+(1)
+Specified by design. Not production tested.
+(2)
+If the clock frequency (fSCL) is > 100 kHz, use 1-byte write commands for proper operation. All other transactions types are supported at
+400 kHz. (See I2C Interface and I2C Command Waiting Time.)
+Figure 1. I2C-Compatible Interface Timing Diagrams
+8
+Submit Documentation Feedback
+Copyright © 2013–2014, Texas Instruments Incorporated
+Product Folder Links: bq27441-G1
+
+===== PAGE 9 =====
+Temperature (°C)
+Current Accuracy Error (%)
+-40
+-20
+0
+20
+40
+60
+80
+100
+-0.6
+-0.5
+-0.4
+-0.3
+-0.2
+-0.1
+0
+Temperature (°C)
+Voltage Accuracy Error (%)
+-40
+-20
+0
+20
+40
+60
+80
+100
+0.02
+0.04
+0.06
+0.08
+0.1
+0.12
+0.14
+Temperature (°C)
+Temperature Accuracy Error(%)
+-40
+-20
+0
+20
+40
+60
+80
+100
+-15
+-10
+-5
+0
+5
+10
+Active
+REGIN
+GPOUT *
+VDD
+State
+SHUTDOWN
+WAKE-UP
+tSHUP
+tSHDN
+tWUVDD
+WAKE-UP
+Off
+Active
+*   GPOUT is configured as an input for wake-up signaling.
+SHUTDOWN
+SHUTDOWN_
+ENABLE
+I2C Bus
+tPUCD
+tPUCD
+tVDD
+bq27441-G1
+www.ti.com
+SLUSBH1C –NOVEMBER 2013–REVISED DECEMBER 2014
+8.12
+SHUTDOWN and WAKE-UP Timing
+Figure 2. SHUTDOWN and WAKE-UP Timing Diagram
+8.13
+Typical Characteristics
+Figure 3. Voltage Accuracy
+Figure 4. Temperature Accuracy
+Figure 5. Current Accuracy
+Copyright © 2013–2014, Texas Instruments Incorporated
+Submit Documentation Feedback
+9
+Product Folder Links: bq27441-G1
+
+===== PAGE 10 =====
+ 
+SCL 
+SRN 
+ 
+VSYS 
+ 
+Coulomb 
+Bus 
+SDA 
+Counter 
+ 
+GPOUT 
+BIN 
+CPU 
+ 
+ 
+ADC 
+SRP 
+ 
+ 
+ 
+PACKP 
+ 
+ 
+ 
+Li -Ion 
+Cell 
+ 
+  
+LDO 
+ 
+VDD 
+VSS 
+ 
+ 
+ 
+T 
+ 
+PACKN 
+Protection 
+IC 
+ 
+NFET    NFET     
+ 
+1.8 V 
+BAT
+Battery Pack
+I2C
+0 47 µF
+.
+1 µF
+bq27441-G1
+SLUSBH1C –NOVEMBER 2013–REVISED DECEMBER 2014
+www.ti.com
+9
+Detailed Description
+9.1
+Overview
+The fuel gauge accurately predicts the battery capacity and other operational characteristics of a single Li-based
+rechargeable cell. It can be interrogated by a system processor to provide cell information, such as state-of-
+charge (SoC).
+NOTE
+The following formatting conventions are used in this document:
+Commands: italics with parentheses() and no breaking spaces, for example, Control().
+Data Flash: italics, bold, and breaking spaces, for example, Design Capacity.
+Register bits and flags: italics with brackets [ ], for example, [TDA]
+Data flash bits: italics, bold, and brackets [ ], for example, [LED1]
+Modes and states: ALL CAPITALS, for example, UNSEALED mode.
+9.2
+Functional Block Diagram
+9.3
+Feature Description
+Information is accessed through a series of commands, called Standard Commands. Further capabilities are
+provided by the additional Extended Commands set. Both sets of commands, indicated by the general format
+Command), are used to read and write information contained within the control and status registers, as well as its
+data locations. Commands are sent from system to gauge using the I2C serial communications engine, and can
+be executed during application development, system manufacture, or end-equipment operation.
+The key to the high-accuracy gas gauging prediction is Texas Instruments proprietary Impedance Track™
+algorithm. This algorithm uses cell measurements, characteristics, and properties to create state-of-charge
+predictions that can achieve high accuracy across a wide variety of operating conditions and over the lifetime of
+the battery.
+The fuel gauge measures the charging and discharging of the battery by monitoring the voltage across a small-
+value sense resistor. When a cell is attached to the fuel gauge, cell impedance is computed based on cell
+current, cell open-circuit voltage (OCV), and cell voltage under loading conditions.
+The fuel gauge uses an integrated temperature sensor for estimating cell temperature. Alternatively, the host
+processor can provide temperature data for the fuel gauge.
+More details are found in the bq27441-G1 Technical Reference Manual (SLUUAC9).
+10
+Submit Documentation Feedback
+Copyright © 2013–2014, Texas Instruments Incorporated
+Product Folder Links: bq27441-G1
+
+===== PAGE 11 =====
+bq27441-G1
+www.ti.com
+SLUSBH1C –NOVEMBER 2013–REVISED DECEMBER 2014
+9.4
+Device Functional Modes
+To minimize power consumption, the fuel gauge has several power modes: INITIALIZATION, NORMAL, SLEEP,
+and HIBERNATE. The fuel gauge passes automatically between these modes, depending upon the occurrence
+of specific events, though a system processor can initiate some of these modes directly. More details are found
+in the bq27441-G1 Technical Reference Manual (SLUUAC9).
+9.5
+Programming
+9.5.1
+Standard Data Commands
+The fuel gauge uses a series of 2-byte standard commands to enable system reading and writing of battery
+information. Each standard command has an associated command-code pair, as indicated in Table 1. Because
+each command consists of two bytes of data, two consecutive I2C transmissions must be executed both to
+initiate the command function, and to read or write the corresponding two bytes of data. Additional details are
+found in the bq27441-G1 Technical Reference Manual (SLUUAC9).
+Table 1. Standard Commands
+NAME
+COMMAND
+UNIT
+SEALED ACCESS
+CODE
+Control()
+CNTL
+0x00 and 0x01
+NA
+RW
+Temperature()
+TEMP
+0x02 and 0x03
+0.1°K
+RW
+Voltage()
+VOLT
+0x04 and 0x05
+mV
+R
+Flags()
+FLAGS
+0x06 and 0x07
+NA
+R
+NominalAvailableCapacity()
+0x08 and 0x09
+mAh
+R
+FullAvailableCapacity()
+0x0A and 0x0B
+mAh
+R
+RemainingCapacity()
+RM
+0x0C and 0x0D
+mAh
+R
+FullChargeCapacity()
+FCC
+0x0E and 0x0F
+mAh
+R
+AverageCurrent()
+0x10 and 0x11
+mA
+R
+StandbyCurrent()
+0x12 and 0x13
+mA
+R
+MaxLoadCurrent()
+0x14 and 0x15
+mA
+R
+AveragePower()
+0x18 and 0x19
+mW
+R
+StateOfCharge()
+SOC
+0x1C and 0x1D
+%
+R
+InternalTemperature()
+0x1E and 0x1F
+0.1°K
+R
+StateOfHealth()
+SOH
+0x20 and 0x21
+num / %
+R
+RemainingCapacityUnfiltered()
+0x28 and 0x29
+mAh
+R
+RemainingCapacityFiltered()
+0x2A and 0x2B
+mAh
+R
+FullChargeCapacityUnfiltered()
+0x2C and 0x2D
+mAh
+R
+FullChargeCapacityFiltered()
+0x2E and 0x2F
+mAh
+R
+StateOfChargeUnfiltered()
+0x30 and 0x31
+%
+R
+TrueRemainingCapacity()
+0x6A and 0x6B
+mAh
+R
+Copyright © 2013–2014, Texas Instruments Incorporated
+Submit Documentation Feedback
+11
+Product Folder Links: bq27441-G1
+
+===== PAGE 12 =====
+bq27441-G1
+SLUSBH1C –NOVEMBER 2013–REVISED DECEMBER 2014
+www.ti.com
+9.5.2
+Control(): 0x00 and 0x01
+Issuing a Control() command requires a subsequent 2-byte subcommand. These additional bytes specify the
+particular control function desired. The Control() command allows the system to control specific features of the
+fuel gauge during normal operation and additional features when the device is in different access modes, as
+described in Table 2. Additional details are found in the bq27441-G1 Technical Reference Manual (SLUUAC9).
+Table 2. Control() Subcommands
+CNTL FUNCTION
+CNTL DATA
+SEALED ACCESS
+DESCRIPTION
+CONTROL_STATUS
+0x0000
+Yes
+Reports the status of device.
+FW_VERSION
+0x0002
+Yes
+Reports the firmware version of the device.
+DM_CODE
+0x0004
+Yes
+Reports the Data Memory Code number stored in NVM.
+PREV_MACWRITE
+0x0007
+Yes
+Returns previous MAC command code.
+CHEM_ID
+0x0008
+Yes
+Reports the chemical identifier of the battery profile used by the fuel
+gauge.
+BAT_INSERT
+0x000C
+Yes
+Forces the Flags() [BAT_DET] bit set when the OpConfig [BIE] bit is 0.
+BAT_REMOVE
+0x000D
+Yes
+Forces the Flags() [BAT_DET] bit clear when the OpConfig [BIE] bit is
+0.
+SET_HIBERNATE
+0x0011
+Yes
+Forces CONTROL_STATUS [HIBERNATE] to 1.
+CLEAR_HIBERNATE
+0x0012
+Yes
+Forces CONTROL_STATUS [HIBERNATE] to 0.
+SET_CFGUPDATE
+0x0013
+No
+Force CONTROL_STATUS [CFGUPMODE] to 1 and gauge enters
+CONFIG UPDATE mode.
+SHUTDOWN_ENABLE
+0x001B
+No
+Enables device SHUTDOWN mode.
+SHUTDOWN
+0x001C
+No
+Commands the device to enter SHUTDOWN mode.
+SEALED
+0x0020
+No
+Places the device in SEALED access mode.
+TOGGLE_GPOUT
+0x0023
+Yes
+Commands the device to toggle the GPOUT pin for 1 ms.
+RESET
+0x0041
+No
+Performs a full device reset.
+SOFT_RESET
+0x0042
+No
+Gauge exits CONFIG UPDATE mode.
+EXIT_CFGUPDATE
+0x0043
+No
+Exits CONFIG UPDATE mode without an OCV measurement and
+without resimulating to update StateOfCharge().
+EXIT_RESIM
+0x0044
+No
+Exits CONFIG UPDATE mode without an OCV measurement and
+resimulates with updated configuration data to update StateOfCharge().
+9.5.3
+Extended Data Commands
+Extended data commands offer additional functionality beyond the standard set of commands. They are used in
+the same manner; however, unlike standard commands, extended commands are not limited to 2-byte words.
+The number of command bytes for a given extended command ranges in size from single to multiple bytes, as
+specified in Table 3.
+Table 3. Extended Commands
+NAME
+COMMAND CODE
+UNIT
+SEALED ACCESS(1) (2)
+UNSEALED ACCESS(1) (2)
+OpConfig()
+0x3A and 0x3B
+NA
+R
+R
+DesignCapacity()
+0x3C and 0x3D
+mAh
+R
+R
+DataClass() (2)
+0x3E
+NA
+NA
+RW
+DataBlock() (2)
+0x3F
+NA
+RW
+RW
+BlockData()
+0x40 through 0x5F
+NA
+R
+RW
+BlockDataCheckSum()
+0x60
+NA
+RW
+RW
+BlockDataControl()
+0x61
+NA
+NA
+RW
+Reserved
+0x62 through 0x7F
+NA
+R
+R
+(1)
+SEALED and UNSEALED states are entered via commands to Control() 0x00 and 0x01.
+(2)
+In SEALED mode, data cannot be accessed through commands 0x3E and 0x3F.
+12
+Submit Documentation Feedback
+Copyright © 2013–2014, Texas Instruments Incorporated
+Product Folder Links: bq27441-G1
+
+===== PAGE 13 =====
+Host generated
+A
+A
+S
+0
+ADDR[6:0]
+CMD[7:0]
+Sr
+1
+ADDR[6:0]
+A
+DATA [7:0]
+A
+DATA [7:0]
+P
+N
+. . .
+(d) incremental read
+A
+A
+S
+0
+ADDR[6:0]
+CMD[7:0]
+Sr
+1
+ADDR[6:0]
+A
+DATA [7:0]
+P
+N
+(c) 1- byte read
+A
+A
+S
+A
+0
+P
+ADDR[6:0]
+CMD[7:0]
+DATA [7:0]
+(a) 1-byte write
+(b) quick read
+S
+1
+ADDR[6:0]
+A
+DATA [7:0]
+P
+N
+Gauge generated
+. . .
+A
+A
+S
+A
+0
+P
+ADDR[6:0]
+CMD[7:0]
+DATA [7:0]
+DATA [7:0]
+A
+A
+(e) incremental write
+(S = Start, Sr = Repeated Start, A = Acknowledge, N = No Acknowledge , and P = Stop).
+bq27441-G1
+www.ti.com
+SLUSBH1C –NOVEMBER 2013–REVISED DECEMBER 2014
+9.5.4
+Communications
+9.5.4.1
+I2C Interface
+The fuel gauge supports the standard I2C read, incremental read, quick read, one-byte write, and incremental
+write functions. The 7-bit device address (ADDR) is the most significant 7 bits of the hex address and is fixed as
+1010101. The first 8 bits of the I2C protocol are, therefore, 0xAA or 0xAB for write or read, respectively.
+The quick read returns data at the address indicated by the address pointer. The address pointer, a register
+internal to the I2C communication engine, increments whenever data is acknowledged by the fuel gauge or the
+I2C master. “Quick writes” function in the same manner and are a convenient means of sending multiple bytes to
+consecutive command locations (such as two-byte commands that require two bytes of data).
+The following command sequences are not supported:
+Attempt to write a read-only address (NACK after data sent by master):
+Attempt to read an address above 0x6B (NACK command):
+9.5.4.2
+I2C Time Out
+The I2C engine releases both SDA and SCL if the I2C bus is held low for 2 seconds. If the fuel gauge is holding
+the lines, releasing them frees them for the master to drive the lines. If an external condition is holding either of
+the lines low, the I2C engine enters the low-power SLEEP mode.
+Copyright © 2013–2014, Texas Instruments Incorporated
+Submit Documentation Feedback
+13
+Product Folder Links: bq27441-G1
+
+===== PAGE 14 =====
+A
+A
+S
+0
+ADDR [6:0]
+CMD [7:0]
+Sr
+1
+ADDR [6:0]
+A
+DATA [7:0]
+A
+DATA [7:0]
+P
+N
+A
+A
+S
+A
+0
+P
+ADDR [6:0]
+CMD [7:0]
+DATA [7:0]
+DATA [7:0]
+A
+66 s
+m
+A
+A
+S
+0
+ADDR [6:0]
+CMD [7:0]
+Sr
+1
+ADDR [6:0]
+A
+DATA [7:0]
+A
+DATA [7:0]
+A
+DATA [7:0]
+A
+DATA [7:0]
+P
+N
+Waiting time inserted between incremental 2-byte write packet for a subcommand and reading results
+(acceptable for
+100 kHz)
+fSCL £
+Waiting time inserted after incremental read
+66 s
+m
+66 s
+m
+A
+A
+S
+0
+ADDR [6:0]
+CMD [7:0]
+Sr
+1
+ADDR [6:0]
+A
+DATA [7:0]
+A
+DATA [7:0]
+P
+N
+A
+A
+S
+A
+0
+P
+ADDR [6:0]
+CMD [7:0]
+DATA [7:0]
+66 s
+m
+Waiting time inserted between two 1-byte write packets for a subcommand and reading results
+(required for 100 kHz < f
+400 kHz)
+SCL £
+66 s
+m
+A
+A
+S
+A
+0
+P
+ADDR [6:0]
+CMD [7:0]
+DATA [7:0]
+66 s
+m
+bq27441-G1
+SLUSBH1C –NOVEMBER 2013–REVISED DECEMBER 2014
+www.ti.com
+9.5.4.3
+I2C Command Waiting Time
+To ensure proper operation at 400 kHz, a t(BUF) ≥66 μs bus-free waiting time must be inserted between all
+packets addressed to the fuel gauge. In addition, if the SCL clock frequency (fSCL) is > 100 kHz, use individual 1-
+byte write commands for proper data flow control. The following diagram shows the standard waiting time
+required between issuing the control subcommand the reading the status result. For read-write standard
+command, a minimum of 2 seconds is required to get the result updated. For read-only standard commands,
+there is no waiting time required, but the host must not issue any standard command more than two times per
+second. Otherwise, the gauge could result in a reset issue due to the expiration of the watchdog timer.
+9.5.4.4
+I2C Clock Stretching
+A clock stretch can occur during all modes of fuel gauge operation. In SLEEP and HIBERNATE modes, a short ≤
+100-µs clock stretch occurs on all I2C traffic as the device must wake-up to process the packet. In the other
+modes (INITIALIZATION, NORMAL), a ≤4-ms clock stretching period may occur within packets addressed for
+the fuel gauge as the I2C interface performs normal data flow control.
+14
+Submit Documentation Feedback
+Copyright © 2013–2014, Texas Instruments Incorporated
+Product Folder Links: bq27441-G1
+
+===== PAGE 15 =====
+13 
+PWPD 
+ 
+VPU 
+VPU 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+SDA 
+SCL 
+R2 
+ 
+5.1 k 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+PGND 
+ 
+C1 
+ 
+0.47 µF 
+R3 
+ 
+5.1 k 
+ 
+ 
+ 
+ 
+1 
+SDA 
+ 
+2 
+SCL 
+ 
+3 
+VSS 
+ 
+4 
+NC 
+ 
+5 
+VDD 
+ 
+6 
+BAT 
+ 
+ 
+U1 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+GPOUT  
+12 
+ 
+NC 
+11 
+ 
+BIN 
+10 
+ 
+NC 
+9 
+ 
+SRP 
+8 
+ 
+SRN 
+7 
+R4 
+ 
+5.1 k 
+R5 
+ 
+1.8 M 
+ 
+ 
+ 
+ 
+ 
+GPOUT 
+ 
+ 
+ 
+BIN 
+ 
+ 
+PGND 
+PGND 
+ 
+ 
+ 
+PACKP 
+3 
+3 
+BIN 
+2 
+2 
+PACKN 
+1 
+1 
+J5 
+ 
+ 
+ 
+ 
+BIN 
+ 
+ 
+ 
+C2 
+1.0uF 
+R1 
+ 
+ 
+0.010 
+ 
+Note: 1% Tol. 
+System Load/Charger 
+ 
+VSYS 
+ 
+PGND 
+bq27441-G1
+www.ti.com
+SLUSBH1C –NOVEMBER 2013–REVISED DECEMBER 2014
+10
+Application and Implementation
+NOTE
+Information in the following application section is not part of the TI component
+specification, and TI does not warrant its accuracy or completeness. TI’s customers are
+responsible for determining suitability of components for their purposes. Customers should
+validate and test their design implementation to confirm system functionality.
+10.1
+Application Information
+The bq27441-G1 fuel gauge is a microcontroller peripheral that provides system-side fuel gauging for single-cell
+Li-Ion batteries. The device requires minimal configuration and uses One Time Programmable (OTP) Non-
+Volatile Memory (NVM). Battery fuel gauging with the fuel gauge requires connections only to PACK+ and
+PACK– for a removable battery pack or embedded battery circuit. To allow for optimal performance in the end
+application, special considerations must be taken to ensure minimization of measurement error through proper
+printed circuit board (PCB) board layout. Such requirements are detailed in Design Requirements.
+10.2
+Typical Applications
+Figure 6. Typical Application
+10.2.1
+Design Requirements
+As shipped from the Texas Instruments factory, many bq27441-G1 parameters in OTP NVM are left in the
+unprogrammed state (zero) while some parameters directly associated with the CHEMID are preprogrammed.
+This partially programmed configuration facilitates customization for each end application. Upon device reset, the
+contents of OTP are copied to associated volatile RAM-based Data Memory blocks. For proper operation, all
+parameters in RAM-based Data Memory require initialization — either by updating Data Memory parameters in a
+lab/evaluation situation or by programming the OTP for customer production. Chapter 6 in the bq27441-G1
+Technical Reference Manual (SLUUAC9) shows the default value and a typically expected value appropriate for
+most of applications.
+Copyright © 2013–2014, Texas Instruments Incorporated
+Submit Documentation Feedback
+15
+Product Folder Links: bq27441-G1
+
+===== PAGE 16 =====
+bq27441-G1
+SLUSBH1C –NOVEMBER 2013–REVISED DECEMBER 2014
+www.ti.com
+Typical Applications (continued)
+10.2.2
+Detailed Design Procedure
+10.2.2.1
+BAT Voltage Sense Input
+A ceramic capacitor at the input to the BAT pin is used to bypass AC voltage ripple to ground, greatly reducing
+its influence on battery voltage measurements. It proves most effective in applications with load profiles that
+exhibit high-frequency current pulses (that is, cell phones) but is recommended for use in all applications to
+reduce noise on this sensitive high-impedance measurement node.
+10.2.2.2
+Integrated LDO Capacitor
+The fuel gauge has an integrated LDO with an output on the VDD pin of approximately 1.8 V. A capacitor of value
+at least 0.47 μF should be connected between the VDD pin and VSS. The capacitor should be placed close to the
+gauge IC and have short traces to both the VDD pin and VSS.
+10.2.2.3
+Sense Resistor Selection
+Any variation encountered in the resistance present between the SRP and SRN pins of the fuel gauge will affect
+the resulting differential voltage, and derived current, it senses. As such, it is recommended to select a sense
+resistor with minimal tolerance and temperature coefficient of resistance (TCR) characteristics. The standard
+recommendation based on best compromise between performance and price is a 1% tolerance, 50 ppm drift
+sense resistor with a 1-W power rating.
+16
+Submit Documentation Feedback
+Copyright © 2013–2014, Texas Instruments Incorporated
+Product Folder Links: bq27441-G1
+
+===== PAGE 17 =====
+Temperature (°C)
+Current Accuracy Error (%)
+-40
+-20
+0
+20
+40
+60
+80
+100
+-0.6
+-0.5
+-0.4
+-0.3
+-0.2
+-0.1
+0
+Temperature (°C)
+Voltage Accuracy Error (%)
+-40
+-20
+0
+20
+40
+60
+80
+100
+0.02
+0.04
+0.06
+0.08
+0.1
+0.12
+0.14
+Temperature (°C)
+Temperature Accuracy Error(%)
+-40
+-20
+0
+20
+40
+60
+80
+100
+-15
+-10
+-5
+0
+5
+10
+bq27441-G1
+www.ti.com
+SLUSBH1C –NOVEMBER 2013–REVISED DECEMBER 2014
+Typical Applications (continued)
+10.2.3
+Application Curves
+Figure 7. Voltage Accuracy
+Figure 8. Temperature Accuracy
+Figure 9. Current Accuracy
+Copyright © 2013–2014, Texas Instruments Incorporated
+Submit Documentation Feedback
+17
+Product Folder Links: bq27441-G1
+
+===== PAGE 18 =====
+bq27441-G1
+SLUSBH1C –NOVEMBER 2013–REVISED DECEMBER 2014
+www.ti.com
+11
+Power Supply Recommendation
+11.1
+Power Supply Decoupling
+The battery connection on the BAT pin is used for two purposes:
+•
+To supply power to the fuel gauge
+•
+To provide an input for voltage measurement of the battery.
+A capacitor of value of at least 1 µF should be connected between BAT and VSS. The capacitor should be placed
+close to the gauge IC and have short traces to both the BAT pin and VSS.
+The fuel gauge has an integrated LDO with an output on the VDD pin of approximately 1.8 V. A capacitor of value
+at least 0.47 µF should be connected between the VDD pin and VSS. The capacitor should be placed close to the
+gauge IC and have short traces to both the VDD pin and VSS.
+12
+Layout
+12.1
+Layout Guidelines
+•
+A capacitor of a value of at least 0.47 µF is connected between the VDD pin and VSS. The capacitor should be
+placed close to the gauge IC and have short traces to both the VDD pin and VSS.
+•
+It is required to have a capacitor of at least 1.0 µF connect between the BAT pin and VSS if the connection
+between the battery pack and the gauge BAT pin has the potential to pick up noise. The capacitor should be
+placed close to the gauge IC and have short traces to both the VDD pin and VSS.
+•
+If the external pullup resistors on the SCL and SDA lines will be disconnected from the host during low-power
+operation, it is recommend to use external 1-MΩ pulldown resistors to VSS to avoid floating inputs to the I2C
+engine.
+•
+The value of the SCL and SDA pullup resistors should take into consideration the pullup voltage and the bus
+capacitance. Some recommended values, assuming a bus capacitance of 10 pF, can be seen in Table 4.
+Table 4. Recommended Values for SCL and SDA Pullup Resistors
+VPU
+1.8 V
+3.3 V
+Range
+Typical
+Range
+Typical
+RPU
+400 Ω ≤RPU ≤37.6 kΩ
+10 kΩ
+900 Ω ≤RPU ≤29.2 kΩ
+5.1 kΩ
+•
+If the GPOUT pin is not used by the host, the pin should still be pulled up to VDD with a 4.7-kΩ or 10-kΩ
+resistor.
+•
+If the battery pack thermistor is not connected to the BIN pin, the BIN pin should be pulled down to VSS with a
+10-kΩ resistor.
+•
+The BIN pin should not be shorted directly to VDD or VSS.
+•
+The actual device ground is pin 3 (VSS).
+•
+The SRP and SRN pins should be Kelvin connected to the RSENSE terminals. SRP to the battery pack side of
+RSENSE and SRN to the system side of the RSENSE.
+•
+Kelvin connect the BAT pin to the battery PACKP terminal.
+18
+Submit Documentation Feedback
+Copyright © 2013–2014, Texas Instruments Incorporated
+Product Folder Links: bq27441-G1
+
+===== PAGE 19 =====
+CVDD
+CBAT
+SDA
+SCL
+Vpullup (do not pull to gauge VDD)
+GPOUT
+VSYS
+Use copper pours for 
+battery power path to 
+minimize IR losses
+Place close 
+to gauge IC. 
+Trace to pin 
+and VSS 
+should be 
+short
+If battery pack thermistor will not 
+be connected to BIN pin, a 10-k
+pulldown resistor should be 
+connected to the BIN pin.
+The BIN pin should not be shorted 
+directly to VDD or VSS.
+NFET
+NFET
+Protection
+IC
+ RTHERM
+Battery Pack
+PACK+
+PACK-
+TS
+Li-Ion
+Cell
++
+BAT
+SRN
+SRP
+BIN
+NC
+GPOUT
+NC
+SDA
+VDD
+NC
+VSS
+SCL
+Via connects to Power Ground 
+RBIN
+RSENSE
+Kelvin connect BAT sense 
+line right at positive 
+battery terminal. The 
+leads must be short. 
+Kelvin connect SRP and 
+SRN connections right at  
+Rsense terminals
+RSCL
+RSDA
+VDD (should be pulled up to gauge VDD)
+There is an internal pull down on 
+GPOUT
+bq27441-G1
+www.ti.com
+SLUSBH1C –NOVEMBER 2013–REVISED DECEMBER 2014
+12.2
+Layout Example
+Figure 10. bq27441-G1 Board Layout
+Copyright © 2013–2014, Texas Instruments Incorporated
+Submit Documentation Feedback
+19
+Product Folder Links: bq27441-G1
+
+===== PAGE 20 =====
+bq27441-G1
+SLUSBH1C –NOVEMBER 2013–REVISED DECEMBER 2014
+www.ti.com
+13
+Device and Documentation Support
+13.1
+Documentation Support
+13.1.1
+Related Documentation
+•
+bq27441-G1 Technical Reference Manual (SLUUAC9)
+•
+bq27441 EVM: System-Side Impedance Track™Technology User's Guide (SLUUAP4)
+•
+Quickstart Guide for bq27441-G1 (SLUUAP7)
+•
+Single Cell Gas Gauge Circuit Design (SLUA456)
+•
+Key Design Considerations for the bq27500 and bq27501 (SLUA439)
+•
+Single Cell Impedance Track Printed-Circuit Board Layout Guide (SLUA457)
+•
+ESD and RF Mitigation in Handheld Battery Electronics (SLUA460)
+13.2
+Trademarks
+Impedance Track is a trademark of Texas Instruments.
+All other trademarks are the property of their respective owners.
+13.3
+Electrostatic Discharge Caution
+This integrated circuit can be damaged by ESD. Texas Instruments recommends that all integrated circuits be handled with
+appropriate precautions. Failure to observe proper handling and installation procedures can cause damage.
+ESD damage can range from subtle performance degradation to complete device failure. Precision integrated circuits may be more
+susceptible to damage because very small parametric changes could cause the device not to meet its published specifications.
+13.4
+Glossary
+SLYZ022 — TI Glossary.
+This glossary lists and explains terms, acronyms, and definitions.
+14
+Mechanical, Packaging, and Orderable Information
+The following pages include mechanical, packaging, and orderable information. This information is the most
+current data available for the designated devices. This data is subject to change without notice and revision of
+this document. For browser-based versions of this data sheet, refer to the left-hand navigation.
+20
+Submit Documentation Feedback
+Copyright © 2013–2014, Texas Instruments Incorporated
+Product Folder Links: bq27441-G1
+
+===== PAGE 21 =====
+PACKAGE OPTION ADDENDUM
+www.ti.com
+10-Nov-2025
+PACKAGING INFORMATION
+Orderable part number
+Status
+(1)
+Material type
+(2)
+Package | Pins
+Package qty | Carrier
+RoHS
+(3)
+Lead finish/
+Ball material
+(4)
+MSL rating/
+Peak reflow
+(5)
+Op temp (°C)
+Part marking
+(6)
+BQ27441DRZR-G1A
+Active
+Production
+SON (DRZ) | 12
+3000 | LARGE T&R
+Yes
+NIPDAU
+Level-2-260C-1 YEAR
+-40 to 85
+BQ27
+441A
+BQ27441DRZR-G1A.A
+Active
+Production
+SON (DRZ) | 12
+3000 | LARGE T&R
+Yes
+NIPDAU
+Level-2-260C-1 YEAR
+-40 to 85
+BQ27
+441A
+BQ27441DRZR-G1AG4
+Active
+Production
+SON (DRZ) | 12
+3000 | LARGE T&R
+Yes
+NIPDAU
+Level-2-260C-1 YEAR
+-40 to 85
+BQ27
+441A
+BQ27441DRZR-G1AG4.A
+Active
+Production
+SON (DRZ) | 12
+3000 | LARGE T&R
+Yes
+NIPDAU
+Level-2-260C-1 YEAR
+-40 to 85
+BQ27
+441A
+BQ27441DRZR-G1B
+Active
+Production
+SON (DRZ) | 12
+3000 | LARGE T&R
+Yes
+NIPDAU
+Level-2-260C-1 YEAR
+-40 to 85
+BQ27
+441B
+BQ27441DRZR-G1B.A
+Active
+Production
+SON (DRZ) | 12
+3000 | LARGE T&R
+Yes
+NIPDAU
+Level-2-260C-1 YEAR
+-40 to 85
+BQ27
+441B
+BQ27441DRZT-G1A
+Active
+Production
+SON (DRZ) | 12
+250 | SMALL T&R
+Yes
+NIPDAU
+Level-2-260C-1 YEAR
+-40 to 85
+BQ27
+441A
+BQ27441DRZT-G1A.A
+Active
+Production
+SON (DRZ) | 12
+250 | SMALL T&R
+Yes
+NIPDAU
+Level-2-260C-1 YEAR
+-40 to 85
+BQ27
+441A
+BQ27441DRZT-G1B
+Active
+Production
+SON (DRZ) | 12
+250 | SMALL T&R
+Yes
+NIPDAU
+Level-2-260C-1 YEAR
+-40 to 85
+BQ27
+441B
+BQ27441DRZT-G1B.A
+Active
+Production
+SON (DRZ) | 12
+250 | SMALL T&R
+Yes
+NIPDAU
+Level-2-260C-1 YEAR
+-40 to 85
+BQ27
+441B
+ 
+(1) Status:  For more details on status, see our product life cycle.
+ 
+(2) Material type:  When designated, preproduction parts are prototypes/experimental devices, and are not yet approved or released for full production. Testing and final process, including without limitation quality assurance,
+reliability performance testing, and/or process qualification, may not yet be complete, and this item is subject to further changes or possible discontinuation. If available for ordering, purchases will be subject to an additional
+waiver at checkout, and are intended for early internal evaluation purposes only. These items are sold without warranties of any kind.
+ 
+(3) RoHS values:  Yes, No, RoHS Exempt. See the TI RoHS Statement for additional information and value definition.
+ 
+(4) Lead finish/Ball material:  Parts may have multiple material finish options. Finish options are separated by a vertical ruled line. Lead finish/Ball material values may wrap to two lines if the finish value exceeds the maximum
+column width.
+ 
+Addendum-Page 1
+
+===== PAGE 22 =====
+PACKAGE OPTION ADDENDUM
+www.ti.com
+10-Nov-2025
+(5) MSL rating/Peak reflow:  The moisture sensitivity level ratings and peak solder (reflow) temperatures. In the event that a part has multiple moisture sensitivity ratings, only the lowest level per JEDEC standards is shown.
+Refer to the shipping label for the actual reflow temperature that will be used to mount the part to the printed circuit board.
+ 
+(6) Part marking:  There may be an additional marking, which relates to the logo, the lot trace code information, or the environmental category of the part.
+ 
+Multiple part markings will be inside parentheses. Only one part marking contained in parentheses and separated by a "~" will appear on a part. If a line is indented then it is a continuation of the previous line and the two
+combined represent the entire part marking for that device.
+ 
+Important Information and Disclaimer:The information provided on this page represents TI's knowledge and belief as of the date that it is provided. TI bases its knowledge and belief on information provided by third parties, and
+makes no representation or warranty as to the accuracy of such information. Efforts are underway to better integrate information from third parties. TI has taken and continues to take reasonable steps to provide representative
+and accurate information but may not have conducted destructive testing or chemical analysis on incoming materials and chemicals. TI and TI suppliers consider certain information to be proprietary, and thus CAS numbers
+and other limited information may not be available for release.
+ 
+In no event shall TI's liability arising out of such information exceed the total purchase price of the TI part(s) at issue in this document sold by TI to Customer on an annual basis.
+ 
+Addendum-Page 2
+
+===== PAGE 23 =====
+PACKAGE MATERIALS INFORMATION
+ 
+ 
+www.ti.com
+18-Jun-2025
+TAPE AND REEL INFORMATION
+Reel Width (W1)
+REEL DIMENSIONS
+A0
+B0
+K0
+W
+Dimension designed to accommodate the component length
+Dimension designed to accommodate the component thickness
+Overall width of the carrier tape
+Pitch between successive cavity centers
+Dimension designed to accommodate the component width
+TAPE DIMENSIONS
+K0
+ P1
+B0 W
+A0
+Cavity
+QUADRANT ASSIGNMENTS FOR PIN 1 ORIENTATION IN TAPE
+Pocket Quadrants
+Sprocket Holes
+Q1
+Q1
+Q2
+Q2
+Q3
+Q3
+Q4
+Q4
+User Direction of Feed
+P1
+Reel
+Diameter
+ 
+*All dimensions are nominal
+Device
+Package
+Type
+Package
+Drawing
+Pins
+SPQ
+Reel
+Diameter
+(mm)
+Reel
+Width
+W1 (mm)
+A0
+(mm)
+B0
+(mm)
+K0
+(mm)
+P1
+(mm)
+W
+(mm)
+Pin1
+Quadrant
+BQ27441DRZR-G1A
+SON
+DRZ
+12
+3000
+330.0
+12.4
+2.8
+4.3
+1.2
+4.0
+12.0
+Q2
+BQ27441DRZR-G1AG4
+SON
+DRZ
+12
+3000
+330.0
+12.4
+2.8
+4.3
+1.2
+4.0
+12.0
+Q2
+BQ27441DRZR-G1B
+SON
+DRZ
+12
+3000
+330.0
+12.4
+2.8
+4.3
+1.2
+4.0
+12.0
+Q2
+BQ27441DRZT-G1A
+SON
+DRZ
+12
+250
+180.0
+12.4
+2.8
+4.3
+1.2
+4.0
+12.0
+Q2
+BQ27441DRZT-G1B
+SON
+DRZ
+12
+250
+180.0
+12.4
+2.8
+4.3
+1.2
+4.0
+12.0
+Q2
+Pack Materials-Page 1
+
+===== PAGE 24 =====
+PACKAGE MATERIALS INFORMATION
+ 
+ 
+www.ti.com
+18-Jun-2025
+TAPE AND REEL BOX DIMENSIONS
+Width (mm)
+W
+L
+H
+ 
+*All dimensions are nominal
+Device
+Package Type
+Package Drawing
+Pins
+SPQ
+Length (mm)
+Width (mm)
+Height (mm)
+BQ27441DRZR-G1A
+SON
+DRZ
+12
+3000
+346.0
+346.0
+33.0
+BQ27441DRZR-G1AG4
+SON
+DRZ
+12
+3000
+346.0
+346.0
+33.0
+BQ27441DRZR-G1B
+SON
+DRZ
+12
+3000
+346.0
+346.0
+33.0
+BQ27441DRZT-G1A
+SON
+DRZ
+12
+250
+210.0
+185.0
+35.0
+BQ27441DRZT-G1B
+SON
+DRZ
+12
+250
+210.0
+185.0
+35.0
+Pack Materials-Page 2
+
+===== PAGE 25 =====
+NOTES:
+1.
+All linear dimensions are in millimeters. Any dimensions in parenthesis are for reference only. Dimensioning and tolerancing
+per ASME Y14.5M.
+2.
+This drawing is subject to change without notice.
+3.
+The package thermal pad must be soldered to the printed circuit board for optimal thermal and mechanical performance.
+PACKAGE OUTLINE
+4218895/B   03/2022
+www.ti.com
+VSON - 1 mm max height
+PLASTIC QUAD FLATPACK- NO LEAD
+DRZ0012A
+A
+0.08 C
+0.1
+C A B
+0.05
+C
+B
+SYMM
+SYMM
+4.15
+3.85
+2.65
+2.35
+SEATING PLANE
+C
+PIN 1 ID
+(OPTIONAL)
+1
+6
+12
+7
+13
+PIN 1 INDEX AREA
+1
+0.8
+0.05
+0
+2X   2
+10X  0.4
+12X 0.3
+0.1
+12X 0.5
+0.3
+2.55
+2.35
+2X (0.2)
+2.05
+1.85
+(0.2) TYP
+
+===== PAGE 26 =====
+NOTES: (continued)
+4.
+This package is designed to be soldered to a thermal pad on the board. For more information, see Texas Instruments literature
+number SLUA271 (www.ti.com/lit/slua271).
+5.
+Vias are optional depending on application, refer to device data sheet. If any vias are implemented, refer to their locations shown
+          on this view. It is recommended that vias under paste be filled, plugged or tented.
+EXAMPLE BOARD LAYOUT
+4218895/B   03/2022
+www.ti.com
+VSON - 1 mm max height
+DRZ0012A
+PLASTIC QUAD FLATPACK- NO LEAD
+SYMM
+SYMM
+LAND PATTERN EXAMPLE
+EXPOSED METAL SHOWN
+SCALE: 20X
+1
+6
+7
+12
+13
+(R0.05) TYP
+(Ø0.2) VIA
+TYP
+SOLDER MASK DETAILS
+NON SOLDER MASK
+DEFINED
+(PREFERRED)
+SOLDER MASK
+DEFINED
+0.05 MAX
+ALL AROUND
+0.05 MIN
+ALL AROUND
+EXPOSED
+METAL
+METAL
+SOLDER MASK
+OPENING
+EXPOSED
+ METAL
+SOLDER MASK
+OPENING
+METAL UNDER
+SOLDER MASK
+12X (0.6)
+12X (0.2)
+10X (0.4)
+(3.8)
+(2.45)
+4X (0.2)
+2X (2.25)
+2X (0.725)
+2X (0.975)
+(2.9)
+(1.95)
+2X (2)
+
+===== PAGE 27 =====
+NOTES: (continued)
+6.  Laser cutting apertures with trapezoidal walls and rounded corners may offer better paste release. IPC-7525 may have alternate
+design recommendations.
+EXAMPLE STENCIL DESIGN
+4218895/B   03/2022
+www.ti.com
+VSON - 1 mm max height
+DRZ0012A
+PLASTIC QUAD FLATPACK- NO LEAD
+SOLDER PASTE EXAMPLE
+BASED ON 0.1 mm THICK STENCIL
+EXPOSED PAD
+79% PRINTED COVERAGE BY AREA
+SCALE: 20X
+SYMM
+SYMM
+1
+6
+7
+12
+13
+METAL TYP
+(3.8)
+10X (0.4)
+12X (0.6)
+12X (0.2)
+2X (1.75)
+4X (0.375)
+2X (0.64)
+2X (1.08)
+4X (0.2)
+2X (2.25)
+(0.05) TYP
+4X (1.2625)
+
+===== PAGE 28 =====
+IMPORTANT NOTICE AND DISCLAIMER
+TI PROVIDES TECHNICAL AND RELIABILITY DATA (INCLUDING DATASHEETS), DESIGN RESOURCES (INCLUDING REFERENCE 
+DESIGNS), APPLICATION OR OTHER DESIGN ADVICE, WEB TOOLS, SAFETY INFORMATION, AND OTHER RESOURCES “AS IS” 
+AND WITH ALL FAULTS, AND DISCLAIMS ALL WARRANTIES, EXPRESS AND IMPLIED, INCLUDING WITHOUT LIMITATION ANY 
+IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE OR NON-INFRINGEMENT OF THIRD 
+PARTY INTELLECTUAL PROPERTY RIGHTS.
+These resources are intended for skilled developers designing with TI products. You are solely responsible for (1) selecting the appropriate 
+TI products for your application, (2) designing, validating and testing your application, and (3) ensuring your application meets applicable 
+standards, and any other safety, security, regulatory or other requirements.
+These resources are subject to change without notice. TI grants you permission to use these resources only for development of an 
+application that uses the TI products described in the resource. Other reproduction and display of these resources is prohibited. No license 
+is granted to any other TI intellectual property right or to any third party intellectual property right. TI disclaims responsibility for, and you fully 
+indemnify TI and its representatives against any claims, damages, costs, losses, and liabilities arising out of your use of these resources.
+TI’s products are provided subject to TI’s Terms of Sale, TI’s General Quality Guidelines, or other applicable terms available either on 
+ti.com or provided in conjunction with such TI products. TI’s provision of these resources does not expand or otherwise alter TI’s applicable 
+warranties or warranty disclaimers for TI products. Unless TI explicitly designates a product as custom or customer-specified, TI products 
+are standard, catalog, general purpose devices.
+TI objects to and rejects any additional or different terms you may propose.
+IMPORTANT NOTICE
+Copyright © 2025, Texas Instruments Incorporated
+Last updated 10/2025

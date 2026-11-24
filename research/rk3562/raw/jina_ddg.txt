@@ -1,0 +1,36 @@
+﻿Title: DuckDuckGo
+
+URL Source: https://html.duckduckgo.com/html/?q=%22RK3562%22+%22hardware+design+guide%22
+
+Markdown Content:
+Unfortunately, bots use DuckDuckGo too.
+
+Please complete the following challenge to confirm this search was made by a human.
+
+Select all squares containing a duck:
+
+![Image 1:  ](https://html.duckduckgo.com/assets/anomaly/images/challenge/046c3255946261965fb396c9303a311d.jpg)
+
+![Image 2:  ](https://html.duckduckgo.com/assets/anomaly/images/challenge/c520a17980965ba05bc0623583384cb1.jpg)
+
+![Image 3:  ](https://html.duckduckgo.com/assets/anomaly/images/challenge/ec1968945638e8ba37e8566012bf8e8a.jpg)
+
+![Image 4:  ](https://html.duckduckgo.com/assets/anomaly/images/challenge/386bbfda8ebf70ab247457acc6aaf1ff.jpg)
+
+![Image 5:  ](https://html.duckduckgo.com/assets/anomaly/images/challenge/677215fc9b3c4c48ad00f59206f6ed2c.jpg)
+
+![Image 6:  ](https://html.duckduckgo.com/assets/anomaly/images/challenge/c94c5a99095c2864785429ecefd23668.jpg)
+
+![Image 7:  ](https://html.duckduckgo.com/assets/anomaly/images/challenge/f59106a4d74a07ecb5924c9aab63dbf4.jpg)
+
+![Image 8:  ](https://html.duckduckgo.com/assets/anomaly/images/challenge/c278f7cddccf312666980eb6ca33b3eb.jpg)
+
+![Image 9:  ](https://html.duckduckgo.com/assets/anomaly/images/challenge/ec2997abe0e3e70b70ecea1c528b9fec.jpg)
+
+Images not loading?
+
+Please email the following code to:
+
+error-lite+1748@duckduckgo.com
+
+Code: 1748

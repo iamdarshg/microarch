@@ -1,0 +1,115 @@
+ORDER INFORMATION 
+Part Number 
+Speed Grade 
+Operating Temperature 
+W634GU6RB-09 
+DDR3L-2133 (14-14-14) 
+0°C ≤ TCASE ≤ 95°C 
+W634GU6RB09I 
+DDR3L-2133 (14-14-14) 
+-40°C ≤ TCASE ≤ 95°C 
+W634GU6RB09J 
+DDR3L-2133 (14-14-14) 
+-40°C ≤ TCASE ≤ 105°C 
+W634GU6RB-11 
+DDR3L-1866 (13-13-13) 
+0°C ≤ TCASE ≤ 95°C 
+W634GU6RB11I 
+DDR3L-1866 (13-13-13) 
+-40°C ≤ TCASE ≤ 95°C 
+W634GU6RB11J 
+DDR3L-1866 (13-13-13) 
+-40°C ≤ TCASE ≤ 105°C 
+W634GU6RB-12 
+DDR3L-1600 (11-11-11) 
+0°C ≤ TCASE ≤ 95°C 
+W634GU6RB12I 
+DDR3L-1600 (11-11-11) 
+-40°C ≤ TCASE ≤ 95°C 
+W634GU6RB12J 
+DDR3L-1600 (11-11-11) 
+-40°C ≤ TCASE ≤ 105°C 
+ 
+W634GU6RB 
+ 
+ 
+Publication Release Date: Jul. 06, 2023 
+Revision: A01 
+- 7 - 
+4. KEY PARAMETERS 
+Speed Bin 
+DDR3L-2133 
+DDR3L-1866 
+DDR3L-1600 
+Unit 
+CL-nRCD-nRP 
+14-14-14 
+13-13-13 
+11-11-11 
+Part Number Extension 
+-09/09I/09J 
+-11/11I/11J 
+-12/12I/12J 
+Parameter 
+Sym. 
+Min. 
+Max. 
+Min. 
+Max. 
+Min. 
+Max. 
+Maximum 
+operating 
+frequency 
+using 
+maximum allowed settings for Sup_CL and 
+Sup_CWL 
+fCKMAX 
+− 
+1066 
+− 
+933 
+− 
+800 
+MHz 
+Internal read command to first data 
+tAA 
+13.09 
+20 
+13.91 
+(13.125)*6 
+20 
+13.75 
+(13.125)*5 
+20 
+nS 
+ACT to internal read or write delay time 
+tRCD 
+13.09 
+− 
+13.91 
+(13.125)*6 
+− 
+13.75 
+(13.125)*5 
+− 
+nS 
+PRE command period 
+tRP 
+13.09 
+− 
+13.91 
+(13.125)*6 
+− 
+13.75 
+(13.125)*5 
+− 
+nS 
+ACT to ACT or REF command period 
+tRC 
+46.09 
+− 
+47.91 
+(47.125)*6 
+− 
+48.75
