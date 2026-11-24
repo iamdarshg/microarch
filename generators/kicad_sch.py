@@ -99,14 +99,22 @@ def lib_blocks(libname: str, path: str | None = None) -> dict[str, str]:
     text = open(path, encoding="utf-8").read()
     out: dict[str, str] = {}
     i = 0
-    pat = re.compile(r'\n\t\(symbol "([^"]+)"')
+    # Indentation-agnostic: KiCad 9 writes tab-indented top-level symbols, but
+    # easyeda2kicad emits KiCad 6 format with two spaces. Matching on "\n\t"
+    # silently found zero symbols in every vendor library.
+    pat = re.compile(r'(?:^|\n)[ \t]*\(symbol "([^"]+)"')
     while True:
         m = pat.search(text, i)
         if not m:
             break
-        start = m.start() + 1
+        start = m.start() + (1 if text[m.start()] == "\n" else 0)
+        while text[start] in " \t":
+            start += 1
         end = _tilde_balance(text, start)
-        out[m.group(1)] = text[start:end]
+        name = m.group(1)
+        # nested unit blocks ("Name_1_1") are not top-level symbols
+        if not re.search(r"_\d+_\d+$", name):
+            out[name] = text[start:end]
         i = end
     _blocks_cache[key] = out
     return out

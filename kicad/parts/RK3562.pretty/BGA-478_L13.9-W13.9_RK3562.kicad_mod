@@ -983,7 +983,7 @@
 	(fp_line (start 6.95 -6.95) (end 6.95 -6.95) (layer F.CrtYd) (width 0.05))
 	(fp_line (start 6.95 -6.95) (end -6.95 -6.95) (layer F.CrtYd) (width 0.05))
 	(fp_poly (pts (xy -7.026097 -7.026275) (xy -7.026097 -6.666281) (xy -7.026097 -6.666281) (xy -6.666078 -7.026275) (xy -6.666078 -7.026275) (xy -7.026097 -7.026275)) (stroke (width 0) (type solid)) (fill solid) (layer "F.SilkS"))
-	(model "kicad/parts/RK3562.3dshapes/BGA-478_L13.9-W13.9_RK3562.wrl"
+	(model "D:/codeporjects/small-board/kicad/parts/RK3562.3dshapes/BGA-478_L13.9-W13.9_RK3562.wrl"
 		(offset (xyz 0.000 0.000 0.000))
 		(scale (xyz 1 1 1))
 		(rotate (xyz 0 0 0))

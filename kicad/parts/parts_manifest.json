@@ -1,0 +1,342 @@
+[
+ {
+  "lcsc": "C29779896",
+  "name": "RK3562",
+  "why": "SoC, FCCSP-478",
+  "ok": [
+   "BGA-478_L13.9-W13.9_RK3562.kicad_mod"
+  ],
+  "symbol": true,
+  "footprints": [
+   "BGA-478_L13.9-W13.9_RK3562.kicad_mod"
+  ],
+  "models": [
+   "BGA-478_L13.9-W13.9_RK3562.step",
+   "BGA-478_L13.9-W13.9_RK3562.wrl"
+  ],
+  "rc": 0
+ },
+ {
+  "lcsc": "C2939628",
+  "name": "RK809-5",
+  "why": "PMIC",
+  "ok": [
+   "QFN-68_L7.0-W7.0-P0.35-BL-EP5.5.kicad_mod"
+  ],
+  "symbol": true,
+  "footprints": [
+   "QFN-68_L7.0-W7.0-P0.35-BL-EP5.5.kicad_mod"
+  ],
+  "models": [
+   "QFN-68_L7.0-W7.0-H0.8-P0.35-BL-EP5.5.step",
+   "QFN-68_L7.0-W7.0-H0.8-P0.35-BL-EP5.5.wrl"
+  ],
+  "rc": 0
+ },
+ {
+  "lcsc": "C80200",
+  "name": "BQ25895",
+  "why": "1S charger + power path",
+  "ok": [
+   "QFN-24_L4.0-W4.0-P0.50-TL-EP2.7.kicad_mod"
+  ],
+  "symbol": true,
+  "footprints": [
+   "QFN-24_L4.0-W4.0-P0.50-TL-EP2.7.kicad_mod"
+  ],
+  "models": [
+   "QFN-24_L4.0-W4.0-P0.50-TL-EP2.7.step",
+   "QFN-24_L4.0-W4.0-P0.50-TL-EP2.7.wrl"
+  ],
+  "rc": 0
+ },
+ {
+  "lcsc": "C34771",
+  "name": "TPS51200",
+  "why": "DDR VTT termination",
+  "ok": [
+   "WSON-10_L3.0-W3.0-P0.50-BL-EP.kicad_mod"
+  ],
+  "symbol": true,
+  "footprints": [
+   "WSON-10_L3.0-W3.0-P0.50-BL-EP.kicad_mod"
+  ],
+  "models": [
+   "WSON-10_L3.0-W3.0-H1.0-P0.50.step",
+   "WSON-10_L3.0-W3.0-H1.0-P0.50.wrl"
+  ],
+  "rc": 0
+ },
+ {
+  "lcsc": "C499918",
+  "name": "KLM8G1GETF",
+  "why": "8 GB eMMC, FBGA-153",
+  "ok": [
+   "FBGA-153_L13.0-W11.5-P0.50_KLMAG1JETD-B041.kicad_mod"
+  ],
+  "symbol": true,
+  "footprints": [
+   "FBGA-153_L13.0-W11.5-P0.50_KLMAG1JETD-B041.kicad_mod"
+  ],
+  "models": [
+   "FBGA-153_L13.0-W11.5-H1.1-P0.50_KLMAG1JETD-B041.step",
+   "FBGA-153_L13.0-W11.5-H1.1-P0.50_KLMAG1JETD-B041.wrl"
+  ],
+  "rc": 0
+ },
+ {
+  "lcsc": "C2831669",
+  "name": "MT41K512M16",
+  "why": "8 Gbit x16 DDR3L, FBGA-96",
+  "ok": [
+   "FBGA-96_L14.0-W8.0-R16-C6-P0.80-TL.kicad_mod"
+  ],
+  "symbol": true,
+  "footprints": [
+   "FBGA-96_L14.0-W8.0-R16-C6-P0.80-TL.kicad_mod"
+  ],
+  "models": [
+   "FBGA-96_L14.0-W8.0-H1.1-P0.8.step",
+   "FBGA-96_L14.0-W8.0-H1.1-P0.8.wrl"
+  ],
+  "rc": 0
+ },
+ {
+  "lcsc": "C5248079",
+  "name": "AP6256",
+  "why": "Wi-Fi 5 + BT combo",
+  "ok": [
+   "QFN-44_L12.0-W12.0-P0.90-TL_AP6256.kicad_mod"
+  ],
+  "symbol": true,
+  "footprints": [
+   "QFN-44_L12.0-W12.0-P0.90-TL_AP6256.kicad_mod"
+  ],
+  "models": [
+   "QFN-44_L12.0-W12.0-P0.90-TL_AP6212.step",
+   "QFN-44_L12.0-W12.0-P0.90-TL_AP6212.wrl"
+  ],
+  "rc": 0
+ },
+ {
+  "lcsc": "C910544",
+  "name": "MAX98357A",
+  "why": "I2S class-D amp",
+  "ok": [
+   "TQFN-16_L3.0-W3.0-P0.50-BL-EP1.5.kicad_mod"
+  ],
+  "symbol": true,
+  "footprints": [
+   "TQFN-16_L3.0-W3.0-P0.50-BL-EP1.5.kicad_mod"
+  ],
+  "models": [
+   "TQFN-16_L3.0-W3.0-P0.50-BL-EP1.5.step",
+   "TQFN-16_L3.0-W3.0-P0.50-BL-EP1.5.wrl"
+  ],
+  "rc": 0
+ },
+ {
+  "lcsc": "C881838",
+  "name": "CW2015",
+  "why": "fuel gauge, I2C",
+  "ok": [
+   "TDFN-8_L3.0-W2.0-P0.50-BL-EP.kicad_mod"
+  ],
+  "symbol": true,
+  "footprints": [
+   "TDFN-8_L3.0-W2.0-P0.50-BL-EP.kicad_mod"
+  ],
+  "models": [
+   "TDFN-8_L3.0-W2.0-H0.8-P0.50.step",
+   "TDFN-8_L3.0-W2.0-H0.8-P0.50.wrl"
+  ],
+  "rc": 0
+ },
+ {
+  "lcsc": "C165948",
+  "name": "TYPE-C-31-M-12",
+  "why": "USB-C receptacle 16P",
+  "ok": [
+   "USB-C_SMD-TYPE-C-31-M-12_1.kicad_mod"
+  ],
+  "symbol": true,
+  "footprints": [
+   "USB-C_SMD-TYPE-C-31-M-12_1.kicad_mod"
+  ],
+  "models": [
+   "USB-C_SMD-TYPE-C-31-M-12_1.step",
+   "USB-C_SMD-TYPE-C-31-M-12_1.wrl"
+  ],
+  "rc": 0
+ },
+ {
+  "lcsc": "C7471904",
+  "name": "HUSB238",
+  "why": "USB-PD sink",
+  "ok": [
+   "DFN-10_L3.0-W3.0-P0.50-BL-EP2.5.kicad_mod"
+  ],
+  "symbol": true,
+  "footprints": [
+   "DFN-10_L3.0-W3.0-P0.50-BL-EP2.5.kicad_mod"
+  ],
+  "models": [
+   "DFN-10_L3.0-W3.0-P0.50-BL-EP2.5.step",
+   "DFN-10_L3.0-W3.0-P0.50-BL-EP2.5.wrl"
+  ],
+  "rc": 0
+ },
+ {
+  "lcsc": "C130085",
+  "name": "TS3USB221",
+  "why": "USB2 D+/D- mux",
+  "ok": [
+   "UQFN-10_L2.0-W1.5-P0.50-BL.kicad_mod"
+  ],
+  "symbol": true,
+  "footprints": [
+   "UQFN-10_L2.0-W1.5-P0.50-BL.kicad_mod"
+  ],
+  "models": [
+   "UQFN-10_L2.0-W1.5-H0.6-P0.50.step",
+   "UQFN-10_L2.0-W1.5-H0.6-P0.50.wrl"
+  ],
+  "rc": 0
+ },
+ {
+  "lcsc": "C262668",
+  "name": "AFC01-S22FCA",
+  "why": "CSI FPC 0.5mm 22P",
+  "ok": [
+   "FPC-SMD_P0.5-22P_FGS-XJ-H2.0.kicad_mod"
+  ],
+  "symbol": true,
+  "footprints": [
+   "FPC-SMD_P0.5-22P_FGS-XJ-H2.0.kicad_mod"
+  ],
+  "models": [
+   "FPC-SMD_P0.5-22P_FGS-XJ-H2.0.step",
+   "FPC-SMD_P0.5-22P_FGS-XJ-H2.0.wrl"
+  ],
+  "rc": 0
+ },
+ {
+  "lcsc": "C262671",
+  "name": "AFC01-S30FCA",
+  "why": "DSI FPC 0.5mm 30P",
+  "ok": [
+   "FPC-SMD_AFC01-S30FCA-00.kicad_mod"
+  ],
+  "symbol": true,
+  "footprints": [
+   "FPC-SMD_AFC01-S30FCA-00.kicad_mod"
+  ],
+  "models": [
+   "FPC-SMD_AFC01-S30FCA-00.step",
+   "FPC-SMD_AFC01-S30FCA-00.wrl"
+  ],
+  "rc": 0
+ },
+ {
+  "lcsc": "C3171752",
+  "name": "MMICT3902",
+  "why": "PDM microphone",
+  "ok": [
+   "MIC-SMD_5P-L3.5-W2.7-TL_MMICT390200012.kicad_mod"
+  ],
+  "symbol": true,
+  "footprints": [
+   "MIC-SMD_5P-L3.5-W2.7-TL_MMICT390200012.kicad_mod"
+  ],
+  "models": [],
+  "rc": 0
+ },
+ {
+  "lcsc": "C160352",
+  "name": "B2B-PH-SM4-TB",
+  "why": "speaker connector",
+  "ok": [
+   "CONN-SMD_B2B-PH-SM4-TB-LF-SN.kicad_mod"
+  ],
+  "symbol": true,
+  "footprints": [
+   "CONN-SMD_B2B-PH-SM4-TB-LF-SN.kicad_mod"
+  ],
+  "models": [
+   "CONN-SMD_B2B-PH-SM4-TB-LF-SN.step",
+   "CONN-SMD_B2B-PH-SM4-TB-LF-SN.wrl"
+  ],
+  "rc": 0
+ },
+ {
+  "lcsc": "C318884",
+  "name": "TS-1187A",
+  "why": "reset / recovery button",
+  "ok": [
+   "SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5.kicad_mod"
+  ],
+  "symbol": true,
+  "footprints": [
+   "SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5.kicad_mod"
+  ],
+  "models": [
+   "SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5.step",
+   "SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5.wrl"
+  ],
+  "rc": 0
+ },
+ {
+  "lcsc": "C20623606",
+  "name": "37M4-XTAL",
+  "why": "37.4 MHz crystal for AP6256",
+  "ok": false,
+  "symbol": false,
+  "footprints": [],
+  "models": [],
+  "rc": 1
+ },
+ {
+  "lcsc": "C88374",
+  "name": "MHF1",
+  "why": "u.FL antenna connector",
+  "ok": [
+   "RF-SMD_FRF05002-JSS103M.kicad_mod"
+  ],
+  "symbol": true,
+  "footprints": [
+   "RF-SMD_FRF05002-JSS103M.kicad_mod"
+  ],
+  "models": [
+   "RF-SMD_FRF05002-JSS103M.step",
+   "RF-SMD_FRF05002-JSS103M.wrl"
+  ],
+  "rc": 0
+ },
+ {
+  "lcsc": "C115720",
+  "name": "AN1603-868",
+  "why": "868 MHz HaLow antenna",
+  "ok": [
+   "ANT-SMD_L16.0-W3.1.kicad_mod"
+  ],
+  "symbol": true,
+  "footprints": [
+   "ANT-SMD_L16.0-W3.1.kicad_mod"
+  ],
+  "models": [
+   "ANT-SMD_L16.0-W3.1-H1.7.step",
+   "ANT-SMD_L16.0-W3.1-H1.7.wrl"
+  ],
+  "rc": 0
+ },
+ {
+  "lcsc": "C22467615",
+  "name": "AIWF022",
+  "why": "2.4/5 GHz FPC antenna",
+  "ok": false,
+  "symbol": false,
+  "footprints": [],
+  "models": [],
+  "rc": 1
+ }
+]

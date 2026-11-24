@@ -93,6 +93,13 @@ RK809 = 5 buck converters + 9 LDOs + 2 load switches + battery fuel gauge + RTC 
 
 **CRITICAL: the RK809-5 contains NO battery charger.** The feature list has no charger block, and on the typical-application diagram "Power path / Charger" is drawn as an **external** block ahead of the PMIC (`ADP_12V → BUCK 12V-5V → ADP_5V`), not as an RK809 function.
 `[VERIFIED: Rockchip_RK809-5_LCSC_C2939628.pdf, p9 feature list; p11 Fig 1-2]`
+
+⚠ **Naming trap:** the pin table mentions a "charger pump" (CPP/CPN, VCC_SPK_HP: "Power supply for speaker and charger pump", "Positive/negative switching node of the charger pump"). That is the **audio Class-D/headphone charge pump**, not a battery charger. Do not mistake it for a charging function.
+`[VERIFIED: Rockchip_RK809-5_LCSC_C2939628.pdf, p19 pin descriptions]`
+
+⚠ **Datasheet internal inconsistency on buck current rating:** §1.2 (p9) rates BUCK1/BUCK2 at **2.5 A max** and lists five bucks, while §4.2.1 (p39) says "four high current synchronous buck converters, which deliver up to **3A, 3A, 1.5A and 1.5A**". I use the **2.5 A / 2.5 A / 1.5 A / 1.5 A** feature-table numbers throughout this document because they are the conservative ones and are the numbers repeated in Table 4-4. Do not design to 3 A without TI/Rockchip confirmation.
+`[VERIFIED: Rockchip_RK809-5_LCSC_C2939628.pdf, p9 vs p39]`
+
 → Therefore a separate charger/power-path IC (BQ25895, §3) is mandatory for a 1S battery design. The RK809 only *consumes* a 3.3 V (or up to 5.5 V) system rail on VCC1..VCC9.
 
 ### 1.3 Channel table — range, max current, default voltage, start-up sequence (RK809-5)
