@@ -54,8 +54,8 @@
 		)
 		(symbol "RK3562_1_1"
 			(rectangle
-				(start -20 -40.64)
-				(end 20 40.64)
+				(start -20.32 -40.64)
+				(end 20.32 40.64)
 				(stroke
 					(width 0.254)
 					(type default)
@@ -65,7 +65,7 @@
 				)
 			)
 			(text "POWER"
-				(at -18.73 39.37 0)
+				(at -19.05 39.37 0)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -75,7 +75,7 @@
 				)
 			)
 				(pin bidirectional line
-					(at -22.54 38.1 0)
+					(at -22.86 38.1 0)
 					(length 2.54)
 					(name "DDRPHY_VDDQ_1"
 						(effects
@@ -93,7 +93,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 35.56 0)
+					(at -22.86 35.56 0)
 					(length 2.54)
 					(name "DDRPHY_VDDQ_2"
 						(effects
@@ -111,7 +111,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 33.02 0)
+					(at -22.86 33.02 0)
 					(length 2.54)
 					(name "DDRPHY_VDDQ_3"
 						(effects
@@ -129,7 +129,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 30.48 0)
+					(at -22.86 30.48 0)
 					(length 2.54)
 					(name "DDRPHY_VDDQ_4"
 						(effects
@@ -147,7 +147,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 27.94 0)
+					(at -22.86 27.94 0)
 					(length 2.54)
 					(name "DDRPHY_VDDQ_5"
 						(effects
@@ -165,7 +165,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 25.4 0)
+					(at -22.86 25.4 0)
 					(length 2.54)
 					(name "DDRPHY_VDDQ_6"
 						(effects
@@ -183,7 +183,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 22.86 0)
+					(at -22.86 22.86 0)
 					(length 2.54)
 					(name "DDRPHY_VDDQL_1"
 						(effects
@@ -201,7 +201,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 20.32 0)
+					(at -22.86 20.32 0)
 					(length 2.54)
 					(name "DDRPHY_VDDQL_2"
 						(effects
@@ -219,7 +219,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 17.78 0)
+					(at -22.86 17.78 0)
 					(length 2.54)
 					(name "DDRPHY_VDDQL_3"
 						(effects
@@ -237,7 +237,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 15.24 0)
+					(at -22.86 15.24 0)
 					(length 2.54)
 					(name "DDRPHY_VDDQL_4"
 						(effects
@@ -255,7 +255,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 12.7 0)
+					(at -22.86 12.7 0)
 					(length 2.54)
 					(name "MIPI_CSI_RX0_AVDD_0V9"
 						(effects
@@ -273,7 +273,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 10.16 0)
+					(at -22.86 10.16 0)
 					(length 2.54)
 					(name "MIPI_CSI_RX0_AVDD_1V8"
 						(effects
@@ -291,7 +291,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 7.62 0)
+					(at -22.86 7.62 0)
 					(length 2.54)
 					(name "MIPI_CSI_RX1_AVDD_0V9"
 						(effects
@@ -309,7 +309,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 5.08 0)
+					(at -22.86 5.08 0)
 					(length 2.54)
 					(name "MIPI_CSI_RX1_AVDD_1V8"
 						(effects
@@ -327,7 +327,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 2.54 0)
+					(at -22.86 2.54 0)
 					(length 2.54)
 					(name "MULTI_PHY_AVDD_0V9"
 						(effects
@@ -345,7 +345,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 0 0)
+					(at -22.86 0 0)
 					(length 2.54)
 					(name "MULTI_PHY_AVDD_1V8"
 						(effects
@@ -363,7 +363,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 -2.54 0)
+					(at -22.86 -2.54 0)
 					(length 2.54)
 					(name "OTP_VCC_1V8"
 						(effects
@@ -381,7 +381,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 -5.08 0)
+					(at -22.86 -5.08 0)
 					(length 2.54)
 					(name "PMUIO0"
 						(effects
@@ -399,7 +399,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 -7.62 0)
+					(at -22.86 -7.62 0)
 					(length 2.54)
 					(name "PMUIO1"
 						(effects
@@ -417,7 +417,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 -10.16 0)
+					(at -22.86 -10.16 0)
 					(length 2.54)
 					(name "PMUPLL_AVDD_0V9"
 						(effects
@@ -435,7 +435,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 -12.7 0)
+					(at -22.86 -12.7 0)
 					(length 2.54)
 					(name "PMUPLL_AVDD_1V8"
 						(effects
@@ -453,7 +453,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 -15.24 0)
+					(at -22.86 -15.24 0)
 					(length 2.54)
 					(name "PMU_VDD_LOGIC_0V9"
 						(effects
@@ -471,7 +471,7 @@
 					)
 				)
 				(pin input line
-					(at -22.54 -17.78 0)
+					(at -22.86 -17.78 0)
 					(length 2.54)
 					(name "SARADC0_AVDD_1V8"
 						(effects
@@ -489,7 +489,7 @@
 					)
 				)
 				(pin input line
-					(at -22.54 -20.32 0)
+					(at -22.86 -20.32 0)
 					(length 2.54)
 					(name "SARADC1_AVDD_1V8"
 						(effects
@@ -507,7 +507,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 -22.86 0)
+					(at -22.86 -22.86 0)
 					(length 2.54)
 					(name "SYSPLL_AVDD_0V9"
 						(effects
@@ -525,7 +525,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 -25.4 0)
+					(at -22.86 -25.4 0)
 					(length 2.54)
 					(name "SYSPLL_AVDD_1V8"
 						(effects
@@ -543,7 +543,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 -27.94 0)
+					(at -22.86 -27.94 0)
 					(length 2.54)
 					(name "USB_AVDD_0V9"
 						(effects
@@ -561,7 +561,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 -30.48 0)
+					(at -22.86 -30.48 0)
 					(length 2.54)
 					(name "USB_AVDD_1V8"
 						(effects
@@ -579,7 +579,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 -33.02 0)
+					(at -22.86 -33.02 0)
 					(length 2.54)
 					(name "USB_AVDD_3V3"
 						(effects
@@ -597,7 +597,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 -35.56 0)
+					(at -22.86 -35.56 0)
 					(length 2.54)
 					(name "VCCIO1"
 						(effects
@@ -615,7 +615,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 38.1 180)
+					(at 22.86 38.1 180)
 					(length 2.54)
 					(name "VCCIO2"
 						(effects
@@ -633,7 +633,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 35.56 180)
+					(at 22.86 35.56 180)
 					(length 2.54)
 					(name "VCCIO3"
 						(effects
@@ -651,7 +651,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 33.02 180)
+					(at 22.86 33.02 180)
 					(length 2.54)
 					(name "VCCIO4"
 						(effects
@@ -669,7 +669,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 30.48 180)
+					(at 22.86 30.48 180)
 					(length 2.54)
 					(name "VCCIO5"
 						(effects
@@ -687,7 +687,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 27.94 180)
+					(at 22.86 27.94 180)
 					(length 2.54)
 					(name "VCCIO6_1"
 						(effects
@@ -705,7 +705,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 25.4 180)
+					(at 22.86 25.4 180)
 					(length 2.54)
 					(name "VCCIO6_2"
 						(effects
@@ -723,7 +723,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 22.86 180)
+					(at 22.86 22.86 180)
 					(length 2.54)
 					(name "VDD_CPU_1"
 						(effects
@@ -741,7 +741,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 20.32 180)
+					(at 22.86 20.32 180)
 					(length 2.54)
 					(name "VDD_CPU_2"
 						(effects
@@ -759,7 +759,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 17.78 180)
+					(at 22.86 17.78 180)
 					(length 2.54)
 					(name "VDD_CPU_3"
 						(effects
@@ -777,7 +777,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 15.24 180)
+					(at 22.86 15.24 180)
 					(length 2.54)
 					(name "VDD_CPU_4"
 						(effects
@@ -795,7 +795,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 12.7 180)
+					(at 22.86 12.7 180)
 					(length 2.54)
 					(name "VDD_CPU_5"
 						(effects
@@ -813,7 +813,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 10.16 180)
+					(at 22.86 10.16 180)
 					(length 2.54)
 					(name "VDD_CPU_6"
 						(effects
@@ -831,7 +831,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 7.62 180)
+					(at 22.86 7.62 180)
 					(length 2.54)
 					(name "VDD_GPU_1"
 						(effects
@@ -849,7 +849,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 5.08 180)
+					(at 22.86 5.08 180)
 					(length 2.54)
 					(name "VDD_GPU_2"
 						(effects
@@ -867,7 +867,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 2.54 180)
+					(at 22.86 2.54 180)
 					(length 2.54)
 					(name "VDD_GPU_3"
 						(effects
@@ -885,7 +885,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 0 180)
+					(at 22.86 0 180)
 					(length 2.54)
 					(name "VDD_GPU_4"
 						(effects
@@ -903,7 +903,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 -2.54 180)
+					(at 22.86 -2.54 180)
 					(length 2.54)
 					(name "VDD_GPU_5"
 						(effects
@@ -921,7 +921,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 -5.08 180)
+					(at 22.86 -5.08 180)
 					(length 2.54)
 					(name "VDD_GPU_6"
 						(effects
@@ -939,7 +939,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 -7.62 180)
+					(at 22.86 -7.62 180)
 					(length 2.54)
 					(name "VDD_LOGIC_1"
 						(effects
@@ -957,7 +957,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 -10.16 180)
+					(at 22.86 -10.16 180)
 					(length 2.54)
 					(name "VDD_LOGIC_2"
 						(effects
@@ -975,7 +975,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 -12.7 180)
+					(at 22.86 -12.7 180)
 					(length 2.54)
 					(name "VDD_LOGIC_3"
 						(effects
@@ -993,7 +993,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 -15.24 180)
+					(at 22.86 -15.24 180)
 					(length 2.54)
 					(name "VDD_LOGIC_4"
 						(effects
@@ -1011,7 +1011,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 -17.78 180)
+					(at 22.86 -17.78 180)
 					(length 2.54)
 					(name "VDD_LOGIC_5"
 						(effects
@@ -1029,7 +1029,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 -20.32 180)
+					(at 22.86 -20.32 180)
 					(length 2.54)
 					(name "VDD_LOGIC_6"
 						(effects
@@ -1047,7 +1047,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 -22.86 180)
+					(at 22.86 -22.86 180)
 					(length 2.54)
 					(name "VDD_LOGIC_MEM"
 						(effects
@@ -1065,7 +1065,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 -25.4 180)
+					(at 22.86 -25.4 180)
 					(length 2.54)
 					(name "VDD_NPU_1"
 						(effects
@@ -1083,7 +1083,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 -27.94 180)
+					(at 22.86 -27.94 180)
 					(length 2.54)
 					(name "VDD_NPU_2"
 						(effects
@@ -1101,7 +1101,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 -30.48 180)
+					(at 22.86 -30.48 180)
 					(length 2.54)
 					(name "VDD_NPU_3"
 						(effects
@@ -1119,7 +1119,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 -33.02 180)
+					(at 22.86 -33.02 180)
 					(length 2.54)
 					(name "VDD_NPU_4"
 						(effects
@@ -1137,7 +1137,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 -35.56 180)
+					(at 22.86 -35.56 180)
 					(length 2.54)
 					(name "VDD_NPU_5"
 						(effects
@@ -1157,8 +1157,8 @@
 		)
 		(symbol "RK3562_2_1"
 			(rectangle
-				(start -20 -38.1)
-				(end 20 38.1)
+				(start -20.32 -38.1)
+				(end 20.32 38.1)
 				(stroke
 					(width 0.254)
 					(type default)
@@ -1168,7 +1168,7 @@
 				)
 			)
 			(text "GROUND 1/3"
-				(at -18.73 36.83 0)
+				(at -19.05 36.83 0)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -1178,7 +1178,7 @@
 				)
 			)
 				(pin power_in line
-					(at -22.54 35.56 0)
+					(at -22.86 35.56 0)
 					(length 2.54)
 					(name "VSS_A1"
 						(effects
@@ -1196,7 +1196,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.54 33.02 0)
+					(at -22.86 33.02 0)
 					(length 2.54)
 					(name "VSS_A12"
 						(effects
@@ -1214,7 +1214,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.54 30.48 0)
+					(at -22.86 30.48 0)
 					(length 2.54)
 					(name "VSS_A16"
 						(effects
@@ -1232,7 +1232,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.54 27.94 0)
+					(at -22.86 27.94 0)
 					(length 2.54)
 					(name "VSS_A27"
 						(effects
@@ -1250,7 +1250,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.54 25.4 0)
+					(at -22.86 25.4 0)
 					(length 2.54)
 					(name "VSS_B14"
 						(effects
@@ -1268,7 +1268,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.54 22.86 0)
+					(at -22.86 22.86 0)
 					(length 2.54)
 					(name "VSS_C3"
 						(effects
@@ -1286,7 +1286,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.54 20.32 0)
+					(at -22.86 20.32 0)
 					(length 2.54)
 					(name "VSS_C4"
 						(effects
@@ -1304,7 +1304,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.54 17.78 0)
+					(at -22.86 17.78 0)
 					(length 2.54)
 					(name "VSS_C7"
 						(effects
@@ -1322,7 +1322,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.54 15.24 0)
+					(at -22.86 15.24 0)
 					(length 2.54)
 					(name "VSS_C9"
 						(effects
@@ -1340,7 +1340,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.54 12.7 0)
+					(at -22.86 12.7 0)
 					(length 2.54)
 					(name "VSS_C13"
 						(effects
@@ -1358,7 +1358,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.54 10.16 0)
+					(at -22.86 10.16 0)
 					(length 2.54)
 					(name "VSS_C14"
 						(effects
@@ -1376,7 +1376,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.54 7.62 0)
+					(at -22.86 7.62 0)
 					(length 2.54)
 					(name "VSS_C15"
 						(effects
@@ -1394,7 +1394,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.54 5.08 0)
+					(at -22.86 5.08 0)
 					(length 2.54)
 					(name "VSS_C19"
 						(effects
@@ -1412,7 +1412,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.54 2.54 0)
+					(at -22.86 2.54 0)
 					(length 2.54)
 					(name "VSS_C21"
 						(effects
@@ -1430,7 +1430,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.54 0 0)
+					(at -22.86 0 0)
 					(length 2.54)
 					(name "VSS_C24"
 						(effects
@@ -1448,7 +1448,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.54 -2.54 0)
+					(at -22.86 -2.54 0)
 					(length 2.54)
 					(name "VSS_C25"
 						(effects
@@ -1466,7 +1466,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.54 -5.08 0)
+					(at -22.86 -5.08 0)
 					(length 2.54)
 					(name "VSS_D2"
 						(effects
@@ -1484,7 +1484,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.54 -7.62 0)
+					(at -22.86 -7.62 0)
 					(length 2.54)
 					(name "VSS_1A2"
 						(effects
@@ -1502,7 +1502,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.54 -10.16 0)
+					(at -22.86 -10.16 0)
 					(length 2.54)
 					(name "VSS_1A4"
 						(effects
@@ -1520,7 +1520,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.54 -12.7 0)
+					(at -22.86 -12.7 0)
 					(length 2.54)
 					(name "VSS_1A5"
 						(effects
@@ -1538,7 +1538,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.54 -15.24 0)
+					(at -22.86 -15.24 0)
 					(length 2.54)
 					(name "VSS_1A11"
 						(effects
@@ -1556,7 +1556,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.54 -17.78 0)
+					(at -22.86 -17.78 0)
 					(length 2.54)
 					(name "VSS_1A12"
 						(effects
@@ -1574,7 +1574,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.54 -20.32 0)
+					(at -22.86 -20.32 0)
 					(length 2.54)
 					(name "VSS_1A14"
 						(effects
@@ -1592,7 +1592,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.54 -22.86 0)
+					(at -22.86 -22.86 0)
 					(length 2.54)
 					(name "VSS_E3"
 						(effects
@@ -1610,7 +1610,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.54 -25.4 0)
+					(at -22.86 -25.4 0)
 					(length 2.54)
 					(name "VSS_F3"
 						(effects
@@ -1628,7 +1628,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.54 -27.94 0)
+					(at -22.86 -27.94 0)
 					(length 2.54)
 					(name "VSS_1B2"
 						(effects
@@ -1646,7 +1646,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.54 -30.48 0)
+					(at -22.86 -30.48 0)
 					(length 2.54)
 					(name "VSS_1B4"
 						(effects
@@ -1664,7 +1664,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.54 -33.02 0)
+					(at -22.86 -33.02 0)
 					(length 2.54)
 					(name "VSS_1B5"
 						(effects
@@ -1682,7 +1682,7 @@
 					)
 				)
 				(pin power_in line
-					(at 22.54 35.56 180)
+					(at 22.86 35.56 180)
 					(length 2.54)
 					(name "VSS_1B9"
 						(effects
@@ -1700,7 +1700,7 @@
 					)
 				)
 				(pin power_in line
-					(at 22.54 33.02 180)
+					(at 22.86 33.02 180)
 					(length 2.54)
 					(name "VSS_1B12"
 						(effects
@@ -1718,7 +1718,7 @@
 					)
 				)
 				(pin power_in line
-					(at 22.54 30.48 180)
+					(at 22.86 30.48 180)
 					(length 2.54)
 					(name "VSS_1B14"
 						(effects
@@ -1736,7 +1736,7 @@
 					)
 				)
 				(pin power_in line
-					(at 22.54 27.94 180)
+					(at 22.86 27.94 180)
 					(length 2.54)
 					(name "VSS_G25"
 						(effects
@@ -1754,7 +1754,7 @@
 					)
 				)
 				(pin power_in line
-					(at 22.54 25.4 180)
+					(at 22.86 25.4 180)
 					(length 2.54)
 					(name "VSS_G27"
 						(effects
@@ -1772,7 +1772,7 @@
 					)
 				)
 				(pin power_in line
-					(at 22.54 22.86 180)
+					(at 22.86 22.86 180)
 					(length 2.54)
 					(name "VSS_1C1"
 						(effects
@@ -1790,7 +1790,7 @@
 					)
 				)
 				(pin power_in line
-					(at 22.54 20.32 180)
+					(at 22.86 20.32 180)
 					(length 2.54)
 					(name "VSS_1C2"
 						(effects
@@ -1808,7 +1808,7 @@
 					)
 				)
 				(pin power_in line
-					(at 22.54 17.78 180)
+					(at 22.86 17.78 180)
 					(length 2.54)
 					(name "VSS_1C3"
 						(effects
@@ -1826,7 +1826,7 @@
 					)
 				)
 				(pin power_in line
-					(at 22.54 15.24 180)
+					(at 22.86 15.24 180)
 					(length 2.54)
 					(name "VSS_1C4"
 						(effects
@@ -1844,7 +1844,7 @@
 					)
 				)
 				(pin power_in line
-					(at 22.54 12.7 180)
+					(at 22.86 12.7 180)
 					(length 2.54)
 					(name "VSS_1C5"
 						(effects
@@ -1862,7 +1862,7 @@
 					)
 				)
 				(pin power_in line
-					(at 22.54 10.16 180)
+					(at 22.86 10.16 180)
 					(length 2.54)
 					(name "VSS_1C6"
 						(effects
@@ -1880,7 +1880,7 @@
 					)
 				)
 				(pin power_in line
-					(at 22.54 7.62 180)
+					(at 22.86 7.62 180)
 					(length 2.54)
 					(name "VSS_1C7"
 						(effects
@@ -1898,7 +1898,7 @@
 					)
 				)
 				(pin power_in line
-					(at 22.54 5.08 180)
+					(at 22.86 5.08 180)
 					(length 2.54)
 					(name "VSS_1C10"
 						(effects
@@ -1916,7 +1916,7 @@
 					)
 				)
 				(pin power_in line
-					(at 22.54 2.54 180)
+					(at 22.86 2.54 180)
 					(length 2.54)
 					(name "VSS_1C11"
 						(effects
@@ -1934,7 +1934,7 @@
 					)
 				)
 				(pin power_in line
-					(at 22.54 0 180)
+					(at 22.86 0 180)
 					(length 2.54)
 					(name "VSS_1C12"
 						(effects
@@ -1952,7 +1952,7 @@
 					)
 				)
 				(pin power_in line
-					(at 22.54 -2.54 180)
+					(at 22.86 -2.54 180)
 					(length 2.54)
 					(name "VSS_1C13"
 						(effects
@@ -1970,7 +1970,7 @@
 					)
 				)
 				(pin power_in line
-					(at 22.54 -5.08 180)
+					(at 22.86 -5.08 180)
 					(length 2.54)
 					(name "VSS_1C14"
 						(effects
@@ -1988,7 +1988,7 @@
 					)
 				)
 				(pin power_in line
-					(at 22.54 -7.62 180)
+					(at 22.86 -7.62 180)
 					(length 2.54)
 					(name "VSS_1C15"
 						(effects
@@ -2006,7 +2006,7 @@
 					)
 				)
 				(pin power_in line
-					(at 22.54 -10.16 180)
+					(at 22.86 -10.16 180)
 					(length 2.54)
 					(name "VSS_1D1"
 						(effects
@@ -2024,7 +2024,7 @@
 					)
 				)
 				(pin power_in line
-					(at 22.54 -12.7 180)
+					(at 22.86 -12.7 180)
 					(length 2.54)
 					(name "VSS_1D2"
 						(effects
@@ -2042,7 +2042,7 @@
 					)
 				)
 				(pin power_in line
-					(at 22.54 -15.24 180)
+					(at 22.86 -15.24 180)
 					(length 2.54)
 					(name "VSS_1D3"
 						(effects
@@ -2060,7 +2060,7 @@
 					)
 				)
 				(pin power_in line
-					(at 22.54 -17.78 180)
+					(at 22.86 -17.78 180)
 					(length 2.54)
 					(name "VSS_1D7"
 						(effects
@@ -2078,7 +2078,7 @@
 					)
 				)
 				(pin power_in line
-					(at 22.54 -20.32 180)
+					(at 22.86 -20.32 180)
 					(length 2.54)
 					(name "VSS_1D8"
 						(effects
@@ -2096,7 +2096,7 @@
 					)
 				)
 				(pin power_in line
-					(at 22.54 -22.86 180)
+					(at 22.86 -22.86 180)
 					(length 2.54)
 					(name "VSS_1D9"
 						(effects
@@ -2114,7 +2114,7 @@
 					)
 				)
 				(pin power_in line
-					(at 22.54 -25.4 180)
+					(at 22.86 -25.4 180)
 					(length 2.54)
 					(name "VSS_1D10"
 						(effects
@@ -2132,7 +2132,7 @@
 					)
 				)
 				(pin power_in line
-					(at 22.54 -27.94 180)
+					(at 22.86 -27.94 180)
 					(length 2.54)
 					(name "VSS_1D12"
 						(effects
@@ -2150,7 +2150,7 @@
 					)
 				)
 				(pin power_in line
-					(at 22.54 -30.48 180)
+					(at 22.86 -30.48 180)
 					(length 2.54)
 					(name "VSS_1D13"
 						(effects
@@ -2170,8 +2170,8 @@
 		)
 		(symbol "RK3562_3_1"
 			(rectangle
-				(start -20 -38.1)
-				(end 20 38.1)
+				(start -20.32 -38.1)
+				(end 20.32 38.1)
 				(stroke
 					(width 0.254)
 					(type default)
@@ -2181,7 +2181,7 @@
 				)
 			)
 			(text "GROUND 2/3"
-				(at -18.73 36.83 0)
+				(at -19.05 36.83 0)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -2191,7 +2191,7 @@
 				)
 			)
 				(pin power_in line
-					(at -22.54 35.56 0)
+					(at -22.86 35.56 0)
 					(length 2.54)
 					(name "VSS_1D14"
 						(effects
@@ -2209,7 +2209,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.54 33.02 0)
+					(at -22.86 33.02 0)
 					(length 2.54)
 					(name "VSS_1D15"
 						(effects
@@ -2227,7 +2227,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.54 30.48 0)
+					(at -22.86 30.48 0)
 					(length 2.54)
 					(name "VSS_J3"
 						(effects
@@ -2245,7 +2245,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.54 27.94 0)
+					(at -22.86 27.94 0)
 					(length 2.54)
 					(name "VSS_1E2"
 						(effects
@@ -2263,7 +2263,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.54 25.4 0)
+					(at -22.86 25.4 0)
 					(length 2.54)
 					(name "VSS_1E11"
 						(effects
@@ -2281,7 +2281,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.54 22.86 0)
+					(at -22.86 22.86 0)
 					(length 2.54)
 					(name "VSS_1E13"
 						(effects
@@ -2299,7 +2299,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.54 20.32 0)
+					(at -22.86 20.32 0)
 					(length 2.54)
 					(name "VSS_L25"
 						(effects
@@ -2317,7 +2317,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.54 17.78 0)
+					(at -22.86 17.78 0)
 					(length 2.54)
 					(name "VSS_1F3"
 						(effects
@@ -2335,7 +2335,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.54 15.24 0)
+					(at -22.86 15.24 0)
 					(length 2.54)
 					(name "VSS_1F4"
 						(effects
@@ -2353,7 +2353,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.54 12.7 0)
+					(at -22.86 12.7 0)
 					(length 2.54)
 					(name "VSS_1F5"
 						(effects
@@ -2371,7 +2371,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.54 10.16 0)
+					(at -22.86 10.16 0)
 					(length 2.54)
 					(name "VSS_1F7"
 						(effects
@@ -2389,7 +2389,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.54 7.62 0)
+					(at -22.86 7.62 0)
 					(length 2.54)
 					(name "VSS_1F9"
 						(effects
@@ -2407,7 +2407,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.54 5.08 0)
+					(at -22.86 5.08 0)
 					(length 2.54)
 					(name "VSS_1F10"
 						(effects
@@ -2425,7 +2425,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.54 2.54 0)
+					(at -22.86 2.54 0)
 					(length 2.54)
 					(name "VSS_1F15"
 						(effects
@@ -2443,7 +2443,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.54 0 0)
+					(at -22.86 0 0)
 					(length 2.54)
 					(name "VSS_M27"
 						(effects
@@ -2461,7 +2461,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.54 -2.54 0)
+					(at -22.86 -2.54 0)
 					(length 2.54)
 					(name "VSS_1G2"
 						(effects
@@ -2479,7 +2479,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.54 -5.08 0)
+					(at -22.86 -5.08 0)
 					(length 2.54)
 					(name "VSS_1G6"
 						(effects
@@ -2497,7 +2497,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.54 -7.62 0)
+					(at -22.86 -7.62 0)
 					(length 2.54)
 					(name "VSS_1G7"
 						(effects
@@ -2515,7 +2515,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.54 -10.16 0)
+					(at -22.86 -10.16 0)
 					(length 2.54)
 					(name "VSS_1G9"
 						(effects
@@ -2533,7 +2533,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.54 -12.7 0)
+					(at -22.86 -12.7 0)
 					(length 2.54)
 					(name "VSS_1G13"
 						(effects
@@ -2551,7 +2551,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.54 -15.24 0)
+					(at -22.86 -15.24 0)
 					(length 2.54)
 					(name "VSS_1G14"
 						(effects
@@ -2569,7 +2569,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.54 -17.78 0)
+					(at -22.86 -17.78 0)
 					(length 2.54)
 					(name "VSS_1H2"
 						(effects
@@ -2587,7 +2587,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.54 -20.32 0)
+					(at -22.86 -20.32 0)
 					(length 2.54)
 					(name "VSS_1H5"
 						(effects
@@ -2605,7 +2605,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.54 -22.86 0)
+					(at -22.86 -22.86 0)
 					(length 2.54)
 					(name "VSS_1H9"
 						(effects
@@ -2623,7 +2623,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.54 -25.4 0)
+					(at -22.86 -25.4 0)
 					(length 2.54)
 					(name "VSS_1H12"
 						(effects
@@ -2641,7 +2641,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.54 -27.94 0)
+					(at -22.86 -27.94 0)
 					(length 2.54)
 					(name "VSS_1H13"
 						(effects
@@ -2659,7 +2659,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.54 -30.48 0)
+					(at -22.86 -30.48 0)
 					(length 2.54)
 					(name "VSS_P26"
 						(effects
@@ -2677,7 +2677,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.54 -33.02 0)
+					(at -22.86 -33.02 0)
 					(length 2.54)
 					(name "VSS_1J3"
 						(effects
@@ -2695,7 +2695,7 @@
 					)
 				)
 				(pin power_in line
-					(at 22.54 35.56 180)
+					(at 22.86 35.56 180)
 					(length 2.54)
 					(name "VSS_1J4"
 						(effects
@@ -2713,7 +2713,7 @@
 					)
 				)
 				(pin power_in line
-					(at 22.54 33.02 180)
+					(at 22.86 33.02 180)
 					(length 2.54)
 					(name "VSS_1J5"
 						(effects
@@ -2731,7 +2731,7 @@
 					)
 				)
 				(pin power_in line
-					(at 22.54 30.48 180)
+					(at 22.86 30.48 180)
 					(length 2.54)
 					(name "VSS_1J8"
 						(effects
@@ -2749,7 +2749,7 @@
 					)
 				)
 				(pin power_in line
-					(at 22.54 27.94 180)
+					(at 22.86 27.94 180)
 					(length 2.54)
 					(name "VSS_1J9"
 						(effects
@@ -2767,7 +2767,7 @@
 					)
 				)
 				(pin power_in line
-					(at 22.54 25.4 180)
+					(at 22.86 25.4 180)
 					(length 2.54)
 					(name "VSS_1J13"
 						(effects
@@ -2785,7 +2785,7 @@
 					)
 				)
 				(pin power_in line
-					(at 22.54 22.86 180)
+					(at 22.86 22.86 180)
 					(length 2.54)
 					(name "VSS_1K4"
 						(effects
@@ -2803,7 +2803,7 @@
 					)
 				)
 				(pin power_in line
-					(at 22.54 20.32 180)
+					(at 22.86 20.32 180)
 					(length 2.54)
 					(name "VSS_1K5"
 						(effects
@@ -2821,7 +2821,7 @@
 					)
 				)
 				(pin power_in line
-					(at 22.54 17.78 180)
+					(at 22.86 17.78 180)
 					(length 2.54)
 					(name "VSS_1K6"
 						(effects
@@ -2839,7 +2839,7 @@
 					)
 				)
 				(pin power_in line
-					(at 22.54 15.24 180)
+					(at 22.86 15.24 180)
 					(length 2.54)
 					(name "VSS_1K7"
 						(effects
@@ -2857,7 +2857,7 @@
 					)
 				)
 				(pin power_in line
-					(at 22.54 12.7 180)
+					(at 22.86 12.7 180)
 					(length 2.54)
 					(name "VSS_1K8"
 						(effects
@@ -2875,7 +2875,7 @@
 					)
 				)
 				(pin power_in line
-					(at 22.54 10.16 180)
+					(at 22.86 10.16 180)
 					(length 2.54)
 					(name "VSS_1K9"
 						(effects
@@ -2893,7 +2893,7 @@
 					)
 				)
 				(pin power_in line
-					(at 22.54 7.62 180)
+					(at 22.86 7.62 180)
 					(length 2.54)
 					(name "VSS_1K11"
 						(effects
@@ -2911,7 +2911,7 @@
 					)
 				)
 				(pin power_in line
-					(at 22.54 5.08 180)
+					(at 22.86 5.08 180)
 					(length 2.54)
 					(name "VSS_1K12"
 						(effects
@@ -2929,7 +2929,7 @@
 					)
 				)
 				(pin power_in line
-					(at 22.54 2.54 180)
+					(at 22.86 2.54 180)
 					(length 2.54)
 					(name "VSS_1K13"
 						(effects
@@ -2947,7 +2947,7 @@
 					)
 				)
 				(pin power_in line
-					(at 22.54 0 180)
+					(at 22.86 0 180)
 					(length 2.54)
 					(name "VSS_U3"
 						(effects
@@ -2965,7 +2965,7 @@
 					)
 				)
 				(pin power_in line
-					(at 22.54 -2.54 180)
+					(at 22.86 -2.54 180)
 					(length 2.54)
 					(name "VSS_1L4"
 						(effects
@@ -2983,7 +2983,7 @@
 					)
 				)
 				(pin power_in line
-					(at 22.54 -5.08 180)
+					(at 22.86 -5.08 180)
 					(length 2.54)
 					(name "AVSS1_1L7"
 						(effects
@@ -3001,7 +3001,7 @@
 					)
 				)
 				(pin power_in line
-					(at 22.54 -7.62 180)
+					(at 22.86 -7.62 180)
 					(length 2.54)
 					(name "AVSS1_1L9"
 						(effects
@@ -3019,7 +3019,7 @@
 					)
 				)
 				(pin power_in line
-					(at 22.54 -10.16 180)
+					(at 22.86 -10.16 180)
 					(length 2.54)
 					(name "VSS_1L10"
 						(effects
@@ -3037,7 +3037,7 @@
 					)
 				)
 				(pin power_in line
-					(at 22.54 -12.7 180)
+					(at 22.86 -12.7 180)
 					(length 2.54)
 					(name "AVSS2_1L15"
 						(effects
@@ -3055,7 +3055,7 @@
 					)
 				)
 				(pin power_in line
-					(at 22.54 -15.24 180)
+					(at 22.86 -15.24 180)
 					(length 2.54)
 					(name "VSS_1M3"
 						(effects
@@ -3073,7 +3073,7 @@
 					)
 				)
 				(pin power_in line
-					(at 22.54 -17.78 180)
+					(at 22.86 -17.78 180)
 					(length 2.54)
 					(name "VSS_1M5"
 						(effects
@@ -3091,7 +3091,7 @@
 					)
 				)
 				(pin power_in line
-					(at 22.54 -20.32 180)
+					(at 22.86 -20.32 180)
 					(length 2.54)
 					(name "AVSS1_1M6"
 						(effects
@@ -3109,7 +3109,7 @@
 					)
 				)
 				(pin power_in line
-					(at 22.54 -22.86 180)
+					(at 22.86 -22.86 180)
 					(length 2.54)
 					(name "VSS_1N1"
 						(effects
@@ -3127,7 +3127,7 @@
 					)
 				)
 				(pin power_in line
-					(at 22.54 -25.4 180)
+					(at 22.86 -25.4 180)
 					(length 2.54)
 					(name "VSS_1N2"
 						(effects
@@ -3145,7 +3145,7 @@
 					)
 				)
 				(pin power_in line
-					(at 22.54 -27.94 180)
+					(at 22.86 -27.94 180)
 					(length 2.54)
 					(name "VSS_1N3"
 						(effects
@@ -3163,7 +3163,7 @@
 					)
 				)
 				(pin power_in line
-					(at 22.54 -30.48 180)
+					(at 22.86 -30.48 180)
 					(length 2.54)
 					(name "VSS_1N4"
 						(effects
@@ -3183,8 +3183,8 @@
 		)
 		(symbol "RK3562_4_1"
 			(rectangle
-				(start -20 -38.1)
-				(end 20 38.1)
+				(start -20.32 -38.1)
+				(end 20.32 38.1)
 				(stroke
 					(width 0.254)
 					(type default)
@@ -3194,7 +3194,7 @@
 				)
 			)
 			(text "GROUND 3/3"
-				(at -18.73 36.83 0)
+				(at -19.05 36.83 0)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -3204,7 +3204,7 @@
 				)
 			)
 				(pin power_in line
-					(at -22.54 35.56 0)
+					(at -22.86 35.56 0)
 					(length 2.54)
 					(name "AVSS1_1N5"
 						(effects
@@ -3222,7 +3222,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.54 33.02 0)
+					(at -22.86 33.02 0)
 					(length 2.54)
 					(name "AVSS1_1N6"
 						(effects
@@ -3240,7 +3240,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.54 30.48 0)
+					(at -22.86 30.48 0)
 					(length 2.54)
 					(name "AVSS1_1N7"
 						(effects
@@ -3258,7 +3258,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.54 27.94 0)
+					(at -22.86 27.94 0)
 					(length 2.54)
 					(name "AVSS1_1N8"
 						(effects
@@ -3276,7 +3276,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.54 25.4 0)
+					(at -22.86 25.4 0)
 					(length 2.54)
 					(name "AVSS1_1N10"
 						(effects
@@ -3294,7 +3294,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.54 22.86 0)
+					(at -22.86 22.86 0)
 					(length 2.54)
 					(name "VSS_1N11"
 						(effects
@@ -3312,7 +3312,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.54 20.32 0)
+					(at -22.86 20.32 0)
 					(length 2.54)
 					(name "VSS_1N12"
 						(effects
@@ -3330,7 +3330,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.54 17.78 0)
+					(at -22.86 17.78 0)
 					(length 2.54)
 					(name "AVSS2_1N14"
 						(effects
@@ -3348,7 +3348,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.54 15.24 0)
+					(at -22.86 15.24 0)
 					(length 2.54)
 					(name "AVSS2_1N15"
 						(effects
@@ -3366,7 +3366,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.54 12.7 0)
+					(at -22.86 12.7 0)
 					(length 2.54)
 					(name "AVSS2_AA26"
 						(effects
@@ -3384,7 +3384,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.54 10.16 0)
+					(at -22.86 10.16 0)
 					(length 2.54)
 					(name "VSS_AA27"
 						(effects
@@ -3402,7 +3402,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.54 7.62 0)
+					(at -22.86 7.62 0)
 					(length 2.54)
 					(name "AVSS1_1P1"
 						(effects
@@ -3420,7 +3420,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.54 5.08 0)
+					(at -22.86 5.08 0)
 					(length 2.54)
 					(name "AVSS1_1P2"
 						(effects
@@ -3438,7 +3438,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.54 2.54 0)
+					(at -22.86 2.54 0)
 					(length 2.54)
 					(name "AVSS1_1P4"
 						(effects
@@ -3456,7 +3456,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.54 0 0)
+					(at -22.86 0 0)
 					(length 2.54)
 					(name "AVSS1_1P5"
 						(effects
@@ -3474,7 +3474,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.54 -2.54 0)
+					(at -22.86 -2.54 0)
 					(length 2.54)
 					(name "AVSS1_1P6"
 						(effects
@@ -3492,7 +3492,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.54 -5.08 0)
+					(at -22.86 -5.08 0)
 					(length 2.54)
 					(name "AVSS1_1P8"
 						(effects
@@ -3510,7 +3510,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.54 -7.62 0)
+					(at -22.86 -7.62 0)
 					(length 2.54)
 					(name "AVSS1_1P9"
 						(effects
@@ -3528,7 +3528,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.54 -10.16 0)
+					(at -22.86 -10.16 0)
 					(length 2.54)
 					(name "AVSS1_1P10"
 						(effects
@@ -3546,7 +3546,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.54 -12.7 0)
+					(at -22.86 -12.7 0)
 					(length 2.54)
 					(name "VSS_1P11"
 						(effects
@@ -3564,7 +3564,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.54 -15.24 0)
+					(at -22.86 -15.24 0)
 					(length 2.54)
 					(name "VSS_1P13"
 						(effects
@@ -3582,7 +3582,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.54 -17.78 0)
+					(at -22.86 -17.78 0)
 					(length 2.54)
 					(name "AVSS2_AB25"
 						(effects
@@ -3600,7 +3600,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.54 -20.32 0)
+					(at -22.86 -20.32 0)
 					(length 2.54)
 					(name "AVSS1_AC3"
 						(effects
@@ -3618,7 +3618,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.54 -22.86 0)
+					(at -22.86 -22.86 0)
 					(length 2.54)
 					(name "AVSS1_1R1"
 						(effects
@@ -3636,7 +3636,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.54 -25.4 0)
+					(at -22.86 -25.4 0)
 					(length 2.54)
 					(name "AVSS1_1R2"
 						(effects
@@ -3654,7 +3654,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.54 -27.94 0)
+					(at -22.86 -27.94 0)
 					(length 2.54)
 					(name "AVSS1_1R4"
 						(effects
@@ -3672,7 +3672,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.54 -30.48 0)
+					(at -22.86 -30.48 0)
 					(length 2.54)
 					(name "AVSS1_1R5"
 						(effects
@@ -3690,7 +3690,7 @@
 					)
 				)
 				(pin power_in line
-					(at -22.54 -33.02 0)
+					(at -22.86 -33.02 0)
 					(length 2.54)
 					(name "AVSS1_1R6"
 						(effects
@@ -3708,7 +3708,7 @@
 					)
 				)
 				(pin power_in line
-					(at 22.54 35.56 180)
+					(at 22.86 35.56 180)
 					(length 2.54)
 					(name "AVSS1_1R8"
 						(effects
@@ -3726,7 +3726,7 @@
 					)
 				)
 				(pin power_in line
-					(at 22.54 33.02 180)
+					(at 22.86 33.02 180)
 					(length 2.54)
 					(name "AVSS1_1R9"
 						(effects
@@ -3744,7 +3744,7 @@
 					)
 				)
 				(pin power_in line
-					(at 22.54 30.48 180)
+					(at 22.86 30.48 180)
 					(length 2.54)
 					(name "AVSS1_1R10"
 						(effects
@@ -3762,7 +3762,7 @@
 					)
 				)
 				(pin power_in line
-					(at 22.54 27.94 180)
+					(at 22.86 27.94 180)
 					(length 2.54)
 					(name "VSS_1R12"
 						(effects
@@ -3780,7 +3780,7 @@
 					)
 				)
 				(pin power_in line
-					(at 22.54 25.4 180)
+					(at 22.86 25.4 180)
 					(length 2.54)
 					(name "VSS_1R14"
 						(effects
@@ -3798,7 +3798,7 @@
 					)
 				)
 				(pin power_in line
-					(at 22.54 22.86 180)
+					(at 22.86 22.86 180)
 					(length 2.54)
 					(name "AVSS1_AD3"
 						(effects
@@ -3816,7 +3816,7 @@
 					)
 				)
 				(pin power_in line
-					(at 22.54 20.32 180)
+					(at 22.86 20.32 180)
 					(length 2.54)
 					(name "AVSS2_AD25"
 						(effects
@@ -3834,7 +3834,7 @@
 					)
 				)
 				(pin power_in line
-					(at 22.54 17.78 180)
+					(at 22.86 17.78 180)
 					(length 2.54)
 					(name "AVSS1_AE2"
 						(effects
@@ -3852,7 +3852,7 @@
 					)
 				)
 				(pin power_in line
-					(at 22.54 15.24 180)
+					(at 22.86 15.24 180)
 					(length 2.54)
 					(name "AVSS1_AE3"
 						(effects
@@ -3870,7 +3870,7 @@
 					)
 				)
 				(pin power_in line
-					(at 22.54 12.7 180)
+					(at 22.86 12.7 180)
 					(length 2.54)
 					(name "AVSS1_AE4"
 						(effects
@@ -3888,7 +3888,7 @@
 					)
 				)
 				(pin power_in line
-					(at 22.54 10.16 180)
+					(at 22.86 10.16 180)
 					(length 2.54)
 					(name "AVSS1_AE5"
 						(effects
@@ -3906,7 +3906,7 @@
 					)
 				)
 				(pin power_in line
-					(at 22.54 7.62 180)
+					(at 22.86 7.62 180)
 					(length 2.54)
 					(name "AVSS1_AE6"
 						(effects
@@ -3924,7 +3924,7 @@
 					)
 				)
 				(pin power_in line
-					(at 22.54 5.08 180)
+					(at 22.86 5.08 180)
 					(length 2.54)
 					(name "AVSS1_AE7"
 						(effects
@@ -3942,7 +3942,7 @@
 					)
 				)
 				(pin power_in line
-					(at 22.54 2.54 180)
+					(at 22.86 2.54 180)
 					(length 2.54)
 					(name "AVSS1_AE8"
 						(effects
@@ -3960,7 +3960,7 @@
 					)
 				)
 				(pin power_in line
-					(at 22.54 0 180)
+					(at 22.86 0 180)
 					(length 2.54)
 					(name "AVSS1_AE9"
 						(effects
@@ -3978,7 +3978,7 @@
 					)
 				)
 				(pin power_in line
-					(at 22.54 -2.54 180)
+					(at 22.86 -2.54 180)
 					(length 2.54)
 					(name "AVSS1_AE10"
 						(effects
@@ -3996,7 +3996,7 @@
 					)
 				)
 				(pin power_in line
-					(at 22.54 -5.08 180)
+					(at 22.86 -5.08 180)
 					(length 2.54)
 					(name "AVSS1_AE11"
 						(effects
@@ -4014,7 +4014,7 @@
 					)
 				)
 				(pin power_in line
-					(at 22.54 -7.62 180)
+					(at 22.86 -7.62 180)
 					(length 2.54)
 					(name "AVSS1_AE12"
 						(effects
@@ -4032,7 +4032,7 @@
 					)
 				)
 				(pin power_in line
-					(at 22.54 -10.16 180)
+					(at 22.86 -10.16 180)
 					(length 2.54)
 					(name "AVSS1_AE13"
 						(effects
@@ -4050,7 +4050,7 @@
 					)
 				)
 				(pin power_in line
-					(at 22.54 -12.7 180)
+					(at 22.86 -12.7 180)
 					(length 2.54)
 					(name "AVSS1_AE14"
 						(effects
@@ -4068,7 +4068,7 @@
 					)
 				)
 				(pin power_in line
-					(at 22.54 -15.24 180)
+					(at 22.86 -15.24 180)
 					(length 2.54)
 					(name "VSS_AE21"
 						(effects
@@ -4086,7 +4086,7 @@
 					)
 				)
 				(pin power_in line
-					(at 22.54 -17.78 180)
+					(at 22.86 -17.78 180)
 					(length 2.54)
 					(name "VSS_AE25"
 						(effects
@@ -4104,7 +4104,7 @@
 					)
 				)
 				(pin power_in line
-					(at 22.54 -20.32 180)
+					(at 22.86 -20.32 180)
 					(length 2.54)
 					(name "VSS_AF24"
 						(effects
@@ -4122,7 +4122,7 @@
 					)
 				)
 				(pin power_in line
-					(at 22.54 -22.86 180)
+					(at 22.86 -22.86 180)
 					(length 2.54)
 					(name "AVSS1_AG1"
 						(effects
@@ -4140,7 +4140,7 @@
 					)
 				)
 				(pin power_in line
-					(at 22.54 -25.4 180)
+					(at 22.86 -25.4 180)
 					(length 2.54)
 					(name "VSS_AG15"
 						(effects
@@ -4158,7 +4158,7 @@
 					)
 				)
 				(pin power_in line
-					(at 22.54 -27.94 180)
+					(at 22.86 -27.94 180)
 					(length 2.54)
 					(name "VSS_AG26"
 						(effects
@@ -4176,7 +4176,7 @@
 					)
 				)
 				(pin power_in line
-					(at 22.54 -30.48 180)
+					(at 22.86 -30.48 180)
 					(length 2.54)
 					(name "AVSS2_AG27"
 						(effects
@@ -4196,8 +4196,8 @@
 		)
 		(symbol "RK3562_5_1"
 			(rectangle
-				(start -20 -50.8)
-				(end 20 50.8)
+				(start -20.32 -50.8)
+				(end 20.32 50.8)
 				(stroke
 					(width 0.254)
 					(type default)
@@ -4207,7 +4207,7 @@
 				)
 			)
 			(text "DDR3L"
-				(at -18.73 49.53 0)
+				(at -19.05 49.53 0)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -4217,7 +4217,7 @@
 				)
 			)
 				(pin bidirectional line
-					(at -22.54 48.26 0)
+					(at -22.86 48.26 0)
 					(length 2.54)
 					(name "DDR3_A0"
 						(effects
@@ -4235,7 +4235,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 45.72 0)
+					(at -22.86 45.72 0)
 					(length 2.54)
 					(name "DDR3_A1"
 						(effects
@@ -4253,7 +4253,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 43.18 0)
+					(at -22.86 43.18 0)
 					(length 2.54)
 					(name "DDR3_A2"
 						(effects
@@ -4271,7 +4271,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 40.64 0)
+					(at -22.86 40.64 0)
 					(length 2.54)
 					(name "DDR3_A3"
 						(effects
@@ -4289,7 +4289,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 38.1 0)
+					(at -22.86 38.1 0)
 					(length 2.54)
 					(name "DDR3_A4"
 						(effects
@@ -4307,7 +4307,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 35.56 0)
+					(at -22.86 35.56 0)
 					(length 2.54)
 					(name "DDR3_A5"
 						(effects
@@ -4325,7 +4325,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 33.02 0)
+					(at -22.86 33.02 0)
 					(length 2.54)
 					(name "DDR3_A6"
 						(effects
@@ -4343,7 +4343,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 30.48 0)
+					(at -22.86 30.48 0)
 					(length 2.54)
 					(name "DDR3_A7"
 						(effects
@@ -4361,7 +4361,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 27.94 0)
+					(at -22.86 27.94 0)
 					(length 2.54)
 					(name "DDR3_A8"
 						(effects
@@ -4379,7 +4379,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 25.4 0)
+					(at -22.86 25.4 0)
 					(length 2.54)
 					(name "DDR3_A9"
 						(effects
@@ -4397,7 +4397,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 22.86 0)
+					(at -22.86 22.86 0)
 					(length 2.54)
 					(name "DDR3_A10"
 						(effects
@@ -4415,7 +4415,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 20.32 0)
+					(at -22.86 20.32 0)
 					(length 2.54)
 					(name "DDR3_A11"
 						(effects
@@ -4433,7 +4433,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 17.78 0)
+					(at -22.86 17.78 0)
 					(length 2.54)
 					(name "DDR3_A12"
 						(effects
@@ -4451,7 +4451,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 15.24 0)
+					(at -22.86 15.24 0)
 					(length 2.54)
 					(name "DDR3_A13"
 						(effects
@@ -4469,7 +4469,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 12.7 0)
+					(at -22.86 12.7 0)
 					(length 2.54)
 					(name "DDR3_A14"
 						(effects
@@ -4487,7 +4487,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 10.16 0)
+					(at -22.86 10.16 0)
 					(length 2.54)
 					(name "DDR3_A15"
 						(effects
@@ -4505,7 +4505,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 7.62 0)
+					(at -22.86 7.62 0)
 					(length 2.54)
 					(name "DDR3_BA0"
 						(effects
@@ -4523,7 +4523,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 5.08 0)
+					(at -22.86 5.08 0)
 					(length 2.54)
 					(name "DDR3_BA1"
 						(effects
@@ -4541,7 +4541,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 2.54 0)
+					(at -22.86 2.54 0)
 					(length 2.54)
 					(name "DDR3_BA2"
 						(effects
@@ -4559,7 +4559,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 0 0)
+					(at -22.86 0 0)
 					(length 2.54)
 					(name "DDR3_CKE"
 						(effects
@@ -4577,7 +4577,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 -2.54 0)
+					(at -22.86 -2.54 0)
 					(length 2.54)
 					(name "DDR3_CS0N"
 						(effects
@@ -4595,7 +4595,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 -5.08 0)
+					(at -22.86 -5.08 0)
 					(length 2.54)
 					(name "DDR3_CS1N"
 						(effects
@@ -4613,7 +4613,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 -7.62 0)
+					(at -22.86 -7.62 0)
 					(length 2.54)
 					(name "DDR3_ODT0"
 						(effects
@@ -4631,7 +4631,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 -10.16 0)
+					(at -22.86 -10.16 0)
 					(length 2.54)
 					(name "DDR3_ODT1"
 						(effects
@@ -4649,7 +4649,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 -12.7 0)
+					(at -22.86 -12.7 0)
 					(length 2.54)
 					(name "DDR3_RASN"
 						(effects
@@ -4667,7 +4667,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 -15.24 0)
+					(at -22.86 -15.24 0)
 					(length 2.54)
 					(name "DDR3_CASN"
 						(effects
@@ -4685,7 +4685,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 -17.78 0)
+					(at -22.86 -17.78 0)
 					(length 2.54)
 					(name "DDR3_WEN"
 						(effects
@@ -4703,7 +4703,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 -20.32 0)
+					(at -22.86 -20.32 0)
 					(length 2.54)
 					(name "DDR3_RESETN"
 						(effects
@@ -4721,7 +4721,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 -22.86 0)
+					(at -22.86 -22.86 0)
 					(length 2.54)
 					(name "DDR3_CLKP"
 						(effects
@@ -4739,7 +4739,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 -25.4 0)
+					(at -22.86 -25.4 0)
 					(length 2.54)
 					(name "DDR3_CLKN"
 						(effects
@@ -4757,7 +4757,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 -27.94 0)
+					(at -22.86 -27.94 0)
 					(length 2.54)
 					(name "DDR3_DQ0"
 						(effects
@@ -4775,7 +4775,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 -30.48 0)
+					(at -22.86 -30.48 0)
 					(length 2.54)
 					(name "DDR3_DQS0N"
 						(effects
@@ -4793,7 +4793,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 -33.02 0)
+					(at -22.86 -33.02 0)
 					(length 2.54)
 					(name "DDR3_DQS0P"
 						(effects
@@ -4811,7 +4811,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 -35.56 0)
+					(at -22.86 -35.56 0)
 					(length 2.54)
 					(name "DDR3_DQ1"
 						(effects
@@ -4829,7 +4829,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 -38.1 0)
+					(at -22.86 -38.1 0)
 					(length 2.54)
 					(name "DDR3_DQS1N"
 						(effects
@@ -4847,7 +4847,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 -40.64 0)
+					(at -22.86 -40.64 0)
 					(length 2.54)
 					(name "DDR3_DQS1P"
 						(effects
@@ -4865,7 +4865,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 -43.18 0)
+					(at -22.86 -43.18 0)
 					(length 2.54)
 					(name "DDR3_DQ2"
 						(effects
@@ -4883,7 +4883,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 -45.72 0)
+					(at -22.86 -45.72 0)
 					(length 2.54)
 					(name "DDR3_DQS2N"
 						(effects
@@ -4901,7 +4901,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 48.26 180)
+					(at 22.86 48.26 180)
 					(length 2.54)
 					(name "DDR3_DQS2P"
 						(effects
@@ -4919,7 +4919,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 45.72 180)
+					(at 22.86 45.72 180)
 					(length 2.54)
 					(name "DDR3_DQ3"
 						(effects
@@ -4937,7 +4937,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 43.18 180)
+					(at 22.86 43.18 180)
 					(length 2.54)
 					(name "DDR3_DQS3N"
 						(effects
@@ -4955,7 +4955,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 40.64 180)
+					(at 22.86 40.64 180)
 					(length 2.54)
 					(name "DDR3_DQS3P"
 						(effects
@@ -4973,7 +4973,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 38.1 180)
+					(at 22.86 38.1 180)
 					(length 2.54)
 					(name "DDR3_DQ4"
 						(effects
@@ -4991,7 +4991,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 35.56 180)
+					(at 22.86 35.56 180)
 					(length 2.54)
 					(name "DDR3_DQ5"
 						(effects
@@ -5009,7 +5009,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 33.02 180)
+					(at 22.86 33.02 180)
 					(length 2.54)
 					(name "DDR3_DQ6"
 						(effects
@@ -5027,7 +5027,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 30.48 180)
+					(at 22.86 30.48 180)
 					(length 2.54)
 					(name "DDR3_DQ7"
 						(effects
@@ -5045,7 +5045,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 27.94 180)
+					(at 22.86 27.94 180)
 					(length 2.54)
 					(name "DDR3_DQ8"
 						(effects
@@ -5063,7 +5063,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 25.4 180)
+					(at 22.86 25.4 180)
 					(length 2.54)
 					(name "DDR3_DQ9"
 						(effects
@@ -5081,7 +5081,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 22.86 180)
+					(at 22.86 22.86 180)
 					(length 2.54)
 					(name "DDR3_DQ10"
 						(effects
@@ -5099,7 +5099,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 20.32 180)
+					(at 22.86 20.32 180)
 					(length 2.54)
 					(name "DDR3_DQ11"
 						(effects
@@ -5117,7 +5117,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 17.78 180)
+					(at 22.86 17.78 180)
 					(length 2.54)
 					(name "DDR3_DQ12"
 						(effects
@@ -5135,7 +5135,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 15.24 180)
+					(at 22.86 15.24 180)
 					(length 2.54)
 					(name "DDR3_DQ13"
 						(effects
@@ -5153,7 +5153,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 12.7 180)
+					(at 22.86 12.7 180)
 					(length 2.54)
 					(name "DDR3_DQ14"
 						(effects
@@ -5171,7 +5171,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 10.16 180)
+					(at 22.86 10.16 180)
 					(length 2.54)
 					(name "DDR3_DQ15"
 						(effects
@@ -5189,7 +5189,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 7.62 180)
+					(at 22.86 7.62 180)
 					(length 2.54)
 					(name "DDR3_DQ16"
 						(effects
@@ -5207,7 +5207,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 5.08 180)
+					(at 22.86 5.08 180)
 					(length 2.54)
 					(name "DDR3_DQ17"
 						(effects
@@ -5225,7 +5225,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 2.54 180)
+					(at 22.86 2.54 180)
 					(length 2.54)
 					(name "DDR3_DQ18"
 						(effects
@@ -5243,7 +5243,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 0 180)
+					(at 22.86 0 180)
 					(length 2.54)
 					(name "DDR3_DQ19"
 						(effects
@@ -5261,7 +5261,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 -2.54 180)
+					(at 22.86 -2.54 180)
 					(length 2.54)
 					(name "DDR3_DQ20"
 						(effects
@@ -5279,7 +5279,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 -5.08 180)
+					(at 22.86 -5.08 180)
 					(length 2.54)
 					(name "DDR3_DQ21"
 						(effects
@@ -5297,7 +5297,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 -7.62 180)
+					(at 22.86 -7.62 180)
 					(length 2.54)
 					(name "DDR3_DQ22"
 						(effects
@@ -5315,7 +5315,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 -10.16 180)
+					(at 22.86 -10.16 180)
 					(length 2.54)
 					(name "DDR3_DQ23"
 						(effects
@@ -5333,7 +5333,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 -12.7 180)
+					(at 22.86 -12.7 180)
 					(length 2.54)
 					(name "DDR3_DQ24"
 						(effects
@@ -5351,7 +5351,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 -15.24 180)
+					(at 22.86 -15.24 180)
 					(length 2.54)
 					(name "DDR3_DQ25"
 						(effects
@@ -5369,7 +5369,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 -17.78 180)
+					(at 22.86 -17.78 180)
 					(length 2.54)
 					(name "DDR3_DQ26"
 						(effects
@@ -5387,7 +5387,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 -20.32 180)
+					(at 22.86 -20.32 180)
 					(length 2.54)
 					(name "DDR3_DQ27"
 						(effects
@@ -5405,7 +5405,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 -22.86 180)
+					(at 22.86 -22.86 180)
 					(length 2.54)
 					(name "DDR3_DQ28"
 						(effects
@@ -5423,7 +5423,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 -25.4 180)
+					(at 22.86 -25.4 180)
 					(length 2.54)
 					(name "DDR3_DQ29"
 						(effects
@@ -5441,7 +5441,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 -27.94 180)
+					(at 22.86 -27.94 180)
 					(length 2.54)
 					(name "DDR3_DQ30"
 						(effects
@@ -5459,7 +5459,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 -30.48 180)
+					(at 22.86 -30.48 180)
 					(length 2.54)
 					(name "DDR3_DQ31"
 						(effects
@@ -5477,7 +5477,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 -33.02 180)
+					(at 22.86 -33.02 180)
 					(length 2.54)
 					(name "DDR3_DM0"
 						(effects
@@ -5495,7 +5495,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 -35.56 180)
+					(at 22.86 -35.56 180)
 					(length 2.54)
 					(name "DDR3_DM1"
 						(effects
@@ -5513,7 +5513,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 -38.1 180)
+					(at 22.86 -38.1 180)
 					(length 2.54)
 					(name "DDR3_DM2"
 						(effects
@@ -5531,7 +5531,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 -40.64 180)
+					(at 22.86 -40.64 180)
 					(length 2.54)
 					(name "DDR3_DM3"
 						(effects
@@ -5549,7 +5549,7 @@
 					)
 				)
 				(pin passive line
-					(at 22.54 -43.18 180)
+					(at 22.86 -43.18 180)
 					(length 2.54)
 					(name "DDR_RZQ"
 						(effects
@@ -5567,7 +5567,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 -45.72 180)
+					(at 22.86 -45.72 180)
 					(length 2.54)
 					(name "DDR_VREFOUT"
 						(effects
@@ -5587,8 +5587,8 @@
 		)
 		(symbol "RK3562_6_1"
 			(rectangle
-				(start -20 -20.32)
-				(end 20 20.32)
+				(start -20.32 -20.32)
+				(end 20.32 20.32)
 				(stroke
 					(width 0.254)
 					(type default)
@@ -5598,7 +5598,7 @@
 				)
 			)
 			(text "eMMC / SD"
-				(at -18.73 19.05 0)
+				(at -19.05 19.05 0)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -5608,7 +5608,7 @@
 				)
 			)
 				(pin bidirectional line
-					(at -22.54 17.78 0)
+					(at -22.86 17.78 0)
 					(length 2.54)
 					(name "EMMC_CLK"
 						(effects
@@ -5626,7 +5626,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 15.24 0)
+					(at -22.86 15.24 0)
 					(length 2.54)
 					(name "EMMC_CMD"
 						(effects
@@ -5644,7 +5644,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 12.7 0)
+					(at -22.86 12.7 0)
 					(length 2.54)
 					(name "EMMC_D0"
 						(effects
@@ -5662,7 +5662,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 10.16 0)
+					(at -22.86 10.16 0)
 					(length 2.54)
 					(name "EMMC_D1"
 						(effects
@@ -5680,7 +5680,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 7.62 0)
+					(at -22.86 7.62 0)
 					(length 2.54)
 					(name "EMMC_D2"
 						(effects
@@ -5698,7 +5698,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 5.08 0)
+					(at -22.86 5.08 0)
 					(length 2.54)
 					(name "EMMC_D3"
 						(effects
@@ -5716,7 +5716,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 2.54 0)
+					(at -22.86 2.54 0)
 					(length 2.54)
 					(name "EMMC_D4"
 						(effects
@@ -5734,7 +5734,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 0 0)
+					(at -22.86 0 0)
 					(length 2.54)
 					(name "EMMC_D5"
 						(effects
@@ -5752,7 +5752,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 -2.54 0)
+					(at -22.86 -2.54 0)
 					(length 2.54)
 					(name "EMMC_D6"
 						(effects
@@ -5770,7 +5770,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 -5.08 0)
+					(at -22.86 -5.08 0)
 					(length 2.54)
 					(name "EMMC_D7"
 						(effects
@@ -5788,7 +5788,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 -7.62 0)
+					(at -22.86 -7.62 0)
 					(length 2.54)
 					(name "EMMC_STRB"
 						(effects
@@ -5806,7 +5806,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 -10.16 0)
+					(at -22.86 -10.16 0)
 					(length 2.54)
 					(name "SDMMC0_CLK"
 						(effects
@@ -5824,7 +5824,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 -12.7 0)
+					(at -22.86 -12.7 0)
 					(length 2.54)
 					(name "SDMMC0_CMD"
 						(effects
@@ -5842,7 +5842,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 -15.24 0)
+					(at -22.86 -15.24 0)
 					(length 2.54)
 					(name "SDMMC0_D0"
 						(effects
@@ -5860,7 +5860,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 17.78 180)
+					(at 22.86 17.78 180)
 					(length 2.54)
 					(name "SDMMC0_D1"
 						(effects
@@ -5878,7 +5878,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 15.24 180)
+					(at 22.86 15.24 180)
 					(length 2.54)
 					(name "SDMMC0_D2"
 						(effects
@@ -5896,7 +5896,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 12.7 180)
+					(at 22.86 12.7 180)
 					(length 2.54)
 					(name "SDMMC0_D3"
 						(effects
@@ -5914,7 +5914,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 10.16 180)
+					(at 22.86 10.16 180)
 					(length 2.54)
 					(name "SDMMC0_DETN"
 						(effects
@@ -5932,7 +5932,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 7.62 180)
+					(at 22.86 7.62 180)
 					(length 2.54)
 					(name "SDMMC0_PWREN"
 						(effects
@@ -5950,7 +5950,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 5.08 180)
+					(at 22.86 5.08 180)
 					(length 2.54)
 					(name "SDMMC1_CLK"
 						(effects
@@ -5968,7 +5968,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 2.54 180)
+					(at 22.86 2.54 180)
 					(length 2.54)
 					(name "SDMMC1_CMD"
 						(effects
@@ -5986,7 +5986,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 0 180)
+					(at 22.86 0 180)
 					(length 2.54)
 					(name "SDMMC1_D0"
 						(effects
@@ -6004,7 +6004,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 -2.54 180)
+					(at 22.86 -2.54 180)
 					(length 2.54)
 					(name "SDMMC1_D1"
 						(effects
@@ -6022,7 +6022,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 -5.08 180)
+					(at 22.86 -5.08 180)
 					(length 2.54)
 					(name "SDMMC1_D2"
 						(effects
@@ -6040,7 +6040,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 -7.62 180)
+					(at 22.86 -7.62 180)
 					(length 2.54)
 					(name "SDMMC1_D3"
 						(effects
@@ -6058,7 +6058,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 -10.16 180)
+					(at 22.86 -10.16 180)
 					(length 2.54)
 					(name "SDMMC1_DETN"
 						(effects
@@ -6076,7 +6076,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 -12.7 180)
+					(at 22.86 -12.7 180)
 					(length 2.54)
 					(name "SDMMC1_PWREN"
 						(effects
@@ -6096,8 +6096,8 @@
 		)
 		(symbol "RK3562_7_1"
 			(rectangle
-				(start -20 -11.43)
-				(end 20 11.43)
+				(start -20.32 -11.43)
+				(end 20.32 11.43)
 				(stroke
 					(width 0.254)
 					(type default)
@@ -6107,7 +6107,7 @@
 				)
 			)
 			(text "USB / PCIe"
-				(at -18.73 10.16 0)
+				(at -19.05 10.16 0)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -6117,7 +6117,7 @@
 				)
 			)
 				(pin bidirectional line
-					(at -22.54 8.89 0)
+					(at -22.86 8.89 0)
 					(length 2.54)
 					(name "PCIE20_CLKREQN_M0"
 						(effects
@@ -6135,7 +6135,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 6.35 0)
+					(at -22.86 6.35 0)
 					(length 2.54)
 					(name "PCIE20_REFCLKN"
 						(effects
@@ -6153,7 +6153,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 3.81 0)
+					(at -22.86 3.81 0)
 					(length 2.54)
 					(name "PCIE20_REFCLKP"
 						(effects
@@ -6171,7 +6171,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 1.27 0)
+					(at -22.86 1.27 0)
 					(length 2.54)
 					(name "USB20_HOST1_DM"
 						(effects
@@ -6189,7 +6189,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 -1.27 0)
+					(at -22.86 -1.27 0)
 					(length 2.54)
 					(name "USB20_HOST1_DP"
 						(effects
@@ -6207,7 +6207,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 -3.81 0)
+					(at -22.86 -3.81 0)
 					(length 2.54)
 					(name "USB30_OTG0_DM"
 						(effects
@@ -6225,7 +6225,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 -6.35 0)
+					(at -22.86 -6.35 0)
 					(length 2.54)
 					(name "USB30_OTG0_DP"
 						(effects
@@ -6243,7 +6243,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 8.89 180)
+					(at 22.86 8.89 180)
 					(length 2.54)
 					(name "USB30_OTG0_ID"
 						(effects
@@ -6261,7 +6261,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 6.35 180)
+					(at 22.86 6.35 180)
 					(length 2.54)
 					(name "USB30_OTG0_SSRXN"
 						(effects
@@ -6279,7 +6279,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 3.81 180)
+					(at 22.86 3.81 180)
 					(length 2.54)
 					(name "USB30_OTG0_SSRXP"
 						(effects
@@ -6297,7 +6297,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 1.27 180)
+					(at 22.86 1.27 180)
 					(length 2.54)
 					(name "USB30_OTG0_SSTXN"
 						(effects
@@ -6315,7 +6315,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 -1.27 180)
+					(at 22.86 -1.27 180)
 					(length 2.54)
 					(name "USB30_OTG0_SSTXP"
 						(effects
@@ -6333,7 +6333,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 -3.81 180)
+					(at 22.86 -3.81 180)
 					(length 2.54)
 					(name "USB30_OTG0_VBUSDET"
 						(effects
@@ -6353,8 +6353,8 @@
 		)
 		(symbol "RK3562_8_1"
 			(rectangle
-				(start -20 -10.16)
-				(end 20 10.16)
+				(start -20.32 -10.16)
+				(end 20.32 10.16)
 				(stroke
 					(width 0.254)
 					(type default)
@@ -6364,7 +6364,7 @@
 				)
 			)
 			(text "MIPI DSI"
-				(at -18.73 8.89 0)
+				(at -19.05 8.89 0)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -6374,7 +6374,7 @@
 				)
 			)
 				(pin bidirectional line
-					(at -22.54 7.62 0)
+					(at -22.86 7.62 0)
 					(length 2.54)
 					(name "MIPI_DSI_TX"
 						(effects
@@ -6392,7 +6392,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 5.08 0)
+					(at -22.86 5.08 0)
 					(length 2.54)
 					(name "MIPI_DSI_TX"
 						(effects
@@ -6410,7 +6410,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 2.54 0)
+					(at -22.86 2.54 0)
 					(length 2.54)
 					(name "MIPI_DSI_TX_CLKN"
 						(effects
@@ -6428,7 +6428,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 0 0)
+					(at -22.86 0 0)
 					(length 2.54)
 					(name "MIPI_DSI_TX_CLKP"
 						(effects
@@ -6446,7 +6446,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 -2.54 0)
+					(at -22.86 -2.54 0)
 					(length 2.54)
 					(name "MIPI_DSI_TX_D0N"
 						(effects
@@ -6464,7 +6464,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 -5.08 0)
+					(at -22.86 -5.08 0)
 					(length 2.54)
 					(name "MIPI_DSI_TX_D0P"
 						(effects
@@ -6482,7 +6482,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 7.62 180)
+					(at 22.86 7.62 180)
 					(length 2.54)
 					(name "MIPI_DSI_TX_D1N"
 						(effects
@@ -6500,7 +6500,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 5.08 180)
+					(at 22.86 5.08 180)
 					(length 2.54)
 					(name "MIPI_DSI_TX_D1P"
 						(effects
@@ -6518,7 +6518,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 2.54 180)
+					(at 22.86 2.54 180)
 					(length 2.54)
 					(name "MIPI_DSI_TX_D2N"
 						(effects
@@ -6536,7 +6536,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 0 180)
+					(at 22.86 0 180)
 					(length 2.54)
 					(name "MIPI_DSI_TX_D2P"
 						(effects
@@ -6554,7 +6554,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 -2.54 180)
+					(at 22.86 -2.54 180)
 					(length 2.54)
 					(name "MIPI_DSI_TX_D3N"
 						(effects
@@ -6572,7 +6572,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 -5.08 180)
+					(at 22.86 -5.08 180)
 					(length 2.54)
 					(name "MIPI_DSI_TX_D3P"
 						(effects
@@ -6592,8 +6592,8 @@
 		)
 		(symbol "RK3562_9_1"
 			(rectangle
-				(start -20 -17.78)
-				(end 20 17.78)
+				(start -20.32 -17.78)
+				(end 20.32 17.78)
 				(stroke
 					(width 0.254)
 					(type default)
@@ -6603,7 +6603,7 @@
 				)
 			)
 			(text "MIPI CSI"
-				(at -18.73 16.51 0)
+				(at -19.05 16.51 0)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -6613,7 +6613,7 @@
 				)
 			)
 				(pin bidirectional line
-					(at -22.54 15.24 0)
+					(at -22.86 15.24 0)
 					(length 2.54)
 					(name "MIPI_CSI_RX0_CLK0N"
 						(effects
@@ -6631,7 +6631,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 12.7 0)
+					(at -22.86 12.7 0)
 					(length 2.54)
 					(name "MIPI_CSI_RX0_CLK0P"
 						(effects
@@ -6649,7 +6649,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 10.16 0)
+					(at -22.86 10.16 0)
 					(length 2.54)
 					(name "MIPI_CSI_RX0_CLK1N"
 						(effects
@@ -6667,7 +6667,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 7.62 0)
+					(at -22.86 7.62 0)
 					(length 2.54)
 					(name "MIPI_CSI_RX0_CLK1P"
 						(effects
@@ -6685,7 +6685,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 5.08 0)
+					(at -22.86 5.08 0)
 					(length 2.54)
 					(name "MIPI_CSI_RX0_D0N"
 						(effects
@@ -6703,7 +6703,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 2.54 0)
+					(at -22.86 2.54 0)
 					(length 2.54)
 					(name "MIPI_CSI_RX0_D0P"
 						(effects
@@ -6721,7 +6721,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 0 0)
+					(at -22.86 0 0)
 					(length 2.54)
 					(name "MIPI_CSI_RX0_D1N"
 						(effects
@@ -6739,7 +6739,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 -2.54 0)
+					(at -22.86 -2.54 0)
 					(length 2.54)
 					(name "MIPI_CSI_RX0_D1P"
 						(effects
@@ -6757,7 +6757,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 -5.08 0)
+					(at -22.86 -5.08 0)
 					(length 2.54)
 					(name "MIPI_CSI_RX0_D2N"
 						(effects
@@ -6775,7 +6775,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 -7.62 0)
+					(at -22.86 -7.62 0)
 					(length 2.54)
 					(name "MIPI_CSI_RX0_D2P"
 						(effects
@@ -6793,7 +6793,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 -10.16 0)
+					(at -22.86 -10.16 0)
 					(length 2.54)
 					(name "MIPI_CSI_RX0_D3N"
 						(effects
@@ -6811,7 +6811,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 -12.7 0)
+					(at -22.86 -12.7 0)
 					(length 2.54)
 					(name "MIPI_CSI_RX0_D3P"
 						(effects
@@ -6829,7 +6829,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 15.24 180)
+					(at 22.86 15.24 180)
 					(length 2.54)
 					(name "MIPI_CSI_RX1_CLK0N"
 						(effects
@@ -6847,7 +6847,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 12.7 180)
+					(at 22.86 12.7 180)
 					(length 2.54)
 					(name "MIPI_CSI_RX1_CLK0P"
 						(effects
@@ -6865,7 +6865,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 10.16 180)
+					(at 22.86 10.16 180)
 					(length 2.54)
 					(name "MIPI_CSI_RX1_CLK1N"
 						(effects
@@ -6883,7 +6883,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 7.62 180)
+					(at 22.86 7.62 180)
 					(length 2.54)
 					(name "MIPI_CSI_RX1_CLK1P"
 						(effects
@@ -6901,7 +6901,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 5.08 180)
+					(at 22.86 5.08 180)
 					(length 2.54)
 					(name "MIPI_CSI_RX1_D0N"
 						(effects
@@ -6919,7 +6919,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 2.54 180)
+					(at 22.86 2.54 180)
 					(length 2.54)
 					(name "MIPI_CSI_RX1_D0P"
 						(effects
@@ -6937,7 +6937,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 0 180)
+					(at 22.86 0 180)
 					(length 2.54)
 					(name "MIPI_CSI_RX1_D1N"
 						(effects
@@ -6955,7 +6955,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 -2.54 180)
+					(at 22.86 -2.54 180)
 					(length 2.54)
 					(name "MIPI_CSI_RX1_D1P"
 						(effects
@@ -6973,7 +6973,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 -5.08 180)
+					(at 22.86 -5.08 180)
 					(length 2.54)
 					(name "MIPI_CSI_RX1_D2N"
 						(effects
@@ -6991,7 +6991,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 -7.62 180)
+					(at 22.86 -7.62 180)
 					(length 2.54)
 					(name "MIPI_CSI_RX1_D2P"
 						(effects
@@ -7009,7 +7009,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 -10.16 180)
+					(at 22.86 -10.16 180)
 					(length 2.54)
 					(name "MIPI_CSI_RX1_D3N"
 						(effects
@@ -7027,7 +7027,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 -12.7 180)
+					(at 22.86 -12.7 180)
 					(length 2.54)
 					(name "MIPI_CSI_RX1_D3P"
 						(effects
@@ -7047,8 +7047,8 @@
 		)
 		(symbol "RK3562_10_1"
 			(rectangle
-				(start -20 -16.51)
-				(end 20 16.51)
+				(start -20.32 -17.78)
+				(end 20.32 17.78)
 				(stroke
 					(width 0.254)
 					(type default)
@@ -7058,7 +7058,7 @@
 				)
 			)
 			(text "AUDIO"
-				(at -18.73 15.24 0)
+				(at -19.05 16.51 0)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -7068,7 +7068,7 @@
 				)
 			)
 				(pin bidirectional line
-					(at -22.54 13.97 0)
+					(at -22.86 15.24 0)
 					(length 2.54)
 					(name "I2S0_LRCK_M0"
 						(effects
@@ -7086,7 +7086,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 11.43 0)
+					(at -22.86 12.7 0)
 					(length 2.54)
 					(name "I2S0_MCLK_M0"
 						(effects
@@ -7104,7 +7104,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 8.89 0)
+					(at -22.86 10.16 0)
 					(length 2.54)
 					(name "I2S0_SCLK_M0"
 						(effects
@@ -7122,7 +7122,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 6.35 0)
+					(at -22.86 7.62 0)
 					(length 2.54)
 					(name "I2S0_SDI0_M0"
 						(effects
@@ -7140,7 +7140,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 3.81 0)
+					(at -22.86 5.08 0)
 					(length 2.54)
 					(name "I2S0_SDO0_M0"
 						(effects
@@ -7158,7 +7158,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 1.27 0)
+					(at -22.86 2.54 0)
 					(length 2.54)
 					(name "I2S0_SDO1_M0"
 						(effects
@@ -7176,7 +7176,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 -1.27 0)
+					(at -22.86 0 0)
 					(length 2.54)
 					(name "I2S0_SDO2_M0"
 						(effects
@@ -7194,7 +7194,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 -3.81 0)
+					(at -22.86 -2.54 0)
 					(length 2.54)
 					(name "I2S0_SDO3_M0"
 						(effects
@@ -7212,7 +7212,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 -6.35 0)
+					(at -22.86 -5.08 0)
 					(length 2.54)
 					(name "I2S1_LRCK_M1"
 						(effects
@@ -7230,7 +7230,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 -8.89 0)
+					(at -22.86 -7.62 0)
 					(length 2.54)
 					(name "I2S1_MCLK_M1"
 						(effects
@@ -7248,7 +7248,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 -11.43 0)
+					(at -22.86 -10.16 0)
 					(length 2.54)
 					(name "I2S1_SCLK_M1"
 						(effects
@@ -7266,7 +7266,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 13.97 180)
+					(at 22.86 15.24 180)
 					(length 2.54)
 					(name "I2S1_SDI0_M1"
 						(effects
@@ -7284,7 +7284,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 11.43 180)
+					(at 22.86 12.7 180)
 					(length 2.54)
 					(name "I2S1_SDO0_M1"
 						(effects
@@ -7302,7 +7302,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 8.89 180)
+					(at 22.86 10.16 180)
 					(length 2.54)
 					(name "I2S1_SDO1_M1"
 						(effects
@@ -7320,7 +7320,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 6.35 180)
+					(at 22.86 7.62 180)
 					(length 2.54)
 					(name "I2S1_SDO2_M1"
 						(effects
@@ -7338,7 +7338,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 3.81 180)
+					(at 22.86 5.08 180)
 					(length 2.54)
 					(name "I2S1_SDO3_M1"
 						(effects
@@ -7356,7 +7356,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 1.27 180)
+					(at 22.86 2.54 180)
 					(length 2.54)
 					(name "I2S2_LRCK_M0"
 						(effects
@@ -7374,7 +7374,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 -1.27 180)
+					(at 22.86 0 180)
 					(length 2.54)
 					(name "I2S2_MCLK_M0"
 						(effects
@@ -7392,7 +7392,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 -3.81 180)
+					(at 22.86 -2.54 180)
 					(length 2.54)
 					(name "I2S2_SCLK_M0"
 						(effects
@@ -7410,7 +7410,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 -6.35 180)
+					(at 22.86 -5.08 180)
 					(length 2.54)
 					(name "I2S2_SDI_M0"
 						(effects
@@ -7428,7 +7428,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 -8.89 180)
+					(at 22.86 -7.62 180)
 					(length 2.54)
 					(name "I2S2_SDO_M0"
 						(effects
@@ -7448,8 +7448,8 @@
 		)
 		(symbol "RK3562_11_1"
 			(rectangle
-				(start -20 -35.56)
-				(end 20 35.56)
+				(start -20.32 -35.56)
+				(end 20.32 35.56)
 				(stroke
 					(width 0.254)
 					(type default)
@@ -7459,7 +7459,7 @@
 				)
 			)
 			(text "SYSTEM"
-				(at -18.73 34.29 0)
+				(at -19.05 34.29 0)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -7469,7 +7469,7 @@
 				)
 			)
 				(pin input line
-					(at -22.54 33.02 0)
+					(at -22.86 33.02 0)
 					(length 2.54)
 					(name "CLK_32K_IN"
 						(effects
@@ -7487,7 +7487,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 30.48 0)
+					(at -22.86 30.48 0)
 					(length 2.54)
 					(name "I2C0_SCL"
 						(effects
@@ -7505,7 +7505,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 27.94 0)
+					(at -22.86 27.94 0)
 					(length 2.54)
 					(name "I2C0_SDA"
 						(effects
@@ -7523,7 +7523,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 25.4 0)
+					(at -22.86 25.4 0)
 					(length 2.54)
 					(name "I2C1_SCL_M0"
 						(effects
@@ -7541,7 +7541,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 22.86 0)
+					(at -22.86 22.86 0)
 					(length 2.54)
 					(name "I2C1_SDA_M0"
 						(effects
@@ -7559,7 +7559,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 20.32 0)
+					(at -22.86 20.32 0)
 					(length 2.54)
 					(name "I2C2_SCL_M0"
 						(effects
@@ -7577,7 +7577,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 17.78 0)
+					(at -22.86 17.78 0)
 					(length 2.54)
 					(name "I2C2_SDA_M0"
 						(effects
@@ -7595,7 +7595,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 15.24 0)
+					(at -22.86 15.24 0)
 					(length 2.54)
 					(name "I2C3_SCL_M0"
 						(effects
@@ -7613,7 +7613,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 12.7 0)
+					(at -22.86 12.7 0)
 					(length 2.54)
 					(name "I2C3_SDA_M0"
 						(effects
@@ -7631,7 +7631,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 10.16 0)
+					(at -22.86 10.16 0)
 					(length 2.54)
 					(name "I2C5_SCL_M0"
 						(effects
@@ -7649,7 +7649,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 7.62 0)
+					(at -22.86 7.62 0)
 					(length 2.54)
 					(name "I2C5_SDA_M0"
 						(effects
@@ -7667,7 +7667,7 @@
 					)
 				)
 				(pin input line
-					(at -22.54 5.08 0)
+					(at -22.86 5.08 0)
 					(length 2.54)
 					(name "OSC_SOC_XIN"
 						(effects
@@ -7685,7 +7685,7 @@
 					)
 				)
 				(pin input line
-					(at -22.54 2.54 0)
+					(at -22.86 2.54 0)
 					(length 2.54)
 					(name "OSC_SOC_XOUT"
 						(effects
@@ -7703,7 +7703,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 0 0)
+					(at -22.86 0 0)
 					(length 2.54)
 					(name "PMUPLL_AVSS"
 						(effects
@@ -7721,7 +7721,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 -2.54 0)
+					(at -22.86 -2.54 0)
 					(length 2.54)
 					(name "PWM3_M0"
 						(effects
@@ -7739,7 +7739,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 -5.08 0)
+					(at -22.86 -5.08 0)
 					(length 2.54)
 					(name "PWR_CTRL0"
 						(effects
@@ -7757,7 +7757,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 -7.62 0)
+					(at -22.86 -7.62 0)
 					(length 2.54)
 					(name "PWR_CTRL1"
 						(effects
@@ -7775,7 +7775,7 @@
 					)
 				)
 				(pin input line
-					(at -22.54 -10.16 0)
+					(at -22.86 -10.16 0)
 					(length 2.54)
 					(name "REF_CLK_OUT"
 						(effects
@@ -7793,7 +7793,7 @@
 					)
 				)
 				(pin input line
-					(at -22.54 -12.7 0)
+					(at -22.86 -12.7 0)
 					(length 2.54)
 					(name "SARADC0_BOOT"
 						(effects
@@ -7811,7 +7811,7 @@
 					)
 				)
 				(pin input line
-					(at -22.54 -15.24 0)
+					(at -22.86 -15.24 0)
 					(length 2.54)
 					(name "SARADC0_IN1"
 						(effects
@@ -7829,7 +7829,7 @@
 					)
 				)
 				(pin input line
-					(at -22.54 -17.78 0)
+					(at -22.86 -17.78 0)
 					(length 2.54)
 					(name "SARADC0_IN2"
 						(effects
@@ -7847,7 +7847,7 @@
 					)
 				)
 				(pin input line
-					(at -22.54 -20.32 0)
+					(at -22.86 -20.32 0)
 					(length 2.54)
 					(name "SARADC0_IN3"
 						(effects
@@ -7865,7 +7865,7 @@
 					)
 				)
 				(pin input line
-					(at -22.54 -22.86 0)
+					(at -22.86 -22.86 0)
 					(length 2.54)
 					(name "SARADC0_IN4"
 						(effects
@@ -7883,7 +7883,7 @@
 					)
 				)
 				(pin input line
-					(at -22.54 -25.4 0)
+					(at -22.86 -25.4 0)
 					(length 2.54)
 					(name "SARADC0_IN5"
 						(effects
@@ -7901,7 +7901,7 @@
 					)
 				)
 				(pin input line
-					(at -22.54 -27.94 0)
+					(at -22.86 -27.94 0)
 					(length 2.54)
 					(name "SARADC0_IN6"
 						(effects
@@ -7919,7 +7919,7 @@
 					)
 				)
 				(pin input line
-					(at -22.54 -30.48 0)
+					(at -22.86 -30.48 0)
 					(length 2.54)
 					(name "SARADC0_IN7"
 						(effects
@@ -7937,7 +7937,7 @@
 					)
 				)
 				(pin input line
-					(at 22.54 33.02 180)
+					(at 22.86 33.02 180)
 					(length 2.54)
 					(name "SARADC1_IN0"
 						(effects
@@ -7955,7 +7955,7 @@
 					)
 				)
 				(pin input line
-					(at 22.54 30.48 180)
+					(at 22.86 30.48 180)
 					(length 2.54)
 					(name "SARADC1_IN1"
 						(effects
@@ -7973,7 +7973,7 @@
 					)
 				)
 				(pin input line
-					(at 22.54 27.94 180)
+					(at 22.86 27.94 180)
 					(length 2.54)
 					(name "SARADC1_IN2"
 						(effects
@@ -7991,7 +7991,7 @@
 					)
 				)
 				(pin input line
-					(at 22.54 25.4 180)
+					(at 22.86 25.4 180)
 					(length 2.54)
 					(name "SARADC1_IN3"
 						(effects
@@ -8009,7 +8009,7 @@
 					)
 				)
 				(pin input line
-					(at 22.54 22.86 180)
+					(at 22.86 22.86 180)
 					(length 2.54)
 					(name "SARADC1_IN4"
 						(effects
@@ -8027,7 +8027,7 @@
 					)
 				)
 				(pin input line
-					(at 22.54 20.32 180)
+					(at 22.86 20.32 180)
 					(length 2.54)
 					(name "SARADC1_IN5"
 						(effects
@@ -8045,7 +8045,7 @@
 					)
 				)
 				(pin input line
-					(at 22.54 17.78 180)
+					(at 22.86 17.78 180)
 					(length 2.54)
 					(name "SARADC1_IN6"
 						(effects
@@ -8063,7 +8063,7 @@
 					)
 				)
 				(pin input line
-					(at 22.54 15.24 180)
+					(at 22.86 15.24 180)
 					(length 2.54)
 					(name "SARADC1_IN7"
 						(effects
@@ -8081,7 +8081,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 12.7 180)
+					(at 22.86 12.7 180)
 					(length 2.54)
 					(name "SPI0_CSN1_M0"
 						(effects
@@ -8099,7 +8099,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 10.16 180)
+					(at 22.86 10.16 180)
 					(length 2.54)
 					(name "TSADC_SHUT_M0"
 						(effects
@@ -8117,7 +8117,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 7.62 180)
+					(at 22.86 7.62 180)
 					(length 2.54)
 					(name "TVSS"
 						(effects
@@ -8135,7 +8135,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 5.08 180)
+					(at 22.86 5.08 180)
 					(length 2.54)
 					(name "UART0_RX_M0"
 						(effects
@@ -8153,7 +8153,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 2.54 180)
+					(at 22.86 2.54 180)
 					(length 2.54)
 					(name "UART0_TX_M0"
 						(effects
@@ -8171,7 +8171,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 0 180)
+					(at 22.86 0 180)
 					(length 2.54)
 					(name "UART1_CTSN_M0"
 						(effects
@@ -8189,7 +8189,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 -2.54 180)
+					(at 22.86 -2.54 180)
 					(length 2.54)
 					(name "UART1_RTSN_M0"
 						(effects
@@ -8207,7 +8207,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 -5.08 180)
+					(at 22.86 -5.08 180)
 					(length 2.54)
 					(name "UART1_RX_M0"
 						(effects
@@ -8225,7 +8225,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 -7.62 180)
+					(at 22.86 -7.62 180)
 					(length 2.54)
 					(name "UART1_TX_M0"
 						(effects
@@ -8243,7 +8243,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 -10.16 180)
+					(at 22.86 -10.16 180)
 					(length 2.54)
 					(name "UART2_CTSN_M0"
 						(effects
@@ -8261,7 +8261,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 -12.7 180)
+					(at 22.86 -12.7 180)
 					(length 2.54)
 					(name "UART2_RTSN_M0"
 						(effects
@@ -8279,7 +8279,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 -15.24 180)
+					(at 22.86 -15.24 180)
 					(length 2.54)
 					(name "UART2_RX_M0"
 						(effects
@@ -8297,7 +8297,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 -17.78 180)
+					(at 22.86 -17.78 180)
 					(length 2.54)
 					(name "UART2_TX_M0"
 						(effects
@@ -8315,7 +8315,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 -20.32 180)
+					(at 22.86 -20.32 180)
 					(length 2.54)
 					(name "UART6_CTSN_M0"
 						(effects
@@ -8333,7 +8333,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 -22.86 180)
+					(at 22.86 -22.86 180)
 					(length 2.54)
 					(name "UART6_RTSN_M0"
 						(effects
@@ -8351,7 +8351,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 -25.4 180)
+					(at 22.86 -25.4 180)
 					(length 2.54)
 					(name "UART6_RX_M0"
 						(effects
@@ -8369,7 +8369,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 -27.94 180)
+					(at 22.86 -27.94 180)
 					(length 2.54)
 					(name "UART6_TX_M0"
 						(effects
@@ -8387,7 +8387,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 -30.48 180)
+					(at 22.86 -30.48 180)
 					(length 2.54)
 					(name "nPOR"
 						(effects
@@ -8407,8 +8407,8 @@
 		)
 		(symbol "RK3562_12_1"
 			(rectangle
-				(start -20 -20.32)
-				(end 20 20.32)
+				(start -20.32 -20.32)
+				(end 20.32 20.32)
 				(stroke
 					(width 0.254)
 					(type default)
@@ -8418,7 +8418,7 @@
 				)
 			)
 			(text "SPARE GPIO"
-				(at -18.73 19.05 0)
+				(at -19.05 19.05 0)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -8428,7 +8428,7 @@
 				)
 			)
 				(pin bidirectional line
-					(at -22.54 17.78 0)
+					(at -22.86 17.78 0)
 					(length 2.54)
 					(name "VO_LCDC_CLK"
 						(effects
@@ -8446,7 +8446,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 15.24 0)
+					(at -22.86 15.24 0)
 					(length 2.54)
 					(name "VO_LCDC_D0"
 						(effects
@@ -8464,7 +8464,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 12.7 0)
+					(at -22.86 12.7 0)
 					(length 2.54)
 					(name "VO_LCDC_D1"
 						(effects
@@ -8482,7 +8482,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 10.16 0)
+					(at -22.86 10.16 0)
 					(length 2.54)
 					(name "VO_LCDC_D2"
 						(effects
@@ -8500,7 +8500,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 7.62 0)
+					(at -22.86 7.62 0)
 					(length 2.54)
 					(name "VO_LCDC_D3"
 						(effects
@@ -8518,7 +8518,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 5.08 0)
+					(at -22.86 5.08 0)
 					(length 2.54)
 					(name "VO_LCDC_D4"
 						(effects
@@ -8536,7 +8536,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 2.54 0)
+					(at -22.86 2.54 0)
 					(length 2.54)
 					(name "VO_LCDC_D5"
 						(effects
@@ -8554,7 +8554,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 0 0)
+					(at -22.86 0 0)
 					(length 2.54)
 					(name "VO_LCDC_D6"
 						(effects
@@ -8572,7 +8572,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 -2.54 0)
+					(at -22.86 -2.54 0)
 					(length 2.54)
 					(name "VO_LCDC_D7"
 						(effects
@@ -8590,7 +8590,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 -5.08 0)
+					(at -22.86 -5.08 0)
 					(length 2.54)
 					(name "VO_LCDC_D8"
 						(effects
@@ -8608,7 +8608,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 -7.62 0)
+					(at -22.86 -7.62 0)
 					(length 2.54)
 					(name "VO_LCDC_D9"
 						(effects
@@ -8626,7 +8626,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 -10.16 0)
+					(at -22.86 -10.16 0)
 					(length 2.54)
 					(name "VO_LCDC_D10"
 						(effects
@@ -8644,7 +8644,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 -12.7 0)
+					(at -22.86 -12.7 0)
 					(length 2.54)
 					(name "VO_LCDC_D11"
 						(effects
@@ -8662,7 +8662,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.54 -15.24 0)
+					(at -22.86 -15.24 0)
 					(length 2.54)
 					(name "VO_LCDC_D12"
 						(effects
@@ -8680,7 +8680,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 17.78 180)
+					(at 22.86 17.78 180)
 					(length 2.54)
 					(name "VO_LCDC_D13"
 						(effects
@@ -8698,7 +8698,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 15.24 180)
+					(at 22.86 15.24 180)
 					(length 2.54)
 					(name "VO_LCDC_D14"
 						(effects
@@ -8716,7 +8716,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 12.7 180)
+					(at 22.86 12.7 180)
 					(length 2.54)
 					(name "VO_LCDC_D15"
 						(effects
@@ -8734,7 +8734,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 10.16 180)
+					(at 22.86 10.16 180)
 					(length 2.54)
 					(name "VO_LCDC_D16"
 						(effects
@@ -8752,7 +8752,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 7.62 180)
+					(at 22.86 7.62 180)
 					(length 2.54)
 					(name "VO_LCDC_D17"
 						(effects
@@ -8770,7 +8770,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 5.08 180)
+					(at 22.86 5.08 180)
 					(length 2.54)
 					(name "VO_LCDC_D18"
 						(effects
@@ -8788,7 +8788,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 2.54 180)
+					(at 22.86 2.54 180)
 					(length 2.54)
 					(name "VO_LCDC_D19"
 						(effects
@@ -8806,7 +8806,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 0 180)
+					(at 22.86 0 180)
 					(length 2.54)
 					(name "VO_LCDC_D20"
 						(effects
@@ -8824,7 +8824,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 -2.54 180)
+					(at 22.86 -2.54 180)
 					(length 2.54)
 					(name "VO_LCDC_D21"
 						(effects
@@ -8842,7 +8842,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 -5.08 180)
+					(at 22.86 -5.08 180)
 					(length 2.54)
 					(name "VO_LCDC_D22"
 						(effects
@@ -8860,7 +8860,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 -7.62 180)
+					(at 22.86 -7.62 180)
 					(length 2.54)
 					(name "VO_LCDC_D23"
 						(effects
@@ -8878,7 +8878,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 -10.16 180)
+					(at 22.86 -10.16 180)
 					(length 2.54)
 					(name "VO_LCDC_DEN"
 						(effects
@@ -8896,7 +8896,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 -12.7 180)
+					(at 22.86 -12.7 180)
 					(length 2.54)
 					(name "VO_LCDC_HSYNC"
 						(effects
@@ -8914,7 +8914,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.54 -15.24 180)
+					(at 22.86 -15.24 180)
 					(length 2.54)
 					(name "VO_LCDC_VSYNC"
 						(effects

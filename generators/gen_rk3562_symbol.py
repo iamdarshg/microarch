@@ -28,8 +28,9 @@ OUT_SYM = os.path.join(ROOT, "kicad", "parts", "small-board.kicad_sym")
 LIBNAME = "small-board"
 PART = "RK3562"
 
-G = 2.54                      # pin pitch
+G = 2.54                      # pin pitch (2 x 1.27 grid)
 MARGIN = 2.54                 # body margin above the first / below the last pin
+GRID = 1.27                   # KiCad schematic grid
 
 # --- unit assignment -------------------------------------------------------
 # (unit id, display title, which balls, left/right split rule)
@@ -182,10 +183,14 @@ def unit_block(unit_no, title, pins):
     right = pins[math.ceil(n / 2):]
     rows = max(len(left), len(right))
     height = max(rows * G + 2 * MARGIN, 20)
+    # Body geometry must land on the 1.27 mm grid, or no wire can attach to a
+    # pin: the wire snaps to the grid and the pin does not move.
+    height = math.ceil(height / (2 * GRID)) * (2 * GRID)
 
     # body width: wide enough for the longest pin name on either side
     longest = max((len(p["name"]) for p in pins), default=8)
     half_w = max(20.0, (longest * 1.05 + 6) / 2)
+    half_w = math.ceil(half_w / GRID) * GRID
 
     def ypos(i):
         return height / 2 - MARGIN - i * G

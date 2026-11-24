@@ -20,8 +20,9 @@ OUT = os.path.join(ROOT, "kicad", "parts", "ddr.kicad_sym")
 LIBNAME = "ddr"
 PART = "MT41K512M16VRP"
 
-G = 2.54          # pin pitch
+G = 2.54          # pin pitch (2 x 1.27 grid)
 MARGIN = 2.54
+GRID = 1.27       # KiCad schematic grid
 
 
 def clean(s: str) -> str:
@@ -108,8 +109,15 @@ def unit_block(unit_no, title, pins):
     left, right = pins[:half], pins[half:]
     rows = max(len(left), len(right))
     height = max(rows * G + 2 * MARGIN, 20)
+    height = math.ceil(height / (2 * GRID)) * (2 * GRID)
     longest = max((len(p["name"]) for p in pins), default=8)
+    # Body width must be a whole number of 1.27 mm grid steps. A width derived
+    # straight from the text length (e.g. 22.54 mm = 17.75 * 1.27) puts every
+    # pin a quarter grid off, so no wire or power symbol can ever attach: the
+    # wire end snaps to the grid and the pin does not move, and the connection
+    # vanishes while still looking connected. Ceil to the grid instead.
     half_w = max(20.0, (longest * 1.05 + 6) / 2)
+    half_w = math.ceil(half_w / GRID) * GRID
 
     def ypos(i):
         return height / 2 - MARGIN - i * G

@@ -399,8 +399,13 @@ class Sch:
 
     # -- power shortcuts ---------------------------------------------------
     def pwr(self, net, x, y, rot=0, mirror=None):
-        """A power symbol: the net name is the symbol name."""
-        name = net
+        """A power symbol: the net name is the symbol name.
+
+        Accepts either "GND" or "power:GND" -- a caller reading a net list
+        should not have to remember which form this expects (passing
+        "power:+1V8" once produced, silently, a lookup of "power:power:+1V8").
+        """
+        name = net.split(":", 1)[1] if net.startswith("power:") else net
         self.comp("power:" + name, f"#PWR{self._next_pwr():03d}", name, x, y,
                   rot, mirror, hide_value=False)
 
