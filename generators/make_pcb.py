@@ -59,7 +59,9 @@ def main(argv):
     print("netlist: %d comps %d nets" % (len(c), len(n)), flush=True)
     sizes = {ref: autoplace.fp_size(*cc["footprint"].split(":", 1))
              for ref, cc in c.items()}
-    placed, _pn = pack.build(c, n, sizes)
+    offs = {ref: autoplace.fp_offset(*cc["footprint"].split(":", 1))
+            for ref, cc in c.items()}
+    placed, _pn = pack.build(c, n, sizes, offs)
     print("packed: %d parts" % len(placed), flush=True)
 
     if refine_on:

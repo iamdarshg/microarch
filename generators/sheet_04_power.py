@@ -170,9 +170,22 @@ def build(sch):
     # CE pulled low = charging enabled; QON beyond 6 s = full reset.
     r = Res(S, "R", "R405", "10k", 214.0, 246.0)
     r.both("CHG_CE", "GND")
-    # TS: 5.23k/30.1k divider with the cell's 10k NTC, per datasheet Fig 47.
+    # TS: datasheet Fig 47 network -- REGN through RT1 to TS, TS through RT2 to
+    # GND, and the cell's 10k NTC from TS to GND. THE NTC IS NOT OPTIONAL HERE:
+    # with only the two fixed resistors V(TS)/V(REGN) = 30.1/35.33 = 85.2%, which
+    # is above the 73.25% cold threshold, so the charger reads "too cold" and
+    # suspends charging permanently. The thermistor is a 10k 1% NTC on a flying
+    # lead to the pack; a 2-pin pack connector cannot carry it, which is why the
+    # pad is on the board rather than in the connector.
     divider(S, "R406", "R407", "CHG_REGN", "CHG_TS", "GND", "5.23k 1%",
             "30.1k 1%", 228.0, 246.0)
+    t = Res(S, "R", "R420", "10k NTC", 250.0, 246.0)
+    t.both("CHG_TS", "GND")
+    S.text("R420 = 10k B3435 NTC on a flying lead to the pack; without it TS "
+           "reads 85% of REGN and charging never starts", 40.0, 300.0,
+           size=1.016, italic=True)
+    vb = Res(S, "C", "C422", "1uF 25V", 372.0, 262.0)
+    vb.both("VBUS_C", "GND")
     S.text("ILIM 260R -> ~1.5 A input; Ichg code 6 -> 400 mA (0.5C, see docstring)",
            40.0, 292.0, size=1.016, italic=True)
     S.text("TS divider matches the datasheet BIOS network for a 10k NTC cell",
@@ -263,14 +276,26 @@ def build(sch):
                footprint=MUX_FP, description="USB2 2:1 mux, 1.1GHz")
     mux.global_nets.update({"SOC_USB_DP", "SOC_USB_DN"})
     mux.wire({
-        "1": "USB_DP", "2": "USB_DN",
-        "3": "CHG_DP", "4": "CHG_DN",
-        "5": "GND", "6": "CHG_DSEL", "7": "SOC_USB_DN", "8": "SOC_USB_DP",
+        # CHANNEL 1 IS THE CHARGER, AND OE IS TIED LOW. The previous wiring put
+        # DSEL on BOTH ~OE and S, which cannot work: idle means DSEL floats high,
+        # so ~OE would be high and the switch disabled -- the SoC would never see
+        # the connector and Maskrom would be dead. It is also impossible for the
+        # charger to reach the port, because the charger sits on channel 2 which
+        # needs S high, while detection (DSEL low) forces S low.
+        #
+        # The truth table that does work: ~OE permanently enabled, S driven by
+        # DSEL, and the CHARGER on channel 1. DSEL low (BC1.2 detection running,
+        # or MaxCharge latched) -> S low -> channel 1 -> the charger owns D+/D-.
+        # DSEL floats high (any other source, or no detection) -> S high ->
+        # channel 2 -> the SoC owns D+/D-. That is exactly the DSEL contract.
+        "1": "CHG_DP", "2": "CHG_DN",
+        "3": "SOC_USB_DP", "4": "SOC_USB_DN",
+        "5": "GND", "6": "GND", "7": "USB_DN", "8": "USB_DP",
         "9": "CHG_DSEL", "10": "VCC_3V3",
     })
-    S.text("S takes the charger's own DSEL: high (float, 10k pull-up) = SoC on",
+    S.text("~OE tied low; S = DSEL. Ch1 = CHARGER, ch2 = SoC, common = receptacle.",
            250.0, 330.0, size=1.016, italic=True)
-    S.text("the receptacle; low = BC1.2 detection owns D+/D-. Ch1 = receptacle.",
+    S.text("DSEL high (idle) -> SoC sees the port; DSEL low (BC1.2) -> charger does.",
            250.0, 334.0, size=1.016, italic=True)
 
     # ------------------------------------------------------------ battery

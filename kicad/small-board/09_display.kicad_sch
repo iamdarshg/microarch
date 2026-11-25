@@ -11209,7 +11209,7 @@
 		)
 		(uuid "a627cda9-77c3-5f43-8412-4028b0b624be")
 	)
-	(global_label "DSI_D3P"
+	(global_label "DSI_D3N"
 		(shape input)
 		(at 157.48 121.92 0)
 		(fields_autoplaced yes)
@@ -11240,7 +11240,7 @@
 		)
 		(uuid "25c26bbd-9d1c-56aa-9e92-800d5a0c17e0")
 	)
-	(global_label "DSI_D3N"
+	(global_label "DSI_D3P"
 		(shape input)
 		(at 157.48 124.46 0)
 		(fields_autoplaced yes)

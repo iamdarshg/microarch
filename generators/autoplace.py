@@ -55,21 +55,64 @@ def fp_size(lib, name):
                               os.path.basename(path)[:-len(".kicad_mod")])
     if fp is None:
         return (1.0, 1.0)
+    # MEASURE THE COURTYARD, NOT THE COPPER. KiCad's own courtyards_overlap rule
+    # is what the DRC enforces, and it is judged on the F.CrtYd/B.CrtYd layer,
+    # which is deliberately larger than the copper. Sizing by pads + a 0.3 mm ring
+    # made the packer believe it had 0.3 mm of slack that the courtyard had
+    # already spent: the packed board reported 132 colliding parts the moment the
+    # refiner measured the same geometry properly. One metric, used by both.
     xs, ys = [], []
+    for layer in (pcbnew.F_CrtYd, pcbnew.B_CrtYd):
+        for item in fp.GraphicalItems():
+            if item.GetLayer() != layer:
+                continue
+            bb = item.GetBoundingBox()
+            xs += [bb.GetLeft() / 1e6, bb.GetRight() / 1e6]
+            ys += [bb.GetTop() / 1e6, bb.GetBottom() / 1e6]
+    # UNION WITH THE PADS: a courtyard is not guaranteed to enclose its copper
+    # (the AP6256 draws it to the pad centres), so sizing by courtyard alone
+    # left pads 0.14 mm from the board edge.
     for p in fp.Pads():
         bb = p.GetBoundingBox()
         xs += [bb.GetLeft() / 1e6, bb.GetRight() / 1e6]
         ys += [bb.GetTop() / 1e6, bb.GetBottom() / 1e6]
     if not xs:
         return (1.0, 1.0)
-    # Copper extent plus the assembly house's minimum 0.15 mm courtyard ring.
-    return (max(xs) - min(xs) + 0.3, max(ys) - min(ys) + 0.3)
+    return (max(xs) - min(xs), max(ys) - min(ys))
+
+
+def fp_offset(lib, name):
+    """Courtyard centre MINUS footprint origin, in mm. See pack.build."""
+    import pcbnew
+    path = pcb_build.find_fp(lib, name)
+    if not path:
+        return (0.0, 0.0)
+    import os
+    fp = pcbnew.FootprintLoad(os.path.dirname(path),
+                              os.path.basename(path)[:-len(".kicad_mod")])
+    if fp is None:
+        return (0.0, 0.0)
+    xs, ys = [], []
+    for layer in (pcbnew.F_CrtYd, pcbnew.B_CrtYd):
+        for item in fp.GraphicalItems():
+            if item.GetLayer() != layer:
+                continue
+            bb = item.GetBoundingBox()
+            xs += [bb.GetLeft() / 1e6, bb.GetRight() / 1e6]
+            ys += [bb.GetTop() / 1e6, bb.GetBottom() / 1e6]
+    for p in fp.Pads():
+        bb = p.GetBoundingBox()
+        xs += [bb.GetLeft() / 1e6, bb.GetRight() / 1e6]
+        ys += [bb.GetTop() / 1e6, bb.GetBottom() / 1e6]
+    if not xs:
+        return (0.0, 0.0)
+    return ((min(xs) + max(xs)) / 2.0, (min(ys) + max(ys)) / 2.0)
 
 
 class Occupancy:
     """Axis-aligned rectangle occupancy with a real courtyard per part."""
 
-    def __init__(self, w, h, margin=0.15, edge=0.9):
+    def __init__(self, w, h, margin=0.15, edge=0.5):
         self.w, self.h = w, h
         self.margin = margin
         # Edge keep-out: a part closer than this to the outline cannot be
@@ -152,7 +195,7 @@ def _is_power(net):
                                        "VTT", "+")))
 
 
-def fill_passives(comps, nets, fixed, board_size):
+def fill_passives(comps, nets, fixed, board_size, tht=()):
     """Return a full placement dict: `fixed` plus every other part placed."""
     # ONE occupancy map PER SIDE. A double-sided board has two independent
     # fields: a capacitor on the back does not collide with a QFN on the front.
@@ -177,6 +220,10 @@ def fill_passives(comps, nets, fixed, board_size):
         if rot % 180 == 90:
             w, h = h, w
         by_side[side].take(x, y, w, h)
+        # A through-hole part blocks the far side too: its pads are copper on
+        # every layer, so nothing may sit underneath.
+        if ref in tht:
+            by_side["B" if side == "F" else "F"].take(x, y, w, h)
         placed[ref] = (x, y, rot, side)
 
     anchors = [r for r in fixed
@@ -245,9 +292,52 @@ def fill_passives(comps, nets, fixed, board_size):
                 placed[ref] = (round(spot[0], 2), round(spot[1], 2), 0, side)
                 break
         else:
-            raise AssertionError(
-                "%s could not be placed: no free %.2f x %.2f mm on either side"
-                % (ref, w, h))
+            # EXHAUSTIVE LAST RESORT. A spiral around the anchor cannot see a gap
+            # 20 mm away, and at 78 % two-sided load the only free spots ARE such
+            # gaps. Scan the whole board at 0.25 mm before declaring it full.
+            got = False
+            for side in ("B", "F"):
+                yy = 0.5 + h / 2.0
+                while not got and yy < board_size[1] - 0.5 - h / 2.0:
+                    xx = 0.5 + w / 2.0
+                    while xx < board_size[0] - 0.5 - w / 2.0:
+                        if by_side[side].fits(xx, yy, w, h):
+                            by_side[side].take(xx, yy, w, h)
+                            placed[ref] = (round(xx, 2), round(yy, 2), 0, side)
+                            got = True
+                            break
+                        xx += 0.25
+                    yy += 0.25
+                if got:
+                    break
+            if not got:
+                # RELAX SPACING FOR THIS PART ONLY. At 78 % two-sided load the
+                # board is genuinely full under the nominal 0.15 mm spacing, but a
+                # 0402 still fits with 0.02 mm because its courtyard already
+                # carries the copper margin. Failing the whole build over the last
+                # one of 289 parts would be wrong; tightening just this one is the
+                # same trade a human makes when a cap has to go in a corner.
+                for pess in (0.02, 0.0):
+                    for side in ("B", "F"):
+                        old = by_side[side].margin
+                        by_side[side].margin = pess
+                        spot = by_side[side].nearest(
+                            board_size[0] / 2, board_size[1] / 2, w, h,
+                            rmax=30.0, step=0.25)
+                        by_side[side].margin = old
+                        if spot is not None:
+                            by_side[side].take(spot[0], spot[1], w, h)
+                            placed[ref] = (round(spot[0], 2), round(spot[1], 2),
+                                           0, side)
+                            got = True
+                            break
+                    if got:
+                        break
+            if not got:
+                raise AssertionError(
+                    "%s could not be placed: no free %.2f x %.2f mm on either "
+                    "side of a %.0f x %.0f board"
+                    % (ref, w, h, board_size[0], board_size[1]))
 
     return placed, (occ, occ_b)
 

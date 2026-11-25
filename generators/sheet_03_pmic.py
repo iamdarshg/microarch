@@ -222,6 +222,13 @@ def build(sch):
            description="32.768 kHz, CL 12.5 pF, RTC")
     S.pin_label(Y301, "Y301", 210.0, 364.0, 0, None, "1", "PMIC_XIN", stub=3.81)
     S.pin_label(Y301, "Y301", 210.0, 364.0, 0, None, "2", "PMIC_XOUT", stub=3.81)
+    # LOAD CAPACITORS. A 32.768 kHz tuning-fork will not start reliably without
+    # them, and the vendor application circuit uses 22 pF on each leg. Crystal
+    # load caps are not decoupling: they must be present, not optional.
+    _c1 = Res(S, "C", "C330", "22pF", 190.0, 380.0)
+    _c1.both("PMIC_XIN", "GND")
+    _c2 = Res(S, "C", "C331", "22pF", 210.0, 380.0)
+    _c2.both("PMIC_XOUT", "GND")
     S.text("I2C0 is the PMIC bus (rk3562-rk809.dtsi: pmic@20 on &i2c0), 10k"
            " pull-ups. PWRON has a 100k pull-up: the key shorts it to GND.",
            40.0, 380.0, size=1.016, italic=True)

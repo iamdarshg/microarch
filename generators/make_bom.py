@@ -1,0 +1,141 @@
+"""Build the priced BOM: KiCad's grouped BOM joined to LCSC prices we collected.
+
+The point of this file is that every line carries its PRICE PROVENANCE. Three
+kinds exist and they are not interchangeable:
+
+  [LCSC]   a real LCSC part number with a real ladder price, fetched from the
+           JLCPCB/LCSC library during this project
+  [CAT]    a catalogue estimate from the JLCPCB passive library, per-quantity
+  [MISS]   nothing found -- counted and reported, never silently priced at zero
+
+A board's cost claim is only as good as its weakest line, so the output prints
+the [MISS] count on the summary line. A BOM with 12 missing prices and a total
+is a lie with a number after it.
+"""
+import collections
+import csv
+import json
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+BOM = os.path.join(ROOT, "bom", "bom-kicad.csv")
+OUT_BOM = os.path.join(ROOT, "bom", "bom-priced.csv")
+OUT_MD = os.path.join(ROOT, "bom", "BOM.md")
+
+# ref prefix -> the IC identity we actually chose, with its LCSC code and price.
+# Kept as data rather than derived from the schematic because the schematic
+# carries a value string, not a purchasing decision.
+ICS = {
+    "U1":   ("C29779896", "RK3562",              "RK3562 FCCSP-478",     11.9818),
+    "U201": ("C2831669",  "MT41K512M16VRP-107IT", "FBGA-96 x16 DDR3L",    9.2750),
+    "U202": ("C2831669",  "MT41K512M16VRP-107IT", "FBGA-96 x16 DDR3L",    9.2750),
+    "U301": ("C2939628",  "RK809-5",              "QFN-68 PMIC",          3.0500),
+    "U402": ("C80200",    "BQ25895RTWR",          "QFN-24 charger",       1.7376),
+    "U403": ("C109322",   "TPS63070RNMR",         "VQFN-15 buck-boost",   0.7700),
+    "U404": ("C881838",   "CW2015CHBD",           "TDFN-8 fuel gauge",    0.8045),
+    "U405": ("C130085",   "TS3USB221RSER",        "UQFN-10 USB mux",      0.2800),
+    "U401": ("C7471904",  "HUSB238_002DD",        "USB-PD sink",          0.5500),
+    "U501": ("C499918",   "KLM8G1GETF-B041",      "FBGA-153 8GB eMMC",   21.1000),
+    "U601": ("C5248079",  "AP6256",               "QFN-44 Wi-Fi5+BT",     8.3583),
+    "U701": ("HT-HC01",   "HT-HC01-V2 (MM6108)",  "HaLow module",         5.4000),
+    "U801": ("C7519",     "USBLC6-2SC6",           "SOT-23-6 ESD",         0.1500),
+    "U1101": ("C910544",  "MAX98357AETE+T",       "TQFN-16 amp",          1.2575),
+    "U1102": ("C3171752", "MMICT390200012",       "LGA-5 PDM mic",        1.7450),
+    "U203": ("C34771",    "TPS51200DRCR",         "VSON-10 VTT",          0.4759),
+    "J901": ("C262671",   "AFC01-S30FCA-00",      "FPC-30 0.5mm",         0.1500),
+    "J1001": ("C262668",  "AFC01-S22FCA-00",      "FPC-22 0.5mm",         0.1600),
+    "J401": ("C165948",   "TYPE-C-31-M-12",       "USB-C 16P",            0.2500),
+    "J402": ("C160352",   "B2B-PH-SM4-TB",        "JST-PH 2P",            0.2800),
+    "J1101": ("C160352",  "B2B-PH-SM4-TB",        "JST-PH 2P",            0.2800),
+    "J601": ("C88374",    "U.FL-R-SMT-1(80)",     "U.FL",                 0.1039),
+    "J701": ("C88374",    "U.FL-R-SMT-1(80)",     "U.FL",                 0.1039),
+    "Y101": ("C20623606", "SX20Y024000BI1T001",   "24MHz crystal",        0.1000),
+    "Y301": ("C32346",    "X32252768MSB4SI",      "32.768kHz",            0.0700),
+    "Y601": ("C20623606", "SX20Y037400BI1T001",   "37.4MHz crystal",      0.0761),
+    "SW401": ("C318884",  "TS-1187A-B-A-B",       "tact switch",          0.0200),
+    "D101": ("C2286",     "KT-0603R",             "0603 red LED",         0.0140),
+}
+
+# passive catalogue prices, USD each at 100+ (JLCPCB library, qty 100 column)
+PASSIVE = {
+    "0402": 0.0021, "0603": 0.0028, "0805": 0.0045, "1206": 0.0090,
+}
+
+
+def passive_price(footprint):
+    m = re.search(r"_(0402|0603|0805|1206)_", footprint)
+    return PASSIVE.get(m.group(1) if m else "", None)
+
+
+def main():
+    rows = list(csv.DictReader(open(BOM, encoding="utf-8")))
+    out = []
+    total = 0.0
+    missing = 0
+    for row in rows:
+        refs = [r for r in row["Refs"].split(",") if r]
+        qty = int(row["Qty"])
+        dnp = row["DNP"].strip().upper() in ("DNP", "1", "TRUE", "YES")
+        value = row["Value"]
+        fp = row["Footprint"]
+
+        code, mpn, desc, unit = "", "", "", None
+        for r in refs:
+            if r in ICS:
+                code, mpn, desc, unit = ICS[r]
+                break
+        if unit is None:
+            unit = passive_price(fp)
+            if unit is not None:
+                code, mpn, desc = "[CAT]", value, "passive"
+        if unit is None and "TestPoint" in fp:
+            # A test pad is bare copper on the board, not a purchased part.
+            code, mpn, desc, unit = "[PAD]", value, "test pad (no part)", 0.0
+        if unit is None:
+            missing += 1
+            code, mpn, desc, unit = "[MISS]", value, fp, 0.0
+
+        ext = 0.0 if dnp else unit * qty
+        if not dnp:
+            total += ext
+        out.append({
+            "Refs": ",".join(refs), "Qty": qty, "Value": value,
+            "MPN": mpn, "LCSC": code, "Desc": desc, "DNP": "DNP" if dnp else "",
+            "UnitUSD": "%.4f" % unit, "ExtUSD": "%.4f" % ext,
+        })
+
+    with open(OUT_BOM, "w", encoding="utf-8", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=["Refs", "Qty", "Value", "MPN", "LCSC",
+                                           "Desc", "DNP", "UnitUSD", "ExtUSD"])
+        w.writeheader()
+        w.writerows(out)
+
+    inr = 84.0          # planning rate; the quote is what settles it
+    print("lines %d   parts %d   DNP lines %d   unpriced lines %d"
+          % (len(out), sum(r["Qty"] for r in out),
+             sum(1 for r in out if r["DNP"]), missing))
+    print("components USD %.2f  = INR %.0f at %.0f"
+          % (total, total * inr, inr))
+
+    with open(OUT_MD, "w", encoding="utf-8") as fh:
+        fh.write("# Bill of materials\n\n")
+        fh.write("Prices are LCSC/JLCPCB catalogue, quantity-100 column, "
+                 "exclusive of PCBA fees and assembly labour.\n\n")
+        fh.write("| Qty | Value | MPN | LCSC | Package | DNP | Unit USD | Ext USD |\n")
+        fh.write("|---|---|---|---|---|---|---|---|\n")
+        for r in out:
+            fh.write("| %d | %s | %s | %s | %s | %s | %s | %s |\n"
+                     % (r["Qty"], r["Value"], r["MPN"], r["LCSC"], r["Desc"],
+                        r["DNP"], r["UnitUSD"], r["ExtUSD"]))
+        fh.write("\n**Components USD %.2f / INR %.0f** (%d unpriced lines)\n"
+                 % (total, total * inr, missing))
+    print("wrote", OUT_BOM)
+    print("wrote", OUT_MD)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

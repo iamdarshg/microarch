@@ -8508,6 +8508,334 @@
 		)
 		(uuid "dcfe10ef-0e28-5dd6-aeea-a8ed40f7f621")
 	)
+	(symbol
+		(lib_id "Device:C_Small")
+		(at 190.5 379.73 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "3aa5d683-8854-5686-8f77-11a601114e3b")
+		(property "Reference" "C330"
+			(at 187.198 379.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "22pF"
+			(at 193.802 379.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+			(at 190.5 379.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 190.5 379.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 190.5 379.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "414963b0-02ab-52e7-834f-fa1803bb2311")
+		)
+		(pin "2"
+			(uuid "c2297911-6a68-538d-82d4-97b3ccad0439")
+		)
+		(instances
+			(project "small-board"
+				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/03_pmic.kicad_sch"
+					(reference "C330")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 190.5 377.19) (xy 190.5 374.65)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e8a6b105-e439-582d-a10f-19a7fb2cbee4")
+	)
+	(label "PMIC_XIN"
+		(at 190.5 374.65 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "9d3b2d63-9e98-57a2-ba78-fe000e40cf23")
+	)
+	(wire
+		(pts
+			(xy 190.5 382.27) (xy 190.5 384.81)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3923f551-7faa-5921-8e69-8450da016eb5")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 190.5 384.81 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "441821bf-06cd-5e0d-9fb9-9c3c9b16a984")
+		(property "Reference" "#PWR028"
+			(at 190.5 391.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 190.5 388.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 190.5 384.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 190.5 384.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 190.5 384.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "2ec43235-5669-51a8-a632-be5b3a444ffe")
+		)
+		(instances
+			(project "small-board"
+				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/03_pmic.kicad_sch"
+					(reference "#PWR028")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C_Small")
+		(at 209.55 379.73 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "f022b5a0-064f-5375-bee4-faed0f9f6bd0")
+		(property "Reference" "C331"
+			(at 206.248 379.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "22pF"
+			(at 212.852 379.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+			(at 209.55 379.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 209.55 379.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 209.55 379.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "fb2e4a09-f93f-54a0-82ae-7f3a014a1709")
+		)
+		(pin "2"
+			(uuid "6515c13b-9591-5f41-84f7-b2f0b0212ff5")
+		)
+		(instances
+			(project "small-board"
+				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/03_pmic.kicad_sch"
+					(reference "C331")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 209.55 377.19) (xy 209.55 374.65)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "db547682-3f20-5f98-8a3e-ad0df29b1090")
+	)
+	(label "PMIC_XOUT"
+		(at 209.55 374.65 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "77ef66c7-a1bd-5cce-9fca-a02cacc04e49")
+	)
+	(wire
+		(pts
+			(xy 209.55 382.27) (xy 209.55 384.81)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d391a2c5-3b34-5e5c-b30c-b7729e314cad")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 209.55 384.81 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "8a7505a5-11c9-5f3c-99f0-4a387038a5af")
+		(property "Reference" "#PWR029"
+			(at 209.55 391.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 209.55 388.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 209.55 384.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 209.55 384.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 209.55 384.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "f1443a4f-6b97-5a16-851c-51d40c0e44b1")
+		)
+		(instances
+			(project "small-board"
+				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/03_pmic.kicad_sch"
+					(reference "#PWR029")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(text "I2C0 is the PMIC bus (rk3562-rk809.dtsi: pmic@20 on &i2c0), 10k pull-ups. PWRON has a 100k pull-up: the key shorts it to GND."
 		(exclude_from_sim no)
 		(at 40 380 0)
@@ -8518,7 +8846,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "b9a6debf-c226-540a-b5bf-16d8d58d46d3")
+		(uuid "cf24c362-4964-54e2-8180-0c97fc35560e")
 	)
 	(text "32.768kHz crystal, CL 12.5pF: the RK809 RTC runs from it and drives CLK32K to the SoC's CLK_32K_IN."
 		(exclude_from_sim no)
@@ -8530,7 +8858,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "b74fd330-b386-5674-ba98-1730529e2c62")
+		(uuid "98631c44-1a74-5ae5-b835-64435e0d9c2c")
 	)
 	(rectangle
 		(start 250.19 232.41)
@@ -8542,7 +8870,7 @@
 		(fill
 			(type none)
 		)
-		(uuid "539b4675-61b9-5402-8c5d-e66280ad5b66")
+		(uuid "38e3a321-5dc3-5627-976c-bf403cedc0e4")
 	)
 	(text "Power sequencing  (OTP-fixed, not a board choice)"
 		(exclude_from_sim no)
@@ -8554,7 +8882,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "671f027c-0e96-5fa2-b726-982f89b0b408")
+		(uuid "9ddcb8d5-54d9-58a8-8553-facc0695c890")
 	)
 	(text "seq1: BUCK1 VDD_LOGIC + LDO2 VDDA_0V9 + LDO3 VDDA0V9_PMU"
 		(exclude_from_sim no)
@@ -8565,7 +8893,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "a1fa4b81-7e8b-56e8-aa56-a3fc6357d1c2")
+		(uuid "878405af-4356-5f11-8471-6e2d329d10b4")
 	)
 	(text "seq2: BUCK2 VDD_CPU + BUCK5 VCC_1V8 + LDO6/LDO7/LDO8"
 		(exclude_from_sim no)
@@ -8576,7 +8904,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "1143e70a-6493-5725-ae51-d2784abdb0f0")
+		(uuid "8385613e-688a-5bed-a5d7-b4c593c8704d")
 	)
 	(text "seq3: BUCK3 VCC_DDR           -- DDR is the last analog rail up"
 		(exclude_from_sim no)
@@ -8587,7 +8915,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "cf24c362-4964-54e2-8180-0c97fc35560e")
+		(uuid "764a2bc7-7cb5-5e27-a41d-26853844d45a")
 	)
 	(text "seq4: LDO5 VCCIO_SD + SWOUT1 VCC_3V3 + SWOUT2 VCC3V3_SD"
 		(exclude_from_sim no)
@@ -8598,7 +8926,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "98631c44-1a74-5ae5-b835-64435e0d9c2c")
+		(uuid "fd59de91-eaeb-5748-92e4-531c20e80c31")
 	)
 	(text "OFF at reset, software enables: BUCK4 VDD_GPU, LDO1, LDO4, LDO9"
 		(exclude_from_sim no)
@@ -8609,7 +8937,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "6c326ad9-3866-524d-9d85-0d731c9272e0")
+		(uuid "8737df57-3e19-5c43-8282-80ce690e381a")
 	)
 	(text "2 ms between channels; RESETB asserts 2 ms before any rail falls."
 		(exclude_from_sim no)
@@ -8620,7 +8948,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "9ddcb8d5-54d9-58a8-8553-facc0695c890")
+		(uuid "4453fda6-a6e7-59dc-8daf-14cfad273430")
 	)
 	(text "Source: RK809-5 datasheet Table 4-4 (OTP sequence). Nothing here is tunable on the board."
 		(exclude_from_sim no)
@@ -8632,7 +8960,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "878405af-4356-5f11-8471-6e2d329d10b4")
+		(uuid "8231494b-120a-57bc-84aa-87feae32a8da")
 	)
 	(rectangle
 		(start 250.19 285.75)
@@ -8644,7 +8972,7 @@
 		(fill
 			(type none)
 		)
-		(uuid "8de301f4-6a44-5035-9ed5-76a89545ad5f")
+		(uuid "2dc66330-d275-5a23-a862-768da3206180")
 	)
 	(text "VDD_NPU  (not a PMIC rail)"
 		(exclude_from_sim no)
@@ -8656,7 +8984,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "764a2bc7-7cb5-5e27-a41d-26853844d45a")
+		(uuid "2ed3fefe-aff7-5831-8d18-23b599d442c4")
 	)
 	(text "The RK3562 reference design drives"
 		(exclude_from_sim no)
@@ -8667,7 +8995,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "fd59de91-eaeb-5748-92e4-531c20e80c31")
+		(uuid "448407b2-c049-5638-8f3d-a3e7a6f0e367")
 	)
 	(text "VDD_NPU from a pwm-regulator, not"
 		(exclude_from_sim no)
@@ -8678,7 +9006,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "8737df57-3e19-5c43-8282-80ce690e381a")
+		(uuid "e8ee45d4-4ecd-58aa-a73e-66d91253e3d6")
 	)
 	(text "from a PMIC channel. This board"
 		(exclude_from_sim no)
@@ -8689,7 +9017,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "4453fda6-a6e7-59dc-8daf-14cfad273430")
+		(uuid "310b7a25-5ed1-54e4-acfb-4d2e6ba76d9b")
 	)
 	(text "shares BUCK4 (VDD_GPU, 0.81-0.99V)"
 		(exclude_from_sim no)
@@ -8700,7 +9028,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "8231494b-120a-57bc-84aa-87feae32a8da")
+		(uuid "9c12f395-8f17-532a-aa8b-3a85a69c87b2")
 	)
 	(text "with VDD_NPU: identical windows, and"
 		(exclude_from_sim no)
@@ -8711,7 +9039,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "4fe3f55b-dd3a-59a8-a4dd-25853d781d7f")
+		(uuid "67e9dcc5-21b1-5b61-a38d-dff47d982efc")
 	)
 	(text "it saves a whole buck plus inductor."
 		(exclude_from_sim no)
@@ -8722,7 +9050,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "2ed3fefe-aff7-5831-8d18-23b599d442c4")
+		(uuid "a6d6c6a4-28c5-5047-88c8-3ad1c90cf0e8")
 	)
 	(text "GPU and NPU then cannot be scaled"
 		(exclude_from_sim no)
@@ -8733,7 +9061,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "448407b2-c049-5638-8f3d-a3e7a6f0e367")
+		(uuid "f099be59-48bf-5ba1-9880-b71a506b282b")
 	)
 	(text "independently -- nothing on a 1 TOPS"
 		(exclude_from_sim no)
@@ -8744,7 +9072,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "e8ee45d4-4ecd-58aa-a73e-66d91253e3d6")
+		(uuid "377ba15c-7e9f-57a9-a110-20604e3372de")
 	)
 	(text "part whose NPU is not DVFS-critical."
 		(exclude_from_sim no)
@@ -8755,7 +9083,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "310b7a25-5ed1-54e4-acfb-4d2e6ba76d9b")
+		(uuid "4fe1682c-8b9b-5233-963f-9ae847f173cf")
 	)
 	(text "See docs/decisions.md D5."
 		(exclude_from_sim no)
@@ -8766,7 +9094,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "9c12f395-8f17-532a-aa8b-3a85a69c87b2")
+		(uuid "ae29c2cd-eabb-5517-a9e3-1941b7c0e0ad")
 	)
 	(symbol
 		(lib_id "Device:R_Small")
@@ -8844,7 +9172,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "c3c71f66-3236-5b56-934b-a0139bce0d4d")
+		(uuid "b4bce11c-eb96-5ed6-92e6-cc89bd5e6c79")
 	)
 	(global_label "VDD_GPU"
 		(shape input)
@@ -8856,7 +9184,7 @@
 			)
 			(justify right)
 		)
-		(uuid "453e8225-3ceb-5e23-a921-46fba7dd608f")
+		(uuid "64e4e735-0b8c-5f61-8205-f53b647c784b")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 335.28 299.72 0)
 			(effects
@@ -8875,7 +9203,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "afc83781-ff3f-5ef9-82bc-e85a8399086e")
+		(uuid "eb2dc41a-50a1-560d-834d-ed4ab3a34ea0")
 	)
 	(global_label "VDD_NPU"
 		(shape input)
@@ -8887,7 +9215,7 @@
 			)
 			(justify left)
 		)
-		(uuid "03693856-5c10-5bd3-b516-a18f9a6db916")
+		(uuid "fdbd5604-0361-55fd-8b9f-5959be9a4385")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 345.44 299.72 0)
 			(effects
@@ -8908,7 +9236,7 @@
 		(fill
 			(type none)
 		)
-		(uuid "f4d23c0c-4043-5f1a-a5f6-e9471118a5c1")
+		(uuid "497e6162-d68f-5063-8db5-a115f99aa09d")
 	)
 	(text "PMIC supply inputs  (VCC3V3_SYS = external 3.3V, sheet 13)"
 		(exclude_from_sim no)
@@ -8920,7 +9248,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "ae29c2cd-eabb-5517-a9e3-1941b7c0e0ad")
+		(uuid "f2b76cab-2260-5382-ba05-d50a48d223a1")
 	)
 	(wire
 		(pts
@@ -8930,7 +9258,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b4bce11c-eb96-5ed6-92e6-cc89bd5e6c79")
+		(uuid "dfd7044f-f2f1-53b7-9478-a0a5b4bde3ad")
 	)
 	(global_label "VCC3V3_SYS"
 		(shape input)
@@ -8942,7 +9270,7 @@
 			)
 			(justify right)
 		)
-		(uuid "64e4e735-0b8c-5f61-8205-f53b647c784b")
+		(uuid "a52874d9-11bd-56b0-92da-db776ecac749")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 406.4 181.61 0)
 			(effects
@@ -8961,7 +9289,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "eb2dc41a-50a1-560d-834d-ed4ab3a34ea0")
+		(uuid "abf5fb9a-095f-5c67-8337-7756cbd5bc6b")
 	)
 	(global_label "VCC3V3_SYS"
 		(shape input)
@@ -8973,7 +9301,7 @@
 			)
 			(justify right)
 		)
-		(uuid "fdbd5604-0361-55fd-8b9f-5959be9a4385")
+		(uuid "e34a3f9f-f3f1-5364-906e-8fa580961788")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 406.4 179.07 0)
 			(effects
@@ -8992,7 +9320,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "7c148204-2ca7-5660-81ea-a075db735d68")
+		(uuid "f0ff8dbd-3bdc-5d8a-9d9d-ecb5e3a8b984")
 	)
 	(global_label "VCC3V3_SYS"
 		(shape input)
@@ -9004,7 +9332,7 @@
 			)
 			(justify right)
 		)
-		(uuid "04a81603-136c-5476-b143-0e8e380b3b0a")
+		(uuid "8a008bfb-1ee1-5434-8a5e-0bdb7060f3f8")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 406.4 214.63 0)
 			(effects
@@ -9023,7 +9351,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "dfd7044f-f2f1-53b7-9478-a0a5b4bde3ad")
+		(uuid "eff94899-eb11-5567-aa6e-6628260fde1f")
 	)
 	(global_label "VCC3V3_SYS"
 		(shape input)
@@ -9035,7 +9363,7 @@
 			)
 			(justify left)
 		)
-		(uuid "a52874d9-11bd-56b0-92da-db776ecac749")
+		(uuid "3c673a98-ab76-5da8-b823-7ac2daf0934b")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 454.66 161.29 0)
 			(effects
@@ -9054,7 +9382,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "abf5fb9a-095f-5c67-8337-7756cbd5bc6b")
+		(uuid "17b4ec7a-b4eb-527b-a2ec-59233e3a2a6c")
 	)
 	(global_label "VCC3V3_SYS"
 		(shape input)
@@ -9066,7 +9394,7 @@
 			)
 			(justify right)
 		)
-		(uuid "e34a3f9f-f3f1-5364-906e-8fa580961788")
+		(uuid "9a8f8831-379c-5dc1-b589-c54878b1fc07")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 406.4 209.55 0)
 			(effects
@@ -9085,7 +9413,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f0ff8dbd-3bdc-5d8a-9d9d-ecb5e3a8b984")
+		(uuid "343e831e-42c8-5f0e-abf3-7d856c4709ff")
 	)
 	(global_label "VCC3V3_SYS"
 		(shape input)
@@ -9097,7 +9425,7 @@
 			)
 			(justify right)
 		)
-		(uuid "8a008bfb-1ee1-5434-8a5e-0bdb7060f3f8")
+		(uuid "e1c4d89b-d2b2-5b4c-9f5c-75ec95d0e903")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 406.4 229.87 0)
 			(effects
@@ -9116,7 +9444,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "eff94899-eb11-5567-aa6e-6628260fde1f")
+		(uuid "f511384e-b0d1-5563-9468-ff68d97dd3a7")
 	)
 	(global_label "VCC3V3_SYS"
 		(shape input)
@@ -9128,7 +9456,7 @@
 			)
 			(justify right)
 		)
-		(uuid "3c673a98-ab76-5da8-b823-7ac2daf0934b")
+		(uuid "bb23167c-95a0-5b33-a4cf-29b206977dc3")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 406.4 163.83 0)
 			(effects
@@ -9147,7 +9475,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "17b4ec7a-b4eb-527b-a2ec-59233e3a2a6c")
+		(uuid "79d5022b-50b7-50c0-91f7-b72a73dcb262")
 	)
 	(global_label "VCC3V3_SYS"
 		(shape input)
@@ -9159,7 +9487,7 @@
 			)
 			(justify left)
 		)
-		(uuid "9a8f8831-379c-5dc1-b589-c54878b1fc07")
+		(uuid "a09057f3-7b7e-5bde-89a2-ead74b332d6c")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 454.66 184.15 0)
 			(effects
@@ -9178,7 +9506,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "343e831e-42c8-5f0e-abf3-7d856c4709ff")
+		(uuid "0fa5df91-1b14-5e3e-8e10-f0a72405244e")
 	)
 	(global_label "VCC3V3_SYS"
 		(shape input)
@@ -9190,7 +9518,7 @@
 			)
 			(justify left)
 		)
-		(uuid "e1c4d89b-d2b2-5b4c-9f5c-75ec95d0e903")
+		(uuid "5bb5cb28-4424-5ec5-a8cd-2257d4fce8a2")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 454.66 191.77 0)
 			(effects
@@ -9209,7 +9537,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f511384e-b0d1-5563-9468-ff68d97dd3a7")
+		(uuid "9d919226-c0ad-5d66-85a5-682d917f0019")
 	)
 	(global_label "VCC3V3_SYS"
 		(shape input)
@@ -9221,7 +9549,7 @@
 			)
 			(justify right)
 		)
-		(uuid "bb23167c-95a0-5b33-a4cf-29b206977dc3")
+		(uuid "2c6a3992-85a9-598b-87ce-d2eafd60a346")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 406.4 219.71 0)
 			(effects
@@ -9240,7 +9568,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "79d5022b-50b7-50c0-91f7-b72a73dcb262")
+		(uuid "933b2a9f-34ec-5457-9dc7-0459250552b1")
 	)
 	(global_label "VCC3V3_SYS"
 		(shape input)
@@ -9252,7 +9580,7 @@
 			)
 			(justify left)
 		)
-		(uuid "a09057f3-7b7e-5bde-89a2-ead74b332d6c")
+		(uuid "65d54519-adf4-592d-9bb4-695a9789b2f4")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 454.66 214.63 0)
 			(effects
@@ -9273,7 +9601,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "9b04e5a6-6111-5a64-aa30-cf93863add60")
+		(uuid "7349b3ad-90e7-5540-8184-32e98d3876b8")
 	)
 	(text "vcc1-supply..vcc9-supply = <&vcc3v3_sys>. This is NOT vcc3v3_pmu -- that is LDO6's own output, fed"
 		(exclude_from_sim no)
@@ -9285,7 +9613,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "103e5dcb-07f7-545b-97b7-7ab32e5805ee")
+		(uuid "af03bb6b-2412-5029-9e47-34d35bed1a2c")
 	)
 	(text "from these very pins; joining them would make the part self-starting."
 		(exclude_from_sim no)
@@ -9297,7 +9625,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "a734c726-b2b2-5afc-971e-75738b5d1524")
+		(uuid "bcc4de7a-28d5-5655-a57d-716a9d06a539")
 	)
 	(symbol
 		(lib_id "Device:C_Small")
@@ -9376,13 +9704,13 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "aae64b3b-0d7c-5681-beb4-d7a2b5cad6ab")
+		(uuid "aeece0ea-eecf-5449-aca1-e282e29ab5ad")
 	)
 	(junction
 		(at 340.36 80.01)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "b3618eaa-ddaa-5fb1-bfa5-35f68d03f805")
+		(uuid "3007ef41-8a81-5bb3-b55a-6267432c9eaf")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -9392,8 +9720,8 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "441821bf-06cd-5e0d-9fb9-9c3c9b16a984")
-		(property "Reference" "#PWR028"
+		(uuid "081ffad5-42a6-5e62-aaba-0685cb4eeb26")
+		(property "Reference" "#PWR030"
 			(at 340.36 97.79 0)
 			(effects
 				(font
@@ -9438,12 +9766,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "2ec43235-5669-51a8-a632-be5b3a444ffe")
+			(uuid "1a622c73-cd8d-5885-b46f-80694ad321de")
 		)
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/03_pmic.kicad_sch"
-					(reference "#PWR028")
+					(reference "#PWR030")
 					(unit 1)
 				)
 			)
@@ -9526,13 +9854,13 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "3c993c78-b294-52da-a450-679b7a599a69")
+		(uuid "6811cbbb-7b19-5cd8-afd3-0a364f6c9d7f")
 	)
 	(junction
 		(at 351.79 80.01)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "47e94cd6-00fd-5921-9bce-14abaf2c5965")
+		(uuid "7ad131f2-7779-531c-a413-dcecbc198699")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -9542,8 +9870,8 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "8a7505a5-11c9-5f3c-99f0-4a387038a5af")
-		(property "Reference" "#PWR029"
+		(uuid "84213ae5-2ae0-56db-988f-cd8ffa3f66eb")
+		(property "Reference" "#PWR031"
 			(at 351.79 97.79 0)
 			(effects
 				(font
@@ -9588,12 +9916,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "f1443a4f-6b97-5a16-851c-51d40c0e44b1")
+			(uuid "c922742d-9fe9-57b4-b427-90a2a143f1e5")
 		)
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/03_pmic.kicad_sch"
-					(reference "#PWR029")
+					(reference "#PWR031")
 					(unit 1)
 				)
 			)
@@ -9607,7 +9935,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "ab655083-861c-582a-af57-9d41cef10a74")
+		(uuid "8aa0489d-5f25-570d-8db7-afe2f7991d1d")
 	)
 	(wire
 		(pts
@@ -9617,7 +9945,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "095c4099-78c0-5155-9dcc-765d0c456dd4")
+		(uuid "d77faca7-7a61-5071-8f8f-926f81388a3c")
 	)
 	(global_label "VCC3V3_SYS"
 		(shape input)
@@ -9629,7 +9957,7 @@
 			)
 			(justify right)
 		)
-		(uuid "f353240d-11e9-5861-992a-d798987063f9")
+		(uuid "2f296441-6dd3-5151-96fe-cf82068600ab")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 335.28 80.01 0)
 			(effects
@@ -9717,13 +10045,13 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "8b1b4fbc-5c77-5a52-92c7-b9c973e23194")
+		(uuid "d5c214af-f807-5642-b168-a26cc5243659")
 	)
 	(junction
 		(at 439.42 80.01)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "f57cd0a8-bd8c-5bd9-89bd-566d607c1c79")
+		(uuid "6e3822cc-590d-5109-83f3-dbf6bda62726")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -9733,8 +10061,8 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "081ffad5-42a6-5e62-aaba-0685cb4eeb26")
-		(property "Reference" "#PWR030"
+		(uuid "697f48c6-7d22-512d-b124-16f0d2bd13e0")
+		(property "Reference" "#PWR032"
 			(at 439.42 97.79 0)
 			(effects
 				(font
@@ -9779,12 +10107,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "1a622c73-cd8d-5885-b46f-80694ad321de")
+			(uuid "bc4d8b9a-ee67-5f0b-b670-efa243e628a7")
 		)
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/03_pmic.kicad_sch"
-					(reference "#PWR030")
+					(reference "#PWR032")
 					(unit 1)
 				)
 			)
@@ -9798,7 +10126,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "51a2ede0-8c6f-5c21-8be7-ec2f95a23092")
+		(uuid "0f340f12-f1e7-57ec-9735-03a87c94bd51")
 	)
 	(global_label "VCC3V3_SYS"
 		(shape input)
@@ -9810,7 +10138,7 @@
 			)
 			(justify right)
 		)
-		(uuid "34f87368-d2d3-5332-b0a7-95ec098fe801")
+		(uuid "834432fd-8f96-526a-ae42-5b8f639a073a")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 434.34 80.01 0)
 			(effects
@@ -9831,7 +10159,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "8bed1fb7-286c-51a4-8f96-72bf86f86aa2")
+		(uuid "68d63ba5-a6e2-5211-ae6f-2bec223af94e")
 	)
 	(text "3.3V rail with 2.2uF local."
 		(exclude_from_sim no)
@@ -9843,7 +10171,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "56a30aa7-2b67-59c8-b153-d180cec42e54")
+		(uuid "8f6bcd11-f227-5898-8fe0-55ed12d0ddd8")
 	)
 	(rectangle
 		(start 340.36 270.51)
@@ -9855,7 +10183,7 @@
 		(fill
 			(type none)
 		)
-		(uuid "0ed924ad-36b8-501e-a853-152db3704249")
+		(uuid "ab52ba59-c41b-563f-821e-6e43d3058e09")
 	)
 	(text "Battery gauge and auto-on  (RK809 internal coulomb counter)"
 		(exclude_from_sim no)
@@ -9867,7 +10195,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "92dc6f9b-9a27-5a8a-95e5-f4c510040f7f")
+		(uuid "9ac1de0f-3b7f-5b9d-824c-6a67053170b2")
 	)
 	(wire
 		(pts
@@ -9877,7 +10205,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "0f340f12-f1e7-57ec-9735-03a87c94bd51")
+		(uuid "e26cdd48-31f0-5f34-a630-bbcdbb623515")
 	)
 	(label "PMIC_BATDIV"
 		(at 454.66 186.69 0)
@@ -9887,7 +10215,7 @@
 			)
 			(justify left)
 		)
-		(uuid "36a54c7c-119c-5c63-87db-cab87566797f")
+		(uuid "49fc1718-e36e-5e5b-90e7-33d2b9954946")
 	)
 	(wire
 		(pts
@@ -9897,7 +10225,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b9a4b22a-79b3-5c78-afdf-697198e977d0")
+		(uuid "c61cee96-7752-55b3-bd00-a98f77035d80")
 	)
 	(global_label "BAT_PACK"
 		(shape input)
@@ -9908,7 +10236,7 @@
 			)
 			(justify left)
 		)
-		(uuid "27a9dd50-dc14-522e-acba-e49d2b6ec98d")
+		(uuid "bb7b2b2a-4b5a-51fe-9e73-9bb7c70a6e35")
 	)
 	(wire
 		(pts
@@ -9918,7 +10246,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "28d26e44-b61a-5ddf-ba38-8c80c68ec84f")
+		(uuid "20d26b38-7faf-5fc5-acf6-798b87ae97bb")
 	)
 	(global_label "VBAT"
 		(shape input)
@@ -9930,7 +10258,7 @@
 			)
 			(justify left)
 		)
-		(uuid "65201e9a-2af5-510a-a9af-a715d1f6ef31")
+		(uuid "b3644103-2de5-5baf-9818-61751d37b641")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 454.66 168.91 0)
 			(effects
@@ -9949,7 +10277,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e26cdd48-31f0-5f34-a630-bbcdbb623515")
+		(uuid "e8902edf-f710-5ef5-ac14-066de108549e")
 	)
 	(label "PMIC_VDC"
 		(at 454.66 173.99 0)
@@ -9959,7 +10287,7 @@
 			)
 			(justify left)
 		)
-		(uuid "49fc1718-e36e-5e5b-90e7-33d2b9954946")
+		(uuid "e05ff097-0005-5241-ae5c-fb30a819995c")
 	)
 	(wire
 		(pts
@@ -9969,7 +10297,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "c61cee96-7752-55b3-bd00-a98f77035d80")
+		(uuid "f860a398-a7f0-5a92-999f-3d9520c6a296")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -9979,8 +10307,8 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "84213ae5-2ae0-56db-988f-cd8ffa3f66eb")
-		(property "Reference" "#PWR031"
+		(uuid "c301a4a6-0e14-5233-b6f3-c3f859acc78a")
+		(property "Reference" "#PWR033"
 			(at 454.66 215.9 0)
 			(effects
 				(font
@@ -10025,12 +10353,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "c922742d-9fe9-57b4-b427-90a2a143f1e5")
+			(uuid "40a2bf83-7d2b-5986-95d1-c72eb9b3fa16")
 		)
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/03_pmic.kicad_sch"
-					(reference "#PWR031")
+					(reference "#PWR033")
 					(unit 1)
 				)
 			)
@@ -10044,7 +10372,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "36a82afa-e52c-53d0-9201-d8629bb1eb8d")
+		(uuid "c0153778-8e20-59ae-a26d-bb85f5c93076")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -10054,8 +10382,8 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "697f48c6-7d22-512d-b124-16f0d2bd13e0")
-		(property "Reference" "#PWR032"
+		(uuid "2ab9e0a8-0811-5e64-bacf-4fd5a89b0cc3")
+		(property "Reference" "#PWR034"
 			(at 430.53 254 0)
 			(effects
 				(font
@@ -10100,12 +10428,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "bc4d8b9a-ee67-5f0b-b670-efa243e628a7")
+			(uuid "41657390-3bea-5ff9-ba1c-b7cf4309c8e7")
 		)
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/03_pmic.kicad_sch"
-					(reference "#PWR032")
+					(reference "#PWR034")
 					(unit 1)
 				)
 			)
@@ -10257,7 +10585,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "20d26b38-7faf-5fc5-acf6-798b87ae97bb")
+		(uuid "2f666104-d23b-5084-acf9-376264574755")
 	)
 	(global_label "VBAT"
 		(shape input)
@@ -10269,7 +10597,7 @@
 			)
 			(justify right)
 		)
-		(uuid "b3644103-2de5-5baf-9818-61751d37b641")
+		(uuid "db8dbac1-d399-5739-88f9-391a641092f3")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 359.41 287.02 0)
 			(effects
@@ -10288,7 +10616,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e8902edf-f710-5ef5-ac14-066de108549e")
+		(uuid "d299c8b5-14cd-5ed5-a96c-0bbbac91ab84")
 	)
 	(label "PMIC_BATDIV"
 		(at 359.41 297.18 180)
@@ -10298,7 +10626,7 @@
 			)
 			(justify right)
 		)
-		(uuid "e05ff097-0005-5241-ae5c-fb30a819995c")
+		(uuid "bf194c3d-1afb-500f-ab51-af6af2dcf59d")
 	)
 	(wire
 		(pts
@@ -10308,7 +10636,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f860a398-a7f0-5a92-999f-3d9520c6a296")
+		(uuid "74c725f0-3603-51a5-9917-a70e8a4c977c")
 	)
 	(label "PMIC_BATDIV"
 		(at 359.41 294.64 180)
@@ -10318,7 +10646,7 @@
 			)
 			(justify right)
 		)
-		(uuid "2fd86dd7-9e1e-5a84-bca2-10c0e17fd345")
+		(uuid "70bf4053-c6ae-5852-a70f-9be39933b794")
 	)
 	(wire
 		(pts
@@ -10328,7 +10656,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "2f666104-d23b-5084-acf9-376264574755")
+		(uuid "8c89f663-783f-5941-b66c-4cea35c393ea")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -10338,8 +10666,8 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "c301a4a6-0e14-5233-b6f3-c3f859acc78a")
-		(property "Reference" "#PWR033"
+		(uuid "70ba68da-6e60-5ca3-9df9-de092e67fe8c")
+		(property "Reference" "#PWR035"
 			(at 359.41 311.15 0)
 			(effects
 				(font
@@ -10384,12 +10712,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "40a2bf83-7d2b-5986-95d1-c72eb9b3fa16")
+			(uuid "0f6b753e-134b-5e16-8749-5dfd006cacd9")
 		)
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/03_pmic.kicad_sch"
-					(reference "#PWR033")
+					(reference "#PWR035")
 					(unit 1)
 				)
 			)
@@ -10472,7 +10800,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "7871b9a9-8995-5d9f-8333-b2aacaba69f8")
+		(uuid "42b52ca8-92fd-51f4-a5f5-dc19050a38bb")
 	)
 	(label "PMIC_BATDIV"
 		(at 340.36 298.45 180)
@@ -10482,7 +10810,7 @@
 			)
 			(justify right)
 		)
-		(uuid "1ca63519-e1d4-5b9d-aa75-4c30ffe246ce")
+		(uuid "944dfbb2-700a-57a1-b4a8-fbbe3ff120a1")
 	)
 	(wire
 		(pts
@@ -10492,7 +10820,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f99a04a1-622d-5f6f-9d1c-111abe17fa25")
+		(uuid "bcbe8af8-ee45-5205-b3af-f804492008bc")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -10502,8 +10830,8 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "2ab9e0a8-0811-5e64-bacf-4fd5a89b0cc3")
-		(property "Reference" "#PWR034"
+		(uuid "2896b275-6c53-5056-bca7-7e33a126f972")
+		(property "Reference" "#PWR036"
 			(at 340.36 314.96 0)
 			(effects
 				(font
@@ -10548,12 +10876,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "41657390-3bea-5ff9-ba1c-b7cf4309c8e7")
+			(uuid "6ab33194-5462-543f-bdac-995962005aa5")
 		)
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/03_pmic.kicad_sch"
-					(reference "#PWR034")
+					(reference "#PWR036")
 					(unit 1)
 				)
 			)
@@ -10705,7 +11033,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "74c725f0-3603-51a5-9917-a70e8a4c977c")
+		(uuid "0ea0e92b-e3ea-5309-a33d-9fa9bd0ba827")
 	)
 	(global_label "VBUS_C"
 		(shape input)
@@ -10717,7 +11045,7 @@
 			)
 			(justify right)
 		)
-		(uuid "fe69c471-b0c4-5f8f-9d6d-fe7506a3441d")
+		(uuid "6923c658-2055-58ee-a0a0-043b2a64e93c")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 439.42 287.02 0)
 			(effects
@@ -10736,7 +11064,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "8c89f663-783f-5941-b66c-4cea35c393ea")
+		(uuid "4af23272-b126-5f9e-ace0-272a8b9721e9")
 	)
 	(label "PMIC_VDC"
 		(at 439.42 297.18 180)
@@ -10746,7 +11074,7 @@
 			)
 			(justify right)
 		)
-		(uuid "35cff48a-cb7c-5db1-8ed6-46d324270037")
+		(uuid "496fb093-45c6-592d-bdd4-a88c746604f8")
 	)
 	(wire
 		(pts
@@ -10756,7 +11084,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "6b72bc02-0858-5322-b1aa-7af3726425d3")
+		(uuid "eda7c117-c2d6-5e54-a4c0-bf7bf6f9554c")
 	)
 	(label "PMIC_VDC"
 		(at 439.42 294.64 180)
@@ -10766,7 +11094,7 @@
 			)
 			(justify right)
 		)
-		(uuid "f31dde3e-7f00-5666-8c5b-1194be95b773")
+		(uuid "539bf2c2-defe-5417-a67f-19376b344cb8")
 	)
 	(wire
 		(pts
@@ -10776,7 +11104,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "0ea0e92b-e3ea-5309-a33d-9fa9bd0ba827")
+		(uuid "c2f905f8-212a-5fa9-a157-04e1c0712a98")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -10786,8 +11114,8 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "70ba68da-6e60-5ca3-9df9-de092e67fe8c")
-		(property "Reference" "#PWR035"
+		(uuid "beb3abaf-c563-5984-9c89-c1d0a90269b9")
+		(property "Reference" "#PWR037"
 			(at 439.42 311.15 0)
 			(effects
 				(font
@@ -10832,12 +11160,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "0f6b753e-134b-5e16-8749-5dfd006cacd9")
+			(uuid "0a618f30-4b12-52a5-941d-dd438a95e160")
 		)
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/03_pmic.kicad_sch"
-					(reference "#PWR035")
+					(reference "#PWR037")
 					(unit 1)
 				)
 			)
@@ -10920,7 +11248,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e18c53d3-94ac-5e91-83d0-9e0d5b8b34c4")
+		(uuid "ba2c6926-6ba0-54dc-bfa3-ae495f8c80ba")
 	)
 	(label "PMIC_VDC"
 		(at 469.9 298.45 180)
@@ -10930,7 +11258,7 @@
 			)
 			(justify right)
 		)
-		(uuid "a4a56bba-82e0-591d-a03d-e11c09be6867")
+		(uuid "ee32c982-4b5c-55e7-8806-7100a3fe200f")
 	)
 	(wire
 		(pts
@@ -10940,7 +11268,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "34f5e35f-1aab-5f88-8df0-76fc81a59210")
+		(uuid "92ce2492-8a39-5949-837c-abcec746b75f")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -10950,8 +11278,8 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "2896b275-6c53-5056-bca7-7e33a126f972")
-		(property "Reference" "#PWR036"
+		(uuid "1c0655e5-bae1-55eb-bfd4-1fc24141cc9b")
+		(property "Reference" "#PWR038"
 			(at 469.9 314.96 0)
 			(effects
 				(font
@@ -10996,12 +11324,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "6ab33194-5462-543f-bdac-995962005aa5")
+			(uuid "d77879c5-6366-5fa0-9ab1-0527ea623335")
 		)
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/03_pmic.kicad_sch"
-					(reference "#PWR036")
+					(reference "#PWR038")
 					(unit 1)
 				)
 			)
@@ -11016,7 +11344,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "9779ff4a-8090-5348-a4a1-898617c98ddb")
+		(uuid "f479e25a-3029-5c55-9286-42cf8905c0fb")
 	)
 	(text "between SNSN/SNSP sits on the charger sheet. This gives 16-bit V +"
 		(exclude_from_sim no)
@@ -11027,7 +11355,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "b1041149-a900-5686-8658-2bb8f86e0785")
+		(uuid "5611c137-32bf-5fc7-b25a-a8ca398a4f27")
 	)
 	(text "16-bit I + a 32-bit coulomb counter at +/-0.5% above 0.2A. The"
 		(exclude_from_sim no)
@@ -11038,7 +11366,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "c9d66d2a-3bbd-562d-9f3c-388079aa7b3f")
+		(uuid "8908c6dd-17de-550d-961b-469b9cf3c9ad")
 	)
 	(text "board ALSO fits a CW2015 (sheet 04) because the RK809 counters are"
 		(exclude_from_sim no)
@@ -11049,7 +11377,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "7fea8072-0660-55c7-a3fa-2fbce9e9c748")
+		(uuid "51322fc8-0d64-57aa-87bb-dae1328522e2")
 	)
 	(text "cleared by any PMIC reset, and a pack gauge has to survive that."
 		(exclude_from_sim no)
@@ -11060,7 +11388,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "5d2a4f15-df39-5226-84af-6155f1036436")
+		(uuid "81a9379c-f7b3-5abb-a307-20ebf5a37fbc")
 	)
 	(text "VDC senses VBUS through 100k/100k: VDC > 0.55V starts the PMIC"
 		(exclude_from_sim no)
@@ -11071,7 +11399,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "6b9bb4aa-2422-51da-9d18-7e07cec85705")
+		(uuid "e5649042-6536-5f2c-8978-1d7417396012")
 	)
 	(text "140ms later, so plugging USB powers the board on. With no VBUS the"
 		(exclude_from_sim no)
@@ -11082,7 +11410,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "f479e25a-3029-5c55-9286-42cf8905c0fb")
+		(uuid "d36c7f03-dcd4-5d70-999e-2fda2ebde34a")
 	)
 	(text "PWRON key does it."
 		(exclude_from_sim no)
@@ -11093,7 +11421,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "5611c137-32bf-5fc7-b25a-a8ca398a4f27")
+		(uuid "7dae6b3d-3091-5c95-8acd-20099611a07f")
 	)
 	(rectangle
 		(start 340.36 355.6)
@@ -11105,7 +11433,7 @@
 		(fill
 			(type none)
 		)
-		(uuid "6efc91f0-5612-58da-b396-c86cf7eb41f6")
+		(uuid "c9ed1d69-7d55-5b05-832e-c5a14002a8bc")
 	)
 	(text "Codec: not used on this board"
 		(exclude_from_sim no)
@@ -11117,95 +11445,95 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "51322fc8-0d64-57aa-87bb-dae1328522e2")
+		(uuid "3e759fc2-2cb1-573d-acab-799b9e5d1009")
 	)
 	(no_connect
 		(at 408.94 189.23)
-		(uuid "451c40f9-719e-59a0-8596-bb26ab3b69f0")
-	)
-	(no_connect
-		(at 408.94 191.77)
-		(uuid "efe051e9-e8da-56bb-86c4-88aecdbc790d")
-	)
-	(no_connect
-		(at 408.94 194.31)
-		(uuid "fc4e25af-070b-5da7-b9d7-74675f38a625")
-	)
-	(no_connect
-		(at 408.94 196.85)
-		(uuid "8b85f2bf-cefb-5a83-8255-56a65b246450")
-	)
-	(no_connect
-		(at 408.94 199.39)
-		(uuid "eaafca9a-5530-5e89-bc51-2d46d828ae93")
-	)
-	(no_connect
-		(at 408.94 201.93)
-		(uuid "066ce593-c648-5473-bd07-8cecdf42150c")
-	)
-	(no_connect
-		(at 408.94 234.95)
 		(uuid "6f1e7342-503e-56f3-b181-0aa2aef017d8")
 	)
 	(no_connect
-		(at 408.94 237.49)
+		(at 408.94 191.77)
 		(uuid "aa425d93-ac1f-5d7a-b603-507db5ed5097")
 	)
 	(no_connect
-		(at 408.94 240.03)
+		(at 408.94 194.31)
 		(uuid "0db972dd-5427-5cbd-b3fd-e19d55966e88")
 	)
 	(no_connect
-		(at 452.12 240.03)
+		(at 408.94 196.85)
 		(uuid "6b64ecef-b18e-5181-8a5e-ea8381f7c009")
 	)
 	(no_connect
-		(at 452.12 237.49)
+		(at 408.94 199.39)
 		(uuid "8e98061a-9990-526d-be0d-8151d34e4d91")
 	)
 	(no_connect
-		(at 452.12 234.95)
+		(at 408.94 201.93)
 		(uuid "1413d60a-2b8c-51bf-b48d-487a221af97a")
 	)
 	(no_connect
-		(at 452.12 232.41)
+		(at 408.94 234.95)
 		(uuid "ce7fd3a5-7af8-525c-9294-338b4bb74f22")
 	)
 	(no_connect
-		(at 452.12 229.87)
+		(at 408.94 237.49)
 		(uuid "b485f526-eb51-5aa6-8e8d-25e3a7d6ce65")
 	)
 	(no_connect
-		(at 452.12 227.33)
+		(at 408.94 240.03)
 		(uuid "30c2852e-a05d-5848-a5f8-da3bbf80d482")
 	)
 	(no_connect
-		(at 452.12 224.79)
+		(at 452.12 240.03)
 		(uuid "a382843c-d85a-58d2-ad4c-d49c06579454")
 	)
 	(no_connect
-		(at 452.12 222.25)
+		(at 452.12 237.49)
 		(uuid "ccc1a701-3fd8-57d8-bc2b-9bec40dbcd16")
 	)
 	(no_connect
-		(at 452.12 219.71)
+		(at 452.12 234.95)
 		(uuid "432d094c-6cae-52d7-9387-1fdac607b797")
 	)
 	(no_connect
-		(at 452.12 217.17)
+		(at 452.12 232.41)
 		(uuid "2ecf8d1b-5154-5903-926a-11d3bc79dbfd")
 	)
 	(no_connect
-		(at 452.12 207.01)
+		(at 452.12 229.87)
 		(uuid "618858d5-8fd6-5803-badf-9ae8ae07cd61")
 	)
 	(no_connect
-		(at 452.12 212.09)
+		(at 452.12 227.33)
 		(uuid "e8ba1b68-3287-550d-a99b-b79b0d9a4abf")
 	)
 	(no_connect
-		(at 452.12 176.53)
+		(at 452.12 224.79)
 		(uuid "ffd8a2d1-02c1-52f3-92c1-131b59908d5a")
+	)
+	(no_connect
+		(at 452.12 222.25)
+		(uuid "1646f8a5-2aca-5c5c-a5f1-26342e83e968")
+	)
+	(no_connect
+		(at 452.12 219.71)
+		(uuid "16e2d122-bfc2-539d-9ae6-c7c2eafdf68a")
+	)
+	(no_connect
+		(at 452.12 217.17)
+		(uuid "ca05159d-b9b3-568a-b765-6892ded2102b")
+	)
+	(no_connect
+		(at 452.12 207.01)
+		(uuid "d155f569-4a51-5f7c-8c23-b0189b69cd3e")
+	)
+	(no_connect
+		(at 452.12 212.09)
+		(uuid "eb85d597-3a2c-56fe-a210-d49283388f8e")
+	)
+	(no_connect
+		(at 452.12 176.53)
+		(uuid "288b7db2-202d-5ef8-a310-094d23ea72a8")
 	)
 	(text "The RK809 codec, its charge pump and its headphone amplifier are all"
 		(exclude_from_sim no)
@@ -11216,7 +11544,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "70f88364-dff4-5d5b-bd01-a5eacab1e82e")
+		(uuid "57169fb9-544e-54ea-859f-4c312d8fc05e")
 	)
 	(text "left at no-connect: the brief specifies a MAX98357A I2S amplifier and"
 		(exclude_from_sim no)
@@ -11227,7 +11555,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "a1afb83c-214b-5c91-a119-0a00927c2ade")
+		(uuid "2a8a157d-a575-56c0-a12a-9ba461402669")
 	)
 	(text "a PDM microphone, so biasing an unused analog codec only adds noise."
 		(exclude_from_sim no)
@@ -11238,7 +11566,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "406e8932-ec4b-503f-b436-f4b2cb4b211b")
+		(uuid "8f95f4b9-5782-5bac-ac71-b01dd2f2c7fc")
 	)
 	(text "Codec pins: I2S 14-19, analog 32-44, VREF 46, 1.8V LDO 48."
 		(exclude_from_sim no)
@@ -11249,7 +11577,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "483ff5b2-34b4-52ec-a8bd-578460ffda07")
+		(uuid "51787ad6-1eac-504c-a6ec-cb031dd453b9")
 	)
 	(text "EXT_EN (pin 60) enables an external HV buck; meaningless on 1S."
 		(exclude_from_sim no)
@@ -11260,7 +11588,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "ce6a1c49-fc80-55a1-b5da-d03af4369807")
+		(uuid "07a8fa44-896b-52e9-a7c9-dbcef4dc6e28")
 	)
 	(embedded_fonts no)
 )

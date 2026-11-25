@@ -200,9 +200,15 @@ def build(sch):
     # the pad measurable at bring-up.
     pg = Res(S, "R", "R208", "100k", 180.0, 340.0)
     pg.both("VTT_PGOOD", "VCC_3V3")
+    # REFOUT may not be left open (TI SLUS812E): 0.1 uF on the REFOUT/REFIN node.
+    refc = Res(S, "C", "C208", "100nF", 100.0, 372.0)
+    refc.both("VTT_REF", "GND")
     S.text("R206/R207 = 10k/10k set VTT = VDDQ/2 = 0.675V.", 40.0, 372.0,
            size=1.016, italic=True)
-    S.decouple("VCC_DDR", 40.0, 380.0, ["10uF", "10uF", "10uF"],
+    # ON VTT, NOT ON VCC_DDR. These three were wired to the DDR rail, so the
+    # TPS51200 drove 30 nets with no output capacitance at all -- outside its own
+    # "minimum 20 uF" requirement and unstable under a CA burst.
+    S.decouple("VTT", 40.0, 380.0, ["10uF", "10uF", "10uF"],
                ["C205", "C206", "C207"], pitch=11.43)
     S.text("VTT bulk: 3 x 10uF 6V3 on VO (TI SLUS812E asks for >= 20uF).",
            40.0, 402.0, size=1.016, italic=True)
@@ -216,7 +222,7 @@ def build(sch):
     # pulls the fly-by to 0.675 V, killing the undershoot that a bare DDR3L
     # point-to-point bus shows at 1600 MT/s. DNP by default (the EVB has no
     # VTT rail at all) -- see docs/decisions.md D4 for the trade.
-    S.section("VTT termination bank  (DNP - fit for eye-scan bring-up)",
+    S.section("VTT termination bank  (fitted)",
               300.0, 330.0)
     _ca = sorted({v for v in nets.ddr_device_nets(0).values()
                   if v.startswith(("DDR3_A", "DDR3_BA", "DDR3_RAS", "DDR3_CAS",
@@ -227,12 +233,12 @@ def build(sch):
         _col, _row = divmod(_i, 14)
         _x = 300.0 + _col * 62.0
         _y = 344.0 + _row * 7.62
-        _r = Res(S, "R", "R2%02d" % (10 + _i), "40.2R 1pct DNP", _x, _y, rot=90)
+        _r = Res(S, "R", "R2%02d" % (10 + _i), "40.2R 1pct", _x, _y, rot=90)
         _r.both(_net, "VTT")
     S.text("28 x 40.2 R 1pct to VTT on A0-15, BA0-2, RASN, CASN, WEN, CLK,"
            " CKE, CS0N, ODT0, RESETN.", 300.0, 452.0, size=1.016, italic=True)
-    S.text("DNP: fit only if the 1600 MT/s eye-scan shows undershoot. Without"
-           " them VTT is loaded by its",
+    S.text("Populated: the brief specifies the TPS51200, and a VTT regulator"
+           " whose only load is its",
            300.0, 456.0, size=1.016, italic=True)
     S.text("own 30uF bulk and nothing else, which the TPS51200 handles."
            " See docs/decisions.md D4.",

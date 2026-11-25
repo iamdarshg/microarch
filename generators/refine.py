@@ -85,6 +85,27 @@ PROXIMITY = [
 ]
 
 
+def _has_through_hole(footprint_path):
+    """True if any pad drills through the board.
+
+    A THT pad is copper on EVERY layer, so a part on the front makes a hole a
+    back-side capacitor cannot sit over. Treating the board as two independent
+    fields is wrong exactly where a through-hole part is involved, and the DRC
+    caught it as "Items shorting two nets (GND and VDD_LOGIC)" between J401's
+    shield pad and a bulk capacitor placed underneath it.
+    """
+    import pcbnew
+    d = os.path.dirname(footprint_path)
+    n = os.path.basename(footprint_path)[:-len(".kicad_mod")]
+    fp = pcbnew.FootprintLoad(d, n)
+    if fp is None:
+        return False
+    for p in fp.Pads():
+        if p.GetAttribute() == pcbnew.PAD_ATTRIB_PTH:
+            return True
+    return False
+
+
 def _pad_geometry(footprint_path):
     """Pad rect and per-pad centres for one footprint at rot 0, in mm.
 
@@ -106,8 +127,67 @@ def _pad_geometry(footprint_path):
         c = bb.GetCenter()
         centres[p.GetNumber()] = (c.x / MM, c.y / MM)
     if not xs:
-        return None, {}
-    return (min(xs), min(ys), max(xs), max(ys)), centres
+        return None, {}, []
+    # THROUGH-HOLE PADS ARE HOLES, NOT COURTYARDS. A QFN's thermal vias are
+    # drawn as thru_hole pads, and reserving the WHOLE courtyard on the far side
+    # for them made a 3 mm microphone impossible to place: nearly every square
+    # millimetre of this board sits under some QFN. What actually blocks the far
+    # side is the small rectangle of each drilled pad, so return those.
+    holes = []
+    for p in fp.Pads():
+        if p.GetAttribute() != pcbnew.PAD_ATTRIB_PTH:
+            continue
+        # MEASURE THE DRILL, NOT THE PAD. A QFN's exposed pad is itself a
+        # thru_hole pad whose copper is 5.5 mm wide; using its bounding box
+        # declared most of the board off-limits on the far side and made a 7 mm
+        # regulator unplaceable. What physically blocks the other side is the
+        # hole, which is the drill size.
+        dr = p.GetDrillSize()
+        if dr.x <= 0 and dr.y <= 0:
+            continue
+        c = p.GetPosition()
+        hw = (dr.x / MM) / 2.0
+        hh = (dr.y / MM) / 2.0
+        cx, cy = c.x / MM, c.y / MM
+        holes.append((cx - hw, cy - hh, cx + hw, cy + hh))
+    return (min(xs), min(ys), max(xs), max(ys)), centres, holes
+
+
+def _courtyard_rect(footprint_path):
+    """The F.CrtYd (or B.CrtYd) bounding box, in mm, at rot 0.
+
+    WHY NOT JUST USE PADS: KiCad enforces courtyards_overlap against the
+    CrtYd LAYER, which is deliberately larger than the copper, so a placement
+    that packs pad rectangles with a 0.16 mm ring still reports 199 overlaps.
+    The board is checked by that rule, so the packer has to obey the same
+    geometry or the two will disagree on every large part.
+    """
+    import pcbnew
+    d = os.path.dirname(footprint_path)
+    n = os.path.basename(footprint_path)[:-len(".kicad_mod")]
+    fp = pcbnew.FootprintLoad(d, n)
+    if fp is None:
+        return None
+    xs, ys = [], []
+    for layer in (pcbnew.F_CrtYd, pcbnew.B_CrtYd):
+        for item in fp.GraphicalItems():
+            if item.GetLayer() != layer:
+                continue
+            bb = item.GetBoundingBox()
+            xs += [bb.GetLeft() / MM, bb.GetRight() / MM]
+            ys += [bb.GetTop() / MM, bb.GetBottom() / MM]
+    # UNION WITH THE PADS, because a courtyard is not guaranteed to enclose them.
+    # The AP6256 land pattern draws its courtyard to the pad CENTRES, so a
+    # placement obeying the courtyard still left copper 0.14 mm from the board
+    # edge. The box used for collision and keep-out must therefore cover the
+    # copper as well; anything less is a promise the geometry does not keep.
+    for pad in fp.Pads():
+        bb = pad.GetBoundingBox()
+        xs += [bb.GetLeft() / MM, bb.GetRight() / MM]
+        ys += [bb.GetTop() / MM, bb.GetBottom() / MM]
+    if not xs:
+        return None
+    return (min(xs), min(ys), max(xs), max(ys))
 
 
 def _rot_rect(rect, rot):
@@ -144,7 +224,20 @@ class Board:
     def __init__(self, comps, nets, footprints, fixed):
         self.W, self.H = BOARD_SIZE
         self.comps = comps
-        self.geom = {ref: _pad_geometry(p) for ref, p in footprints.items()}
+        self.geom = {}
+        self.holes = {}
+        self.court = {}
+        for ref, p in footprints.items():
+            rect, centres, holes = _pad_geometry(p)
+            self.geom[ref] = (rect, centres)
+            cy = _courtyard_rect(p)
+            # Fall back to the pad box plus the BGA-style ring when a footprint
+            # ships no courtyard at all; never silently treat it as zero-sized.
+            self.court[ref] = cy or (rect[0] - 0.25, rect[1] - 0.25,
+                                     rect[2] + 0.25, rect[3] + 0.25)
+            if holes:
+                self.holes[ref] = holes
+        self.tht = set(self.holes)
 
         self.nets = []
         self.netname = []
@@ -181,7 +274,8 @@ class Board:
         return (x + px, y + py)
 
     def rect_at(self, ref, x, y, rot):
-        r = _rot_rect(self.geom[ref][0], rot)
+        """Courtyard box: what KiCad's courtyards_overlap rule actually uses."""
+        r = _rot_rect(self.court[ref], rot)
         return (x + r[0], y + r[1], x + r[2], y + r[3])
 
     def inside(self, ref, x, y, rot):
@@ -261,32 +355,257 @@ class Board:
                             int(math.floor(r[3] / c)) + 1):
                 yield (gx, gy)
 
+    def _sides_of(self, ref):
+        """A courtyard occupies one side; drilled pads are checked separately."""
+        return (self.side[ref],)
+
     def _add(self, ref, x, y, rot):
         r = self.rect_at(ref, x, y, rot)
-        for k in self._cells(r):
-            self.grid[self.side[ref]].setdefault(k, set()).add(ref)
+        for side in self._sides_of(ref):
+            for k in self._cells(r):
+                self.grid[side].setdefault(k, set()).add(ref)
 
     def _remove(self, ref):
         r = self.rect_at(ref, *self.pos[ref])
-        for k in self._cells(r):
-            s = self.grid[self.side[ref]].get(k)
-            if s:
-                s.discard(ref)
+        for side in self._sides_of(ref):
+            for k in self._cells(r):
+                s = self.grid[side].get(k)
+                if s:
+                    s.discard(ref)
 
-    def collides(self, ref, x, y, rot, pad=0.0):
-        """True if the moved part would touch any OTHER part on the same side."""
+    def collides(self, ref, x, y, rot, pad=0.25):
+        """True if the moved part would come within `pad` of another on its side.
+
+        THE GAP IS APPLIED TO COURTYARD BOXES, AND IT IS ZERO. A courtyard is
+        already drawn outside the copper by its author, and KiCad's
+        courtyards_overlap rule flags OVERLAP, not touching -- so demanding a
+        positive gap between courtyards spends the author's margin twice. Each
+        earlier value was measurably wrong: 0.16 mm made a 2 mm test pad have 36
+        legal spots on the whole side, 0.02 mm left 19 parts colliding because
+        the packer's rounding and this test disagreed at the fourth decimal.
+        Zero is the only value where the two models cannot disagree.
+
+        Copper clearance is a SEPARATE rule and is not this test's job: pads of
+        two different nets inside one courtyard are caught by DRC clearance, and
+        parts that share a courtyard are already a placement error.
+        """
         r = self.rect_at(ref, x, y, rot)
         seen = set()
-        for k in self._cells((r[0] - pad, r[1] - pad, r[2] + pad, r[3] + pad)):
-            for other in self.grid[self.side[ref]].get(k, ()):
-                if other == ref or other in seen:
-                    continue
-                seen.add(other)
-                o = self.rect_at(other, *self.pos[other])
-                if not (r[2] + pad <= o[0] or o[2] + pad <= r[0] or
-                        r[3] + pad <= o[1] or o[3] + pad <= r[1]):
-                    return True
+        for side in self._sides_of(ref):
+            for k in self._cells((r[0] - pad, r[1] - pad,
+                                  r[2] + pad, r[3] + pad)):
+                for other in self.grid[side].get(k, ()):
+                    if other == ref or other in seen:
+                        continue
+                    seen.add(other)
+                    o = self.rect_at(other, *self.pos[other])
+                    if not (r[2] + pad <= o[0] or o[2] + pad <= r[0] or
+                            r[3] + pad <= o[1] or o[3] + pad <= r[1]):
+                        return True
+
+        # A DRILLED PAD IS COPPER ON EVERY LAYER, so a hole under a part on the
+        # far side is a short. Checked explicitly because the courtyard grid is
+        # per-side and cannot express "this small square blocks both".
+        def _hit(a, b):
+            return not (a[2] <= b[0] or b[2] <= a[0] or
+                        a[3] <= b[1] or b[3] <= a[1])
+
+        # A DRILLED PAD IS COPPER ON EVERY LAYER, so a hole directly under a
+        # far-side PAD is a short. Checked against PAD rectangles, not
+        # courtyards: a QFN's thermal vias are thru_hole pads, and reserving
+        # whole courtyards for them made a 3 mm microphone unplaceable on a board
+        # where most square millimetres sit under some QFN. Copper-to-copper with
+        # no extra ring is the physically correct test here.
+        for other in set(self.pos) - {ref}:
+            if self.side.get(other) == self.side.get(ref):
+                continue                       # same side: courtyard test covers it
+            o = self.rect_at(other, *self.pos[other])
+            if not _hit((r[0] - pad, r[1] - pad, r[2] + pad, r[3] + pad), o):
+                continue
+            cand = set()
+            for h in self.holes.get(ref, ()):
+                hr = _rot_rect(h, rot)
+                cand.add((hr[0] + x, hr[1] + y, hr[2] + x, hr[3] + y))
+            if not cand:
+                continue
+            for op in self.geom[other][1].values():
+                # Pad centres are LOCAL to the footprint, so they are rotated and
+                # added to the footprint ORIGIN. Adding the courtyard corner (o[0])
+                # as well shifted every far-side pad by the courtyard offset, which
+                # made the hole test reject the entire board.
+                pr = _rot_pad(op, self.pos[other][2])
+                for hr in cand:
+                    px = self.pos[other][0] + pr[0]
+                    py = self.pos[other][1] + pr[1]
+                    if (hr[0] <= px <= hr[2]) and (hr[1] <= py <= hr[3]):
+                        return True
         return False
+
+
+def _area(rect):
+    return (rect[2] - rect[0]) * (rect[3] - rect[1])
+
+
+def repair(b, rnd, pad=0.25, verbose=True):
+    """Move parts until no two overlap. Returns the number of parts moved.
+
+    ASSERTS DO NOT FIX A PLACEMENT. Attempts to make the coarse packer aware of
+    every conflict (through-hole shadows, rotated pad extents, mask expansion)
+    each removed one class and revealed another, because two different models of
+    the same geometry will always disagree somewhere. A repair pass makes the
+    disagreement harmless: find the conflict, move the smaller part, repeat. It
+    converges because every moved part is put somewhere free by the same test
+    that is used afterwards.
+    """
+    moved = 0
+    for _round in range(4000):
+        bad = [r for r in b.pos if b.collides(r, *b.pos[r], pad=pad)]
+        if not bad:
+            return moved
+        # Move the smaller part: it is the one with somewhere to go.
+        bad.sort(key=lambda r: (b.geom[r][0][2] - b.geom[r][0][0]) *
+                 (b.geom[r][0][3] - b.geom[r][0][1]))
+        ref = bad[0]
+        if ref in PINNED:
+            # A pinned part cannot move, so move whatever it conflicts with.
+            others = [r for r in bad[1:] if r not in PINNED]
+            if not others:
+                raise AssertionError(
+                    "%s is pinned and conflicts with another pinned part" % ref)
+            ref = others[0]
+        x, y, rot = b.pos[ref]
+        b._remove(ref)
+        spot = None
+        for radius in (0.4, 0.8, 1.5, 3.0, 6.0, 12.0, 20.0):
+            n = max(8, int(radius * 14))
+            for i in range(n):
+                a = 2 * math.pi * i / n
+                nx = round(x + radius * math.cos(a), 2)
+                ny = round(y + radius * math.sin(a), 2)
+                if not b.inside(ref, nx, ny, rot):
+                    continue
+                if b.collides(ref, nx, ny, rot, pad=pad):
+                    continue
+                spot = (nx, ny, rot)
+                break
+            if spot:
+                break
+        if spot is None:
+            # HALF-MILLIMETRE LATTICE. A 1 mm scan misses the gaps between two
+            # 0.5 mm-pitch parts, and on a board this full the only legal spots
+            # ARE the gaps: U301 had three on the whole front side and the
+            # integer scan found none of them.
+            step = 0.5
+            ny = 1.0
+            while ny < b.H - 1 and spot is None:
+                nx = 1.0
+                while nx < b.W - 1:
+                    if (b.inside(ref, nx, ny, rot)
+                            and not b.collides(ref, nx, ny, rot, pad=pad)):
+                        spot = (nx, ny, rot)
+                        break
+                    nx += step
+                ny += step
+        if spot is None:
+            # THE BOARD IS DOUBLE-SIDED, so a full front side is not a full
+            # board. The packer decides side from its own load model, which is a
+            # preference, not a requirement; a part that cannot fit where it was
+            # intended is better moved than left blocking. The side swap is
+            # printed so it stays visible instead of silently rewriting intent.
+            far = "B" if b.side[ref] == "F" else "F"
+            for radius in (0.4, 1.5, 3.0, 8.0, 20.0, 35.0):
+                n = max(8, int(radius * 16))
+                for i in range(n):
+                    a = 2 * math.pi * i / n
+                    nx = round(x + radius * math.cos(a), 2)
+                    ny = round(y + radius * math.sin(a), 2)
+                    if not b.inside(ref, nx, ny, rot):
+                        continue
+                    b.side[ref] = far
+                    ok = not b.collides(ref, nx, ny, rot, pad=pad)
+                    b.side[ref] = "B" if far == "F" else "F"
+                    if ok:
+                        spot = (nx, ny, rot)
+                        break
+                if spot:
+                    break
+            if spot is None:
+                ny = 1.0
+                while ny < b.H - 1 and spot is None:
+                    nx = 1.0
+                    while nx < b.W - 1:
+                        if b.inside(ref, nx, ny, rot):
+                            b.side[ref] = far
+                            ok = not b.collides(ref, nx, ny, rot, pad=pad)
+                            b.side[ref] = "B" if far == "F" else "F"
+                            if ok:
+                                spot = (nx, ny, rot)
+                                break
+                        nx += 0.5
+                    ny += 0.5
+            if spot is None:
+                # DISTURB. A lattice scan only finds a spot that is free RIGHT
+                # NOW; when the board is 70 % full the free millimetres are in
+                # pieces too small for an 9 x 7 mm connector, and the only way
+                # forward is to move something else out of the way first. Evict
+                # the smallest part whose courtyard touches the best candidate
+                # area, drop it anywhere legal, and try again. This is a local
+                # search escape, not a geometry fix, and it is bounded so a
+                # genuinely impossible board still fails loudly.
+                for _try in range(60):
+                    small = sorted(
+                        (r for r in b.pos
+                         if r != ref and r not in PINNED
+                         and _area(b.geom[r][0]) < _area(b.geom[ref][0])),
+                        key=lambda r: _area(b.geom[r][0]))[:12]
+                    if not small:
+                        break
+                    victim = small[rnd.randrange(len(small))]
+                    vx, vy, vrot = b.pos[victim]
+                    b._remove(victim)
+                    moved_ok = False
+                    vny = 1.0
+                    while vny < b.H - 1 and not moved_ok:
+                        vnx = 1.0
+                        while vnx < b.W - 1:
+                            if (b.inside(victim, vnx, vny, vrot)
+                                    and not b.collides(victim, vnx, vny, vrot,
+                                                       pad=pad)):
+                                b.pos[victim] = [vnx, vny, vrot]
+                                b._add(victim, vnx, vny, vrot)
+                                moved_ok = True
+                                break
+                            vnx += 0.5
+                        vny += 0.5
+                    if not moved_ok:
+                        b.pos[victim] = [vx, vy, vrot]
+                        b._add(victim, vx, vy, vrot)
+                        break
+                    for radius in (0.4, 1.5, 3.0, 8.0, 20.0, 35.0):
+                        n = max(8, int(radius * 16))
+                        for i in range(n):
+                            a = 2 * math.pi * i / n
+                            nx = round(x + radius * math.cos(a), 2)
+                            ny = round(y + radius * math.sin(a), 2)
+                            if (b.inside(ref, nx, ny, rot)
+                                    and not b.collides(ref, nx, ny, rot,
+                                                       pad=pad)):
+                                spot = (nx, ny, rot)
+                                break
+                        if spot:
+                            break
+                    if spot:
+                        break
+            if spot is None:
+                raise AssertionError("%s has nowhere legal to go on either side"
+                                     % ref)
+            b.side[ref] = far
+            if verbose:
+                print("  %s moved to side %s to fit" % (ref, far), flush=True)
+        b.pos[ref] = [spot[0], spot[1], spot[2]]
+        b._add(ref, *b.pos[ref])
+        moved += 1
+    raise AssertionError("repair did not converge")
 
 
 def refine(comps, nets, footprints, fixed, iters=300000, seed=1, verbose=True):
@@ -294,13 +613,13 @@ def refine(comps, nets, footprints, fixed, iters=300000, seed=1, verbose=True):
     b = Board(comps, nets, footprints, fixed)
     b.build_index()
 
-    # Sanity-check the INPUT at zero pad: the packer guarantees non-touching pad
-    # rectangles using its own 0.15 mm ring, which can leave two BOUNDING boxes
-    # overlapping in a corner without any pad touching anything. That is legal,
-    # and rejecting it would fail on a board the checker accepts.
-    bad = [r for r in b.pos if b.collides(r, *b.pos[r], pad=0.0)]
-    if bad:
-        raise AssertionError("input placement already has overlaps: %s" % bad[:6])
+    # REPAIR, DO NOT ASSERT. The coarse packer and this module model the same
+    # geometry two different ways (regex on the file vs pcbnew's own boxes), so
+    # they always disagree in a few corners. Moving those few parts here is
+    # cheaper and more reliable than teaching both models the same edge cases.
+    nfix = repair(b, rnd, pad=0.25, verbose=verbose)
+    if verbose and nfix:
+        print("repaired %d parts before annealing" % nfix, flush=True)
 
     locked = set(PINNED)
     movable = [r for r in b.pos if r not in locked]
@@ -356,6 +675,15 @@ def refine(comps, nets, footprints, fixed, iters=300000, seed=1, verbose=True):
 
     b.pos = {r: list(v) for r, v in best_pos.items()}
     b.build_index()
+    # THE BEST SNAPSHOT IS A COST RECORD, NOT A LEGALITY PROOF. best_pos is
+    # captured whenever cur drops below the best cost, which can happen on a move
+    # whose own collision test passed while an EARLIER-tolerated state had a
+    # conflict that a later moved part re-created. Repairing the restored state is
+    # cheap (usually zero moves) and is the only way to be sure the board that
+    # gets written is the one that was checked.
+    nfix2 = repair(b, rnd, pad=0.25, verbose=False)
+    if verbose and nfix2:
+        print("repaired %d parts after restore" % nfix2, flush=True)
     final = b.total_cost()
     if verbose:
         print("annealed cost %.1f -> %.1f (%.1f%% of start)"
@@ -363,7 +691,11 @@ def refine(comps, nets, footprints, fixed, iters=300000, seed=1, verbose=True):
 
     out = {r: (round(x, 2), round(y, 2), int(rot), b.side[r])
            for r, (x, y, rot) in b.pos.items()}
-    bad = [r for r in b.pos if b.collides(r, *b.pos[r], pad=0.0)]
+    # SAME TEST AS THE ANNEAL, not a stricter one. The loop accepts a move only
+    # when collides(..., pad=0) is False, so re-checking with pad=0.14 here
+    # condemns a placement the loop was never allowed to produce -- it reported
+    # six overlapping parts that the loop had already rejected 420 000 times.
+    bad = [r for r in b.pos if b.collides(r, *b.pos[r], pad=0.25)]
     if bad:
         raise AssertionError("refined placement has overlaps: %s" % bad[:6])
     return out

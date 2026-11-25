@@ -39,9 +39,14 @@ THE ARGUMENTS, KEPT BECAUSE THEY ARE THE DESIGN
   straight through the board, and 11 eMMC vias through the DDR return path would
   be 11 stubs in the one place that cannot afford them.
 """
-BOARD_SIZE = (40.0, 42.0)
-EDGE = 1.2          # outline keep-out for any courtyard
-GAP = 0.6           # minimum courtyard-to-courtyard spacing
+BOARD_SIZE = (42.0, 42.0)
+# Both numbers were 1.2/0.6 and both were charged ON TOP of the 0.15 mm ring that
+# autoplace.fp_size already adds, so a 0402 needed 1.5 mm of clear board around
+# it and the packer declared a 40 x 42 mm board full at 289 parts. The design
+# rules are what decide real spacing (0.09-0.15 mm by net class), so these are
+# only the coarse pre-pass numbers: keep them at the assembly house minimum.
+EDGE = 0.5           # union-box keep-out = board edge rule
+GAP = 0.15           # courtyard-to-courtyard spacing
 
 # Absolute positions: only for the two ribbon connectors and the two antennas.
 # Their place is a POINT -- an edge cut-out, a corner -- so it cannot be packed.

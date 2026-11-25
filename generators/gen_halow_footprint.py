@@ -114,8 +114,18 @@ def build():
     # courtyard strips under the pads so reflow wicking is visible in the viewer
     for num, x, y, side in pads:
         layer = "F.Cu"
+        # THE PAD GROWS RADIALLY, NOT ALONG THE PITCH. 1.00 x 1.50 with a 1.50
+        # pitch leaves ZERO gap between neighbours on the long sides, which DRC
+        # reports as shorts between adjacent pads (HALOW_IRQ to HALOW_MISO). The
+        # dimensioned drawing gives 1.00 across the pitch and 1.50 radially, so
+        # the size rotates with the side: T/B are 1.00 wide x 1.50 tall, L/R are
+        # 1.50 wide x 1.00 tall. Gap becomes 0.50 mm everywhere.
+        if side in ("T", "B"):
+            pw, ph = PAD_W, PAD_H
+        else:
+            pw, ph = PAD_H, PAD_W
         a(f'\t(pad {num} smd rect (at {x:.3f} {y:.3f} 0) '
-          f'(size {PAD_W:.3f} {PAD_H:.3f}) '
+          f'(size {pw:.3f} {ph:.3f}) '
           f'(layers "{layer}" "F.Paste" "F.Mask")')
         a(f'\t\t(uuid "00000000-0000-0000-0000-{num:012d}")')
         a('\t)')

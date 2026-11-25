@@ -71,7 +71,7 @@ DSI_PADS = {
     "AG14": "DSI_D0P", "AF14": "DSI_D0N",
     "AF13": "DSI_D1P", "AG13": "DSI_D1N",
     "AF11": "DSI_D2P", "AG11": "DSI_D2N",
-    "AF10": "DSI_D3P", "AG10": "DSI_D3N",
+    "AF10": "DSI_D3N", "AG10": "DSI_D3P",
 }
 
 

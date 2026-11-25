@@ -164,23 +164,43 @@ def build(comps, nets, placement, size, out_path):
             for r, pin in nodes:
                 if r == ref:
                     want.setdefault(pin, net)
-        have = {p.GetNumber(): p for p in fp.Pads()}
+        # EVERY PAD WITH A GIVEN NUMBER, not just the last one. Split-pad
+        # packages (TPS63070 has pad 7 three times, the PDM mic duplicates its
+        # ground) produced a dict that kept only the final pad per number, so the
+        # others kept no net and DRC reported each one as "Items shorting two
+        # nets (GND and )" against its own duplicate -- a self-short that looked
+        # like a placement error.
+        have = {}
+        for p in fp.Pads():
+            have.setdefault(p.GetNumber(), []).append(p)
+        have_first = {k: v[0] for k, v in have.items()}
         missing = sorted(set(want) - set(have))
         if missing:
             problems.append("%s (%s): netlist pins %s have no pad"
                             % (ref, cc["value"], missing[:6]))
             want = {k: v for k, v in want.items() if k in have}
         for pin, net in want.items():
-            have[pin].SetNet(netobj[net])
+            for pad in have[pin]:
+                pad.SetNet(netobj[net])
 
         fp.SetPosition(pcbnew.VECTOR2I(nm(x), nm(y)))
         fp.SetOrientationDegrees(rot)
         fp.SetReference(ref)
         fp.SetValue(cc["value"])
-        # Reference text on the silkscreen, small enough to fit between 0402s.
+        # THE DESIGNATOR GOES ON SILKSCREEN, NOT ON fp.GetLayer(). That call
+        # returns F.Cu for a front-side part, so every reference designator was
+        # being placed on the COPPER LAYER: it would have been etched into the
+        # board, and it produced 543 of the DRC's 499 clearance violations
+        # ("Reference field of R236" against a pad 0.1 mm away). Silk is where a
+        # human puts it and where the assembly drawing reads it.
         rtext = fp.Reference()
-        rtext.SetTextSize(pcbnew.VECTOR2I(nm(0.6), nm(0.6)))
-        rtext.SetLayer(fp.GetLayer())
+        rtext.SetTextSize(pcbnew.VECTOR2I(nm(0.8), nm(0.8)))
+        rtext.SetLayer(pcbnew.F_SilkS)
+        # A 0402 courtyard is 1.4 mm and "R236" at 0.8 mm is ~2 mm, so on a board
+        # this dense the designator cannot coexist with its neighbours. Real
+        # boards hide it on passives and let the assembly drawing carry it; ICs,
+        # connectors and crystals keep theirs.
+        rtext.SetVisible(not (ref[0] in "RCL" or ref.startswith(("FB", "D"))))
         fp.Value().SetVisible(False)
         board.Add(fp)
         # Flip AFTER Add. Calling Footprint.Flip() on a footprint that is not yet
@@ -193,6 +213,30 @@ def build(comps, nets, placement, size, out_path):
 
     ds = board.GetDesignSettings()
     ds.SetCopperLayerCount(len(COPPER))
+    # APPLY THE NET CLASSES HERE, OR EVERY REBUILD SILENTLY REVERTS TO 0.2 mm.
+    # rules.py was only ever run by hand, so make_pcb.py produced boards with the
+    # default clearance -- which cannot exist between 0.5 mm-pitch pads, and the
+    # same 499 clearance violations came back after each rebuild. Assigning them
+    # at build time makes the rules part of the artifact instead of a side effect.
+    try:
+        import rules
+        ns = ds.m_NetSettings
+        for name, clr, trk, via_d, via_dr, _desc in rules.CLASSES:
+            nc = pcbnew.NETCLASS(name)
+            nc.SetClearance(int(clr * MM))
+            nc.SetTrackWidth(int(trk * MM))
+            nc.SetViaDiameter(int(via_d * MM))
+            nc.SetViaDrill(int(via_dr * MM))
+            if not ns.HasNetclass(name):
+                ns.SetNetclass(name, nc)
+        for net in board.GetNetsByName().keys():
+            cls = rules.class_of(str(net))
+            if ns.HasNetclass(cls):
+                ns.SetNetclassPatternAssignment(str(net), cls)
+        ns.RecomputeEffectiveNetclasses()
+        print("net classes applied from rules.py")
+    except Exception as exc:                                   # noqa: BLE001
+        print("WARN: net classes not applied: %r" % (exc,))
     board.Save(out_path)
     return placed, problems, thickness
 

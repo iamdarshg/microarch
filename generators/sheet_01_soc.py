@@ -90,7 +90,11 @@ def build(sch):
             ("VDDA_0V9", "MIPI_DSI_AVDD_0V9"),
             ("VCCA_1V8", "MIPI_DSI_AVDD_1V8"),
             ("VDDA_0V9", "MIPI_CSI_0V9"),
-            ("VCCA_1V8", "MIPI_CSI_1V8"))):
+            ("VCCA_1V8", "MIPI_CSI_1V8"),
+            # USB_AVDD_0V9 (ball 1L14) is a PMIC analog tap like the rest and it
+            # is the one rail the audit caught floating: exactly two nodes, the
+            # ball and its 1uF. Without this link the USB PHY has no 0.9 V supply.
+            ("VDDA_0V9", "VCCA_0V9_USB"))):
         S.series_res(src, dst, "0R", ref("R"), 40.0 + i * 30.48, 17.78)
     # ---- IO domain sources ------------------------------------------------
     # Each VCCIO domain is fed from a chosen rail through a 0 R, so the voltage

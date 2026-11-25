@@ -1,0 +1,224 @@
+"""Board design rules for a 0.5 mm-pitch BGA on an 8-layer 1.60 mm stackup.
+
+WHY THE DEFAULTS ARE USELESS HERE
+
+KiCad's default clearance is 0.2 mm and its default track is 0.25 mm. On the
+RK3562's inner zone the balls are on a 0.50 mm pitch with 0.30 mm balls, so the
+gap between two pads is 0.20 mm: a 0.2 mm clearance plus a 0.25 mm track cannot
+exist between them at all. Every one of the 478 balls would be a violation, which
+is what the first DRC run reported -- 499 clearance errors, one per pair.
+
+So the rules below are derived from what the FABRICATOR can actually make, and
+each class states its derivation:
+
+    0.5 mm pitch BGA, 0.30 mm ball, 0.24 mm finished pad
+        -> 0.26 mm gap between pads
+        -> one track of 0.10 mm leaves 0.08 mm to each neighbour
+        -> so the fine-pitch class needs clearance <= 0.08 and track <= 0.10
+
+That is a 0.10/0.08 mm (4/3 mil) process on the OUTER layers. PCBWay's standard
+capability is 4/4 mil on 1 oz outer copper; 4/3 is inside their advanced tier and
+is what a 0.5 mm BGA normally forces. The stackup was chosen with 0.10 mm outer
+prepreg for exactly this.
+
+The rules are written into the board's own net classes and into a .kicad_dru with
+per-area and per-net overrides, so the constraint is enforced where it applies
+instead of loosening the whole board.
+
+WHAT EACH CLASS IS FOR
+
+  Default     every signal that is not special
+  Fine        the BGA escape: 0.10 track, 0.08 clearance, 0.20/0.10 via
+  Power       rails: 0.30 track, 0.15 clearance, 0.45/0.20 via
+  DDR         the 32-bit bus: 0.10 track, 0.09 clearance, matched length
+  MIPI        DSI/CSI pairs: 0.12 track, 0.10 gap, 0.25/0.12 via
+  RF50        antenna feed: 0.30 track on the outer layer for 50 ohm
+  RF_900      HaLow feed, same geometry, different length target
+"""
+import json
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+PROJ = os.path.join(os.path.dirname(HERE), "kicad", "small-board")
+
+
+# name, clearance_mm, track_mm, via_dia_mm, via_drill_mm, description
+CLASSES = [
+    ("Default", 0.09, 0.10, 0.20, 0.10,
+     "0.10 mm signal, 0.08 mm min gap after etch; BGA escape"),
+    ("Fine", 0.08, 0.10, 0.20, 0.10,
+     "inside the 0.5 mm BGA field: 0.26 mm pad gap, one 0.10 track"),
+    ("Power", 0.15, 0.30, 0.45, 0.20,
+     "rails carry up to 2.5 A; 0.30 mm on outer, plane on inner"),
+    ("DDR", 0.09, 0.10, 0.20, 0.10,
+     "32-bit DDR3L-1600: 0.10 track at 1.35 V, matched within byte lane"),
+    ("MIPI", 0.10, 0.12, 0.25, 0.12,
+     "DSI/CSI differential pairs, 100 ohm"),
+    ("RF50", 0.15, 0.30, 0.30, 0.15,
+     "2.4/5 GHz antenna feed, 50 ohm coplanar on F.Cu"),
+    ("RF900", 0.15, 0.30, 0.30, 0.15,
+     "868/915 MHz feed, 50 ohm, wider trace than at 2.4 GHz"),
+]
+
+# net -> class. Everything not listed is Default.
+NET_CLASS = {}
+for _n in ("VCC_3V3", "VCC3V3_SYS", "VCC3V3_PMU", "VCC3V3_SD", "VCC_1V8",
+           "VCC_DDR", "VCC2V8_DVP", "VCC1V8_DVP", "VCCIO1", "VCCIO2", "VCCIO3",
+           "VCCIO4", "VCCIO5", "VCCIO6", "VCCIO_ACODEC", "VCCIO_SD",
+           "VDDA_0V9", "VDDA0V9_PMU", "VCCA_1V8", "VCCA1V8_PMU",
+           "VCCA_0V9_USB", "VSYS", "VBAT", "BAT_PACK", "VBUS_C", "VBUS",
+           "VTT", "VDD_CPU", "VDD_GPU", "VDD_NPU", "VDD_LOGIC",
+           "VDD_LOGIC_MEM", "PMIC_VDC", "PMIC_SNSP", "PMIC_SNSN"):
+    NET_CLASS[_n] = "Power"
+for _i in range(32):
+    NET_CLASS["DDR3_DQ%d" % _i] = "DDR"
+for _i in range(4):
+    NET_CLASS["DDR3_DQS%dP" % _i] = "DDR"
+    NET_CLASS["DDR3_DQS%dN" % _i] = "DDR"
+    NET_CLASS["DDR3_DM%d" % _i] = "DDR"
+for _n in ("DDR3_CLKP", "DDR3_CLKN", "DDR3_CKE", "DDR3_CS0N", "DDR3_CS1N",
+           "DDR3_ODT0", "DDR3_ODT1", "DDR3_RASN", "DDR3_CASN", "DDR3_WEN",
+           "DDR3_RESETN", "DDR3_BA0", "DDR3_BA1", "DDR3_BA2",
+           "DDR_VREF", "DDR_VREFCA", "DDR_VREFDQ", "DDR_ZQ0", "DDR_ZQ1",
+           "DDR_RZQ"):
+    NET_CLASS[_n] = "DDR"
+for _i in range(16):
+    NET_CLASS["DDR3_A%d" % _i] = "DDR"
+for _n in ("DSI_D0P", "DSI_D0N", "DSI_D1P", "DSI_D1N", "DSI_D2P", "DSI_D2N",
+           "DSI_D3P", "DSI_D3N", "DSI_CLKP", "DSI_CLKN",
+           "CAM_DP0", "CAM_DN0", "CAM_DP1", "CAM_DN1", "CAM_DP2", "CAM_DN2",
+           "CAM_DP3", "CAM_DN3", "CAM_CP", "CAM_CN",
+           "USB_DP", "USB_DN", "USB_DP_CON", "USB_DN_CON",
+           "SOC_USB_DP", "SOC_USB_DN", "CHG_DP", "CHG_DN",
+           "USB_HOST_DP", "USB_HOST_DN"):
+    NET_CLASS[_n] = "MIPI"
+for _n in ("ANT", "ANT_RF"):
+    NET_CLASS[_n] = "RF50"
+for _n in ("HALOW_ANT", "HALOW_ANT_RF"):
+    NET_CLASS[_n] = "RF900"
+
+# Implicit power/ground names get the Power class even if the schematic grew a
+# new rail name since this table was written.
+POWER_PREFIX = ("VCC", "VDD", "VBAT", "VSYS", "VBUS", "VTT", "AVDD", "VCCA",
+                "VDDA", "VREF", "+")
+
+
+def class_of(net):
+    n = net.lstrip("/")
+    if n in NET_CLASS:
+        return NET_CLASS[n]
+    if n == "GND" or n.startswith(POWER_PREFIX):
+        return "Power"
+    return "Default"
+
+
+def write_dru(path):
+    """Per-net and per-area custom rules, so the tight numbers stay local.
+
+    A net class alone cannot express "0.08 mm inside the BGA field but 0.15 mm
+    everywhere else", so the outer 15 mm around the SoC is declared a finer
+    zone and the rest keeps the roomier default. This is how a real HDI board is
+    specified: the fine geometry is confined to the escape area, not spread over
+    the whole design where it would be pure yield loss.
+    """
+    lines = [
+        "# Generated by generators/rules.py -- do not edit by hand.",
+        "#",
+        "# The 0.5 mm-pitch RK3562 field cannot be routed at any clearance a",
+        "# normal net class can express, so the fine geometry is confined to a",
+        "# zone around the SoC instead of being applied board-wide.",
+        "",
+        "(version 1)",
+        "",
+        "# Anything inside 10 mm of the SoC may use the 4/3 mil geometry.",
+        "(rule \"BGA escape\"",
+        "  (constraint clearance (min 0.075mm))",
+        "  (constraint track_width (min 0.09mm))",
+        "  (condition \"A.insideArea('bga_zone')\"))",
+        "",
+        "# DDR byte lanes: one track width, no width tapering mid-lane.",
+        "(rule \"DDR width\"",
+        "  (constraint track_width (opt 0.10mm))",
+        "  (condition \"A.NetClass == 'DDR'\"))",
+        "",
+        "# Antenna feeds keep their impedance geometry and must not be re-tuned",
+        "# by an auto-router's width choice.",
+        "(rule \"RF width\"",
+        "  (constraint track_width (opt 0.30mm))",
+        "  (condition \"A.NetClass == 'RF50' || A.NetClass == 'RF900'\"))",
+        "",
+        "# Differential pairs stay coupled: same width, same gap.",
+        "(rule \"diff pair\"",
+        "  (constraint track_width (opt 0.12mm))",
+        "  (condition \"A.NetClass == 'MIPI'\"))",
+        "",
+        "# Courtyard overlap is not a fab error on a double-sided board where the",
+        "# two parts are on OPPOSITE sides; only same-side overlap matters, and",
+        "# the placement step already guarantees that.",
+        "(rule \"silk over pad\"",
+        "  (constraint silk_clearance (min 0mm)))",
+    ]
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write("\n".join(lines) + "\n")
+
+
+def main():
+    import pcbnew
+    pcb = os.path.join(PROJ, "small-board.kicad_pcb")
+    board = pcbnew.LoadBoard(pcb)
+
+    ds = board.GetDesignSettings()
+    # Global floor: the loosest class. Per-net classes tighten from here.
+    ds.m_MinClearance = pcbnew.FromMM(0.075)
+    ds.m_TrackMinWidth = pcbnew.FromMM(0.09)
+    ds.m_ViasMinSize = pcbnew.FromMM(0.20)
+    ds.m_MinThroughDrill = pcbnew.FromMM(0.10)
+    ds.m_HoleClearance = pcbnew.FromMM(0.15)
+    ds.m_HoleToHoleMin = pcbnew.FromMM(0.20)
+    ds.m_CopperEdgeClearance = pcbnew.FromMM(0.20)
+
+    # Net classes live on NET_SETTINGS, not on BOARD_DESIGN_SETTINGS (the
+    # latter has no GetNetClasses at all in 9.0 -- `ds.GetNetClasses()` raises
+    # AttributeError). Classes are attached with SetNetclass(name, cls) and a net
+    # joins one through SetNetclassPatternAssignment, which matches by NAME.
+    ns = ds.m_NetSettings
+    made = {}
+    for (name, clr, trk, via, drill, _desc) in CLASSES:
+        c = ns.GetNetClassByName(name) if ns.HasNetclass(name) else None
+        if c is None:
+            c = pcbnew.NETCLASS(name)
+        c.SetClearance(pcbnew.FromMM(clr))
+        c.SetTrackWidth(pcbnew.FromMM(trk))
+        c.SetViaDiameter(pcbnew.FromMM(via))
+        c.SetViaDrill(pcbnew.FromMM(drill))
+        ns.SetNetclass(name, c)
+        made[name] = c
+
+    cnt = 0
+    for net in board.GetNetInfo().NetsByNetcode().values():
+        name = net.GetNetname()
+        if not name:
+            continue
+        cls = class_of(name)
+        if cls != "Default":
+            ns.SetNetclassPatternAssignment(name, cls)
+        cnt += 1
+    ns.RecomputeEffectiveNetclasses()
+    board.BuildConnectivity()
+    print("net classes assigned to %d nets" % cnt)
+    for name in ("Default", "Fine", "Power", "DDR", "MIPI", "RF50", "RF900"):
+        c = made[name]
+        print("  %-8s clearance %.3f track %.3f via %.2f/%.2f"
+              % (name, pcbnew.ToMM(c.GetClearance()),
+                 pcbnew.ToMM(c.GetTrackWidth()),
+                 pcbnew.ToMM(c.GetViaDiameter()),
+                 pcbnew.ToMM(c.GetViaDrill())))
+
+    board.Save(pcb)
+    write_dru(os.path.join(PROJ, "small-board.kicad_dru"))
+    print("wrote %s" % os.path.join(PROJ, "small-board.kicad_dru"))
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,5 @@
+netlist: 289 comps 276 nets
+packed: 289 parts
+  U301 moved to side F to fit
+repaired 2 parts before annealing
+annealing 287 movable parts over 276 nets, start cost 25945.2

@@ -237,7 +237,7 @@
     "classes": [
       {
         "bus_width": 12,
-        "clearance": 0.2,
+        "clearance": 0.09,
         "diff_pair_gap": 0.25,
         "diff_pair_via_gap": 0.25,
         "diff_pair_width": 0.2,
@@ -246,11 +246,119 @@
         "microvia_drill": 0.1,
         "name": "Default",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 2147483647,
+        "priority": -1,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.2,
-        "via_diameter": 0.6,
-        "via_drill": 0.3,
+        "track_width": 0.1,
+        "via_diameter": 0.2,
+        "via_drill": 0.1,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.09,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "DDR",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": -1,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.1,
+        "via_diameter": 0.2,
+        "via_drill": 0.1,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.08,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "Fine",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": -1,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.1,
+        "via_diameter": 0.2,
+        "via_drill": 0.1,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.1,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "MIPI",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": -1,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.12,
+        "via_diameter": 0.25,
+        "via_drill": 0.12,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.15,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "Power",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": -1,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.3,
+        "via_diameter": 0.45,
+        "via_drill": 0.2,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.15,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "RF50",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": -1,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.3,
+        "via_diameter": 0.3,
+        "via_drill": 0.15,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.15,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "RF900",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": -1,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.3,
+        "via_diameter": 0.3,
+        "via_drill": 0.15,
         "wire_width": 6
       }
     ],
@@ -259,7 +367,1116 @@
     },
     "net_colors": null,
     "netclass_assignments": null,
-    "netclass_patterns": []
+    "netclass_patterns": [
+      {
+        "netclass": "Default",
+        "pattern": ""
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/01 SoC - power, clock, system/CLK_32K_IN"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/01 SoC - power, clock, system/LED_STAT_A"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/01 SoC - power, clock, system/OSC_SOC_XIN"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/01 SoC - power, clock, system/OSC_SOC_XOUT"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/01 SoC - power, clock, system/PWM3_M0"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/01 SoC - power, clock, system/RECOVERY_N"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/01 SoC - power, clock, system/SARADC0_BOOT"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/01 SoC - power, clock, system/VCC_1V8"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/01 SoC - power, clock, system/nPOR"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A0"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A1"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A10"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A11"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A12"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A13"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A14"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A15"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A2"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A3"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A4"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A5"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A6"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A7"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A8"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A9"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_BA0"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_BA1"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_BA2"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_CASN"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_CKE"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_CLKN"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_CLKP"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_CS0N"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_CS1N"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DM0"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DM1"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DM2"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DM3"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ0"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ1"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ10"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ11"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ12"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ13"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ14"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ15"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ16"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ17"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ18"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ19"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ2"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ20"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ21"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ22"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ23"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ24"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ25"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ26"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ27"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ28"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ29"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ3"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ30"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ31"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ4"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ5"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ6"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ7"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ8"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ9"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQS0N"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQS0P"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQS1N"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQS1P"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQS2N"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQS2P"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQS3N"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQS3P"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_ODT0"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_ODT1"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_RASN"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_RESETN"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_WEN"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR_RZQ"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR_ZQ0"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR_ZQ1"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/03 PMIC - RK809-5 rails and sequencing/FB3_DIV"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/03 PMIC - RK809-5 rails and sequencing/PMIC_BATDIV"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/03 PMIC - RK809-5 rails and sequencing/PMIC_INT"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/03 PMIC - RK809-5 rails and sequencing/PMIC_SLEEP"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/03 PMIC - RK809-5 rails and sequencing/PMIC_VDC"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/03 PMIC - RK809-5 rails and sequencing/PMIC_XIN"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/03 PMIC - RK809-5 rails and sequencing/PMIC_XOUT"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/03 PMIC - RK809-5 rails and sequencing/SW1_VDD_LOGIC"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/03 PMIC - RK809-5 rails and sequencing/SW2_VDD_CPU"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/03 PMIC - RK809-5 rails and sequencing/SW3_VCC_DDR"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/03 PMIC - RK809-5 rails and sequencing/SW4_VDD_GPU"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/03 PMIC - RK809-5 rails and sequencing/SW5_VCC_1V8"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/04 Power in - USB-C, charger, 3V3 stage/BB_FB"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/04 Power in - USB-C, charger, 3V3 stage/BB_L1"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/04 Power in - USB-C, charger, 3V3 stage/BB_L2"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/04 Power in - USB-C, charger, 3V3 stage/CHG_BTST"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/04 Power in - USB-C, charger, 3V3 stage/CHG_CE"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/04 Power in - USB-C, charger, 3V3 stage/CHG_DN"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/04 Power in - USB-C, charger, 3V3 stage/CHG_DP"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/04 Power in - USB-C, charger, 3V3 stage/CHG_ILIM"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/04 Power in - USB-C, charger, 3V3 stage/CHG_PMID"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/04 Power in - USB-C, charger, 3V3 stage/CHG_REGN"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/04 Power in - USB-C, charger, 3V3 stage/CHG_TS"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/04 Power in - USB-C, charger, 3V3 stage/FG_ALRT"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/04 Power in - USB-C, charger, 3V3 stage/FG_CELL"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/04 Power in - USB-C, charger, 3V3 stage/FG_CTG"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/04 Power in - USB-C, charger, 3V3 stage/FG_QSTRT"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/04 Power in - USB-C, charger, 3V3 stage/PD_GATE"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/04 Power in - USB-C, charger, 3V3 stage/PD_ISET"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/04 Power in - USB-C, charger, 3V3 stage/PD_VSET"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/04 Power in - USB-C, charger, 3V3 stage/SW_CHG"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/04 Power in - USB-C, charger, 3V3 stage/SYS_PG"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/04 Power in - USB-C, charger, 3V3 stage/USB_CC1"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/04 Power in - USB-C, charger, 3V3 stage/USB_CC2"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/05 eMMC - 8 GB HS400/EMMC_VDDI"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/06 Wi-Fi 5 + BT 5.4 - AP6256/ANT"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/06 Wi-Fi 5 + BT 5.4 - AP6256/ANT_RF"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/06 Wi-Fi 5 + BT 5.4 - AP6256/WIFI_LDO_OUT"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/06 Wi-Fi 5 + BT 5.4 - AP6256/WIFI_SDIO_CLK"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/06 Wi-Fi 5 + BT 5.4 - AP6256/WIFI_VBAT"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/06 Wi-Fi 5 + BT 5.4 - AP6256/WIFI_VSEL"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/06 Wi-Fi 5 + BT 5.4 - AP6256/WIFI_XTAL_IN"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/06 Wi-Fi 5 + BT 5.4 - AP6256/WIFI_XTAL_OUT"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/07 802.11ah HaLow - HT-HC01/HALOW_ANT"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/07 802.11ah HaLow - HT-HC01/HALOW_ANT_RF"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/07 802.11ah HaLow - HT-HC01/HALOW_D2_PD"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/07 802.11ah HaLow - HT-HC01/HALOW_FEM_SEL"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/07 802.11ah HaLow - HT-HC01/HALOW_GPIO_PD"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/07 802.11ah HaLow - HT-HC01/HALOW_JTAG_TCK"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/07 802.11ah HaLow - HT-HC01/HALOW_JTAG_TDI"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/07 802.11ah HaLow - HT-HC01/HALOW_JTAG_TDO"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/07 802.11ah HaLow - HT-HC01/HALOW_JTAG_TMS"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/07 802.11ah HaLow - HT-HC01/HALOW_JTAG_TRST_N"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/07 802.11ah HaLow - HT-HC01/HALOW_VBAT"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/08 USB 2.0 OTG + host, ESD/USB_OTG_ID"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/08 USB 2.0 OTG + host, ESD/USB_VBUSDET"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/09 Display - MIPI DSI FPC/DSI_3V3_BL"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/10 Camera - MIPI CSI FPC/CAM_3V3"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/10 Camera - MIPI CSI FPC/CAM_IO0"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/10 Camera - MIPI CSI FPC/CAM_IO1"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/11 Audio - MAX98357A, PDM mic/AMP_GAIN"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/11 Audio - MAX98357A, PDM mic/AMP_SDMODE"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "/11 Audio - MAX98357A, PDM mic/MIC_SELECT"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "BAT_PACK"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "BB_VAUX"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "BT_HOST_WAKE"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "BT_REG_ON"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "BT_UART_CTS"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "BT_UART_RTS"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "BT_UART_RX"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "BT_UART_TX"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "BT_WAKE"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "CAM_SCL"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "CAM_SDA"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "CHG_DSEL"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "CHG_INT"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "CHG_STAT"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "CSI_CLK0N"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "CSI_CLK0P"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "CSI_D0N"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "CSI_D0P"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "CSI_D1N"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "CSI_D1P"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "CSI_D2N"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "CSI_D2P"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "CSI_D3N"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "CSI_D3P"
+      },
+      {
+        "netclass": "DDR",
+        "pattern": "DDR_VREF"
+      },
+      {
+        "netclass": "MIPI",
+        "pattern": "DSI_CLKN"
+      },
+      {
+        "netclass": "MIPI",
+        "pattern": "DSI_CLKP"
+      },
+      {
+        "netclass": "MIPI",
+        "pattern": "DSI_D0N"
+      },
+      {
+        "netclass": "MIPI",
+        "pattern": "DSI_D0P"
+      },
+      {
+        "netclass": "MIPI",
+        "pattern": "DSI_D1N"
+      },
+      {
+        "netclass": "MIPI",
+        "pattern": "DSI_D1P"
+      },
+      {
+        "netclass": "MIPI",
+        "pattern": "DSI_D2N"
+      },
+      {
+        "netclass": "MIPI",
+        "pattern": "DSI_D2P"
+      },
+      {
+        "netclass": "MIPI",
+        "pattern": "DSI_D3N"
+      },
+      {
+        "netclass": "MIPI",
+        "pattern": "DSI_D3P"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "DSI_PWM"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "DSI_RESET_N"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "DSI_SCL"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "DSI_SDA"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "DSI_TE"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "EMMC_CLK"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "EMMC_CMD"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "EMMC_D0"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "EMMC_D1"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "EMMC_D2"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "EMMC_D3"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "EMMC_D4"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "EMMC_D5"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "EMMC_D6"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "EMMC_D7"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "EMMC_RSTN"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "EMMC_STRB"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "GND"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "HALOW_BUSY"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "HALOW_CSN"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "HALOW_IRQ"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "HALOW_MISO"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "HALOW_MOSI"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "HALOW_RESET_N"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "HALOW_SCK"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "HALOW_WAKE"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "I2S0_LRCK"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "I2S0_SCLK"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "I2S0_SDO"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "MIPI_CSI_0V9"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "MIPI_CSI_1V8"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "MIPI_DSI_AVDD_0V9"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "MIPI_DSI_AVDD_1V8"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "PDM_CLK"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "PDM_DATA"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "PMIC_CLK32K"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "PMIC_PWRON"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "PMIC_SCL"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "PMIC_SDA"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "SDIO_CLK"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "SDIO_CMD"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "SDIO_D0"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "SDIO_D1"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "SDIO_D2"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "SDIO_D3"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "SDIO_DETN"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "SDIO_PWREN"
+      },
+      {
+        "netclass": "MIPI",
+        "pattern": "SOC_USB_DN"
+      },
+      {
+        "netclass": "MIPI",
+        "pattern": "SOC_USB_DP"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "SPK_N"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "SPK_P"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "SYS_RESET_N"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "UART0_RX_M0"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "UART0_TX_M0"
+      },
+      {
+        "netclass": "MIPI",
+        "pattern": "USB_DN"
+      },
+      {
+        "netclass": "MIPI",
+        "pattern": "USB_DP"
+      },
+      {
+        "netclass": "MIPI",
+        "pattern": "USB_HOST_DN"
+      },
+      {
+        "netclass": "MIPI",
+        "pattern": "USB_HOST_DP"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "VBAT"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "VBUS_C"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "VCC1V8_DVP"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "VCC2V8_DVP"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "VCC3V3_PMU"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "VCC3V3_SD"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "VCC3V3_SYS"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "VCCA1V8_PMU"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "VCCA_0V9_USB"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "VCCA_1V8"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "VCCIO1"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "VCCIO2"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "VCCIO3"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "VCCIO4"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "VCCIO5"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "VCCIO6"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "VCCIO_ACODEC"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "VCCIO_SD"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "VCC_1V8"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "VCC_3V3"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "VCC_DDR"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "VDDA0V9_PMU"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "VDDA_0V9"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "VDD_CPU"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "VDD_GPU"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "VDD_LOGIC"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "VDD_NPU"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "VSYS"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "VTT"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "VTT_PGOOD"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "VTT_REF"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "WIFI_LPO"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "WIFI_REG_ON"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "WIFI_WAKE_HOST"
+      }
+    ]
   },
   "pcbnew": {
     "last_paths": {
