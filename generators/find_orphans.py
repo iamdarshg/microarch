@@ -36,6 +36,8 @@ XSIG = {
     "BT_UART_TX", "BT_UART_RX", "BT_UART_CTS", "BT_UART_RTS",
     # Debug console: UART0 leaves sheet 01 to the test pads / header on sheet 12.
     "UART0_TX_M0", "UART0_RX_M0",
+    "HALOW_SCK", "HALOW_MOSI", "HALOW_MISO", "HALOW_CSN",
+    "HALOW_IRQ", "HALOW_BUSY", "HALOW_RESET_N", "HALOW_WAKE",
     # WLAN SDIO: the RK3562 SDMMC1 balls on sheet 05 (the MEM unit has to be
     # drawn somewhere) and the AP6256 SDIO pins on sheet 06.
     "SDIO_CLK", "SDIO_CMD", "SDIO_DETN", "SDIO_PWREN",

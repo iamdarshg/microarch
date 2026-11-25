@@ -234,8 +234,16 @@ class Res:
         self.libid = {"R": "Device:R_Small", "C": "Device:C_Small",
                       "L": "Device:L_Small",
                       "FB": "Device:FerriteBead_Small"}[kind]
+        # A vertical two-pin part needs its fields BESIDE the body: the
+        # library defines them for horizontal placement, where a vertical
+        # instance prints Ref and Value straight through the part.
+        fpos = None
+        if rot % 180 == 0:
+            fpos = {"Reference": (-3.302, 0.0, 0, "right"),
+                    "Value": (3.302, 0.0, 0, "left")}
         self.x, self.y = S.comp(self.libid, ref, value, x, y, rot=rot,
-                                mirror=mirror, footprint=footprint)
+                                mirror=mirror, footprint=footprint,
+                                field_pos=fpos)
         self.rot, self.mirror = rot, mirror
         self._angles = pin_angle("Device", self.libid.split(":")[1])
 

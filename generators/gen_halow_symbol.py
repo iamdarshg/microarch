@@ -6,13 +6,24 @@ transcribed from `research/halow/datasheets/Heltec_HT-HC01_V2_MM6108_Module_Data
 pages 7-9 (Rev 1.0, Dec 2025), cross-checked against the pin numbering that the
 reference-design netlist prints (`GND 1 ... ANT38`).
 
-Layout choice: one unit, pins split by function, power on the left and the
-host interfaces on the right, which is how the vendor's own reference schematic
-draws it. `PAD_n` is the pin NUMBER because that is what a stamp-hole module's
-land pattern numbers its pads; the pin NAME carries the signal.
+Layout: one unit. The three real supplies on the left, the host interfaces on
+the right, and the EIGHT ground pads as one contiguous run at the bottom of the
+left column so that a single spine can collect them (see `Part.spine` in
+`ic_sheet.py`). Eight individual ground symbols at 2.54 mm pitch print eight
+overlapping triangles; a contiguous run gets one bus, a junction per tap and one
+symbol, which is what a human draws.
+
+`PAD_n` is the pin NUMBER because that is what a stamp-hole module's land pattern
+numbers its pads; the pin name carries the signal.
+
+Pitch arithmetic is done in whole GRID units (1.27 mm). Going through `snap()` on
+a coordinate that is already a grid multiple re-derives it from a float and
+`ceil` then lands the pin a half step away, which splayed three net labels over
+each other on sheet 07.
 """
 import math
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -64,21 +75,32 @@ PADS = [
     (38, "ANT_1", "passive", "sig"),
 ]
 
+# Left column order: the three supplies, then the eight grounds as a
+# contiguous run at the bottom. `Part.spine()` needs the run to be contiguous
+# and to occupy distinct rows.
+LEFT_ORDER = [19, 25, 32, 1, 2, 3, 12, 20, 26, 31, 37]
 
-def snap(v):
-    return math.ceil(v / GRID) * GRID
+PITCH_U = 2          # 2 * 1.27 mm = 2.54 mm between adjacent pins
 
 
 def build():
-    left = [p for p in PADS if p[3] == "pwr"]
+    left = sorted([p for p in PADS if p[3] == "pwr"],
+                  key=lambda p: LEFT_ORDER.index(p[0]))
     right = [p for p in PADS if p[3] == "sig"]
     rows = max(len(left), len(right))
-    pitch = 2.54
-    height = snap((rows + 1) * pitch)
-    # name the body after the widest pin name so nothing overflows the box
+    # Half-body height: the pin run is CENTRED, so rows pins occupy
+    # (rows-1) pitches and the body adds one pitch of margin above and below.
+    # Deriving cy from (rows+1) while also top-aligning the pins left the
+    # lower half of the symbol empty on the first render.
+    cy_u = (rows - 1) * PITCH_U + 2 * PITCH_U
+    cy = cy_u * GRID
+
     longest = max(len(p[1]) for p in PADS)
-    half_w = snap(max(17.78, (longest * 1.05 + 6) / 2))
-    cy = height / 2
+    half_w = math.ceil(max(17.78, (longest * 1.05 + 6) / 2) / GRID) * GRID
+
+    def ypos(i):
+        # centred: pin 0 sits (rows-1)/2 pitches above the origin
+        return ((rows - 1) / 2.0 - i) * PITCH_U * GRID
 
     lines = []
     a = lines.append
@@ -92,7 +114,7 @@ def build():
     a(f'\t\t(property "Value" "{PART}" (at {-half_w:.2f} {-cy - 2.54:.2f} 0)')
     a('\t\t\t(effects (font (size 1.27 1.27)) (justify left))')
     a('\t\t)')
-    a('\t\t(property "Footprint" "HT-HC01:HT-HC01-V2" '
+    a('\t\t(property "Footprint" "HT-HC01-V2:HT-HC01-V2" '
       '(at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))')
     a('\t\t(property "Datasheet" '
       '"https://resource.heltec.cn/download/HT-HC01" (at 0 0 0) '
@@ -114,15 +136,18 @@ def build():
 
     # -- unit 1 --------------------------------------------------------------
     a('\t\t(symbol "HT-HC01-V2_1_1"')
+    # Centre the short column: 11 left pads against 27 right pads would
+    # otherwise crowd the top of a tall body and leave the rest empty.
+    left_off = (len(right) - len(left)) // 2
     for i, (pad, name, etype, group) in enumerate(left):
-        y = snap(cy - pitch * (i + 1))
+        y = ypos(i + left_off)
         a(f'\t\t\t(pin {etype} line (at {-half_w - 2.54:.2f} {y:.2f} 0) '
           f'(length 2.54)')
         a(f'\t\t\t\t(name "{name}" (effects (font (size 1.016 1.016))))')
         a(f'\t\t\t\t(number "{pad}" (effects (font (size 1.016 1.016))))')
         a('\t\t\t)')
     for i, (pad, name, etype, group) in enumerate(right):
-        y = snap(cy - pitch * (i + 1))
+        y = ypos(i)
         a(f'\t\t\t(pin {etype} line (at {half_w + 2.54:.2f} {y:.2f} 180) '
           f'(length 2.54)')
         a(f'\t\t\t\t(name "{name}" (effects (font (size 1.016 1.016))))')
@@ -143,6 +168,19 @@ def build():
 def main():
     txt = build()
     assert txt.count("(pin ") == len(PADS), txt.count("(pin ")
+    assert len([p for p in PADS if p[1] == "GND"]) == 8
+    # every pin on the 1.27 mm grid, adjacent pins 2.54 mm apart
+    # only pin (at ...) lines -- property (at ...) lines are not pins
+    ys = [float(m) for m in
+          re.findall(r"\(pin \w+ line \(at -?[\d.]+ (-?[\d.]+) \d+\)", txt)]
+    assert len(ys) == len(PADS), len(ys)
+    for y in ys:
+        assert abs(y / GRID - round(y / GRID)) < 1e-6, ("off grid", y)
+    nl = len([p for p in PADS if p[3] == "pwr"])
+    for run in (ys[:nl], ys[nl:]):
+        run = sorted(run)
+        gaps = {round(b - a, 2) for a, b in zip(run, run[1:])}
+        assert gaps <= {2.54}, gaps
     open(OUT, "w", encoding="utf-8", newline="\n").write(txt)
     print("wrote", OUT, len(txt), "bytes,", len(PADS), "pads")
     return 0

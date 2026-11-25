@@ -529,7 +529,8 @@ class Sch:
     # -- components --------------------------------------------------------
     def comp(self, lib_id, ref, value, x, y, rot=0, mirror=None, unit=1,
              footprint="", datasheet="~", description="", extra_props=None,
-             fields=None, dnp=False, hide_ref=False, hide_value=False):
+             fields=None, dnp=False, hide_ref=False, hide_value=False,
+             field_pos=None):
         """Place a symbol. `fields` maps extra property name -> (value, hide)."""
         x, y = snap(x), snap(y)
         # Every placed symbol must also appear in lib_symbols: KiCad's PDF export
@@ -556,17 +557,24 @@ class Sch:
         # "#PWR001" references -- the clearest machine-generated tell.
         lprops = lib_props(*lib_id.split(":", 1))
 
+        field_pos = field_pos or {}
+
         def field_at(name, dflt):
+            if name in field_pos:
+                px, py, prot, justify = field_pos[name]
+                return x + px, y + py, prot, justify
             if name in lprops:
                 px, py, prot, hide = lprops[name]
                 sx, sy = xform(px, py, rot, mirror)
                 return x + sx, y + sy, (prot + rot) % 360, hide
             return x + dflt[0], y + dflt[1], 0, dflt[2]
 
-        ax, ay, arot, ahide = field_at("Reference", (2.54, -1.27, hide_ref))
-        bx, by, brot, bhide = field_at("Value", (2.54, 1.27, hide_value))
+        ax, ay, arot, ahide = field_at("Reference", (2.54, -1.27, 0, False))
+        bx, by, brot, bhide = field_at("Value", (2.54, 1.27, 0, False))
 
         def justify_for(name, cx, cy):
+            if name in field_pos:
+                return field_pos[name][3]
             if name not in lprops:
                 return "left"
             rel = lprops[name][0]
@@ -586,9 +594,11 @@ class Sch:
         ]
         parts = [p for p in parts if p]
         for p in (
-            prop("Reference", ref, ax, ay, hide_ref or ahide,
+            prop("Reference", ref, ax, ay,
+                 hide_ref or ("Reference" not in field_pos and ahide),
                  justify_for("Reference", ax, ay), arot),
-            prop("Value", value, bx, by, hide_value or bhide,
+            prop("Value", value, bx, by,
+                 hide_value or ("Value" not in field_pos and bhide),
                  justify_for("Value", bx, by), brot),
             prop("Footprint", footprint, x, y, True),
             prop("Datasheet", datasheet, x, y, True),

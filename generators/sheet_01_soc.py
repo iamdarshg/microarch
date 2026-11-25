@@ -154,21 +154,29 @@ def build(sch):
         "Y26": "BT_UART_TX", "Y25": "BT_UART_RX",
         "Y27": "BT_UART_CTS", "AA25": "BT_UART_RTS",
         "F26": "RECOVERY_N",
+        # 802.11ah module (sheet 07): SPI0 mode 0 plus four GPIOs, all inside
+        # this unit and all inside the 3.3 V GPIO0/PMUIO0 domain. The module's
+        # VDD_IO is 3.3 V, so unlike AP6256 at 1.8 V there is nothing to
+        # translate. (SPI0_M1 lives in symbol unit 10, so it is unusable here.)
+        "AE16": "HALOW_SCK", "AG19": "HALOW_MOSI",
+        "AE18": "HALOW_MISO", "AG17": "HALOW_CSN",
+        "AF17": "HALOW_IRQ", "1R11": "HALOW_BUSY",
+        "AF19": "HALOW_RESET_N", "AE19": "HALOW_WAKE",
     }
     SYS_NC = (
-        "AE17", "AF18", "AF16", "AE15", "AG17", "1M1", "1L1", "E1", "D3",
-        "AF17", "1R11", "AE16",
-        "AG19", "AE18", "AE19", "AF19",
+        "AE17", "AF18", "AF16", "AE15", "1M1", "1L1", "E1", "D3",
         "AF15", "AF23", "AF22", "1R13", "AE24",
         "E25", "G26", "D25", "E26", "E27", "F25",
         "1F1", "1J1", "1F2", "1J2", "1H1", "1L2", "1K1", "1E1",
-        "D1", "F2", "G1", "G2", "G3", "H3", "J2",
+        "D1", "F2", "G2", "H2", "G1", "G3", "H3", "J2",
         "K3", "J1", "L2", "1M2",
     )
     sys_map = soc_pins.wire_soc_unit(S, "U1", sysx, sysy, 11, names,
                                      overrides=SYS_OVR, ncs=SYS_NC)
     for p in ("AG23", "AE23", "Y26", "Y25", "Y27", "AA25", "AF21", "AF25",
-              "1P12", "D26", "F26"):
+              "1P12", "D26", "F26",
+              "AE16", "AG19", "AE18", "AG17",
+              "AF17", "1R11", "AF19", "AE19"):
         assert sys_map.get(p) is not None, p
 
     # ---- column C: clock, reset, straps, LED, debug ---------------------
