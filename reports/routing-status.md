@@ -1,0 +1,144 @@
+# Routing status — measured, not claimed
+
+This file exists because "the router ran" and "the board is routed" are different
+claims, and the earlier stages of this project confused them.
+
+## What freerouting actually does on this board
+
+Measured on `small-board.kicad_pcb` (294 components, 277 nets, 42.0 × 42.0 mm,
+8 layers, 1447 SMD pins):
+
+| Run | Command | Outcome |
+|---|---|---|
+| 1 | through-vias only, `-mp 1 -mt 4` | 11 fanout passes in 90 min; 420–460 of ~640 SMD pins fanned; ~220 never routed; JVM grew 845 → 1550 MB and was killed at the 1.2 GB cap |
+| 2 | microvia padstack injected, `-mp 1 -mt 4` | pass #1: **1259 pins fanned, 188 not routed, +388 vias** — the microvia works; passes 2–5 took 5–10 min each; no `.ses` at 90 min because the file is written only after the last pass |
+| 3 | same as 2, `-mp 1 -mt 4`, 1000 MB heap | 13 fanout passes, 412 → 371 pins fanned, **236–252 "not routed" and not decreasing**; killed |
+| 4 | `route.py` (export → patch → assert → route) | running |
+
+**The plateau in run 3 is the finding.** Fanout does not converge: pass N+1 fans
+out fewer pins than pass N and the "not routed" count stays at 236–252. That is
+the geometry, not a bug in the flags — see below.
+
+## Why fanout cannot converge by routing alone
+
+The RK3562 is an FCCSP-478 in a **mixed 0.50 / 0.65 mm** pitch array with
+0.24 mm pads:
+
+```
+0.50 mm pitch, 0.24 mm pad      -> 0.26 mm gap between neighbours
+through-via 0.20 dia           -> needs 0.20 + 2 x 0.09 clearance = 0.38 mm
+                                  = 0.12 mm MORE than the gap exists
+laser microvia 0.20 dia        -> same 0.38 mm budget, so also does not fit
+                                  BETWEEN pads
+```
+
+The only escape that fits is **via-in-pad**: put the 0.20 mm via inside the
+0.24 mm pad, where no lateral clearance applies. That needs (a) the laser
+microvia in the stackup, which the board has (outer prepreg 0.10 mm), and
+(b) the fabricator to fill and cap the vias so the BGA can be reflowed over them
+— which is standard HDI and is called out in `docs/fab-notes.md`.
+
+`generators/route.py` therefore exports the DSN, injects
+`Via[0-1]_200:100_um` (0.20 mm diameter, 0.10 mm drill, **F.Cu → In1.Cu only**),
+**asserts the padstack is present in the file the router will read**, and only
+then runs freerouting. That assert exists because an earlier attempt let
+`ExportSpecctraDSN` overwrite the patched DSN, silently reverting the board to
+through-vias with no error at all.
+
+## What the board looks like right now
+
+```
+footprints          294
+nets                277
+board               42.0 x 42.0 mm, 1.60 mm thick, 8 copper layers
+zones               4 (GND pour on In2.Cu, In5.Cu, F.Cu, B.Cu — filled)
+tracks              0
+unconnected items   788
+```
+
+**Tracks = 0 and unconnected = 788 is the honest state: the board is placed,
+poured and unrouted.** Every copper Gerber except the two ground planes is
+therefore empty, which is why the fabrication package in `fab/` must not be sent
+to a fab as-is.
+
+## Ground planes are poured
+
+`generators/pour_planes.py` adds the four zones. This matters beyond tidiness:
+`docs/stackup-and-impedance.md` computes every trace width against a 0.20 mm
+dielectric over a solid reference plane, so a board with the stackup but no
+planes would make that table false. Zone parameters are set explicitly —
+thermal-relief pad connection, 0.10 mm minimum thickness (below the 0.09 mm BGA
+clearance rule so the pour cannot create a sliver it then reports), island
+removal always, 0.30 mm thermal gap and spoke width.
+
+## What is still missing, stated plainly
+
+1. **No routed copper.** This is the single blocker to a fabrication-ready board.
+2. **No length-matched DDR.** Rockchip publishes no RK3562 DDR length-match rules
+   (verified: zero hits in the TRM Part 1, and the TL3562 EVB Altium project
+   contains no Length or MatchedLengths rule). Any target we apply is ours and is
+   labelled as such in `docs/routing-plan.md`; freerouting does not length-match
+   at all.
+3. **No signal-integrity simulation.** The impedance table is arithmetic from the
+   stackup, not a field solve, and there is no coupon measurement.
+4. **No DRC pass on routed copper**, because there is no routed copper.
+
+The next step that actually moves this forward is not another freerouting pass —
+it is deciding whether to (a) accept a partially routed board and hand-route the
+remainder, or (b) reduce the escape problem by moving the BGA fanout to a
+via-in-pad footprint in the land pattern itself. Both are recorded as open in
+`reports/final-report.md`.
+## Run 5 — the one that is allowed to finish
+
+`java -Xmx620m -Xss2m -XX:MaxMetaspaceSize=96m -XX:+UseSerialGC ... -mp 1 -mt 2`
+
+A 620 MB heap with a serial GC holds the resident set at **930–985 MB** for the
+whole run, which is inside the user's 1.2 GB cap. Earlier runs used a 950–1000 MB
+heap and reached 1365 MB RSS, so the heap figure — not the board — was setting
+the peak. Measured pass timings at this setting:
+
+| Pass | Fanned | Not routed | Seconds |
+|---|---|---|---|
+| 1 | 676 | **89** | 251 |
+| 2 | 226 | 128 | 337 |
+
+Runs 1–4 were all killed before the routing stage: the fanout stage alone is
+10–13 passes at 4–6 minutes each, and the `.ses` is written only after the last
+pass. **Every previous "no session file" was a kill, not a crash** — the log shows
+passes completing normally right up to the moment the process disappeared.
+
+With via-in-pad on the RK3562 the unescaped-pin count in pass 1 is 89, against
+188 without it. The remaining 89 are the parts the router still has to fan out
+itself (the two DRAMs at 0.80 mm pitch, the eMMC at 0.50 mm, and the fine-pitch
+QFN power parts), which is a solvable problem rather than an impossible one.
+
+
+## Run 6 — via-in-pad extended to the eMMC
+
+The escape census (`generators/drill_census.py` and the geometry below) shows the
+fanout plateau is not slow progress but geometry. A via needs
+`diameter + 2 x clearance = 0.20 + 0.18 = 0.38 mm` of lateral room between
+neighbouring pads. Measured per package:
+
+| package | pitch | pad | gap | via between pads? |
+|---|---|---|---|---|
+| RK3562 FCCSP-478 | 0.50 | 0.240 | 0.26 | **no** |
+| eMMC FBGA-153 | 0.50 | 0.250 | 0.25 | **no** |
+| DDR3L FBGA-96 | 0.80 | 0.394 | 0.41 | yes |
+| TPS51200 WSON-10 | 0.50 | 0.25 x 0.60 | 0.25 | no (escapes to an open edge) |
+| USB-C receptacle | 0.50 | 0.30 x 1.30 | 0.20 | no (feeds from the side) |
+
+So the two packages that genuinely cannot escape are the SoC and the eMMC, and
+`via_in_pad.py` now targets both: **423 microvias** (478 SoC balls + 153 eMMC
+balls = 631, of which 423 carry a net). Run 6 measures 646 fanned / 97 unrouted
+in pass 1, against 676 / 89 with the SoC alone, and 1259 / 188 with neither.
+
+The plateau across passes (89 -> 128 -> 143 -> 132 -> 133 -> 135) is the honest
+signature of a board that freerouting's fanout stage cannot finish: the number of
+pins it *can* reach stops changing because the unreachable ones are unreachable,
+not queued. Each pass is 4-6 minutes and the `.ses` is only written after the last
+one, so a 10-pass run is 45-60 minutes and any earlier look is a snapshot of
+progress, not a result.
+
+**Status: no `.ses` yet.** The board is placed, poured and via'd; the copper is
+unrouted.

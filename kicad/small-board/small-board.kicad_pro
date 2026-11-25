@@ -237,24 +237,6 @@
     "classes": [
       {
         "bus_width": 12,
-        "clearance": 0.2,
-        "diff_pair_gap": 0.25,
-        "diff_pair_via_gap": 0.25,
-        "diff_pair_width": 0.2,
-        "line_style": 0,
-        "microvia_diameter": 0.3,
-        "microvia_drill": 0.1,
-        "name": "Default",
-        "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 2147483647,
-        "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.2,
-        "via_diameter": 0.6,
-        "via_drill": 0.3,
-        "wire_width": 6
-      },
-      {
-        "bus_width": 12,
         "clearance": 0.09,
         "diff_pair_gap": 0.25,
         "diff_pair_via_gap": 0.25,
@@ -262,7 +244,7 @@
         "line_style": 0,
         "microvia_diameter": 0.3,
         "microvia_drill": 0.1,
-        "name": "DDR",
+        "name": "Default",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": -1,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
@@ -280,7 +262,7 @@
         "line_style": 0,
         "microvia_diameter": 0.3,
         "microvia_drill": 0.1,
-        "name": "Default",
+        "name": "DDR",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": -1,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
@@ -417,10 +399,6 @@
       {
         "netclass": "Default",
         "pattern": "/01 SoC - power, clock, system/SARADC0_BOOT"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/01 SoC - power, clock, system/VCC_1V8"
       },
       {
         "netclass": "Default",
@@ -780,10 +758,6 @@
       },
       {
         "netclass": "Default",
-        "pattern": "/03 PMIC - RK809-5 rails and sequencing/SW5_VCC_1V8"
-      },
-      {
-        "netclass": "Default",
         "pattern": "/04 Power in - USB-C, charger, 3V3 stage/BB_FB"
       },
       {
@@ -920,10 +894,6 @@
       },
       {
         "netclass": "Default",
-        "pattern": "/07 802.11ah HaLow - HT-HC01/HALOW_FEM_SEL"
-      },
-      {
-        "netclass": "Default",
         "pattern": "/07 802.11ah HaLow - HT-HC01/HALOW_GPIO_PD"
       },
       {
@@ -948,10 +918,6 @@
       },
       {
         "netclass": "Default",
-        "pattern": "/07 802.11ah HaLow - HT-HC01/HALOW_VBAT"
-      },
-      {
-        "netclass": "Default",
         "pattern": "/08 USB 2.0 OTG + host, ESD/USB_OTG_ID"
       },
       {
@@ -961,10 +927,6 @@
       {
         "netclass": "Default",
         "pattern": "/09 Display - MIPI DSI FPC/DSI_3V3_BL"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "/10 Camera - MIPI CSI FPC/CAM_3V3"
       },
       {
         "netclass": "Default",
@@ -1021,6 +983,10 @@
       {
         "netclass": "Default",
         "pattern": "BT_WAKE"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "CAM_3V3"
       },
       {
         "netclass": "Default",
@@ -1208,6 +1174,10 @@
       },
       {
         "netclass": "Default",
+        "pattern": "HALOW_FEM_SEL"
+      },
+      {
+        "netclass": "Default",
         "pattern": "HALOW_IRQ"
       },
       {
@@ -1225,6 +1195,10 @@
       {
         "netclass": "Default",
         "pattern": "HALOW_SCK"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "HALOW_VBAT"
       },
       {
         "netclass": "Default",
@@ -1329,6 +1303,10 @@
       {
         "netclass": "Default",
         "pattern": "SPK_P"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "SW5_VCC_1V8"
       },
       {
         "netclass": "Default",

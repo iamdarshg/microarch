@@ -316,3 +316,175 @@
 2026-11-25 18:09:26.982 DEBUG  FoundConnectionInserter: insert trace failed for net #22 at corner 19/19 on layer 0, trace width: 1500, from corner: 6, okPoint: (259201,-81285), target: (271200,-78300)
 2026-11-25 18:09:28.324 DEBUG  FoundConnectionInserter: insert trace failed for net #22 at corner 9/13 on layer 0, trace width: 1500, from corner: 8, okPoint: (289898,-150546), target: (291794,-148650)
 2026-11-25 18:09:35.153 DEBUG  TraceTightener.is_stop_requested: time limit exceeded
+2026-11-25 21:16:04.572 INFO   Freerouting v2.4.1 (build-date: 2026-09-03)
+2026-11-25 21:16:04.586 DEBUG  [startup] user-data path : C:\Users\Darsh Gupta\AppData\Roaming\freerouting  (source: default (OS standard user-data path))
+2026-11-25 21:16:04.587 DEBUG  [startup] log file       : D:\codeporjects\small-board\en\freerouting.log
+2026-11-25 21:16:04.726 DEBUG  Settings loaded from 'C:\Users\Darsh Gupta\AppData\Roaming\freerouting\freerouting.json'.
+2026-11-25 21:16:04.727 WARN   [startup] freerouting.json contains a stale 'logging.file.location' value: 'C:\Users\Darsh Gupta\en\freerouting.log'. The actual log file is being written to 'D:\codeporjects\small-board\en\freerouting.log' (as resolved at startup). The stale value will be corrected in freerouting.json on next save. If you see this in Docker, the old JSON was written by an earlier version that stored the host path; the fix is to delete freerouting.json so it is regenerated with the correct path.
+2026-11-25 21:16:04.744 DEBUG  Version: 2.4.1,2026-09-03
+2026-11-25 21:16:04.745 DEBUG  Command line arguments: '-de D:\codeporjects\small-board\work\board.dsn -do D:\codeporjects\small-board\work\board.ses -mp 1 -mt 4 -l en'
+2026-11-25 21:16:04.745 DEBUG  Architecture: Windows 11,amd64,10.0
+2026-11-25 21:16:04.745 DEBUG  Java: 25.0.3,Eclipse Adoptium
+2026-11-25 21:16:04.745 DEBUG  System Language: en,en_IN
+2026-11-25 21:16:04.750 DEBUG  Hardware: 16 CPU cores, 3133 CPU score, 1000 MB RAM
+2026-11-25 21:16:04.752 DEBUG  UTC Time: 2026-11-25T15:46:04.728923200Z
+2026-11-25 21:16:04.753 DEBUG  GUI Language: en
+2026-11-25 21:16:04.754 DEBUG  Host: N/A
+2026-11-25 21:16:05.052 DEBUG  Screen: 1536x864, 120 DPI
+2026-11-25 21:16:06.209 DEBUG  Loaded router settings from: C:\Users\Darsh Gupta\AppData\Roaming\freerouting\freerouting.json
+2026-11-25 21:16:06.211 DEBUG  Applied CLI router setting: router.max_passes = 1
+2026-11-25 21:16:06.212 DEBUG  Applied CLI router setting: router.max_threads = 4
+2026-11-25 21:16:06.214 DEBUG  Applied CLI router setting: router.enabled = true (implicit from -de/-do batch mode)
+2026-11-25 21:16:06.215 DEBUG  No router settings found in environment variables
+2026-11-25 21:16:06.531 INFO   Opening 'D:\codeporjects\small-board\work\board.dsn'...
+2026-11-25 21:16:06.759 DEBUG  Set DEFAULT clearance (all layers): 900 (0.0225 mm) from DSN value 90.0
+2026-11-25 21:16:06.781 DEBUG  Set clearance (all layers): smd_smd = 225 (0.005625 mm), classes [2,2]
+2026-11-25 21:16:06.788 DEBUG  Set default trace width (all layers): DSN=100.0 → board=1000 (0.025 mm)
+2026-11-25 21:16:07.004 DEBUG  Loaded router settings from DSN file: board.dsn (8 layers)
+2026-11-25 21:16:07.009 DEBUG  Merging settings from 6 sources:
+2026-11-25 21:16:07.010 DEBUG    - Default Settings (priority 0): base settings
+2026-11-25 21:16:07.013 DEBUG    - freerouting.json (priority 10): 1 fields changed
+2026-11-25 21:16:07.015 DEBUG    - DSN file: board.dsn (priority 20): 10 fields changed
+2026-11-25 21:16:07.016 DEBUG    - Environment Variables (priority 55): 0 fields changed
+2026-11-25 21:16:07.017 DEBUG    - CLI Arguments (priority 60): 2 fields changed
+2026-11-25 21:16:07.018 DEBUG    - GUI Settings (priority 65): 0 fields changed
+2026-11-25 21:16:07.018 DEBUG  Settings merged successfully from 6 source(s)
+2026-11-25 21:16:07.412 INFO   New version available: v2.5.0
+2026-11-25 21:16:17.374 INFO   [12A9F2\1E4A4C] Loading board file 'board.dsn'...
+2026-11-25 21:16:17.391 DEBUG  Set DEFAULT clearance (all layers): 900 (0.0225 mm) from DSN value 90.0
+2026-11-25 21:16:17.392 DEBUG  Set clearance (all layers): smd_smd = 225 (0.005625 mm), classes [2,2]
+2026-11-25 21:16:17.393 DEBUG  Set default trace width (all layers): DSN=100.0 → board=1000 (0.025 mm)
+2026-11-25 21:16:18.073 INFO   Layer 'In2.Cu' has been automatically configured as a dedicated power plane because it contains a large conduction area covering >50% of the board.
+2026-11-25 21:16:18.073 INFO   Layer 'In5.Cu' has been automatically configured as a dedicated power plane because it contains a large conduction area covering >50% of the board.
+2026-11-25 21:16:18.075 DEBUG  applyBoardSpecificOptimizations changed parameters:
+  Layer 0: bendCost: null -> 0.0; preferredDirectionHorizontal: null -> true; preferredDirectionTraceCost: 1.0 -> 2.6; undesiredDirectionTraceCost: 1.0 -> 3.6;
+  Layer 1: bendCost: null -> 0.0; preferredDirectionHorizontal: null -> false; undesiredDirectionTraceCost: 1.0 -> 2.0;
+  Layer 2: bendCost: null -> 0.0; preferredDirectionHorizontal: null -> true; undesiredDirectionTraceCost: 1.0 -> 2.0;
+  Layer 3: bendCost: null -> 0.0; preferredDirectionHorizontal: null -> false; undesiredDirectionTraceCost: 1.0 -> 2.0;
+  Layer 4: bendCost: null -> 0.0; preferredDirectionHorizontal: null -> true; undesiredDirectionTraceCost: 1.0 -> 2.0;
+  Layer 5: bendCost: null -> 0.0; preferredDirectionHorizontal: null -> false; undesiredDirectionTraceCost: 1.0 -> 2.0;
+  Layer 6: bendCost: null -> 0.0; preferredDirectionHorizontal: null -> true; undesiredDirectionTraceCost: 1.0 -> 2.0;
+  Layer 7: bendCost: null -> 0.0; preferredDirectionHorizontal: null -> false; preferredDirectionTraceCost: 1.0 -> 2.6; undesiredDirectionTraceCost: 1.0 -> 3.6;
+2026-11-25 21:16:18.103 DEBUG  Applied copper-to-edge clearance override: 500.0 um (5000 board units).
+2026-11-25 21:16:18.154 DEBUG  Merging settings from 6 sources:
+2026-11-25 21:16:18.155 DEBUG    - Default Settings (priority 0): base settings
+2026-11-25 21:16:18.156 DEBUG    - freerouting.json (priority 10): 1 fields changed
+2026-11-25 21:16:18.157 DEBUG    - DSN file: board.dsn (priority 20): 10 fields changed
+2026-11-25 21:16:18.157 DEBUG    - Environment Variables (priority 55): 0 fields changed
+2026-11-25 21:16:18.158 DEBUG    - CLI Arguments (priority 60): 2 fields changed
+2026-11-25 21:16:18.159 DEBUG    - GUI Settings (priority 65): 30 fields changed
+2026-11-25 21:16:18.159 DEBUG  Settings merged successfully from 6 source(s)
+2026-11-25 21:18:26.522 DEBUG  Merging settings from 6 sources:
+2026-11-25 21:18:26.523 DEBUG    - Default Settings (priority 0): base settings
+2026-11-25 21:18:26.524 DEBUG    - freerouting.json (priority 10): 1 fields changed
+2026-11-25 21:18:26.525 DEBUG    - DSN file: board.dsn (priority 20): 10 fields changed
+2026-11-25 21:18:26.525 DEBUG    - Environment Variables (priority 55): 0 fields changed
+2026-11-25 21:18:26.525 DEBUG    - CLI Arguments (priority 60): 2 fields changed
+2026-11-25 21:18:26.526 DEBUG    - GUI Settings (priority 65): 31 fields changed
+2026-11-25 21:18:26.526 DEBUG  Settings merged successfully from 6 source(s)
+2026-11-25 21:18:26.566 INFO   [12A9F2\1E4A4C] Starting routing of 'board' on 4 threads...
+2026-11-25 21:18:27.046 DEBUG  [12A9F2\1E4A4C] Checking fanout pre-pass. settings.fanout.enabled=true, smdPins=1714
+2026-11-25 21:18:37.898 INFO   [12A9F2\1E4A4C] Fanout stage started on board 'c254cea4400e02e17b6ea2f25dd7decd' with 988 of 1714 SMD pins needing fanout (459 already connected, 267 netless).
+2026-11-25 21:19:14.653 DEBUG  FoundConnectionInserter: insert trace failed for net #257 at corner 11/20 on layer 0, trace width: 500, from corner: 10, okPoint: (144852,-153159), target: (143837,-152144)
+2026-11-25 21:19:30.251 DEBUG  FoundConnectionInserter: insert trace failed for net #13 at corner 21/21 on layer 0, trace width: 1500, from corner: 12, okPoint: (123222,-123222), target: (113700,-126700)
+2026-11-25 21:19:36.020 DEBUG  FoundConnectionInserter: insert trace failed for net #25 at corner 10/10 on layer 0, trace width: 1500, from corner: 0, okPoint: (54169,-114460), target: (74700,-133200)
+2026-11-25 21:19:46.567 DEBUG  FoundConnectionInserter: via placement blocked by clearance/shove limits for net #113
+2026-11-25 21:19:56.573 DEBUG  FoundConnectionInserter: via placement blocked by clearance/shove limits for net #85
+2026-11-25 21:19:58.266 DEBUG  FoundConnectionInserter: via placement blocked by clearance/shove limits for net #84
+2026-11-25 21:20:00.123 DEBUG  FoundConnectionInserter: insert trace failed for net #27 at corner 17/17 on layer 7, trace width: 1500, from corner: 14, okPoint: (285658,-59236), target: (269400,-56800)
+2026-11-25 21:20:12.082 DEBUG  FoundConnectionInserter: via placement blocked by clearance/shove limits for net #178
+2026-11-25 21:20:12.227 DEBUG  FoundConnectionInserter: via placement blocked by clearance/shove limits for net #177
+2026-11-25 21:20:14.235 DEBUG  FoundConnectionInserter: via placement blocked by clearance/shove limits for net #141
+2026-11-25 21:20:14.837 DEBUG  FoundConnectionInserter: via placement blocked by clearance/shove limits for net #138
+2026-11-25 21:20:14.923 DEBUG  FoundConnectionInserter: via placement blocked by clearance/shove limits for net #135
+2026-11-25 21:20:23.130 DEBUG  FoundConnectionInserter: insert trace failed for net #193 at corner 10/19 on layer 0, trace width: 500, from corner: 9, okPoint: (382636,-59887), target: (382636,-52358)
+2026-11-25 21:20:49.976 DEBUG  FoundConnectionInserter: insert trace failed for net #168 at corner 14/19 on layer 0, trace width: 500, from corner: 13, okPoint: (297091,-399231), target: (299018,-401158)
+2026-11-25 21:20:53.845 DEBUG  FoundConnectionInserter: insert trace failed for net #42 at corner 6/10 on layer 0, trace width: 500, from corner: 3, okPoint: (127293,-384544), target: (128825,-376977)
+2026-11-25 21:20:56.132 DEBUG  FoundConnectionInserter: insert trace failed for net #16 at corner 13/13 on layer 0, trace width: 1500, from corner: 3, okPoint: (233995,-410107), target: (213200,-405000)
+2026-11-25 21:21:04.467 DEBUG  FoundConnectionInserter: via placement blocked by clearance/shove limits for net #131
+2026-11-25 21:21:32.988 DEBUG  FoundConnectionInserter: via placement blocked by clearance/shove limits for net #172
+2026-11-25 21:22:12.428 INFO   [12A9F2\1E4A4C] Fanout pass #1 on board 'd72713d036e6f26866f2f222f43e16b8' completed in 202.21 seconds with 811 SMD pins fanouted, 177 not routed, 0 insert errors, +420 extra vias (0 SMD pins still to check in pass, ripup costs=100).
+2026-11-25 21:22:46.162 DEBUG  FoundConnectionInserter: insert trace failed for net #76 at corner 12/12 on layer 0, trace width: 500, from corner: 11, okPoint: (24700,-70034), target: (24700,-74700)
+2026-11-25 21:22:49.064 DEBUG  FoundConnectionInserter: insert trace failed for net #94 at corner 15/16 on layer 0, trace width: 500, from corner: 14, okPoint: (31744,-73760), target: (29700,-75804)
+2026-11-25 21:22:51.270 DEBUG  FoundConnectionInserter: insert trace failed for net #71 at corner 44/44 on layer 0, trace width: 500, from corner: 17, okPoint: (30648,-75906), target: (34700,-79700)
+2026-11-25 21:22:51.850 DEBUG  FoundConnectionInserter: insert trace failed for net #80 at corner 14/14 on layer 0, trace width: 500, from corner: 13, okPoint: (110398,-70398), target: (114700,-74700)
+2026-11-25 21:22:54.076 DEBUG  FoundConnectionInserter: via placement blocked by clearance/shove limits for net #98
+2026-11-25 21:22:56.430 DEBUG  FoundConnectionInserter: via placement blocked by clearance/shove limits for net #85
+2026-11-25 21:22:56.506 DEBUG  FoundConnectionInserter: via placement blocked by clearance/shove limits for net #106
+2026-11-25 21:22:58.768 DEBUG  FoundConnectionInserter: via placement blocked by clearance/shove limits for net #82
+2026-11-25 21:23:00.753 DEBUG  FoundConnectionInserter: via placement blocked by clearance/shove limits for net #105
+2026-11-25 21:23:11.242 DEBUG  FoundConnectionInserter: insert trace failed for net #255 at corner 20/20 on layer 0, trace width: 500, from corner: 10, okPoint: (137144,-157350), target: (129700,-154700)
+2026-11-25 21:23:11.653 DEBUG  FoundConnectionInserter: insert trace failed for net #255 at corner 33/33 on layer 0, trace width: 500, from corner: 23, okPoint: (138003,-157350), target: (129700,-154700)
+2026-11-25 21:23:23.394 DEBUG  FoundConnectionInserter: insert trace failed for net #50 at corner 21/21 on layer 0, trace width: 500, from corner: 10, okPoint: (41982,-96802), target: (61700,-100700)
+2026-11-25 21:23:27.121 DEBUG  FoundConnectionInserter: insert trace failed for net #262 at corner 8/24 on layer 0, trace width: 500, from corner: 4, okPoint: (124238,-118521), target: (124288,-122025)
+2026-11-25 21:23:50.064 DEBUG  FoundConnectionInserter: via placement blocked by clearance/shove limits for net #117
+2026-11-25 21:23:51.106 DEBUG  FoundConnectionInserter: via placement blocked by clearance/shove limits for net #44
+2026-11-25 21:24:06.373 DEBUG  FoundConnectionInserter: via placement blocked by clearance/shove limits for net #84
+2026-11-25 21:24:09.568 DEBUG  FoundConnectionInserter: insert trace failed for net #9 at corner 4/4 on layer 7, trace width: 1500, from corner: 1, okPoint: (289406,-26611), target: (269400,-28800)
+2026-11-25 21:24:09.576 DEBUG  FoundConnectionInserter: insert trace failed for net #9 at corner 4/4 on layer 7, trace width: 1500, from corner: 1, okPoint: (289406,-26611), target: (269400,-28800)
+2026-11-25 21:24:09.964 DEBUG  FoundConnectionInserter: insert trace failed for net #4 at corner 20/20 on layer 7, trace width: 1500, from corner: 17, okPoint: (280356,-34675), target: (269400,-32300)
+2026-11-25 21:24:18.432 DEBUG  FoundConnectionInserter: insert trace failed for net #212 at corner 9/11 on layer 0, trace width: 600, from corner: 6, okPoint: (96376,-25031), target: (83398,-21955)
+2026-11-25 21:24:22.119 DEBUG  FoundConnectionInserter: via placement blocked by clearance/shove limits for net #192
+2026-11-25 21:24:22.768 DEBUG  FoundConnectionInserter: via placement blocked by clearance/shove limits for net #178
+2026-11-25 21:24:22.920 DEBUG  FoundConnectionInserter: via placement blocked by clearance/shove limits for net #177
+2026-11-25 21:24:27.328 DEBUG  FoundConnectionInserter: insert trace failed for net #137 at corner 13/13 on layer 7, trace width: 500, from corner: 10, okPoint: (59370,-171998), target: (51400,-169800)
+2026-11-25 21:24:30.351 DEBUG  FoundConnectionInserter: via placement blocked by clearance/shove limits for net #21
+2026-11-25 21:24:34.643 DEBUG  FoundConnectionInserter: via placement blocked by clearance/shove limits for net #30
+2026-11-25 21:24:43.761 DEBUG  FoundConnectionInserter: insert trace failed for net #21 at corner 6/6 on layer 0, trace width: 1500, from corner: 1, okPoint: (324583,-371357), target: (325550,-361100)
+2026-11-25 21:25:02.328 DEBUG  FoundConnectionInserter: insert trace failed for net #32 at corner 27/27 on layer 0, trace width: 1500, from corner: 8, okPoint: (166606,-379766), target: (185400,-348500)
+2026-11-25 21:25:08.121 DEBUG  FoundConnectionInserter: insert trace failed for net #49 at corner 23/23 on layer 0, trace width: 500, from corner: 9, okPoint: (56751,-370749), target: (86100,-379100)
+2026-11-25 21:25:15.513 DEBUG  FoundConnectionInserter: via placement blocked by clearance/shove limits for net #256
+2026-11-25 21:25:24.811 DEBUG  FoundConnectionInserter: via placement blocked by clearance/shove limits for net #21
+2026-11-25 21:25:28.617 DEBUG  FoundConnectionInserter: insert trace failed for net #24 at corner 5/13 on layer 7, trace width: 1500, from corner: 2, okPoint: (154463,-311008), target: (163113,-309639)
+2026-11-25 21:26:13.228 INFO   [12A9F2\1E4A4C] Fanout pass #2 on board '08dfae9021cdd520384f25b9172540ba' completed in 240.50 seconds with 396 SMD pins fanouted, 185 not routed, 0 insert errors, +60 extra vias (0 SMD pins still to check in pass, ripup costs=200).
+2026-11-25 21:26:50.753 DEBUG  FoundConnectionInserter: insert trace failed for net #94 at corner 21/21 on layer 0, trace width: 500, from corner: 20, okPoint: (29700,-74984), target: (29700,-79700)
+2026-11-25 21:26:56.016 WARN   offset_shapes: shape is empty
+2026-11-25 21:26:56.028 DEBUG  FoundConnectionInserter: insert trace failed for net #210 at corner 3/18 on layer 0, trace width: 600, from corner: 0, okPoint: (96883,-205366), target: (93103,-202500)
+2026-11-25 21:27:02.474 DEBUG  FoundConnectionInserter: insert trace failed for net #99 at corner 37/37 on layer 0, trace width: 500, from corner: 5, okPoint: (38902,-107220), target: (44700,-84700)
+2026-11-25 21:27:09.586 DEBUG  FoundConnectionInserter: insert trace failed for net #81 at corner 20/20 on layer 0, trace width: 500, from corner: 4, okPoint: (80492,-91598), target: (104700,-84700)
+2026-11-25 21:27:13.353 DEBUG  FoundConnectionInserter: insert trace failed for net #109 at corner 19/19 on layer 0, trace width: 500, from corner: 5, okPoint: (110402,-107180), target: (120200,-100700)
+2026-11-25 21:27:22.426 DEBUG  FoundConnectionInserter: via placement blocked by clearance/shove limits for net #58
+2026-11-25 21:27:37.164 DEBUG  FoundConnectionInserter: insert trace failed for net #246 at corner 66/84 on layer 0, trace width: 500, from corner: 29, okPoint: (45837,-170514), target: (51902,-169950)
+2026-11-25 21:27:53.468 DEBUG  FoundConnectionInserter: insert trace failed for net #206 at corner 25/25 on layer 0, trace width: 500, from corner: 3, okPoint: (321350,-96919), target: (343200,-86300)
+2026-11-25 21:28:17.474 DEBUG  FoundConnectionInserter: insert trace failed for net #27 at corner 9/9 on layer 7, trace width: 1500, from corner: 6, okPoint: (285658,-59236), target: (269400,-56800)
+2026-11-25 21:28:18.357 DEBUG  FoundConnectionInserter: insert trace failed for net #9 at corner 6/6 on layer 7, trace width: 1500, from corner: 3, okPoint: (279864,-29802), target: (269400,-28800)
+2026-11-25 21:28:18.373 DEBUG  FoundConnectionInserter: insert trace failed for net #9 at corner 6/6 on layer 7, trace width: 1500, from corner: 3, okPoint: (279864,-29802), target: (269400,-28800)
+2026-11-25 21:28:23.293 DEBUG  FoundConnectionInserter: via placement blocked by clearance/shove limits for net #223
+2026-11-25 21:28:29.749 DEBUG  FoundConnectionInserter: via placement blocked by clearance/shove limits for net #192
+2026-11-25 21:28:29.894 DEBUG  FoundConnectionInserter: via placement blocked by clearance/shove limits for net #192
+2026-11-25 21:28:30.559 DEBUG  FoundConnectionInserter: via placement blocked by clearance/shove limits for net #177
+2026-11-25 21:29:05.255 DEBUG  FoundConnectionInserter: insert trace failed for net #28 at corner 30/30 on layer 0, trace width: 1500, from corner: 8, okPoint: (404847,-372934), target: (400600,-337300)
+2026-11-25 21:29:09.081 DEBUG  FoundConnectionInserter: insert trace failed for net #168 at corner 11/15 on layer 0, trace width: 500, from corner: 10, okPoint: (294862,-403400), target: (296004,-404542)
+2026-11-25 21:29:12.655 DEBUG  FoundConnectionInserter: insert trace failed for net #49 at corner 32/32 on layer 0, trace width: 500, from corner: 18, okPoint: (56751,-370749), target: (86100,-379100)
+2026-11-25 21:29:37.304 DEBUG  FoundConnectionInserter: via placement blocked by clearance/shove limits for net #4
+2026-11-25 21:29:42.066 DEBUG  FoundConnectionInserter: via placement blocked by clearance/shove limits for net #127
+2026-11-25 21:30:21.030 INFO   [12A9F2\1E4A4C] Fanout pass #3 on board 'aabc589a857f2aa59ad05caae70f0aaa' completed in 247.51 seconds with 323 SMD pins fanouted, 201 not routed, 0 insert errors, +24 extra vias (0 SMD pins still to check in pass, ripup costs=300).
+2026-11-25 21:31:04.277 DEBUG  FoundConnectionInserter: insert trace failed for net #254 at corner 36/36 on layer 0, trace width: 500, from corner: 18, okPoint: (103302,-178002), target: (119700,-194700)
+2026-11-25 21:31:05.708 DEBUG  FoundConnectionInserter: insert trace failed for net #208 at corner 12/12 on layer 0, trace width: 600, from corner: 0, okPoint: (39915,-210890), target: (64700,-204700)
+2026-11-25 21:31:22.342 DEBUG  FoundConnectionInserter: via placement blocked by clearance/shove limits for net #104
+2026-11-25 21:31:35.433 DEBUG  FoundConnectionInserter: insert trace failed for net #107 at corner 29/29 on layer 0, trace width: 500, from corner: 5, okPoint: (84496,-108498), target: (107200,-100700)
+2026-11-25 21:31:45.038 DEBUG  FoundConnectionInserter: insert trace failed for net #49 at corner 25/25 on layer 0, trace width: 500, from corner: 15, okPoint: (87919,-98098), target: (74700,-100700)
+2026-11-25 21:32:04.176 DEBUG  FoundConnectionInserter: via placement blocked by clearance/shove limits for net #206
+2026-11-25 21:32:06.073 DEBUG  FoundConnectionInserter: via placement blocked by clearance/shove limits for net #117
+2026-11-25 21:32:18.526 DEBUG  FoundConnectionInserter: via placement blocked by clearance/shove limits for net #111
+2026-11-25 21:32:28.959 DEBUG  FoundConnectionInserter: insert trace failed for net #9 at corner 6/6 on layer 7, trace width: 1500, from corner: 3, okPoint: (279864,-29802), target: (269400,-28800)
+2026-11-25 21:32:41.198 DEBUG  FoundConnectionInserter: insert trace failed for net #192 at corner 10/12 on layer 0, trace width: 500, from corner: 7, okPoint: (362576,-51887), target: (353098,-53789)
+2026-11-25 21:32:49.122 DEBUG  FoundConnectionInserter: via placement blocked by clearance/shove limits for net #271
+2026-11-25 21:32:50.280 DEBUG  FoundConnectionInserter: insert trace failed for net #21 at corner 19/19 on layer 7, trace width: 1500, from corner: 13, okPoint: (329260,-135155), target: (335001,-140500)
+2026-11-25 21:33:11.596 DEBUG  FoundConnectionInserter: via placement blocked by clearance/shove limits for net #21
+2026-11-25 21:33:19.332 DEBUG  FoundConnectionInserter: insert trace failed for net #49 at corner 32/32 on layer 0, trace width: 500, from corner: 18, okPoint: (56751,-370749), target: (86100,-379100)
+2026-11-25 21:33:25.170 DEBUG  FoundConnectionInserter: insert trace failed for net #258 at corner 9/14 on layer 7, trace width: 500, from corner: 5, okPoint: (21946,-397278), target: (13722,-398278)
+2026-11-25 21:33:37.176 DEBUG  FoundConnectionInserter: insert trace failed for net #19 at corner 8/11 on layer 7, trace width: 1500, from corner: 5, okPoint: (340221,-372980), target: (334696,-373821)
+2026-11-25 21:34:22.918 INFO   [12A9F2\1E4A4C] Fanout pass #4 on board 'a76755a1779471efa1f00c7b08c36ebd' completed in 241.57 seconds with 271 SMD pins fanouted, 199 not routed, 0 insert errors, +18 extra vias (0 SMD pins still to check in pass, ripup costs=400).
+2026-11-25 21:35:09.209 DEBUG  FoundConnectionInserter: insert trace failed for net #216 at corner 18/18 on layer 0, trace width: 600, from corner: 12, okPoint: (45474,-207502), target: (54700,-204700)
+2026-11-25 21:35:11.055 DEBUG  FoundConnectionInserter: insert trace failed for net #87 at corner 7/14 on layer 0, trace width: 500, from corner: 6, okPoint: (117384,-74850), target: (117384,-76777)
+2026-11-25 21:35:28.337 DEBUG  FoundConnectionInserter: insert trace failed for net #42 at corner 27/27 on layer 0, trace width: 500, from corner: 13, okPoint: (41432,-87497), target: (54700,-84700)
+2026-11-25 21:35:40.107 DEBUG  FoundConnectionInserter: insert trace failed for net #11 at corner 2/11 on layer 0, trace width: 1500, from corner: 1, okPoint: (122650,-152700), target: (124402,-152700)
+2026-11-25 21:35:43.956 DEBUG  FoundConnectionInserter: via placement blocked by clearance/shove limits for net #58
+2026-11-25 21:35:47.376 DEBUG  FoundConnectionInserter: via placement blocked by clearance/shove limits for net #45
+2026-11-25 21:35:56.536 DEBUG  FoundConnectionInserter: insert trace failed for net #248 at corner 47/47 on layer 0, trace width: 500, from corner: 3, okPoint: (64998,-152680), target: (81200,-172200)
+2026-11-25 21:36:12.904 DEBUG  FoundConnectionInserter: via placement blocked by clearance/shove limits for net #22
+2026-11-25 21:36:18.653 DEBUG  FoundConnectionInserter: via placement blocked by clearance/shove limits for net #206
+2026-11-25 21:36:20.320 DEBUG  FoundConnectionInserter: via placement blocked by clearance/shove limits for net #117
+2026-11-25 21:36:23.757 DEBUG  FoundConnectionInserter: via placement blocked by clearance/shove limits for net #103
+2026-11-25 21:36:38.511 DEBUG  FoundConnectionInserter: via placement blocked by clearance/shove limits for net #85

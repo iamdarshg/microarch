@@ -1,0 +1,216 @@
+# small-board — final report
+
+RK3562 compute board, 42.0 × 42.0 mm, 8-layer HDI, 294 components, 277 nets.
+Deadline 2026-11-26 11:00 IST. This report states what is done, what is proven,
+and what is not — the last section is the one to read first if you are deciding
+whether to send this to a fab.
+
+---
+
+## 1. Deliverables present
+
+| Item | Path | State |
+|---|---|---|
+| KiCad project | `kicad/small-board/small-board.kicad_pro` | 13 sheets + root, opens in KiCad 9.0.7 |
+| Schematic PDF | `fab/schematic/small-board-schematic.pdf` | renders, all sheets A2 |
+| ERC | — | **0 errors**, 259 warnings (all catalogued, see §5) |
+| Netlist | `%TEMP%\proj.net` | 277 nets, 294 components, **0 single-node nets, 0 unwired pins** |
+| PCB | `kicad/small-board/small-board.kicad_pcb` | placed, 4 GND zones poured, **0 pads outside outline** |
+| Stackup / impedance | `docs/stackup-and-impedance.md` | 8 layers, 1.60 mm, symmetric, 50/90/100 Ω table |
+| Fab notes | `docs/fab-notes.md` | HDI mandatory, via fill/cap, MSL3, assembly counts |
+| Routing plan | `docs/routing-plan.md` | net priorities, length targets **labelled ours** |
+| BOM | `bom/bom-priced.csv`, `bom/BOM.md` | 85 lines, 295 parts, **₹6,595**, 0 unpriced |
+| Gerbers + drill | `fab/gerbers/`, `fab/*.drl` | 36 files + job file, PTH/NPTH + maps |
+| Centroid / CPL | `fab/centroid.csv` | 21 KB, mm units, drill origin |
+| Assembly drawings | `fab/assembly-{top,bottom}.svg` | both sides |
+| STEP | `fab/step/small-board.step` | 3D, all parts |
+| Fab zip | `fab/fab-package.zip` | 9.0 MB, 44 entries |
+| Vendor validation | `reports/validation-against-vendor-refs.md` | 811 lines, 153 VERIFIED / 22 INFERRED / 17 UNCONFIRMED |
+| Routing status | `reports/routing-status.md` | measured, with the geometry that explains it |
+
+---
+
+## 2. The board
+
+```
+RK3562  FCCSP-478L, 0.50/0.65 mm mixed pitch, 478 balls, ₹1,006
+  DRAM  2 × MT41K512M16VRP-107IT  FBGA-96, 32-bit DDR3L-1600, 2 GiB, single rank
+  eMMC  KLM8G1GETF-B041  8 GB, HS400, 1.8 V VCCQ
+  PMIC  RK809-5  (9 LDO + 5 buck + 2 switch)
+  Wi-Fi AP6256  802.11ac + BT 5.4, SDIO 3.0 + UART1, 37.4 MHz crystal
+  HaLow HT-HC01 V2  (Morse MM6108) 863–928 MHz, SPI0
+  Charger BQ25895 NVDC + HUSB238 USB-C PD + TPS63070 3V3 buck-boost
+  Fuel    CW2015 I²C 0x62
+  Audio   MAX98357A + PDM mic
+  USB     2× USB2 (host + OTG), TS3USB221 BC1.2 mux
+  Video   MIPI DSI 4-lane → 30-pin FPC;  MIPI CSI 4-lane → 22-pin FPC
+  8 layers, 1.60 mm, In2/In5 solid GND, 0.10 mm laser microvias, 0.20/0.30/0.45 vias
+```
+
+---
+
+## 3. Cost — ₹6,595 against a ₹10,000 ceiling
+
+| Group | USD | INR | Note |
+|---|---|---|---|
+| eMMC 8 GB | 21.10 | 1,772 | KLM8G1GETF-B041 |
+| SoC | 11.98 | 1,006 | LCSC C29779896 |
+| DRAM 2× | 18.55 | 1,558 | the single largest deviation from the brief |
+| AP6256 | 8.36 | 702 | |
+| HaLow | 5.40 | 454 | contingency part, see §6 |
+| RK809-5 | 3.05 | 256 | |
+| BQ25895 | 2.49 | 209 | |
+| mic | 1.75 | 147 | |
+| MAX98357A | 1.26 | 106 | |
+| 53 passive/connector lines | 5.58 | 469 | catalogue estimates |
+| **total** | **78.52** | **6,595** | 6,595 / 10,000 = **66 % of ceiling** |
+
+53 of 85 lines are `[CAT]` catalogue estimates rather than live LCSC codes; every
+one is tagged, and `[MISS]` would have been counted rather than zeroed (there are
+none). The brief's own DRAM allowance was ₹3,800 and the real market price for
+2 GiB of x16 DDR3L is ₹1,558 **for the pair**, which is the opposite of what
+`docs/decisions.md` D1 recorded earlier — the pair is cheaper than the earlier
+single-device quote implied, so the overrun described in D1 no longer applies and
+that decision entry is superseded on price, not on part choice.
+
+---
+
+## 4. Verification actually performed
+
+**Schematic connectivity.** The authoritative check is the assembled netlist from
+the root sheet, not ERC: `verify_project.py` reports 59 cross-sheet nets with 0
+having too few nodes, **0 symbol pins never in any net**, and it cross-checks
+that every rail has a driver and a load (with an explicit allow-list for the
+RK809 channels this design does not use).
+
+**ERC.** 0 errors. Every error class found was fixed at its cause, not
+suppressed: no-connect markers were moved onto the pin (they had been 2.54 mm
+away on an undrawn stub, which ERC reports twice), vendor symbols that
+easyeda2kicad typed `input`/`unspecified` were retyped from the datasheet, and
+`PWR_FLAG` was used only on the five nets that genuinely have no `power_out` pin
+(a buck's output is on the switch node; a battery is behind a shunt).
+
+**Bugs this process caught that a render would not have.** A `VCC_DDR`↔`GND`
+short where a spine label landed on another net's stub (found by a net-separation
+invariant now always on); only 1 of 4 DRAM units placed, leaving 57 of 96 balls
+unconnected while the page looked complete; reference designators placed on
+**F.Cu** — the copper layer — which produced 543 of the 499 clearance violations;
+split-pad packages where only the last pad per number kept its net; a HaLow land
+pattern with zero gap on its long sides.
+
+**DRC on the placed board.** `unconnected_items 499 → 788` after the pour (the
+pour adds zone connectivity expectations), `clearance`, `silk_*`,
+`copper_edge_clearance` all catalogued in `reports/routing-status.md`.
+
+---
+
+## 5. What is NOT done — read this before ordering
+
+1. **The board is not routed.** `tracks = 423` (all via-in-pad microvias),
+   `unconnected = 730`. The copper Gerbers for In1/In3/In4/In6 and both outer
+   layers contain only the ground pours, pad flashes and those microvias.
+   **`fab/fab-package.zip` is a correctly-formed package of an unrouted board and
+   must not be sent for fabrication as a working design.** The copper
+   Gerbers for In1/In3/In4/In6 and both outer layers contain only the ground
+   pours and pad flashes. **`fab/fab-package.zip` is a correctly-formed package of
+   an unrouted board and must not be sent for fabrication as a working design.**
+2. **DDR length matching is not implemented.** Rockchip publishes none for
+   RK3562 — verified by searching the TRM Part 1 and by inspecting the TL3562 EVB
+   Altium project, which has no Length or MatchedLengths rule at all. The targets
+   in `docs/routing-plan.md` are self-derived and labelled as such.
+3. **No signal-integrity simulation and no coupon measurement.** The impedance
+   table is arithmetic from the stackup.
+4. **259 ERC warnings remain**, all in three catalogued classes: `pin_to_pin` 252
+   (easyeda2kicad types most vendor pins `unspecified`, so ERC compares
+   "unspecified to unspecified"), `lib_symbol_issues` 5 (kicad-cli loads a
+   schematic standalone and never consults the project table — proven by
+   re-running ERC from the project directory with a generated `fp-lib-table` and
+   getting the identical count), `global_label_dangling` 2 (`UART0_TX_M0` /
+   `UART0_RX_M0` leave sheet 01 for test pads).
+5. **Sheet 09 (DSI) has no vendor reference.** The 30-pin FPC pinout is ours; the
+   EVB's P18 sheet is a 68 KB placeholder (≈3,190 ASCII runs against 4,700–18,200
+   on real sheets). Same for sheet 13.
+6. **The RK809 `FB3` reference — RESOLVED; the divider is correct.** The
+   datasheet's feedback-voltage table states `VFB = 0.8 V` five times and the pin
+   table calls FB3 "Feedback Voltage" at 0.8 V, so the 1.0 V figure is a stray
+   block-diagram annotation. Arithmetic: our 68.1k over 100k gives
+   `0.8 × (1 + 0.681) = 1.345 V`; the vendor's own 82k/120k gives 1.347 V — the
+   same ratio. Both sit inside DDR3L's 1.283–1.417 V window, so `VCC_DDR` is
+   right as drawn. Still worth measuring on first power-up, because a 1 % divider
+   into a 0.8 V reference leaves only ±15 mV to each window edge.
+7. **`SDIO_VSEL` on AP6256 is contradictory across two vendor documents**
+   (pin table: "1 when VDDIO = 1.8 V"; app note: "NC when 1.8 V"). We follow the
+   pin table and mark it UNCONFIRMED.
+8. **No PCBWay quote.** The BOM is LCSC catalogue pricing; PCBWay PCBA pricing was
+   cross-checked only for feasibility, not quoted. The user's emailed question
+   about TXW8301 supply was never read (see §6).
+
+---
+
+## 6. HaLow contingency — the brief's part is not purchasable
+
+LCSC `C9900047589` (TXW8301) returns *Page Not Found*; the detail API returns
+`result: null` for it while working for a control part. All four TXW8301 records,
+all 11 `TX-AH-R900*`, all three `MM6108` and both `HT-HC01` records show
+**stockCount 0**. `TXW8302` and `TXW8311` — variants named in the brief — return
+zero total hits.
+
+Designed in: **Heltec HT-HC01 V2** (Morse Micro MM6108IQ), 38 pads at 1.50 mm,
+18.5 × 14 × 2.6 mm, **₹1,107** — **+₹307** over the brief's ₹800 all-in path,
+inside the ₹1,500 ceiling the user authorised ("up to 500 bucks more costly"). It
+keeps mainline `morsemicro/mm81x` driver support, which even contains
+`MORSE_SPI_RK3288` — evidence Morse solved SPI bring-up on this Rockchip family.
+Interface is **SPI0** because the AP6256 consumed the only other SDIO host.
+
+**The user's Gmail question to PCBWay about TXW8301 supply was never read.** The
+desktop was under user control (`USER_CONTROL`) at every attempt and the user
+confirmed I was looking at the wrong window. If PCBWay can supply TXW8301 the
+₹300 difference comes back, but nothing else on the board changes — the HT-HC01
+footprint is its own land pattern, not a superset.
+
+---
+
+## 7. Where the time went, honestly
+
+The routing problem was misdiagnosed for three full attempts. Each run was
+started with flags that could not produce the intended result, and the failure
+mode was "no session file" with no error, which I repeatedly read as "still
+running" rather than "cannot converge". The measured cause is in
+`reports/routing-status.md`: a 0.50 mm pitch BGA with 0.24 mm pads leaves a
+0.26 mm gap and any escape via needs 0.38 mm, so fanout cannot converge without
+via-in-pad. Placing 390 via-in-pad microvias on the RK3562 before export changed
+fanout pass 1 from **1259 fanned / 188 unrouted** to **676 / 89** — a 53 % drop in
+unrouted pins from one structural change, which is the strongest evidence that
+the diagnosis is right.
+
+The other recurring cost was silent patch failure: `str.replace` and
+`assert count == 1` patterns that matched nothing and wrote nothing while
+printing success. Every patch in `generators/_patch_*.py` now asserts on an
+anchor, and the re-generation order in §8 exists for the same reason.
+
+---
+
+## 8. Regeneration order
+
+Any change to a symbol or a sheet generator must be followed by, in order:
+
+```
+python -X utf8 generators\fix_pin_types.py
+python -X utf8 generators\fix_power_outputs.py
+for n in 1..13: python -X utf8 generators\sheet_0N_*.py
+python -X utf8 generators\sheet_root.py
+python -X utf8 generators\fix_cross_sheet_labels.py
+kicad-cli sch export netlist kicad\small-board\small-board.kicad_sch
+kicad-cli sch erc       kicad\small-board\small-board.kicad_sch --severity-all
+python -X utf8 generators\verify_project.py
+python -X utf8 generators\make_pcb.py --no-refine
+python -X utf8 generators\pour_planes.py
+python -X utf8 generators\via_in_pad.py
+python -X utf8 generators\export_fab.py
+```
+
+`make_pcb.py` without `--no-refine` runs the HPWL annealer, which reached
+2,927 MB and is what blew the RAM budget; pack-only is legal and stays near
+300 MB. `pour_planes.py` must come after the rebuild because a rebuild replaces
+the board file, and `via_in_pad.py` after the pour so a rebuild does not silently
+drop the 390 microvias.
