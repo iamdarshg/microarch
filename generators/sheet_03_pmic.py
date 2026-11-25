@@ -212,8 +212,16 @@ def build(sch):
     r.both("PMIC_SCL", "VCC3V3_SYS")
     r = Res(S, "R", "R305", "10k", 76.0, 364.0)
     r.both("PMIC_SDA", "VCC3V3_SYS")
-    xt = Res(S, "C", "Y301", "32.768kHz", 210.0, 364.0)
-    xt.both("PMIC_XIN", "PMIC_XOUT")
+    # A crystal is not a capacitor: Res(kind="C") would give it
+    # Capacitor_SMD:C_0402_1005Metric, i.e. a 32.768 kHz resonator soldered to a
+    # 1.0 x 0.5 mm cap land pattern -- a part that cannot be placed. Use the two
+    # pin crystal symbol and its own footprint.
+    Y301 = "Device:Crystal_Small"
+    S.comp(Y301, "Y301", "32.768kHz", 210.0, 364.0, rot=0,
+           footprint="Crystal:Crystal_SMD_3215-2Pin_3.2x1.5mm",
+           description="32.768 kHz, CL 12.5 pF, RTC")
+    S.pin_label(Y301, "Y301", 210.0, 364.0, 0, None, "1", "PMIC_XIN", stub=3.81)
+    S.pin_label(Y301, "Y301", 210.0, 364.0, 0, None, "2", "PMIC_XOUT", stub=3.81)
     S.text("I2C0 is the PMIC bus (rk3562-rk809.dtsi: pmic@20 on &i2c0), 10k"
            " pull-ups. PWRON has a 100k pull-up: the key shorts it to GND.",
            40.0, 380.0, size=1.016, italic=True)

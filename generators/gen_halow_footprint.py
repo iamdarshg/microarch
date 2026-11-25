@@ -80,7 +80,7 @@ def build():
     L = []
     a = L.append
     a(f'(footprint "{NAME}"')
-    a('\t(version 20240108)')
+    a('\t(version 20241229)')
     a('\t(generator "small-board/gen_halow_footprint.py")')
     a('\t(generator_version "9.0")')
     a('\t(layer "F.Cu")')
@@ -92,14 +92,14 @@ def build():
     a(f'\t(fp_rect (start {-BODY_W/2:.3f} {-BODY_H/2:.3f}) '
       f'(end {BODY_W/2:.3f} {BODY_H/2:.3f})')
     a('\t\t(stroke (width 0.1) (type default))')
-    a('\t\t(fill (type none))')
+    a('\t\t(fill no)')
     a('\t\t(layer "F.SilkS")')
     a('\t\t(uuid "00000000-0000-0000-0000-0000000000a1")')
     a('\t)')
     a(f'\t(fp_rect (start {-BODY_W/2-0.25:.3f} {-BODY_H/2-0.25:.3f}) '
       f'(end {BODY_W/2+0.25:.3f} {BODY_H/2+0.25:.3f})')
     a('\t\t(stroke (width 0.05) (type default))')
-    a('\t\t(fill (type none))')
+    a('\t\t(fill no)')
     a('\t\t(layer "F.CrtYd")')
     a('\t\t(uuid "00000000-0000-0000-0000-0000000000a2")')
     a('\t)')
@@ -107,7 +107,7 @@ def build():
     a(f'\t(fp_circle (center {-BODY_W/2+1.2:.3f} {BODY_H/2-1.2:.3f}) '
       f'(end {-BODY_W/2+1.9:.3f} {BODY_H/2-1.2:.3f})')
     a('\t\t(stroke (width 0.2) (type default))')
-    a('\t\t(fill (type solid))')
+    a('\t\t(fill solid)')
     a('\t\t(layer "F.SilkS")')
     a('\t\t(uuid "00000000-0000-0000-0000-0000000000a3")')
     a('\t)')
