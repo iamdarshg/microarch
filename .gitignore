@@ -1,0 +1,29 @@
+# Byte-code and tool caches
+__pycache__/
+*.pyc
+*.pyo
+
+# Router scratch: the .dsn/.ses pair is regenerable from the board in seconds,
+# and the logs are append-only noise in a diff. Keep them on disk, out of git.
+work/*.dsn
+work/*.ses
+work/*.log
+work/en/
+work/fr-cli/
+
+# KiCad's own backups and lock files
+*.kicad_prl
+*-backups/
+*.lck
+_autosave-*
+*.kicad_pcb-bak
+
+# Fab staging is regenerable by generators/export_fab.py in one command
+fab/gerbers/
+fab/step/
+fab/schematic/
+fab/fab-package.zip
+
+# Renders and previews are outputs, not sources
+reports/*.png
+reports/*.svg

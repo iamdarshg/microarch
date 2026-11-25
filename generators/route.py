@@ -45,11 +45,18 @@ import os
 import re
 import subprocess
 import sys
+import threading
 import time
+
+try:
+    import psutil                      # not installed in the KiCad python
+except Exception:
+    psutil = None
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 JAR = r"D:\CodeProjects\drone-arm\.temp\freerouting-2.4.1.jar"
+FRCLI = os.path.join(ROOT, "work", "fr-cli", "freerouting-cli.exe")
 PCB = os.path.join(ROOT, "kicad", "small-board", "small-board.kicad_pcb")
 DSN = os.path.join(ROOT, "work", "board.dsn")
 SES = os.path.join(ROOT, "work", "board.ses")
@@ -94,16 +101,58 @@ def main(argv):
     if os.path.exists(SES):
         os.remove(SES)
 
-    print("3/4 routing: %s passes, %s threads, 1000 MB heap"
+    # THE NATIVE CLI, NOT THE JVM. Measured on this board: the JVM at -Xmx620m
+    # sits at 930-985 MB RSS and at -Xmx950m/1000m at 1193-1365 MB, i.e. the
+    # heap flag sets the peak and the user's 1.2 GB cap is breached by the
+    # launcher, not the board. freerouting 2.6.0 ships a native
+    # `freerouting-cli.exe` with no JVM at all: 63-146 MB RSS for the same
+    # work. It accepts the same flag subset, and it also PRINTS the BGA escape
+    # diagnostics (`committed 0/71 escapes (71 rejected by DRC)`) that the JVM
+    # never showed -- which is how three separate via defects became visible.
+    if not os.path.exists(FRCLI):
+        print("ASSERT FAILED: %s not found" % FRCLI)
+        return 3
+    print("3/4 routing with the native CLI: %s passes, %s threads"
           % (passes, threads))
     t0 = time.time()
+    peak = [0]
+
+    def watch(proc):
+        """Peak RSS, so the 1.2 GB budget is measured rather than assumed.
+
+        psutil is not installed in the KiCad python, so this falls back to
+        Get-Process. If neither works the run still proceeds and simply reports
+        no peak -- a missing measurement must not block the routing.
+        """
+        while proc.poll() is None:
+            try:
+                if psutil is not None:
+                    rss = psutil.Process(proc.pid).memory_info().rss / 1e6
+                    peak[0] = max(peak[0], rss)
+                else:
+                    out = subprocess.run(
+                        ["powershell", "-NoProfile", "-Command",
+                         "(Get-Process -Id %d).WorkingSet64" % proc.pid],
+                        capture_output=True, text=True, timeout=20)
+                    if out.returncode == 0 and out.stdout.strip():
+                        peak[0] = max(peak[0],
+                                      float(out.stdout.strip()) / 1e6)
+            except Exception:
+                pass
+            time.sleep(3.0)
+
     with open(LOG, "w", encoding="utf-8") as lf:
-        subprocess.run(
-            ["java", "-Xmx1000m", "-Xss4m", "-XX:MaxMetaspaceSize=128m",
-             "-jar", JAR, "-de", DSN, "-do", SES,
+        proc = subprocess.Popen(
+            [FRCLI, "-de", DSN, "-do", SES,
              "-mp", passes, "-mt", threads, "-l", "en"],
             stdout=lf, stderr=subprocess.STDOUT)
-    print("   %.1f min" % ((time.time() - t0) / 60.0))
+        th = threading.Thread(target=watch, args=(proc,), daemon=True)
+        th.start()
+        proc.wait()
+    print("   %.1f min, peak RSS %.0f MB" % ((time.time() - t0) / 60.0,
+                                             peak[0]))
+    if peak[0] > 1200:
+        print("   WARNING: peak exceeded the 1.2 GB budget")
 
     print("4/4 result")
     if not os.path.exists(SES):

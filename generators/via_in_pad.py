@@ -71,13 +71,39 @@ VIA_DRILL = 0.10
 TARGETS = ["U1", "U501"]
 
 
-def add_via(board, pos, net):
+def add_via(board, pos, net, top="F.Cu", bottom="In1.Cu"):
+    """One laser microvia from a pad, through the adjacent dielectric, downward.
+
+    ORDER OF CALLS IS LOAD-BEARING. `SetLayerPair` before `SetViaType` produces
+    `(layers "F.Cu" "B.Cu")` -- a full-stack barrel that calls itself a microvia.
+    It is not a legal object: DRC then judges it against the THROUGH rules and
+    reports `annular_width 0.05 < 0.10` and `via_diameter 0.20 < 0.30` on all 423
+    of them, and freerouting's BGA escape committer rejects every proposal for
+    the same reason. Measured with `generators/_probe_microvia.py`, which tries
+    five orderings on a throwaway board and reads back the saved sexpr:
+
+        size, drill, pair, type_micro   -> micro, F.Cu -> B.Cu   WRONG
+        type_micro, size, drill, pair   -> micro, F.Cu -> In1.Cu CORRECT
+        pair, size, drill, type_micro   -> micro, F.Cu -> B.Cu   WRONG
+        size, drill, type_micro         -> micro, F.Cu -> B.Cu   WRONG
+
+    So the type is set first and the layer pair last.
+
+    TOP AND BOTTOM MUST FOLLOW THE PART'S SIDE. A microvia only reaches the first
+    inner layer on the side it starts from: F.Cu binds to In1.Cu, B.Cu binds to
+    In6.Cu. Giving a back-side part a front-side via pair puts the via at the
+    part's X/Y but on the WRONG SIDE, where it lands in whatever is placed up
+    there. That is not hypothetical -- the eMMC is on B.Cu, and the first version
+    of this file gave it F.Cu->In1.Cu vias, which freerouting then reported as
+    `FixedVia#4419 [net EMMC_CLK] <-> U201.M7 [net DDR3_A15]`: the eMMC's vias
+    were sitting on the DDR ball field on the front of the board.
+    """
     v = pcbnew.PCB_VIA(board)
     v.SetPosition(pos)
+    v.SetViaType(pcbnew.VIATYPE_MICROVIA)      # must precede SetLayerPair
     v.SetWidth(int(VIA_DIA * MM))
     v.SetDrill(int(VIA_DRILL * MM))
-    v.SetLayerPair(board.GetLayerID("F.Cu"), board.GetLayerID("In1.Cu"))
-    v.SetViaType(pcbnew.VIATYPE_MICROVIA)
+    v.SetLayerPair(board.GetLayerID(top), board.GetLayerID(bottom))
     v.SetNet(net)
     # Tented and plugged: the BGA ball must reflow onto a flat surface.
     v.SetIsFree(False)
@@ -90,11 +116,24 @@ def main(argv):
         ROOT, "kicad", "small-board", "small-board.kicad_pcb")
     board = pcbnew.LoadBoard(pcb)
 
-    existing = [t for t in board.GetTracks() if isinstance(t, pcbnew.PCB_VIA)]
-    if existing:
-        print("board already has %d vias; removing them first" % len(existing))
-        for v in existing:
+    exists = [t for t in board.GetTracks() if isinstance(t, pcbnew.PCB_VIA)]
+    if exists:
+        print("board already has %d vias; removing them first" % len(exists))
+        for v in exists:
             board.Remove(v)
+
+    # The board must be told that 0.10 mm microvias are legal, or DRC judges
+    # every one of them against the through-via minimums (0.30 mm diameter,
+    # 0.10 mm annular ring) and reports all of them as errors.
+    ds = board.GetDesignSettings()
+    for attr, val in (("m_MicroViasAllowed", True),
+                      ("m_MicroViasMinDrill", int(VIA_DRILL * MM)),
+                      ("m_MicroViasMinSize", int(VIA_DIA * MM))):
+        if hasattr(ds, attr):
+            setattr(ds, attr, val)
+            print("design setting %s = %s" % (attr, val))
+        else:
+            print("WARNING: %s not present on this pcbnew build" % attr)
 
     added = 0
     for ref in TARGETS:
@@ -106,14 +145,27 @@ def main(argv):
         if fp is None:
             print("%s: not on the board" % ref)
             continue
+        # A microvia only reaches the first inner layer ON THE SIDE IT STARTS
+        # FROM: F.Cu binds In1.Cu, B.Cu binds In6.Cu. Using the front pair for a
+        # back-side part puts the via at the part's X/Y but on the opposite face,
+        # where it lands in whatever is placed there -- that is how the eMMC's
+        # 153 vias ended up inside the DDR ball field (FixedVia#4419 EMMC_CLK vs
+        # U201.M7 DDR3_A15 in the freerouting log).
+        if fp.GetLayer() == pcbnew.B_Cu:
+            top, bottom = "B.Cu", "In6.Cu"
+        else:
+            top, bottom = "F.Cu", "In1.Cu"
+        n = 0
         for pad in fp.Pads():
             net = pad.GetNet()
             if net is None or not net.GetNetname():
                 continue
-            add_via(board, pad.GetPosition(), net)
-            added += 1
-        print("%s: %d via-in-pad (%s at %.2f/%.2f mm)"
-              % (ref, len(list(fp.Pads())), "microvia", VIA_DIA, VIA_DRILL))
+            add_via(board, pad.GetPosition(), net, top=top, bottom=bottom)
+            n += 1
+        added += n
+        print("%s: %d via-in-pad %s -> %s (%s at %.2f/%.2f mm, %s)"
+              % (ref, n, top, bottom, "microvia", VIA_DIA, VIA_DRILL,
+                 "B.Cu" if top == "B.Cu" else "F.Cu"))
 
     board.Save(pcb)
     print("\nvias added: %d   saved %s" % (added, os.path.basename(pcb)))
