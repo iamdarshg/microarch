@@ -278,7 +278,22 @@ def build(sch):
     bt = Part(S, "B2B-PH-SM4-TB:B2B-PH-SM4-TB", "J402", "BAT", 100.0, 336.0,
               footprint="B2B-PH-SM4-TB:B2B-PH-SM4-TB",
               description="JST PH 2-pin battery connector")
-    bt.wire({"1": "VBAT", "2": "GND", "3": "GND", "4": "GND"})
+    bt.global_nets.update({"BAT_PACK"})
+    bt.wire({"1": "BAT_PACK", "2": "GND", "3": "GND", "4": "GND"})
+    # Pack current shunt for the RK809's internal coulomb counter. Sheet 03's
+    # BATDIV divider and this pair are one measurement chain, and without the
+    # shunt the RK809's SNSP/SNSN inputs float: PMIC_SNSP/PMIC_SNSN were the
+    # two one-node orphans the project verifier reported. 10 mOhm 1% matches
+    # the RK809 datasheet's range (-5.625..+5.625 A on a 16-bit ADC).
+    # The shunt sits IN the pack current path: connector -> BAT_PACK -> shunt
+    # -> VBAT -> charger. The RK809 senses across it (SNSP on the pack side,
+    # SNSN on the system side), which is why those two balls are the same nets
+    # as the two ends of the resistor rather than separate sense wires.
+    _sh = Part(S, "Device:R_Small", "R419", "10m 1%", 60.0, 356.0,
+               footprint="Resistor_SMD:R_0805_2012Metric",
+               description="pack current shunt, RK809 coulomb counter")
+    _sh.global_nets.update({"BAT_PACK", "VBAT"})
+    _sh.wire({"1": "BAT_PACK", "2": "VBAT"})
     btn = Part(S, "TS-1187A:TS-1187A-B-A-B", "SW401", "PWR", 152.0, 336.0,
                footprint="TS-1187A:SW-4P_L4.5-W4.5",
                description="tact switch, PWRON")

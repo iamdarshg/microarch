@@ -36,6 +36,11 @@ XSIG = {
     "BT_UART_TX", "BT_UART_RX", "BT_UART_CTS", "BT_UART_RTS",
     # Debug console: UART0 leaves sheet 01 to the test pads / header on sheet 12.
     "UART0_TX_M0", "UART0_RX_M0",
+    # DSI panel side: RESET/TE/PWM/SDA/SCL leave sheet 09 for the test pads and
+    # the panel intends them to be driven from the SoC via sheet 12.
+    "DSI_RESET_N", "DSI_TE", "DSI_PWM", "DSI_SDA", "DSI_SCL",
+    # DSI PHY analog rails: 0R taps on sheet 01, consumed by the DSI unit here.
+    "MIPI_DSI_AVDD_0V9", "MIPI_DSI_AVDD_1V8",
     "HALOW_SCK", "HALOW_MOSI", "HALOW_MISO", "HALOW_CSN",
     "HALOW_IRQ", "HALOW_BUSY", "HALOW_RESET_N", "HALOW_WAKE",
     # WLAN SDIO: the RK3562 SDMMC1 balls on sheet 05 (the MEM unit has to be

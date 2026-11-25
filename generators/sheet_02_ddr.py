@@ -177,10 +177,17 @@ def build(sch):
         "1": "VTT_REF",        # REFIN
         "2": "VCC_DDR",        # VLDOIN
         "3": "VTT",            # VO -- the termination rail itself
-        "5": "VTT_SENSE",      # VOSNS
+        # VOSNS is the regulator's feedback input, so it senses the rail it
+        # drives. As its own net it was a one-node orphan and the regulator had
+        # no feedback at all -- the TPS51200 would have run open loop.
+        "5": "VTT",
         "6": "VTT_REF",        # REFOUT, tied to REFIN via the divider below
-        "7": "VTT_EN",         # EN
-        "9": "VTT_PGOOD",      # open-drain
+        # EN is tied to the rail it regulates: the TPS51200 must be on
+        # whenever VCC_DDR is, or the CA lines have no termination at all. A
+        # floating EN (its first state, as its own net VTT_EN) means the
+        # regulator may never start.
+        "7": "VCC_3V3",        # EN -- always on with 3V3
+        "9": "VTT_PGOOD",      # open-drain, pulled up below
         "10": "VCC_3V3",       # VIN
         "4": "GND",            # PGND
         "8": "GND",            # GND
@@ -188,6 +195,11 @@ def build(sch):
     })
     divider(S, "R206", "R207", "VCC_DDR", "VTT_REF", "GND", "10k", "10k",
             130.0, 340.0)
+    # PGOOD is open-drain and nobody reads it, but an open-drain output with no
+    # pull-up is a floating pin on the die. 100k to 3V3 costs nothing and makes
+    # the pad measurable at bring-up.
+    pg = Res(S, "R", "R208", "100k", 180.0, 340.0)
+    pg.both("VTT_PGOOD", "VCC_3V3")
     S.text("R206/R207 = 10k/10k set VTT = VDDQ/2 = 0.675V.", 40.0, 372.0,
            size=1.016, italic=True)
     S.decouple("VCC_DDR", 40.0, 380.0, ["10uF", "10uF", "10uF"],

@@ -1,0 +1,585 @@
+(kicad_sch
+	(version 20250114)
+	(generator "eeschema")
+	(generator_version "9.0")
+	(uuid "b4adaa64-54c7-527c-ae17-cb46e2149ee2")
+	(paper "A2")
+	(title_block
+		(title "RK3562 small board - root sheet")
+		(rev "A")
+		(company "")
+		(comment 1 "RK3562 2GiB / 8GB eMMC / Wi-Fi 5 + BT / 802.11ah")
+		(comment 2 "All cross-sheet nets are GLOBAL labels")
+		(comment 3 "Sheets are listed in reading order")
+	)
+	(sheet
+		(at 40 60)
+		(size 250 36)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "6adb539b-1434-5b60-9b1c-0f1ba09564fd")
+		(property "Sheetname" "01 SoC - power, clock, system"
+			(at 40 59.2884 0)
+			(effects
+				(font
+					(size 2.0 2.0)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "01_soc.kicad_sch"
+			(at 40 96.5846 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "small-board"
+				(path "small-board.kicad_sch"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 40 106)
+		(size 250 36)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "750a9b78-3372-5bc6-9c92-f843ce2c2f48")
+		(property "Sheetname" "02 DDR3L - 2 x 8Gbit x16, 32-bit"
+			(at 40 105.2884 0)
+			(effects
+				(font
+					(size 2.0 2.0)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "02_ddr.kicad_sch"
+			(at 40 142.5846 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "small-board"
+				(path "small-board.kicad_sch"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 40 152)
+		(size 250 36)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "7935e09a-f8e6-56f3-b942-f4e8d9c761ae")
+		(property "Sheetname" "03 PMIC - RK809-5 rails and sequencing"
+			(at 40 151.2884 0)
+			(effects
+				(font
+					(size 2.0 2.0)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "03_pmic.kicad_sch"
+			(at 40 188.5846 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "small-board"
+				(path "small-board.kicad_sch"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 40 198)
+		(size 250 36)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "4c738f9f-7258-5b94-b349-9acaca08a910")
+		(property "Sheetname" "04 Power in - USB-C, charger, 3V3 stage"
+			(at 40 197.2884 0)
+			(effects
+				(font
+					(size 2.0 2.0)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "04_power.kicad_sch"
+			(at 40 234.5846 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "small-board"
+				(path "small-board.kicad_sch"
+					(page "5")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 40 244)
+		(size 250 36)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "b6dc3cc9-d203-52f7-8244-7a1fef992c58")
+		(property "Sheetname" "05 eMMC - 8 GB HS400"
+			(at 40 243.2884 0)
+			(effects
+				(font
+					(size 2.0 2.0)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "05_emmc.kicad_sch"
+			(at 40 280.5846 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "small-board"
+				(path "small-board.kicad_sch"
+					(page "6")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 40 290)
+		(size 250 36)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "e90902c0-d894-54dd-9bc9-b8ebd92082a0")
+		(property "Sheetname" "06 Wi-Fi 5 + BT 5.4 - AP6256"
+			(at 40 289.2884 0)
+			(effects
+				(font
+					(size 2.0 2.0)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "06_wifi.kicad_sch"
+			(at 40 326.5846 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "small-board"
+				(path "small-board.kicad_sch"
+					(page "7")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 40 336)
+		(size 250 36)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "af6ad7f5-bb24-54c0-a935-df3fa0d29571")
+		(property "Sheetname" "07 802.11ah HaLow - HT-HC01"
+			(at 40 335.2884 0)
+			(effects
+				(font
+					(size 2.0 2.0)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "07_halow.kicad_sch"
+			(at 40 372.5846 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "small-board"
+				(path "small-board.kicad_sch"
+					(page "8")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 310 60)
+		(size 250 36)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "9c573e96-5a9d-5e58-8e09-de10b70d7344")
+		(property "Sheetname" "08 USB 2.0 OTG + host, ESD"
+			(at 310 59.2884 0)
+			(effects
+				(font
+					(size 2.0 2.0)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "08_usb.kicad_sch"
+			(at 310 96.5846 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "small-board"
+				(path "small-board.kicad_sch"
+					(page "9")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 310 106)
+		(size 250 36)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "f378421b-b7b4-5c93-a134-d5737a15f6d1")
+		(property "Sheetname" "09 Display - MIPI DSI FPC"
+			(at 310 105.2884 0)
+			(effects
+				(font
+					(size 2.0 2.0)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "09_display.kicad_sch"
+			(at 310 142.5846 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "small-board"
+				(path "small-board.kicad_sch"
+					(page "10")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 310 152)
+		(size 250 36)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "43b75e9e-4c76-5677-a00a-b830710cb111")
+		(property "Sheetname" "10 Camera - MIPI CSI FPC"
+			(at 310 151.2884 0)
+			(effects
+				(font
+					(size 2.0 2.0)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "10_camera.kicad_sch"
+			(at 310 188.5846 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "small-board"
+				(path "small-board.kicad_sch"
+					(page "11")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 310 198)
+		(size 250 36)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "7dfb8c48-9dee-5cc7-9506-9e5a57d942c1")
+		(property "Sheetname" "11 Audio - MAX98357A, PDM mic"
+			(at 310 197.2884 0)
+			(effects
+				(font
+					(size 2.0 2.0)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "11_audio.kicad_sch"
+			(at 310 234.5846 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "small-board"
+				(path "small-board.kicad_sch"
+					(page "12")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 310 244)
+		(size 250 36)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "722c0d32-3344-5f66-ae26-3f50a54d12be")
+		(property "Sheetname" "12 GPIO - debug, test pads, buttons"
+			(at 310 243.2884 0)
+			(effects
+				(font
+					(size 2.0 2.0)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "12_gpio.kicad_sch"
+			(at 310 280.5846 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "small-board"
+				(path "small-board.kicad_sch"
+					(page "13")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 310 290)
+		(size 250 36)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "ef73d227-6764-5737-b940-7ebf59edb7dc")
+		(property "Sheetname" "13 SoC ground balls - 165 VSS/AVSS"
+			(at 310 289.2884 0)
+			(effects
+				(font
+					(size 2.0 2.0)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "13_soc_gnd.kicad_sch"
+			(at 310 326.5846 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "small-board"
+				(path "small-board.kicad_sch"
+					(page "14")
+				)
+			)
+		)
+	)
+	(text "RK3562 small board"
+		(exclude_from_sim no)
+		(at 40 44 0)
+		(effects
+			(font
+				(size 3 3)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "d2a335da-b4f5-5153-ae6f-5f059992b77b")
+	)
+	(text "All inter-sheet nets are global labels: a local label is private to its sheet and does not merge (verified by"
+		(exclude_from_sim no)
+		(at 40 52 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(italic yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "0519fba6-d423-580a-9b42-e31828394968")
+	)
+	(text "generators/test_local_across_sheets.py). Run generators/verify_project.py on the assembled netlist."
+		(exclude_from_sim no)
+		(at 40 56 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(italic yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "f66835e1-14c7-5697-ad90-576a4f7ba444")
+	)
+	(embedded_fonts no)
+)

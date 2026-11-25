@@ -2842,15 +2842,16 @@
 		(dnp no)
 		(uuid "20814e1a-762e-595a-9905-ac8d9606f07f")
 		(property "Reference" "R605"
-			(at 69.85 226.06 90)
+			(at 66.548 226.06 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 		(property "Value" "0R"
-			(at 71.628 226.06 90)
+			(at 73.152 226.06 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2910,7 +2911,8 @@
 		)
 		(uuid "22666368-3a91-54f0-9738-42c031f2fac6")
 	)
-	(label "SDIO_CLK"
+	(global_label "SDIO_CLK"
+		(shape input)
 		(at 69.85 220.98 180)
 		(effects
 			(font
@@ -2974,15 +2976,16 @@
 		(dnp no)
 		(uuid "05abc25a-4dde-5e6d-8ed9-271021d906b9")
 		(property "Reference" "R606"
-			(at 66.04 264.16 90)
+			(at 62.738 264.16 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 		(property "Value" "30k"
-			(at 67.818 264.16 90)
+			(at 69.342 264.16 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3073,7 +3076,8 @@
 		)
 		(uuid "8269583b-4e86-582d-9815-8c320444a0fc")
 	)
-	(label "SDIO_CMD"
+	(global_label "SDIO_CMD"
+		(shape input)
 		(at 66.04 269.24 180)
 		(effects
 			(font
@@ -3093,15 +3097,16 @@
 		(dnp no)
 		(uuid "25bdc225-565c-5e6e-8bac-bb1c549802d6")
 		(property "Reference" "R607"
-			(at 105.41 264.16 90)
+			(at 102.108 264.16 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 		(property "Value" "30k"
-			(at 107.188 264.16 90)
+			(at 108.712 264.16 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3192,7 +3197,8 @@
 		)
 		(uuid "dcd418a5-bc23-5c58-b83b-5b05d14ed68f")
 	)
-	(label "SDIO_D0"
+	(global_label "SDIO_D0"
+		(shape input)
 		(at 105.41 269.24 180)
 		(effects
 			(font
@@ -3212,15 +3218,16 @@
 		(dnp no)
 		(uuid "c7652f0d-e236-5863-b923-fa7b9405f89f")
 		(property "Reference" "R608"
-			(at 146.05 264.16 90)
+			(at 142.748 264.16 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 		(property "Value" "30k"
-			(at 147.828 264.16 90)
+			(at 149.352 264.16 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3311,7 +3318,8 @@
 		)
 		(uuid "1cf7c037-63e4-58e4-81cf-8d8b03362315")
 	)
-	(label "SDIO_D1"
+	(global_label "SDIO_D1"
+		(shape input)
 		(at 146.05 269.24 180)
 		(effects
 			(font
@@ -3331,15 +3339,16 @@
 		(dnp no)
 		(uuid "89bb6777-7767-5aea-aff6-294b89e2c8ff")
 		(property "Reference" "R609"
-			(at 185.42 264.16 90)
+			(at 182.118 264.16 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 		(property "Value" "30k"
-			(at 187.198 264.16 90)
+			(at 188.722 264.16 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3430,7 +3439,8 @@
 		)
 		(uuid "0abcadea-e79a-56f2-95aa-eb9093a8baab")
 	)
-	(label "SDIO_D2"
+	(global_label "SDIO_D2"
+		(shape input)
 		(at 185.42 269.24 180)
 		(effects
 			(font
@@ -3450,15 +3460,16 @@
 		(dnp no)
 		(uuid "7195cffc-3efd-5804-a1c6-236591dee444")
 		(property "Reference" "R610"
-			(at 226.06 264.16 90)
+			(at 222.758 264.16 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 		(property "Value" "30k"
-			(at 227.838 264.16 90)
+			(at 229.362 264.16 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3549,7 +3560,8 @@
 		)
 		(uuid "e45c5dd0-408c-5a56-a386-53e864251420")
 	)
-	(label "SDIO_D3"
+	(global_label "SDIO_D3"
+		(shape input)
 		(at 226.06 269.24 180)
 		(effects
 			(font
@@ -4259,16 +4271,16 @@
 		(dnp no)
 		(uuid "e0f914af-dff2-5b06-aadf-c33c7cd89ed0")
 		(property "Reference" "FB601"
-			(at 286.385 134.62 0)
+			(at 281.178 135.89 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 		(property "Value" "60R 4A"
-			(at 286.385 137.16 0)
+			(at 287.782 135.89 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4379,16 +4391,16 @@
 		(dnp no)
 		(uuid "cb73ef25-fcc9-5ac1-a2ea-29bf3c8f0c31")
 		(property "Reference" "C601"
-			(at 320.294 134.112 0)
+			(at 316.738 135.89 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 		(property "Value" "22uF"
-			(at 320.294 137.922 0)
+			(at 323.342 135.89 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4543,16 +4555,16 @@
 		(dnp no)
 		(uuid "ad861b77-f3ff-5d9c-918f-2b5cf1c1af5d")
 		(property "Reference" "C602"
-			(at 352.044 134.112 0)
+			(at 348.488 135.89 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 		(property "Value" "22uF"
-			(at 352.044 137.922 0)
+			(at 355.092 135.89 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4707,16 +4719,16 @@
 		(dnp no)
 		(uuid "d32b194f-d76f-5a6d-8146-440bec09e936")
 		(property "Reference" "C603"
-			(at 383.794 134.112 0)
+			(at 380.238 135.89 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 		(property "Value" "100nF"
-			(at 383.794 137.922 0)
+			(at 386.842 135.89 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4871,16 +4883,16 @@
 		(dnp no)
 		(uuid "cf81b2da-cfa6-5bc8-b473-2ccf6a77f8a4")
 		(property "Reference" "C604"
-			(at 416.814 134.112 0)
+			(at 413.258 135.89 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 		(property "Value" "100nF"
-			(at 416.814 137.922 0)
+			(at 419.862 135.89 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5059,16 +5071,16 @@
 		(dnp no)
 		(uuid "531d5c25-0eea-57eb-a966-ed1ebd6f688b")
 		(property "Reference" "C605"
-			(at 459.994 134.112 0)
+			(at 456.438 135.89 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 		(property "Value" "1uF"
-			(at 459.994 137.922 0)
+			(at 463.042 135.89 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5234,16 +5246,16 @@
 		(dnp no)
 		(uuid "6ab158de-e353-59a3-81c4-92801007720d")
 		(property "Reference" "C606"
-			(at 491.744 134.112 0)
+			(at 488.188 135.89 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 		(property "Value" "100nF"
-			(at 491.744 137.922 0)
+			(at 494.792 135.89 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5409,15 +5421,16 @@
 		(dnp no)
 		(uuid "bce59099-700e-5dc1-a16c-b7e7fa40bddd")
 		(property "Reference" "R601"
-			(at 528.32 135.89 90)
+			(at 525.018 135.89 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 		(property "Value" "0R"
-			(at 530.098 135.89 90)
+			(at 531.622 135.89 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5552,16 +5565,16 @@
 		(dnp no)
 		(uuid "046e803a-827d-5635-af63-1f0794bf2b0a")
 		(property "Reference" "C607"
-			(at 284.734 183.642 0)
+			(at 281.178 185.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 		(property "Value" "10uF"
-			(at 284.734 187.452 0)
+			(at 287.782 185.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5716,16 +5729,16 @@
 		(dnp no)
 		(uuid "46e23898-bf54-5c9a-9d01-f4a2685cab79")
 		(property "Reference" "C608"
-			(at 316.484 183.642 0)
+			(at 312.928 185.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 		(property "Value" "100nF"
-			(at 316.484 187.452 0)
+			(at 319.532 185.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5904,15 +5917,16 @@
 		(dnp no)
 		(uuid "aa4b57b1-6ca2-5c79-819a-5420e771b005")
 		(property "Reference" "R604"
-			(at 400.05 185.42 90)
+			(at 396.748 185.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 		(property "Value" "0R"
-			(at 401.828 185.42 90)
+			(at 403.352 185.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5972,7 +5986,8 @@
 		)
 		(uuid "e5c51f9e-bfa0-54f7-abe2-f8b22ea0d7c1")
 	)
-	(label "PMIC_CLK32K"
+	(global_label "PMIC_CLK32K"
+		(shape input)
 		(at 400.05 180.34 180)
 		(effects
 			(font
@@ -6060,15 +6075,16 @@
 		(dnp no)
 		(uuid "1681659d-e86e-501a-acb5-c26ea434a480")
 		(property "Reference" "R602"
-			(at 299.72 256.54 90)
+			(at 296.418 256.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 		(property "Value" "10k"
-			(at 301.498 256.54 90)
+			(at 303.022 256.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6128,7 +6144,8 @@
 		)
 		(uuid "b69db99e-e009-53ab-ab1e-b19c7518e502")
 	)
-	(label "WIFI_REG_ON"
+	(global_label "WIFI_REG_ON"
+		(shape input)
 		(at 299.72 251.46 180)
 		(effects
 			(font
@@ -6223,15 +6240,16 @@
 		(dnp no)
 		(uuid "3b2de7be-402d-514e-a031-0b849397d8c7")
 		(property "Reference" "R603"
-			(at 400.05 256.54 90)
+			(at 396.748 256.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 		(property "Value" "10k"
-			(at 401.828 256.54 90)
+			(at 403.352 256.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6291,7 +6309,8 @@
 		)
 		(uuid "3ae85bcb-93cd-520c-bb34-5786fe89cb33")
 	)
-	(label "BT_REG_ON"
+	(global_label "BT_REG_ON"
+		(shape input)
 		(at 400.05 251.46 180)
 		(effects
 			(font
@@ -6410,15 +6429,16 @@
 		(dnp no)
 		(uuid "817a597c-bfbb-59ab-bca0-99e3e9c2ba5d")
 		(property "Reference" "R611"
-			(at 469.9 256.54 90)
+			(at 466.598 256.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 		(property "Value" "10k"
-			(at 471.678 256.54 90)
+			(at 473.202 256.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6509,7 +6529,8 @@
 		)
 		(uuid "5df447ed-bcf9-5711-b5b4-9d156f090472")
 	)
-	(label "SDIO_DETN"
+	(global_label "SDIO_DETN"
+		(shape input)
 		(at 469.9 261.62 180)
 		(effects
 			(font
@@ -6529,15 +6550,16 @@
 		(dnp no)
 		(uuid "e476bc4a-5d1e-5803-8204-392e8f32493c")
 		(property "Reference" "R612"
-			(at 519.43 256.54 90)
+			(at 516.128 256.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 		(property "Value" "100k"
-			(at 521.208 256.54 90)
+			(at 522.732 256.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6597,7 +6619,8 @@
 		)
 		(uuid "170a5192-5887-5b4c-b188-5e10fcd53b8e")
 	)
-	(label "SDIO_PWREN"
+	(global_label "SDIO_PWREN"
+		(shape input)
 		(at 519.43 251.46 180)
 		(effects
 			(font
@@ -6740,16 +6763,16 @@
 		(dnp no)
 		(uuid "db068cb4-b125-5074-8d86-2e9e82f2c150")
 		(property "Reference" "C611"
-			(at 299.974 322.072 0)
+			(at 296.418 323.85 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 		(property "Value" "100pF"
-			(at 299.974 325.882 0)
+			(at 303.022 323.85 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6849,16 +6872,16 @@
 		(dnp no)
 		(uuid "8b7063a7-5b67-5958-8974-318db9fe4a19")
 		(property "Reference" "L601"
-			(at 351.282 322.834 0)
+			(at 347.218 323.85 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 		(property "Value" "DNP"
-			(at 351.282 324.866 0)
+			(at 353.822 323.85 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7013,16 +7036,16 @@
 		(dnp no)
 		(uuid "98fc33a3-f800-5650-a995-d3081144add6")
 		(property "Reference" "C612"
-			(at 400.304 322.072 0)
+			(at 396.748 323.85 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 		(property "Value" "DNP"
-			(at 400.304 325.882 0)
+			(at 403.352 323.85 0)
 			(effects
 				(font
 					(size 1.27 1.27)

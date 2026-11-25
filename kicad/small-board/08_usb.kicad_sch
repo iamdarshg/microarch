@@ -11906,7 +11906,8 @@
 		)
 		(uuid "4c7ac12a-84b4-5a15-bbad-84d2926ae9e6")
 	)
-	(label "USB_DP"
+	(global_label "USB_DP"
+		(shape input)
 		(at 91.44 284.48 180)
 		(effects
 			(font
@@ -11926,7 +11927,8 @@
 		)
 		(uuid "1c1dd84d-2b12-58c5-b338-29493bb727b6")
 	)
-	(label "USB_DP"
+	(global_label "USB_DP"
+		(shape input)
 		(at 129.54 284.48 0)
 		(effects
 			(font
@@ -11946,7 +11948,8 @@
 		)
 		(uuid "14456799-9b3b-5a39-a713-d2f76f08aa93")
 	)
-	(label "USB_DN"
+	(global_label "USB_DN"
+		(shape input)
 		(at 91.44 299.72 180)
 		(effects
 			(font
@@ -11966,7 +11969,8 @@
 		)
 		(uuid "036261d6-cfed-5ea7-9dff-036f0ccd2b59")
 	)
-	(label "USB_DN"
+	(global_label "USB_DN"
+		(shape input)
 		(at 129.54 299.72 0)
 		(effects
 			(font

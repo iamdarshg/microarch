@@ -2117,7 +2117,8 @@
 		)
 		(uuid "6d1b398a-e55f-54ab-b71f-b32ba31ead68")
 	)
-	(label "USB_DP"
+	(global_label "USB_DP"
+		(shape input)
 		(at 81.28 68.58 180)
 		(effects
 			(font
@@ -2137,7 +2138,8 @@
 		)
 		(uuid "6f8651e9-ba2a-5792-b1a5-c1ae14afbbdb")
 	)
-	(label "USB_DP"
+	(global_label "USB_DP"
+		(shape input)
 		(at 81.28 73.66 180)
 		(effects
 			(font
@@ -2157,7 +2159,8 @@
 		)
 		(uuid "d569755c-1ec4-5915-8f74-d00bd7dbf795")
 	)
-	(label "USB_DN"
+	(global_label "USB_DN"
+		(shape input)
 		(at 81.28 71.12 180)
 		(effects
 			(font
@@ -2177,7 +2180,8 @@
 		)
 		(uuid "e0b2d109-128a-55cb-a8ee-8d5808f35afe")
 	)
-	(label "USB_DN"
+	(global_label "USB_DN"
+		(shape input)
 		(at 81.28 66.04 180)
 		(effects
 			(font
@@ -2678,7 +2682,8 @@
 		)
 		(uuid "1588aee3-7312-5cdf-8399-e23e380f2a2d")
 	)
-	(label "USB_DP"
+	(global_label "USB_DP"
+		(shape input)
 		(at 83.82 153.67 180)
 		(effects
 			(font
@@ -2698,7 +2703,8 @@
 		)
 		(uuid "62c0e2dd-f454-5c83-bfde-52fa94d0e5ea")
 	)
-	(label "USB_DN"
+	(global_label "USB_DN"
+		(shape input)
 		(at 83.82 156.21 180)
 		(effects
 			(font
@@ -2758,7 +2764,8 @@
 		)
 		(uuid "08e9943c-2965-5350-8735-ec1a17252c05")
 	)
-	(label "PMIC_SDA"
+	(global_label "PMIC_SDA"
+		(shape input)
 		(at 109.22 161.29 0)
 		(effects
 			(font
@@ -2778,7 +2785,8 @@
 		)
 		(uuid "fcc111db-6ce1-5098-b924-4547eb1dcce2")
 	)
-	(label "PMIC_SCL"
+	(global_label "PMIC_SCL"
+		(shape input)
 		(at 109.22 158.75 0)
 		(effects
 			(font
@@ -2933,15 +2941,16 @@
 		(dnp no)
 		(uuid "b1b7299d-2cee-53b4-bdc5-4309fa61b012")
 		(property "Reference" "R401"
-			(at 129.54 139.7 90)
+			(at 126.238 139.7 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 		(property "Value" "0R"
-			(at 131.318 139.7 90)
+			(at 132.842 139.7 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3096,15 +3105,16 @@
 		(dnp no)
 		(uuid "b2c61432-6205-5128-b8b5-41a3faefe265")
 		(property "Reference" "R402"
-			(at 129.54 152.4 90)
+			(at 126.238 152.4 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 		(property "Value" "10.5k 1%"
-			(at 131.318 152.4 90)
+			(at 132.842 152.4 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3259,15 +3269,16 @@
 		(dnp no)
 		(uuid "71a78c86-2228-5b8f-9997-b8ed1af7129c")
 		(property "Reference" "R403"
-			(at 129.54 163.83 90)
+			(at 126.238 163.83 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 		(property "Value" "10k"
-			(at 131.318 163.83 90)
+			(at 132.842 163.83 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3708,7 +3719,8 @@
 		)
 		(uuid "bfc4ffeb-9a37-5b61-8f2c-ea3f700c92ce")
 	)
-	(label "PMIC_SCL"
+	(global_label "PMIC_SCL"
+		(shape input)
 		(at 95.25 254 180)
 		(effects
 			(font
@@ -3728,7 +3740,8 @@
 		)
 		(uuid "34f73378-aac7-5610-ba3e-07ca1b2c1870")
 	)
-	(label "PMIC_SDA"
+	(global_label "PMIC_SDA"
+		(shape input)
 		(at 95.25 256.54 180)
 		(effects
 			(font
@@ -4327,15 +4340,16 @@
 		(dnp no)
 		(uuid "399ae0c3-3541-5f0d-a912-b1e30f879ac0")
 		(property "Reference" "R415"
-			(at 214.63 260.35 90)
+			(at 211.328 260.35 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 		(property "Value" "2.2k"
-			(at 216.408 260.35 90)
+			(at 217.932 260.35 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4446,15 +4460,16 @@
 		(dnp no)
 		(uuid "3a4ed345-07ae-5839-8e9b-828d56316911")
 		(property "Reference" "R416"
-			(at 214.63 274.32 90)
+			(at 211.328 274.32 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 		(property "Value" "10k"
-			(at 216.408 274.32 90)
+			(at 217.932 274.32 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4565,15 +4580,16 @@
 		(dnp no)
 		(uuid "0eb39b69-da7b-5af5-9201-4ba94edb580f")
 		(property "Reference" "R417"
-			(at 228.6 274.32 90)
+			(at 225.298 274.32 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 		(property "Value" "10k"
-			(at 230.378 274.32 90)
+			(at 231.902 274.32 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4684,16 +4700,16 @@
 		(dnp no)
 		(uuid "4737212d-755c-5826-b623-3db1f8fd207c")
 		(property "Reference" "L401"
-			(at 168.402 231.394 0)
+			(at 164.338 232.41 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 		(property "Value" "2.2uH 3A"
-			(at 168.402 233.426 0)
+			(at 170.942 232.41 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4804,16 +4820,16 @@
 		(dnp no)
 		(uuid "613eb517-d76b-5522-a355-956e7cf74eab")
 		(property "Reference" "C401"
-			(at 167.894 248.412 0)
+			(at 164.338 250.19 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 		(property "Value" "1uF 25V"
-			(at 167.894 252.222 0)
+			(at 170.942 250.19 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4979,16 +4995,16 @@
 		(dnp no)
 		(uuid "6854cbe8-139f-5f55-adbd-4644ef1c2637")
 		(property "Reference" "C402"
-			(at 181.864 248.412 0)
+			(at 178.308 250.19 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 		(property "Value" "10uF 10V"
-			(at 181.864 252.222 0)
+			(at 184.912 250.19 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5154,16 +5170,16 @@
 		(dnp no)
 		(uuid "f5fe8ad8-7981-583d-986d-2c9ebb71fc41")
 		(property "Reference" "C403"
-			(at 195.834 248.412 0)
+			(at 192.278 250.19 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 		(property "Value" "10uF 10V"
-			(at 195.834 252.222 0)
+			(at 198.882 250.19 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5329,16 +5345,16 @@
 		(dnp no)
 		(uuid "c1258b16-013e-53a1-bf3a-fff3cde665d2")
 		(property "Reference" "C404"
-			(at 167.894 234.442 0)
+			(at 164.338 236.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 		(property "Value" "47nF"
-			(at 167.894 238.252 0)
+			(at 170.942 236.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5493,16 +5509,16 @@
 		(dnp no)
 		(uuid "7a30cdbd-b856-5eb0-b8d2-b25034f8647a")
 		(property "Reference" "C405"
-			(at 181.864 234.442 0)
+			(at 178.308 236.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 		(property "Value" "4.7uF"
-			(at 181.864 238.252 0)
+			(at 184.912 236.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5657,16 +5673,16 @@
 		(dnp no)
 		(uuid "c2b35100-34a7-56c9-aed5-d96efb0ef954")
 		(property "Reference" "C406"
-			(at 167.894 262.382 0)
+			(at 164.338 264.16 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 		(property "Value" "10uF 10V"
-			(at 167.894 266.192 0)
+			(at 170.942 264.16 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5832,16 +5848,16 @@
 		(dnp no)
 		(uuid "c91761f7-17bf-534b-9e12-34c5b7f2fe56")
 		(property "Reference" "C407"
-			(at 181.864 262.382 0)
+			(at 178.308 264.16 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 		(property "Value" "10uF 10V"
-			(at 181.864 266.192 0)
+			(at 184.912 264.16 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6007,16 +6023,16 @@
 		(dnp no)
 		(uuid "cf08d77e-d806-5929-9b16-ba5553af9175")
 		(property "Reference" "C408"
-			(at 195.834 262.382 0)
+			(at 192.278 264.16 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 		(property "Value" "10uF 10V"
-			(at 195.834 266.192 0)
+			(at 198.882 264.16 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6182,16 +6198,16 @@
 		(dnp no)
 		(uuid "93292ba8-ffab-5f7a-8d07-2a14481f4302")
 		(property "Reference" "C409"
-			(at 167.894 276.352 0)
+			(at 164.338 278.13 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 		(property "Value" "10uF 10V"
-			(at 167.894 280.162 0)
+			(at 170.942 278.13 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6346,16 +6362,16 @@
 		(dnp no)
 		(uuid "dbd077fc-c597-5c66-93a9-59ae3a5da022")
 		(property "Reference" "C410"
-			(at 181.864 276.352 0)
+			(at 178.308 278.13 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 		(property "Value" "10uF 10V"
-			(at 181.864 280.162 0)
+			(at 184.912 278.13 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6510,16 +6526,16 @@
 		(dnp no)
 		(uuid "62ccb9b5-1a46-5865-90eb-b54ec6625e7a")
 		(property "Reference" "C411"
-			(at 195.834 276.352 0)
+			(at 192.278 278.13 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 		(property "Value" "10uF 10V"
-			(at 195.834 280.162 0)
+			(at 198.882 278.13 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6674,16 +6690,16 @@
 		(dnp no)
 		(uuid "771a08f1-8654-5b5a-b54f-753de4704030")
 		(property "Reference" "C412"
-			(at 209.804 276.352 0)
+			(at 206.248 278.13 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 		(property "Value" "10uF 10V"
-			(at 209.804 280.162 0)
+			(at 212.852 278.13 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6838,15 +6854,16 @@
 		(dnp no)
 		(uuid "04958b29-be9e-5959-9450-8bacf79813cb")
 		(property "Reference" "R404"
-			(at 214.63 232.41 90)
+			(at 211.328 232.41 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 		(property "Value" "260R 1%"
-			(at 216.408 232.41 90)
+			(at 217.932 232.41 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7001,15 +7018,16 @@
 		(dnp no)
 		(uuid "50a6f819-42ec-5525-b672-102b60c96e60")
 		(property "Reference" "R405"
-			(at 214.63 246.38 90)
+			(at 211.328 246.38 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 		(property "Value" "10k"
-			(at 216.408 246.38 90)
+			(at 217.932 246.38 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7164,15 +7182,16 @@
 		(dnp no)
 		(uuid "463c4e3c-022b-5dc4-88a1-f8e1e314628f")
 		(property "Reference" "R406"
-			(at 228.6 246.38 90)
+			(at 225.298 246.38 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 		(property "Value" "5.23k 1%"
-			(at 230.378 246.38 90)
+			(at 231.902 246.38 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7232,15 +7251,16 @@
 		(dnp no)
 		(uuid "11713813-f512-5e87-8e36-667ca9b3b816")
 		(property "Reference" "R407"
-			(at 228.6 254 90)
+			(at 225.298 254 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 		(property "Value" "30.1k 1%"
-			(at 230.378 254 90)
+			(at 231.902 254 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8162,16 +8182,16 @@
 		(dnp no)
 		(uuid "0d718b0f-f818-596e-8e5f-a5282e1c0b1f")
 		(property "Reference" "L402"
-			(at 268.732 81.534 0)
+			(at 264.668 82.55 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 		(property "Value" "1.5uH 4A"
-			(at 268.732 83.566 0)
+			(at 271.272 82.55 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8271,16 +8291,16 @@
 		(dnp no)
 		(uuid "7ed961fb-dbed-5ca3-ab30-10588290acaf")
 		(property "Reference" "C413"
-			(at 268.224 108.712 0)
+			(at 264.668 110.49 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 		(property "Value" "10uF 10V"
-			(at 268.224 112.522 0)
+			(at 271.272 110.49 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8446,16 +8466,16 @@
 		(dnp no)
 		(uuid "69d8ff04-9138-512a-ad2b-11f7b15049f5")
 		(property "Reference" "C414"
-			(at 282.194 108.712 0)
+			(at 278.638 110.49 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 		(property "Value" "10uF 10V"
-			(at 282.194 112.522 0)
+			(at 285.242 110.49 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8621,16 +8641,16 @@
 		(dnp no)
 		(uuid "f9612596-cd74-5699-8c23-c3a7a24cccbd")
 		(property "Reference" "C415"
-			(at 296.164 108.712 0)
+			(at 292.608 110.49 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 		(property "Value" "22uF 10V"
-			(at 296.164 112.522 0)
+			(at 299.212 110.49 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8796,16 +8816,16 @@
 		(dnp no)
 		(uuid "edd16979-62da-5d19-b57d-bbed4bc39dab")
 		(property "Reference" "C416"
-			(at 310.134 108.712 0)
+			(at 306.578 110.49 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 		(property "Value" "22uF 10V"
-			(at 310.134 112.522 0)
+			(at 313.182 110.49 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8971,16 +8991,16 @@
 		(dnp no)
 		(uuid "85074811-e104-5170-92a1-04918a6a151c")
 		(property "Reference" "C417"
-			(at 324.104 108.712 0)
+			(at 320.548 110.49 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 		(property "Value" "22uF 10V"
-			(at 324.104 112.522 0)
+			(at 327.152 110.49 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9146,16 +9166,16 @@
 		(dnp no)
 		(uuid "416a3bad-19eb-5046-9fb0-653ddfa0b889")
 		(property "Reference" "C418"
-			(at 338.074 108.712 0)
+			(at 334.518 110.49 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 		(property "Value" "10uF 10V"
-			(at 338.074 112.522 0)
+			(at 341.122 110.49 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9321,16 +9341,16 @@
 		(dnp no)
 		(uuid "b1334fdf-9bcb-50c1-a94a-f25962c5b36d")
 		(property "Reference" "C419"
-			(at 268.224 122.682 0)
+			(at 264.668 124.46 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 		(property "Value" "100nF"
-			(at 268.224 126.492 0)
+			(at 271.272 124.46 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9485,15 +9505,16 @@
 		(dnp no)
 		(uuid "1afc9777-e5cd-5f01-876e-53fd10ad59ae")
 		(property "Reference" "R408"
-			(at 351.79 82.55 90)
+			(at 348.488 82.55 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 		(property "Value" "250k 1%"
-			(at 353.568 82.55 90)
+			(at 355.092 82.55 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9553,15 +9574,16 @@
 		(dnp no)
 		(uuid "41695552-c897-53c1-8148-4678f2ec2c3a")
 		(property "Reference" "R409"
-			(at 351.79 90.17 90)
+			(at 348.488 90.17 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 		(property "Value" "80.6k 1%"
-			(at 353.568 90.17 90)
+			(at 355.092 90.17 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9767,15 +9789,16 @@
 		(dnp no)
 		(uuid "786c15bc-db3c-5881-9f0d-5fefd4069e8e")
 		(property "Reference" "R418"
-			(at 365.76 96.52 90)
+			(at 362.458 96.52 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 		(property "Value" "10k"
-			(at 367.538 96.52 90)
+			(at 369.062 96.52 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10208,7 +10231,8 @@
 		)
 		(uuid "e03f7042-dbba-50d3-9d22-6d8c95b12010")
 	)
-	(label "PMIC_SCL"
+	(global_label "PMIC_SCL"
+		(shape input)
 		(at 335.28 212.09 0)
 		(effects
 			(font
@@ -10228,7 +10252,8 @@
 		)
 		(uuid "1601ea0c-7d42-5bf3-8db3-c42739ddcc69")
 	)
-	(label "PMIC_SDA"
+	(global_label "PMIC_SDA"
+		(shape input)
 		(at 335.28 209.55 0)
 		(effects
 			(font
@@ -10323,15 +10348,16 @@
 		(dnp no)
 		(uuid "a410b3b8-b295-5150-8e16-40b74b0319d8")
 		(property "Reference" "R410"
-			(at 261.62 199.39 90)
+			(at 258.318 199.39 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 		(property "Value" "470R"
-			(at 263.398 199.39 90)
+			(at 264.922 199.39 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10431,16 +10457,16 @@
 		(dnp no)
 		(uuid "3f2cc35d-2366-593a-a921-201d4855286d")
 		(property "Reference" "C420"
-			(at 261.874 212.852 0)
+			(at 258.318 214.63 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 		(property "Value" "100nF"
-			(at 261.874 216.662 0)
+			(at 264.922 214.63 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10595,16 +10621,16 @@
 		(dnp no)
 		(uuid "d29be5f1-6685-566c-ae74-d3c239913c41")
 		(property "Reference" "C421"
-			(at 261.874 226.822 0)
+			(at 258.318 228.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 		(property "Value" "1uF"
-			(at 261.874 230.632 0)
+			(at 264.922 228.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10770,15 +10796,16 @@
 		(dnp no)
 		(uuid "846c332b-facc-55f8-9c89-fdf74be85b8c")
 		(property "Reference" "R411"
-			(at 351.79 199.39 90)
+			(at 348.488 199.39 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 		(property "Value" "4.7k"
-			(at 353.568 199.39 90)
+			(at 355.092 199.39 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10838,7 +10865,8 @@
 		)
 		(uuid "2bba7b81-914b-5196-a9aa-ad74a1c5fda1")
 	)
-	(label "PMIC_SCL"
+	(global_label "PMIC_SCL"
+		(shape input)
 		(at 351.79 194.31 180)
 		(effects
 			(font
@@ -10889,15 +10917,16 @@
 		(dnp no)
 		(uuid "e2767a65-1fb4-5436-b9b1-fbc17513cf9e")
 		(property "Reference" "R412"
-			(at 365.76 199.39 90)
+			(at 362.458 199.39 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 		(property "Value" "4.7k"
-			(at 367.538 199.39 90)
+			(at 369.062 199.39 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10957,7 +10986,8 @@
 		)
 		(uuid "cc631f75-1222-53ae-a86d-2f9cc4ab3de8")
 	)
-	(label "PMIC_SDA"
+	(global_label "PMIC_SDA"
+		(shape input)
 		(at 365.76 194.31 180)
 		(effects
 			(font
@@ -11020,15 +11050,16 @@
 		(dnp no)
 		(uuid "5febfc68-7585-5e25-988c-88ab5cc5c2ad")
 		(property "Reference" "R413"
-			(at 351.79 214.63 90)
+			(at 348.488 214.63 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 		(property "Value" "10k"
-			(at 353.568 214.63 90)
+			(at 355.092 214.63 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11139,15 +11170,16 @@
 		(dnp no)
 		(uuid "99586633-dcce-5fd4-a2d9-e8c1e7fb88e4")
 		(property "Reference" "R414"
-			(at 365.76 228.6 90)
+			(at 362.458 228.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 		(property "Value" "10k"
-			(at 367.538 228.6 90)
+			(at 369.062 228.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11373,7 +11405,8 @@
 		)
 		(uuid "e2f94a68-99b8-5b20-836d-83d0341560ce")
 	)
-	(label "USB_DP"
+	(global_label "USB_DP"
+		(shape input)
 		(at 307.34 300.99 180)
 		(effects
 			(font
@@ -11393,7 +11426,8 @@
 		)
 		(uuid "ed068aad-15fa-5a25-9444-777ccf21e9b3")
 	)
-	(label "USB_DN"
+	(global_label "USB_DN"
+		(shape input)
 		(at 307.34 303.53 180)
 		(effects
 			(font
@@ -11782,7 +11816,7 @@
 		)
 		(uuid "baf823c2-d24f-557c-a2eb-6a88aa157d28")
 	)
-	(global_label "VBAT"
+	(global_label "BAT_PACK"
 		(shape input)
 		(at 91.44 335.28 180)
 		(fields_autoplaced yes)
@@ -12029,6 +12063,136 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:R_Small")
+		(at 59.69 355.6 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "f84b8729-c4c1-5a8a-b9b1-13b0734898cb")
+		(property "Reference" "R419"
+			(at 59.69 355.6 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "10m 1%"
+			(at 61.468 355.6 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+			(at 59.69 355.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "None"
+			(at 59.69 355.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "pack current shunt, RK809 coulomb counter"
+			(at 59.69 355.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "7231e747-ec3a-50e7-95dc-1fdd2ba47de3")
+		)
+		(pin "2"
+			(uuid "341cfef9-a4fb-5717-914b-f86b76f6a6ec")
+		)
+		(instances
+			(project "small-board"
+				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/04_power.kicad_sch"
+					(reference "R419")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 59.69 353.06) (xy 59.69 350.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "396db152-997c-5265-ae2b-edcdcc7d648e")
+	)
+	(global_label "BAT_PACK"
+		(shape input)
+		(at 59.69 350.52 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "d68f5233-4188-5980-9378-1382f56edbe7")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 59.69 350.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 59.69 358.14) (xy 59.69 360.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "66202f02-c722-545c-907a-e52811c72d73")
+	)
+	(global_label "VBAT"
+		(shape input)
+		(at 59.69 360.68 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "c02e10db-d1a5-52e1-9b83-fab1f9e7fd69")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 59.69 360.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
 		(lib_id "TS-1187A:TS-1187A-B-A-B")
 		(at 152.4 336.55 0)
 		(unit 1)
@@ -12109,9 +12273,10 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "396db152-997c-5265-ae2b-edcdcc7d648e")
+		(uuid "3101f01c-c33f-5ffd-ad17-87b4962bf22b")
 	)
-	(label "PMIC_PWRON"
+	(global_label "PMIC_PWRON"
+		(shape input)
 		(at 144.78 334.01 180)
 		(effects
 			(font
@@ -12119,7 +12284,7 @@
 			)
 			(justify right)
 		)
-		(uuid "6d475361-40ef-59c4-8932-bf0f66d199dc")
+		(uuid "5e114411-42a0-5311-aaac-85cb21c15e8a")
 	)
 	(wire
 		(pts
@@ -12129,7 +12294,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "66202f02-c722-545c-907a-e52811c72d73")
+		(uuid "3e118610-454c-5fef-9936-c13837734e8e")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -12204,7 +12369,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "9bed7d4c-d848-5afd-b476-dd8e298afbb0")
+		(uuid "700b308f-c587-5050-8e67-d13bbca3c43a")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -12279,9 +12444,10 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "3101f01c-c33f-5ffd-ad17-87b4962bf22b")
+		(uuid "267c2458-9e06-573e-80ed-9a90639b8898")
 	)
-	(label "PMIC_PWRON"
+	(global_label "PMIC_PWRON"
+		(shape input)
 		(at 160.02 341.63 0)
 		(effects
 			(font
@@ -12289,7 +12455,7 @@
 			)
 			(justify left)
 		)
-		(uuid "5e114411-42a0-5311-aaac-85cb21c15e8a")
+		(uuid "08ba12c1-66dc-5f6f-a256-5356a10bfca0")
 	)
 	(text "Holding PWRON low enters the RK809 power-on sequence; the RK809 has"
 		(exclude_from_sim no)
@@ -12301,7 +12467,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "8d1a321a-02f0-5354-8cb2-f9a431f1366b")
+		(uuid "dc701b44-77bd-575b-8408-facb3c21cd99")
 	)
 	(text "no dedicated reset pin, so a long hold is the recovery path."
 		(exclude_from_sim no)
@@ -12313,7 +12479,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "8163c8e0-3c97-572f-a3dc-5e298942c0d9")
+		(uuid "bf7cd332-a8a5-5243-873e-90d90ec31f8c")
 	)
 	(embedded_fonts no)
 )

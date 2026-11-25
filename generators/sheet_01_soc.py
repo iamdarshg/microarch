@@ -162,9 +162,21 @@ def build(sch):
         "AE18": "HALOW_MISO", "AG17": "HALOW_CSN",
         "AF17": "HALOW_IRQ", "1R11": "HALOW_BUSY",
         "AF19": "HALOW_RESET_N", "AE19": "HALOW_WAKE",
+        # Display (sheet 09) and camera (sheet 10) sideband. Every RK3562 I2C
+        # mux lives in a 3.3 V bank -- GPIO0 is PMUIO0 (3.3 V only) and GPIO3
+        # rides VCCIO1/5/6, all tied to VCC_3V3 -- so a 3.3 V panel/camera is
+        # the only option and no level translation is needed.
+        #   I2C3_M0 = panel touch (GPIO3_A0/A1)
+        #   I2C5_M0 = camera SCCB  (GPIO3_C2/C3)
+        "1M1": "DSI_SCL", "1L1": "DSI_SDA",
+        "E1": "CAM_SCL", "D3": "CAM_SDA",
+        # AF16/AE15 are I2C2_M0 on GPIO0_B5/B6. I2C2 is not needed (the PMIC,
+        # charger and fuel gauge share I2C0), so they become the panel's reset
+        # and tearing-effect inputs.
+        "AF16": "DSI_RESET_N", "AE15": "DSI_TE",
     }
     SYS_NC = (
-        "AE17", "AF18", "AF16", "AE15", "1M1", "1L1", "E1", "D3",
+        "AE17", "AF18",
         "AF15", "AF23", "AF22", "1R13", "AE24",
         "E25", "G26", "D25", "E26", "E27", "F25",
         "1F1", "1J1", "1F2", "1J2", "1H1", "1L2", "1K1", "1E1",
@@ -176,7 +188,8 @@ def build(sch):
     for p in ("AG23", "AE23", "Y26", "Y25", "Y27", "AA25", "AF21", "AF25",
               "1P12", "D26", "F26",
               "AE16", "AG19", "AE18", "AG17",
-              "AF17", "1R11", "AF19", "AE19"):
+              "AF17", "1R11", "AF19", "AE19",
+              "1M1", "1L1", "E1", "D3", "AF16", "AE15"):
         assert sys_map.get(p) is not None, p
 
     # ---- column C: clock, reset, straps, LED, debug ---------------------

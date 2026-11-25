@@ -2281,7 +2281,8 @@
 		)
 		(uuid "cd6955bc-ef0d-50a8-8e5a-b0b04438060d")
 	)
-	(label "HALOW_SCK"
+	(global_label "HALOW_SCK"
+		(shape input)
 		(at 66.04 280.67 180)
 		(effects
 			(font
@@ -2401,7 +2402,8 @@
 		)
 		(uuid "ba482ce7-c600-5eef-a700-3d76bd9b21c8")
 	)
-	(label "HALOW_MOSI"
+	(global_label "HALOW_MOSI"
+		(shape input)
 		(at 105.41 280.67 180)
 		(effects
 			(font
@@ -2521,7 +2523,8 @@
 		)
 		(uuid "da528e8c-33cf-5966-a757-c87ce4bc5f76")
 	)
-	(label "HALOW_CSN"
+	(global_label "HALOW_CSN"
+		(shape input)
 		(at 146.05 280.67 180)
 		(effects
 			(font
@@ -2641,7 +2644,8 @@
 		)
 		(uuid "9426ba97-3276-57e1-b672-5b3608d6890e")
 	)
-	(label "HALOW_IRQ"
+	(global_label "HALOW_IRQ"
+		(shape input)
 		(at 185.42 280.67 180)
 		(effects
 			(font

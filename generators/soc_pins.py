@@ -74,8 +74,14 @@ def wire_soc_unit(S, ref, x, y, unit, names, gnd_sym="power:GND",
         nm = overrides.get(num, names[num])
         gx, gy = K.xform(px, py, 0, None)
         ax, ay = snap(x + gx), snap(y + gy)
-        # angle 0 = pin extends to the right of the body, 180 = to the left
-        dx = 1 if ang == 0 else -1
+        # KiCad's pin angle points FROM the connection point TOWARD the body, so
+        # the wire leaves in the OPPOSITE direction. A left-edge pin sits at
+        # x=-22.86 with angle 0 (pointing right, into the body), so its stub must
+        # go LEFT. Getting this backwards drew every SoC stub INTO the body: the
+        # labels then printed on top of the pin names and every no-connect marker
+        # landed inside the rectangle. Connectivity still passed (the label sat on
+        # its own 2.54 mm wire), which is why only the render showed it.
+        dx = -1 if ang == 0 else 1
         ex, ey = snap(ax + dx * stub), ay
         if num in ncs:
             S.no_connect(ex, ey)

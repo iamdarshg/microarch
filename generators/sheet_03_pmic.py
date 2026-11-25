@@ -60,7 +60,7 @@ NETS = {
     "PWRON": "PMIC_PWRON", "SLEEP": "PMIC_SLEEP",
     "RESETB": "SYS_RESET_N", "CLK32K": "PMIC_CLK32K",
     "XIN": "PMIC_XIN", "XOUT": "PMIC_XOUT",
-    "BATDIV": "PMIC_BATDIV", "SNSP": "PMIC_SNSP", "SNSN": "PMIC_SNSN",
+    "BATDIV": "PMIC_BATDIV", "SNSP": "BAT_PACK", "SNSN": "VBAT",
     "VDC": "PMIC_VDC",
     # always-on input rail (the PMIC's supply pins, NOT its own LDO output)
     "VCC1": "VCC3V3_SYS", "VCC2": "VCC3V3_SYS", "VCC3": "VCC3V3_SYS",
@@ -202,6 +202,10 @@ def build(sch):
     for name in ("SCL", "SDA", "INT", "PWRON", "SLEEP", "RESETB", "CLK32K",
                  "XIN", "XOUT"):
         pmic.label(num_of[name], NETS[name])
+    it = Res(S, "R", "R311", "100k", 28.0, 364.0)
+    it.both("PMIC_INT", "VCC3V3_SYS")
+    sl = Res(S, "R", "R312", "100k", 108.0, 364.0)
+    sl.both("PMIC_SLEEP", "VCC3V3_SYS")
     r = Res(S, "R", "R303", "100k", 44.0, 364.0)
     r.both("PMIC_PWRON", "VCC3V3_SYS")
     r = Res(S, "R", "R304", "10k", 60.0, 364.0)
@@ -274,19 +278,26 @@ def build(sch):
               340.0, 270.0)
     for name in ("BATDIV", "SNSP", "SNSN", "VDC"):
         pmic.label(num_of[name], NETS[name])
-    divider(S, "R306", "R307", "VBAT_SYS", "PMIC_BATDIV", "GND", "140k 1%",
+    # GNDREF (pin 47) and EP (pin 69) are in NETS but were never applied: they
+    # are the part's analog ground reference and its exposed pad, and a PMIC
+    # with either floating has no defined return. Found by verify_project's
+    # "pins never in any net" check, not by anything visual.
+    for name in ("GNDREF", "EP"):
+        pmic.label(num_of[name], "GND")
+    divider(S, "R306", "R307", "VBAT", "PMIC_BATDIV", "GND", "140k 1%",
             "20k 1%", 360.0, 292.0)
     cb = Res(S, "C", "C328", "100nF", 340.0, 304.0)
     cb.both("PMIC_BATDIV", "GND")
-    divider(S, "R309", "R310", "VBUS", "PMIC_VDC", "GND", "100k", "100k",
+    divider(S, "R309", "R310", "VBUS_C", "PMIC_VDC", "GND", "100k", "100k",
             440.0, 292.0)
     cv = Res(S, "C", "C329", "100nF", 470.0, 304.0)
     cv.both("PMIC_VDC", "GND")
     for i, line in enumerate((
         "BATDIV 140k/20k with 100nF at the pin; the 10 mOhm pack shunt",
-        "between SNSN/SNSP sits on the charger sheet. Gauge: 16-bit V +",
-        "16-bit I + 32-bit coulomb counter, +/-0.5% above 0.2A -- which is",
-        "why no external fuel gauge is fitted.",
+        "between SNSN/SNSP sits on the charger sheet. This gives 16-bit V +",
+        "16-bit I + a 32-bit coulomb counter at +/-0.5% above 0.2A. The",
+        "board ALSO fits a CW2015 (sheet 04) because the RK809 counters are",
+        "cleared by any PMIC reset, and a pack gauge has to survive that.",
         "VDC senses VBUS through 100k/100k: VDC > 0.55V starts the PMIC",
         "140ms later, so plugging USB powers the board on. With no VBUS the",
         "PWRON key does it.",
