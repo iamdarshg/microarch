@@ -533,6 +533,14 @@ class Sch:
              field_pos=None):
         """Place a symbol. `fields` maps extra property name -> (value, hide)."""
         x, y = snap(x), snap(y)
+        # A footprint that does not resolve to a file on disk is a part the PCB
+        # cannot place, and 16 of them slipped through because the vendor's
+        # display name is not the exported filename. Resolve here so every sheet
+        # gets the check without being edited: see fp_resolve for the two cases
+        # where the NAME was also wrong about the package (RK809 pitch, TS3USB221).
+        if footprint:
+            import fp_resolve
+            footprint = fp_resolve.resolve(footprint, ref)
         # Every placed symbol must also appear in lib_symbols: KiCad's PDF export
         # will happily draw an instance whose definition is missing, but ERC
         # dereferences it and crashes. Registering here makes that impossible.

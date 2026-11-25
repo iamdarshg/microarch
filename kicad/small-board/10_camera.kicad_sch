@@ -11477,7 +11477,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "None"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 299.72 299.72 0)
 			(effects
 				(font
@@ -11641,7 +11641,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "None"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 340.36 299.72 0)
 			(effects
 				(font

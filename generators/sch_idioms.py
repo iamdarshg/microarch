@@ -165,7 +165,10 @@ class Sheet:
         cy = snap(y + bus_stub + 2.54)
         for i, (val, ref) in enumerate(zip(values, refs)):
             cx = snap(x0 + i * pitch)
-            self.s.comp("Device:C_Small", ref, val, cx, cy, rot=0)
+            import fp_defaults
+            self.s.comp("Device:C_Small", ref, val, cx, cy, rot=0,
+                        footprint=fp_defaults.for_passive(
+                            "Device:C_Small", val, ref))
             top = snap(cy - 2.54)          # pin 1, symbol +y is screen up
             bot = snap(cy + 2.54)          # pin 2
             self.s.wire(cx, top, cx, snap(y))
@@ -190,7 +193,10 @@ class Sheet:
 
     def series_res(self, net_in, net_out, value, ref, x, y, rot=0):
         """Vertical resistor with a label on each end."""
-        x, y = self.s.comp("Device:R_Small", ref, value, x, y, rot=rot)
+        import fp_defaults
+        x, y = self.s.comp("Device:R_Small", ref, value, x, y, rot=rot,
+                           footprint=fp_defaults.for_passive(
+                               "Device:R_Small", value, ref))
         self.pin_label("Device:R_Small", ref, x, y, rot, None, "1", net_in)
         self.pin_label("Device:R_Small", ref, x, y, rot, None, "2", net_out)
         return ref

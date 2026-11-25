@@ -11388,7 +11388,7 @@
 				)
 			)
 		)
-		(property "Footprint" "AFC01-S30FCA:SMD,P=0.5mm,Surface Mount，Right Angle"
+		(property "Footprint" "AFC01-S30FCA:FPC-SMD_AFC01-S30FCA-00"
 			(at 129.54 250.19 0)
 			(effects
 				(font

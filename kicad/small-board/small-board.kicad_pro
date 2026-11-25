@@ -5,7 +5,11 @@
   },
   "sheets": [
     [
-      "13_powerin.kicad_sch",
+      "01_soc.kicad_sch",
+      ""
+    ],
+    [
+      "02_ddr.kicad_sch",
       ""
     ],
     [
@@ -13,11 +17,7 @@
       ""
     ],
     [
-      "01_soc.kicad_sch",
-      ""
-    ],
-    [
-      "02_ddr.kicad_sch",
+      "04_power.kicad_sch",
       ""
     ],
     [
@@ -53,7 +53,7 @@
       ""
     ],
     [
-      "04_charger.kicad_sch",
+      "13_soc_gnd.kicad_sch",
       ""
     ]
   ],

@@ -19,4 +19,6 @@
   (lib (name "TS-1187A")(type "KiCad")(uri "${KIPRJMOD}/../parts/TS-1187A.pretty")(options "")(descr ""))
   (lib (name "TS3USB221")(type "KiCad")(uri "${KIPRJMOD}/../parts/TS3USB221.pretty")(options "")(descr ""))
   (lib (name "TYPE-C-31-M-12")(type "KiCad")(uri "${KIPRJMOD}/../parts/TYPE-C-31-M-12.pretty")(options "")(descr ""))
+  (lib (name "tps63070")(type "KiCad")(uri "${KIPRJMOD}/../parts/tps63070.pretty")(options "")(descr ""))
+  (lib (name "usblc6")(type "KiCad")(uri "${KIPRJMOD}/../parts/usblc6.pretty")(options "")(descr ""))
 )

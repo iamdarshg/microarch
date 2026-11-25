@@ -250,6 +250,16 @@ class Res:
         if rot % 180 == 0:
             fpos = {"Reference": (-3.302, 0.0, 0, "right"),
                     "Value": (3.302, 0.0, 0, "left")}
+        # A two-pin passive with no land pattern is a part the PCB cannot
+        # place, and 78 of them reached the netlist that way. Derive the
+        # footprint from the value instead of trusting every caller to pass it.
+        if footprint is None:
+            import fp_defaults
+            footprint = fp_defaults.for_passive(self.libid, value, ref)
+            if footprint is None:
+                raise AssertionError(
+                    "%s: no footprint for %s %r and none derivable from its "
+                    "value; pass footprint=" % (ref, self.libid, value))
         self.x, self.y = S.comp(self.libid, ref, value, x, y, rot=rot,
                                 mirror=mirror, footprint=footprint,
                                 field_pos=fpos)

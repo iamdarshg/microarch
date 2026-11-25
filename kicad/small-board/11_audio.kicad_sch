@@ -11513,7 +11513,7 @@
 				)
 			)
 		)
-		(property "Footprint" "MAX98357A:TQFN-16-1EP_3x3mm_P0.5mm_EP1.7x1.7mm"
+		(property "Footprint" "MAX98357A:TQFN-16_L3.0-W3.0-P0.50-BL-EP1.5"
 			(at 129.54 240.03 0)
 			(effects
 				(font
@@ -13215,7 +13215,7 @@
 				)
 			)
 		)
-		(property "Footprint" "MMICT3902:LGA-5_2.65x3.5mm_P0.7mm"
+		(property "Footprint" "MMICT3902:MIC-SMD_5P-L3.5-W2.7-TL_MMICT390200012"
 			(at 129.54 344.17 0)
 			(effects
 				(font

@@ -5811,7 +5811,7 @@
 				)
 			)
 		)
-		(property "Footprint" "MHF1:UFL-SMT-1.5x1.5mm"
+		(property "Footprint" "MHF1:RF-SMD_FRF05002-JSS103M"
 			(at 469.9 299.72 0)
 			(effects
 				(font

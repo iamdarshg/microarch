@@ -11324,7 +11324,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "None"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 91.44 222.25 0)
 			(effects
 				(font
@@ -11393,7 +11393,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "None"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 91.44 229.87 0)
 			(effects
 				(font
@@ -11842,7 +11842,7 @@
 				)
 			)
 		)
-		(property "Footprint" "usblc6:SOT-23-6_L2.9-W1.6-H1.5-LS2.8-P0.95"
+		(property "Footprint" "usblc6:SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL"
 			(at 110.49 292.1 0)
 			(effects
 				(font

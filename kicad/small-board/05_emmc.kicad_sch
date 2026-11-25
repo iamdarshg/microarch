@@ -15314,7 +15314,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "None"
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 100.33 316.23 0)
 			(effects
 				(font
@@ -15490,7 +15490,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "None"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 100.33 334.01 0)
 			(effects
 				(font
@@ -15622,7 +15622,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "None"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 100.33 347.98 0)
 			(effects
 				(font
@@ -15754,7 +15754,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "None"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 100.33 361.95 0)
 			(effects
 				(font
@@ -15930,7 +15930,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 250.19 270.51 0)
 			(effects
 				(font
@@ -16080,7 +16080,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 261.62 270.51 0)
 			(effects
 				(font
@@ -16230,7 +16230,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 273.05 270.51 0)
 			(effects
 				(font
@@ -16431,7 +16431,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 420.37 270.51 0)
 			(effects
 				(font
@@ -16581,7 +16581,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 431.8 270.51 0)
 			(effects
 				(font
