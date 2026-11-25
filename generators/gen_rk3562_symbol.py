@@ -30,6 +30,7 @@ PART = "RK3562"
 
 G = 2.54                      # pin pitch (2 x 1.27 grid)
 MARGIN = 2.54                 # body margin above the first / below the last pin
+TOP_TITLE = 2.54              # extra room for the unit title inside the body
 GRID = 1.27                   # KiCad schematic grid
 
 # --- unit assignment -------------------------------------------------------
@@ -182,18 +183,24 @@ def unit_block(unit_no, title, pins):
     left = pins[:math.ceil(n / 2)]
     right = pins[math.ceil(n / 2):]
     rows = max(len(left), len(right))
-    height = max(rows * G + 2 * MARGIN, 20)
+    # The unit title is drawn INSIDE the body at top-left, so the first pin must
+    # clear it by one pitch. Without the extra TOP_TITLE the title printed on
+    # top of the first pin name (sheet 08: "USB / PCIe" over PCIE20_CLKREQN_M0).
+    height = max(rows * G + 2 * MARGIN + TOP_TITLE, 20)
     # Body geometry must land on the 1.27 mm grid, or no wire can attach to a
     # pin: the wire snaps to the grid and the pin does not move.
     height = math.ceil(height / (2 * GRID)) * (2 * GRID)
 
     # body width: wide enough for the longest pin name on either side
+    # HALF width must fit one full column of the longest pin name plus a small
+    # centre gap: names are drawn inward from both edges, so two columns share
+    # the body. Using the total-width formula here made both columns overlap.
     longest = max((len(p["name"]) for p in pins), default=8)
-    half_w = max(20.0, (longest * 1.05 + 6) / 2)
+    half_w = max(20.0, longest * 1.05 + 5.0)
     half_w = math.ceil(half_w / GRID) * GRID
 
     def ypos(i):
-        return height / 2 - MARGIN - i * G
+        return height / 2 - MARGIN - TOP_TITLE - i * G
 
     body = []
     body.append(

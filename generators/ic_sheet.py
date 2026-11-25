@@ -27,20 +27,29 @@ import nets
 from sch_idioms import Sheet, snap, STUB, dir_of, pin_angle
 
 
+SOC_LIB = "small-board:RK3562"
+
+
 class Part:
     """One placed symbol instance plus the pin-labelling idioms."""
 
     def __init__(self, S, lib_id, ref, value, x, y, rot=0, mirror=None,
                  unit=1, footprint=None, datasheet=None, description=None,
-                 fields=None):
+                 fields=None, field_pos=None):
         self.S = S
         self.lib_id = lib_id
         self.ref = ref
         self.libname, self.name = lib_id.split(":", 1)
+        if field_pos is None and lib_id == SOC_LIB:
+            # A multi-unit BGA symbol is pin names all the way to its centre,
+            # which is exactly where the library parks Reference and Value.
+            import soc_pins
+            field_pos = soc_pins.field_pos_for(unit)
         self.x, self.y = S.comp(lib_id, ref, value, x, y, rot=rot,
                                 mirror=mirror, unit=unit,
                                 footprint=footprint, datasheet=datasheet,
-                                description=description, fields=fields)
+                                description=description, fields=fields,
+                                field_pos=field_pos)
         self.rot = rot
         self.mirror = mirror
         self.unit = unit

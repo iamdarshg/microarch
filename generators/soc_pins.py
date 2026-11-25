@@ -26,6 +26,32 @@ def load_pin_names(root):
     return json.load(open(p, encoding="utf-8"))["names"]
 
 
+def field_pos_for(unit):
+    """Where to put U1's Reference and Value for ONE unit of the SoC.
+
+    The library puts both at (0, 5.08) and (0, 2.54) -- the middle of the body.
+    For a single-unit part that is fine. For a multi-unit BGA symbol every unit
+    is a tall box of pin names, so the centre is exactly where the names are:
+    on sheet 08 `U1 RK3562` printed on top of `USB30_OTG0_SSRXN`.
+
+    A human puts them just outside the top-left corner, and so does this.
+    """
+    pins = K.pin_units("small-board", "RK3562")[unit]
+    xs = [v[0] for v in pins.values()]
+    ys = [v[1] for v in pins.values()]
+    left = min(xs) - 2.54          # outer end of the left pin stubs
+    # `field_pos` is applied in SCHEMATIC space, where +y points DOWN, so the
+    # symbol's upward direction is negative y here.
+    #
+    # The body top sits MARGIN + TOP_TITLE = 5.08 mm above the topmost pin, and
+    # the unit title is drawn 1.27 mm INSIDE that edge. Placing Value at the
+    # edge therefore printed it over the title (seen on sheet 08), so both
+    # fields go one and two grid pitches ABOVE the body.
+    body_top = max(ys) + 5.08
+    return {"Reference": (left, -(body_top + 5.08), 0, "left"),
+            "Value": (left, -(body_top + 2.54), 0, "left")}
+
+
 def wire_soc_unit(S, ref, x, y, unit, names, gnd_sym="power:GND",
                   skip=(), stub=STUB, label_rails=True,
                   overrides=None, ncs=()):
