@@ -86,7 +86,7 @@
         (name "VLDOIN" (effects (font (size 1.27 1.27))))
         (number "2" (effects (font (size 1.27 1.27))))
       )
-      (pin unspecified line
+      (pin power_out line
         (at -15.24 1.27 0)
         (length 2.54)
         (name "VO" (effects (font (size 1.27 1.27))))
@@ -104,7 +104,7 @@
         (name "VOSNS" (effects (font (size 1.27 1.27))))
         (number "5" (effects (font (size 1.27 1.27))))
       )
-      (pin unspecified line
+      (pin power_out line
         (at 15.24 -6.35 180)
         (length 2.54)
         (name "REFOUT" (effects (font (size 1.27 1.27))))

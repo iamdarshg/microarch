@@ -85,6 +85,7 @@ def build(sch):
     S = Sheet(sch, PROJECT)
     names = soc_pins.load_pin_names(ROOT)
 
+
     # ---- analog rail taps (top strip) ------------------------------------
     for i, (src, dst) in enumerate((
             ("VDDA_0V9", "MIPI_DSI_AVDD_0V9"),
@@ -96,6 +97,28 @@ def build(sch):
             # ball and its 1uF. Without this link the USB PHY has no 0.9 V supply.
             ("VDDA_0V9", "VCCA_0V9_USB"))):
         S.series_res(src, dst, "0R", ref("R"), 40.0 + i * 30.48, 17.78)
+    # ---- ERC power flags --------------------------------------------------
+    # Five nets have no `power_out` pin on them and cannot: a buck's output is on
+    # the SWITCH node (the rail is across the inductor), a battery sits behind a
+    # 10 mOhm shunt, and VDD_FEM is behind a 0 R link. PWR_FLAG is KiCad's
+    # shipped answer for exactly that -- a `power_out` pin with nothing else on
+    # it. Only these five are asserted, so a net that loses its real driver still
+    # fails ERC instead of staying quiet. Reasons, per net, are on the sheet.
+    S.section("ERC power flags", 40.0, 236.0, w=120.0)
+    _flags = (
+        ("GND", "reference - driven by nothing and by definition"),
+        ("VCC_DDR", "RK809 BUCK3, rail is across L303"),
+        ("VCC_1V8", "RK809 BUCK5, rail is across L305"),
+        ("VBAT", "battery behind the 10m R419 shunt"),
+    )
+    for _i, (_net, _why) in enumerate(_flags):
+        _fx = snap(46.0 + _i * 23.0)
+        _fy = snap(244.0)
+        S.pwr_flag(_net, _fx, _fy, rot=90)
+        S.wire(_fx, _fy, _fx, snap(_fy + 2.54))
+        S.global_label(_net, _fx, snap(_fy + 2.54), rot=90, shape="input",
+                       justify="left")
+        S.text(_why, snap(_fx - 2.0), snap(_fy + 20.0), size=0.9, italic=True)
     # ---- IO domain sources ------------------------------------------------
     # Each VCCIO domain is fed from a chosen rail through a 0 R, so the voltage
     # is a BOM option rather than a layout change. The domain->bank map below is

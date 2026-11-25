@@ -15542,7 +15542,8 @@
 		)
 		(uuid "b79dd9e4-afd5-5c7d-89f6-a7573de05b94")
 	)
-	(label "EMMC_CMD"
+	(global_label "EMMC_CMD"
+		(shape input)
 		(at 100.33 328.93 180)
 		(effects
 			(font
@@ -15674,7 +15675,8 @@
 		)
 		(uuid "baf5d9dd-9e33-5bc2-aa21-526fd9099002")
 	)
-	(label "EMMC_RSTN"
+	(global_label "EMMC_RSTN"
+		(shape input)
 		(at 100.33 342.9 180)
 		(effects
 			(font
@@ -15806,7 +15808,8 @@
 		)
 		(uuid "9f4f414f-b687-51af-bba6-e9906a83d919")
 	)
-	(label "EMMC_STRB"
+	(global_label "EMMC_STRB"
+		(shape input)
 		(at 100.33 356.87 180)
 		(effects
 			(font

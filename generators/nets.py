@@ -208,6 +208,10 @@ RAIL_NETS = (
     "VREF", "VCCIO", "VCC3V3", "VCC1V8", "VCC2V8", "VDDIO", "VPH_PWR",
     "+3V3", "+1V8", "+1V2", "+5V", "+0V9", "+2V8",
 )
+# Voltage spellings that may END a rail name (`MIPI_CSI_0V9`, `DVDD_1V8`).
+# Anchored at the end on purpose: see the note in net_kind().
+_RAIL_SUFFIXES = ("_0V9", "_1V2", "_1V8", "_2V5", "_2V8", "_3V3", "_5V0",
+                  "_1V0", "_1V5", "_3V0", "_4V2")
 
 
 def net_kind(net: str) -> str:
@@ -222,6 +226,16 @@ def net_kind(net: str) -> str:
     if n in GROUND_NETS or n.startswith(("GND", "AGND", "PGND")):
         return "gnd"
     if n.startswith(RAIL_NETS):
+        return "rail"
+    # SUFFIX rule, added after ERC reported 50 `same_local_global_label` warnings.
+    # Prefix matching cannot see `MIPI_CSI_0V9` or `MIPI_CSI_1V8`, because the
+    # rail token is not first; `Res.label()` therefore drew a LOCAL label for them
+    # while `Sheet.decouple()` drew a GLOBAL one on the same net. The suffix test
+    # is deliberately narrow -- a voltage spelling at the END of the name -- so it
+    # cannot repeat the `rail_for()` bug where `MIPI_DSI_TX` matched every DSI
+    # lane and shorted all of them to the analog supply. A name is only a rail if
+    # it ENDS in a supply voltage, and `_DSI_D0P` never does.
+    if n.endswith(_RAIL_SUFFIXES):
         return "rail"
     return "signal"
 

@@ -57,15 +57,21 @@ def main():
     print("exporting from %s" % os.path.basename(BOARD))
 
     run([KCLI, "pcb", "export", "gerbers", "-o", GERB + os.sep,
-         "--layers", ",".join(LAYERS), "--no-protel-ext",
+         "--layers", ",".join(LAYERS),
          "--precision", "6", BOARD], "gerbers")
+    # -o is an output DIRECTORY for drill, and the coordinate precision flag is
+    # --gerber-precision (there is no --precision here). Both were wrong once and
+    # the failure message was 12 lines of --help.
     run([KCLI, "pcb", "export", "drill", "-o", FAB + os.sep,
          "--format", "excellon", "--excellon-units", "mm",
          "--excellon-separate-th", "--generate-map", "--map-format", "gerberx2",
-         "--precision", "3", BOARD], "drill")
-    run([KCLI, "pcb", "export", "pos", "-o", os.path.join(FAB, "centroid"),
+         "--gerber-precision", "6", BOARD], "drill")
+    # -o here is a FILE, and it is used verbatim: passing "fab\centroid" wrote a
+    # file literally named `centroid` with no extension next to the .csv, which
+    # the zip then carried as an extensionless blob.
+    run([KCLI, "pcb", "export", "pos", "-o", os.path.join(FAB, "centroid.csv"),
          "--format", "csv", "--units", "mm", "--side", "both",
-         "--use-drill-file-origin", BOARD], "centroid")
+         "--use-drill-file-origin", "--smd-only", BOARD], "centroid")
     run([KCLI, "pcb", "export", "svg", "-o", os.path.join(FAB, "assembly-top.svg"),
          "--layers", "F.SilkS,F.Fab,Edge.Cuts,F.Mask", "--page-size-mode", "2",
          "--exclude-drawing-sheet", "--black-and-white", BOARD], "assembly top")

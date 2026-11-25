@@ -11274,13 +11274,23 @@
 	(global_label "MIPI_DSI_AVDD_1V8"
 		(shape input)
 		(at 101.6 114.3 180)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right)
 		)
-		(uuid "a5e1fa2a-17fb-54d6-b642-4dcd9b3711c7")
+		(uuid "00830dfc-70f6-5353-8674-04832dcfd0f6")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 101.6 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 	)
 	(wire
 		(pts
@@ -11295,13 +11305,23 @@
 	(global_label "MIPI_DSI_AVDD_0V9"
 		(shape input)
 		(at 101.6 111.76 180)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right)
 		)
-		(uuid "1e2206d5-728e-5b7d-a63f-a1e509a52fde")
+		(uuid "b77b7330-275f-5b32-b606-70333ef28cfe")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 101.6 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 	)
 	(text "AVDD 0V9 and 1V8 are the LVDS_TX/MIPI_DSI AVDD balls; on sheet 01"
 		(exclude_from_sim no)
@@ -11720,7 +11740,8 @@
 		)
 		(uuid "5e0b6321-760d-5b10-b97b-e5255ff59d58")
 	)
-	(label "DSI_D0N"
+	(global_label "DSI_D0N"
+		(shape input)
 		(at 119.38 274.32 180)
 		(effects
 			(font
@@ -11740,7 +11761,8 @@
 		)
 		(uuid "e52c891e-49d1-5641-a2fb-ff5378459ba3")
 	)
-	(label "DSI_D0P"
+	(global_label "DSI_D0P"
+		(shape input)
 		(at 119.38 271.78 180)
 		(effects
 			(font
@@ -11760,7 +11782,8 @@
 		)
 		(uuid "4a90f461-380f-52c7-9d00-9c7d4d747b46")
 	)
-	(label "DSI_D1N"
+	(global_label "DSI_D1N"
+		(shape input)
 		(at 119.38 269.24 180)
 		(effects
 			(font
@@ -11780,7 +11803,8 @@
 		)
 		(uuid "1d55820b-e1a6-5368-b45b-c0d8b9c4a1f2")
 	)
-	(label "DSI_D1P"
+	(global_label "DSI_D1P"
+		(shape input)
 		(at 119.38 266.7 180)
 		(effects
 			(font
@@ -12250,7 +12274,8 @@
 		)
 		(uuid "ea76f8b5-6f83-5587-b691-c0cd966b477e")
 	)
-	(label "DSI_D2N"
+	(global_label "DSI_D2N"
+		(shape input)
 		(at 119.38 248.92 180)
 		(effects
 			(font
@@ -12270,7 +12295,8 @@
 		)
 		(uuid "9dbe6e01-9bbd-5a3d-8b03-f253c11b5310")
 	)
-	(label "DSI_D2P"
+	(global_label "DSI_D2P"
+		(shape input)
 		(at 119.38 246.38 180)
 		(effects
 			(font
@@ -12290,7 +12316,8 @@
 		)
 		(uuid "64048ceb-300e-5622-9386-af098a12389a")
 	)
-	(label "DSI_D3N"
+	(global_label "DSI_D3N"
+		(shape input)
 		(at 119.38 243.84 180)
 		(effects
 			(font
@@ -12310,7 +12337,8 @@
 		)
 		(uuid "b1c4cdfb-9aa2-5c71-8e95-774c275c2359")
 	)
-	(label "DSI_D3P"
+	(global_label "DSI_D3P"
+		(shape input)
 		(at 119.38 241.3 180)
 		(effects
 			(font
@@ -12330,7 +12358,8 @@
 		)
 		(uuid "344a2c59-0110-534c-a984-a1808e0b7b0a")
 	)
-	(label "DSI_CLKN"
+	(global_label "DSI_CLKN"
+		(shape input)
 		(at 119.38 238.76 180)
 		(effects
 			(font
@@ -12350,7 +12379,8 @@
 		)
 		(uuid "a8d798ba-3f31-57fa-98b1-d2697e1d75a7")
 	)
-	(label "DSI_CLKP"
+	(global_label "DSI_CLKP"
+		(shape input)
 		(at 119.38 236.22 180)
 		(effects
 			(font

@@ -67,7 +67,7 @@
             168.53 -444.43  292.893 -292.893  444.43 -168.53  617.317 -76.12
             804.91 -19.215  1000 0  41000 0  41195.1 -19.215)
     )
-    (via "Via[0-7]_200:100_um" "Via[0-7]_450:200_um" "Via[0-7]_250:120_um")
+    (via "Via[0-1]_200:100_um" "Via[0-7]_200:100_um" "Via[0-7]_450:200_um" "Via[0-7]_250:120_um")
     (rule
       (width 100)
       (clearance 90)
@@ -4733,6 +4733,11 @@
     )
     (padstack Rect[T]Pad_1800.000000x3400.000000_um
       (shape (rect F.Cu -900 -1700 900 1700))
+      (attach off)
+    )
+    (padstack "Via[0-1]_200:100_um"
+      (shape (circle F.Cu 200))
+      (shape (circle In1.Cu 200))
       (attach off)
     )
     (padstack "Via[0-7]_200:100_um"

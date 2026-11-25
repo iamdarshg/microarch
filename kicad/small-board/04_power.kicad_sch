@@ -254,25 +254,25 @@
 		        (name "QON" (effects (font (size 1.27 1.27))))
 		        (number "12" (effects (font (size 1.27 1.27))))
 		      )
-		      (pin unspecified line
+		      (pin power_out line
 		        (at 21.59 -6.35 180)
 		        (length 2.54)
 		        (name "BAT" (effects (font (size 1.27 1.27))))
 		        (number "13" (effects (font (size 1.27 1.27))))
 		      )
-		      (pin unspecified line
+		      (pin passive line
 		        (at 21.59 -3.81 180)
 		        (length 2.54)
 		        (name "BAT" (effects (font (size 1.27 1.27))))
 		        (number "14" (effects (font (size 1.27 1.27))))
 		      )
-		      (pin unspecified line
+		      (pin power_out line
 		        (at 21.59 -1.27 180)
 		        (length 2.54)
 		        (name "SYS" (effects (font (size 1.27 1.27))))
 		        (number "15" (effects (font (size 1.27 1.27))))
 		      )
-		      (pin unspecified line
+		      (pin passive line
 		        (at 21.59 1.27 180)
 		        (length 2.54)
 		        (name "SYS" (effects (font (size 1.27 1.27))))
@@ -308,13 +308,13 @@
 		        (name "BTST" (effects (font (size 1.27 1.27))))
 		        (number "21" (effects (font (size 1.27 1.27))))
 		      )
-		      (pin unspecified line
+		      (pin power_out line
 		        (at -1.27 21.59 270)
 		        (length 2.54)
 		        (name "REGN" (effects (font (size 1.27 1.27))))
 		        (number "22" (effects (font (size 1.27 1.27))))
 		      )
-		      (pin unspecified line
+		      (pin power_out line
 		        (at -3.81 21.59 270)
 		        (length 2.54)
 		        (name "PMID" (effects (font (size 1.27 1.27))))
@@ -1653,7 +1653,7 @@
 		        (name "PG" (effects (font (size 1.27 1.27))))
 		        (number "2" (effects (font (size 1.27 1.27))))
 		      )
-		      (pin unspecified line
+		      (pin power_out line
 		        (at -13.97 2.54 0)
 		        (length 2.54)
 		        (name "Vaux" (effects (font (size 1.27 1.27))))
@@ -1677,7 +1677,7 @@
 		        (name "FB2" (effects (font (size 1.27 1.27))))
 		        (number "6" (effects (font (size 1.27 1.27))))
 		      )
-		      (pin unspecified line
+		      (pin power_out line
 		        (at -13.97 -7.62 0)
 		        (length 2.54)
 		        (name "Vout" (effects (font (size 1.27 1.27))))
@@ -4409,7 +4409,8 @@
 		)
 		(uuid "d6734362-8178-549d-9e5a-1c0c7537aa7e")
 	)
-	(label "CHG_STAT"
+	(global_label "CHG_STAT"
+		(shape input)
 		(at 214.63 255.27 180)
 		(effects
 			(font
@@ -4529,7 +4530,8 @@
 		)
 		(uuid "5dff4b07-d522-5359-8e10-047a186d0e2c")
 	)
-	(label "CHG_INT"
+	(global_label "CHG_INT"
+		(shape input)
 		(at 214.63 269.24 180)
 		(effects
 			(font
@@ -4649,7 +4651,8 @@
 		)
 		(uuid "67e34ce3-ab12-5cf1-a83e-b4c3dace778b")
 	)
-	(label "CHG_DSEL"
+	(global_label "CHG_DSEL"
+		(shape input)
 		(at 228.6 269.24 180)
 		(effects
 			(font
@@ -9761,7 +9764,8 @@
 		)
 		(uuid "54e20280-0d24-5485-a6d1-24558a623650")
 	)
-	(label "BB_VAUX"
+	(global_label "BB_VAUX"
+		(shape input)
 		(at 267.97 119.38 180)
 		(effects
 			(font
@@ -12050,7 +12054,8 @@
 		)
 		(uuid "80abbcd0-3060-5043-ad70-35010312c31d")
 	)
-	(label "CHG_DSEL"
+	(global_label "CHG_DSEL"
+		(shape input)
 		(at 332.74 303.53 0)
 		(effects
 			(font

@@ -123,6 +123,20 @@ def vpass(S, kind, ref, value, net_top, net_bot, x, y, footprint=None):
 
 def build(sch):
     S = Sheet(sch, PROJECT)
+    # ERC power flags for this sheet's two internally-generated rails. Both are
+    # real: HALOW_VBAT is on the far side of ferrite FB701 and HALOW_FEM_SEL on
+    # the far side of R701, so neither net has a power_out pin on it even though
+    # both are genuinely driven. KiCad's PWR_FLAG is the shipped idiom for that.
+    for _i, (_net, _why) in enumerate((
+            ("HALOW_VBAT", "VCC_3V3 through FB701"),
+            ("HALOW_FEM_SEL", "VCC_3V3 through R701 0R"))):
+        _fx = snap(40.0 + _i * 30.0)
+        _fy = snap(380.0)
+        S.pwr_flag(_net, _fx, _fy, rot=90)
+        S.wire(_fx, _fy, _fx, snap(_fy + 2.54))
+        S.global_label(_net, _fx, snap(_fy + 2.54), rot=90, shape="input",
+                       justify="left")
+        S.text(_why, snap(_fx - 2.0), snap(_fy + 20.0), size=0.9, italic=True)
 
     # ----------------------------------------------------------- the module
     S.section("802.11ah HaLow  (Heltec HT-HC01 V2, Morse Micro MM6108, SPI)",

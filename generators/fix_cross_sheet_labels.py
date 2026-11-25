@@ -111,7 +111,12 @@ def keep_local(name):
     global labels in the first place, so a local label with such a name is a
     stray, not a cross-sheet link.
     """
-    return nets.net_kind(name) in ("gnd", "rail")
+    # Grounds only. A rail must NOT be excluded: `MIPI_CSI_0V9` legitimately gets
+    # a global label from the decoupling bank while another call site spells the
+    # same net locally, and leaving the stray local in place is exactly what ERC
+    # reports as `same_local_global_label`. Upgrading it is correct because it is
+    # the same net -- there is no second net it could be confusing.
+    return nets.net_kind(name) == "gnd"
 
 
 def rewrite(text, names):
@@ -154,9 +159,24 @@ def main():
     for f in files:
         for n in local_names(texts[f]) | global_names(texts[f]):
             everywhere.setdefault(n, set()).add(f)
+    # A name is upgraded wherever it is LOCAL, on EVERY sheet that has it as a
+    # global already -- otherwise a second pass finds the leftover local twin and
+    # ERC reports `same_local_global_label`. The earlier version keyed on
+    # `n in use` (names with a local label somewhere), then rewrote only sheets
+    # whose own text had a local label, which is correct; what was missing is that
+    # `everywhere` must also count a name that is global on one sheet and local on
+    # a sheet regenerated AFTER the fix ran. Running the fixer again after every
+    # regeneration is the contract, and this comment is why.
+    # A name must be upgraded if it needs to cross a sheet boundary, OR if this
+    # very sheet already spells it globally somewhere -- the second case is a net
+    # that `Part.global_nets` promotes while an older call site still draws a
+    # plain label, and it produces `same_local_global_label` on a single page.
+    mixed = set()
+    for f in files:
+        mixed |= (local_names(texts[f]) & global_names(texts[f]))
     cross = {n for n, fs in everywhere.items()
              if len(fs) > 1 and not keep_local(n)
-             and n in use}          # only names that HAVE a local label to fix
+             and n in use} | {n for n in mixed if not keep_local(n)}
     if not cross:
         print("no cross-sheet local labels: nothing to do")
         return 0

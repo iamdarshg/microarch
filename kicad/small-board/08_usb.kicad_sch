@@ -9497,7 +9497,7 @@
 		        (stroke (width 0) (type default))
 		        (fill (type none))
 		      )
-		      (pin input line
+		      (pin passive line
 		        (at -16.51 7.62 0)
 		        (length 5.08)
 		        (name "1" (effects (font (size 1.27 1.27))))
@@ -9509,13 +9509,13 @@
 		        (name "2" (effects (font (size 1.27 1.27))))
 		        (number "2" (effects (font (size 1.27 1.27))))
 		      )
-		      (pin input line
+		      (pin passive line
 		        (at -16.51 -7.62 0)
 		        (length 5.08)
 		        (name "3" (effects (font (size 1.27 1.27))))
 		        (number "3" (effects (font (size 1.27 1.27))))
 		      )
-		      (pin input line
+		      (pin passive line
 		        (at 16.51 -7.62 180)
 		        (length 5.08)
 		        (name "4" (effects (font (size 1.27 1.27))))
@@ -9527,7 +9527,7 @@
 		        (name "5" (effects (font (size 1.27 1.27))))
 		        (number "5" (effects (font (size 1.27 1.27))))
 		      )
-		      (pin input line
+		      (pin passive line
 		        (at 16.51 7.62 180)
 		        (length 5.08)
 		        (name "6" (effects (font (size 1.27 1.27))))
@@ -12208,7 +12208,8 @@
 		)
 		(uuid "2536df0f-b328-5e51-bdfa-48c392f08600")
 	)
-	(label "USB_HOST_DP"
+	(global_label "USB_HOST_DP"
+		(shape input)
 		(at 59.69 358.14 180)
 		(effects
 			(font
@@ -12292,7 +12293,8 @@
 		)
 		(uuid "a8dcda49-04e9-503f-bbf0-38897a5bcc10")
 	)
-	(label "USB_HOST_DN"
+	(global_label "USB_HOST_DN"
+		(shape input)
 		(at 86.36 358.14 180)
 		(effects
 			(font

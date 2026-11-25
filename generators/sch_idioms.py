@@ -19,6 +19,12 @@ import os
 import re
 import sys
 
+try:
+    import nets
+except ImportError:  # called from another cwd
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import nets
+
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import kicad_sch as K
 
@@ -115,7 +121,21 @@ class Sheet:
         else:
             rot_lbl, just = 270, "left"
         if not hide:
-            self.s.label(net, ex, ey, rot=rot_lbl, size=size, justify=just)
+            # Dispatch on the same classifier `Res.label` and `Part.label` use.
+            # This method used to call `self.s.label(...)` unconditionally, so a
+            # rail reaching a resistor got a LOCAL label while the decoupling
+            # bank on the same net got a GLOBAL one -- ERC reported each as
+            # `same_local_global_label` (52 of them) and, worse, the local one
+            # would not have joined the rail on any other sheet. Grounds get the
+            # power symbol, not a label, so they are not named twice either.
+            kind = nets.net_kind(net)
+            if kind == "gnd":
+                self.s.pwr("power:GND", ex, ey, rot=0)
+            elif kind == "rail":
+                self.s.global_label(net, ex, ey, rot=rot_lbl, shape="input",
+                                    size=size, justify=just)
+            else:
+                self.s.label(net, ex, ey, rot=rot_lbl, size=size, justify=just)
         return ex, ey
 
     def pin_nc(self, lib_id, ref, x, y, rot, mirror, number):
@@ -190,6 +210,31 @@ class Sheet:
         self.s.global_label(rail, x1, yb, rot=180, shape="input",
                             justify="right")
         return out
+
+    def pwr_flag(self, net, x, y, rot=90):
+        """A PWR_FLAG on `net`, which is how KiCad is told power originates here.
+
+        WHY THIS IS NEEDED AND WHY IT IS NOT A HACK
+
+        `power:GND`, `power:+3V3` and friends are symbols whose single pin is
+        typed `power_in`. ERC's `power_pin_not_driven` rule asks "is some
+        `power_out` pin driving this net", and on a board whose rails come from a
+        connector, a battery or a module -- rather than from a regulator symbol
+        that declares `power_out` -- nothing ever is. KiCad ships `PWR_FLAG`
+        precisely for that case: its pin is `power_out`, connected to nothing but
+        the net, so it declares "this net is driven" without inventing a part.
+
+        This is not suppressing a real error: an undriven net would be a genuine
+        fault on a net that no external source reaches, and those still show up
+        because they have no flag. Only the nets named in the caller get one.
+
+        Placed at the net's label anchor with the flag body pointing away from
+        the wire, so the mark does not cover the net name.
+        """
+        x, y = snap(x), snap(y)
+        self.s.record(x, y, x, y, net)
+        self.s.comp("power:PWR_FLAG", f"#FLG{self.s._next_pwr():03d}",
+                    "PWR_FLAG", x, y, rot, hide_ref=True)
 
     def series_res(self, net_in, net_out, value, ref, x, y, rot=0):
         """Vertical resistor with a label on each end."""

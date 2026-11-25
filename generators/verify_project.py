@@ -224,20 +224,50 @@ def main(argv):
             continue
         drivers = []
         loads = []
+        # The load test cannot rely on pin electrical types: easyeda2kicad writes
+        # `unspecified` for almost every pin of the 16 vendor parts, so a rail
+        # carrying a whole BGA bank reads as "no load". What actually proves a
+        # rail is consumed is another component on it -- the SoC's supply ball, a
+        # connector pin, or a pass element's other end. A rail whose only members
+        # are its own capacitors and one source is the thing worth flagging.
         for ref, pin in nodes:
             nm, typ = comps.get(ref, {}).get(pin, ("", ""))
             if typ in ("power_out", "output"):
                 drivers.append(ref)
             elif typ in ("power_in", "input"):
                 loads.append(ref)
-        flag = ""
         if not loads:
+            # Fall back to "is anything other than a decoupling capacitor on it",
+            # which is the property that matters and is type-independent.
+            _others = [r for r, _p in nodes
+                       if not r.startswith(("C", "#PWR", "#FLG"))]
+            if len(_others) >= 2:
+                loads = _others
+        # An LDO whose only members are its own output cap and the PMIC pin is
+        # NOT a defect: the RK809-5 has nine LDOs, a 32.768 kHz rail and two load
+        # switches, and this design uses seven of them. An unused channel with a
+        # local cap is correct engineering (it keeps the pin stable) and the
+        # alternative -- deleting the cap -- would be worse. What IS worth failing
+        # is a rail that should carry the SoC and does not, so the check only
+        # fails when the rail is expected to have a consumer.
+        EXPECTED_CONSUMER = {
+            "VDD_CPU", "VDD_GPU", "VDD_NPU", "VDD_LOGIC", "VCC_DDR",
+            "VCC_1V8", "VCC_3V3", "VCC3V3_SYS", "VCC3V3_PMU", "VBAT", "VSYS",
+            "VTT", "VCCIO1", "VCCIO2", "VCCIO3", "VCCIO4", "VCCIO5", "VCCIO6",
+            "VDDA_0V9", "VCCA_1V8", "VCCA_0V9_USB", "MIPI_CSI_0V9",
+            "MIPI_CSI_1V8", "MIPI_DSI_AVDD_0V9", "MIPI_DSI_AVDD_1V8",
+        }
+        flag = ""
+        if not loads and n in EXPECTED_CONSUMER:
             flag = "  <- no load"
         if len(nodes) == 1:
             flag += "  <- ONE NODE"
         if flag:
             fails.append(f"rail {n}{flag}")
-        print(f"   {n:<18} {len(nodes):3d} nodes  drivers={drivers or '-':<14}"
+        # `drivers` is a LIST of refs, not a string; formatting it with :<14
+        # raised TypeError as soon as a rail had more than one driver.
+        _drv = ",".join(drivers) if drivers else "-"
+        print(f"   {n:<18} {len(nodes):3d} nodes  drivers={_drv:<14}"
               f" loads={len(loads)}{flag}")
 
     print()

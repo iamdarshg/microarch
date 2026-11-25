@@ -84,7 +84,12 @@ def wire_soc_unit(S, ref, x, y, unit, names, gnd_sym="power:GND",
         dx = -1 if ang == 0 else 1
         ex, ey = snap(ax + dx * stub), ay
         if num in ncs:
-            S.no_connect(ex, ey)
+            # The marker goes ON THE PIN, not at the end of a stub that is never
+            # drawn. Putting it at `ex, ey` left the pin itself bare, which ERC
+            # reports twice: `pin_not_connected` for the pin and
+            # `no_connect_dangling` for the marker floating 2.54 mm away. Same
+            # rule as `Part.nc()`, which has always used the pin position.
+            S.no_connect(ax, ay)
             out[num] = None
             continue
         S.wire(ax, ay, ex, ey)

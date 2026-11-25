@@ -961,6 +961,323 @@
 				)
 				(embedded_fonts no)
 			)
+		(symbol "power:PWR_FLAG"
+				(power)
+				(pin_numbers
+					(hide yes)
+				)
+				(pin_names
+					(offset 0)
+					(hide yes)
+				)
+				(exclude_from_sim no)
+				(in_bom yes)
+				(on_board yes)
+				(property "Reference" "#FLG"
+					(at 0 1.905 0)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+						(hide yes)
+					)
+				)
+				(property "Value" "PWR_FLAG"
+					(at 0 3.81 0)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(property "Footprint" ""
+					(at 0 0 0)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+						(hide yes)
+					)
+				)
+				(property "Datasheet" "~"
+					(at 0 0 0)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+						(hide yes)
+					)
+				)
+				(property "Description" "Special symbol for telling ERC where power comes from"
+					(at 0 0 0)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+						(hide yes)
+					)
+				)
+				(property "ki_keywords" "flag power"
+					(at 0 0 0)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+						(hide yes)
+					)
+				)
+				(symbol "PWR_FLAG_0_0"
+					(pin power_out line
+						(at 0 0 90)
+						(length 0)
+						(name "~"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+						(number "1"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+					)
+				)
+				(symbol "PWR_FLAG_0_1"
+					(polyline
+						(pts
+							(xy 0 0) (xy 0 1.27) (xy -1.016 1.905) (xy 0 2.54) (xy 1.016 1.905) (xy 0 1.27)
+						)
+						(stroke
+							(width 0)
+							(type default)
+						)
+						(fill
+							(type none)
+						)
+					)
+				)
+				(embedded_fonts no)
+			)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 39.37 379.73 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "63d3cc8b-33fb-5f9c-bca4-073fe76351fb")
+		(property "Reference" "#FLG001"
+			(at 37.465 379.73 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 35.56 379.73 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 39.37 379.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 39.37 379.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 39.37 379.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "a0e1e017-3025-510d-8de1-a36fda3f2c3a")
+		)
+		(instances
+			(project "small-board"
+				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/07_halow.kicad_sch"
+					(reference "#FLG001")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 39.37 379.73) (xy 39.37 382.27)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "aca3ab31-0f9b-5bcc-838e-152302c0d92c")
+	)
+	(global_label "HALOW_VBAT"
+		(shape input)
+		(at 39.37 382.27 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "09de486d-48e5-53ee-8db7-013faff913fe")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 39.37 382.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(text "VCC_3V3 through FB701"
+		(exclude_from_sim no)
+		(at 36.83 400.05 0)
+		(effects
+			(font
+				(size 0.9 0.9)
+				(italic yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "0fc94d69-c0bd-5dc4-9ef7-3a83c87eb41d")
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 69.85 379.73 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "05ea9ca4-ad52-5734-b2db-b72e18ca6d56")
+		(property "Reference" "#FLG002"
+			(at 67.945 379.73 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 66.04 379.73 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 69.85 379.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 69.85 379.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 69.85 379.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "814ab37f-cdad-540f-9eca-d294b38fb67a")
+		)
+		(instances
+			(project "small-board"
+				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/07_halow.kicad_sch"
+					(reference "#FLG002")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 69.85 379.73) (xy 69.85 382.27)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "06006763-8896-5abb-b39d-eee0e32aae6d")
+	)
+	(global_label "HALOW_FEM_SEL"
+		(shape input)
+		(at 69.85 382.27 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "fc06f4a1-2f78-5107-b919-c0f5017448cb")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 69.85 382.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(text "VCC_3V3 through R701 0R"
+		(exclude_from_sim no)
+		(at 67.31 400.05 0)
+		(effects
+			(font
+				(size 0.9 0.9)
+				(italic yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "532cbbcb-8b4d-525a-bb4a-21e9aeda0e02")
 	)
 	(rectangle
 		(start 44.45 52.07)
@@ -972,7 +1289,7 @@
 		(fill
 			(type none)
 		)
-		(uuid "57c8de2b-c030-5888-8178-1a2578e2f4c9")
+		(uuid "9d2af1ad-19ab-506b-85df-528128a203fc")
 	)
 	(text "802.11ah HaLow  (Heltec HT-HC01 V2, Morse Micro MM6108, SPI)"
 		(exclude_from_sim no)
@@ -984,7 +1301,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "cf7ca19d-4e88-5efa-83ca-8ce31a6d08dc")
+		(uuid "3ce1d7d1-d34f-52e8-918a-479458bbb753")
 	)
 	(symbol
 		(lib_id "HT-HC01-V2:HT-HC01-V2")
@@ -1171,7 +1488,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d11679e3-6af1-5b3f-88f5-722f3cc027d4")
+		(uuid "47aaeea9-dbd0-5b49-a077-8f61a82a279c")
 	)
 	(global_label "VCC_3V3"
 		(shape input)
@@ -1183,7 +1500,7 @@
 			)
 			(justify right)
 		)
-		(uuid "8d4ff847-4621-5487-a060-bb99d16ba320")
+		(uuid "84207882-2327-58d3-b629-b88e63d480d9")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 127 125.73 0)
 			(effects
@@ -1202,9 +1519,10 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "363f1479-c038-5b45-ba61-3780fa07b39c")
+		(uuid "ffe2f5fa-a001-5b32-897c-e9ec95604bae")
 	)
-	(label "HALOW_VBAT"
+	(global_label "HALOW_VBAT"
+		(shape input)
 		(at 127 128.27 180)
 		(effects
 			(font
@@ -1212,7 +1530,7 @@
 			)
 			(justify right)
 		)
-		(uuid "9a98ab7f-4dfd-5006-b3f3-ed539d3d0325")
+		(uuid "3948d1d3-5c9c-50af-a131-1fb36d84e5a3")
 	)
 	(wire
 		(pts
@@ -1222,9 +1540,10 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "4abab87b-5c26-57c7-93d9-319f9673834b")
+		(uuid "ba8ce8dd-c811-5144-acfe-f53c7370bd4e")
 	)
-	(label "HALOW_FEM_SEL"
+	(global_label "HALOW_FEM_SEL"
+		(shape input)
 		(at 127 130.81 180)
 		(effects
 			(font
@@ -1232,7 +1551,7 @@
 			)
 			(justify right)
 		)
-		(uuid "e4130b0a-96ce-5662-8047-005b98709297")
+		(uuid "4a5ce4ad-23fc-59b2-b203-6a0f97b3a67b")
 	)
 	(wire
 		(pts
@@ -1242,7 +1561,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "47aaeea9-dbd0-5b49-a077-8f61a82a279c")
+		(uuid "7a2b26f8-9d0d-5e66-bb70-17fef214a7e7")
 	)
 	(global_label "HALOW_SCK"
 		(shape input)
@@ -1254,7 +1573,7 @@
 			)
 			(justify left)
 		)
-		(uuid "84207882-2327-58d3-b629-b88e63d480d9")
+		(uuid "06371724-45b4-560e-8cdc-fe459754fe32")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 172.72 138.43 0)
 			(effects
@@ -1273,7 +1592,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "ffe2f5fa-a001-5b32-897c-e9ec95604bae")
+		(uuid "51ee6fbf-e3e1-5730-85fd-be0d5de02cba")
 	)
 	(global_label "HALOW_MISO"
 		(shape input)
@@ -1285,7 +1604,7 @@
 			)
 			(justify left)
 		)
-		(uuid "b35a8a3d-c274-5f4a-b9e4-6f63030cbce3")
+		(uuid "036cb5f9-8d2d-59bc-a563-11dae29ee9f5")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 172.72 135.89 0)
 			(effects
@@ -1304,7 +1623,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "ba8ce8dd-c811-5144-acfe-f53c7370bd4e")
+		(uuid "cacc538d-af5e-5c95-b6cf-300dd33f0f6c")
 	)
 	(global_label "HALOW_MOSI"
 		(shape input)
@@ -1316,7 +1635,7 @@
 			)
 			(justify left)
 		)
-		(uuid "d6fb1a27-1428-5a4e-9140-44a6d835148c")
+		(uuid "8498b1ae-d232-5a97-a7c5-a0baf8edddfb")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 172.72 140.97 0)
 			(effects
@@ -1335,7 +1654,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "7a2b26f8-9d0d-5e66-bb70-17fef214a7e7")
+		(uuid "a1dd0057-b3dd-5762-ab8a-ea743adc511b")
 	)
 	(global_label "HALOW_CSN"
 		(shape input)
@@ -1347,7 +1666,7 @@
 			)
 			(justify left)
 		)
-		(uuid "06371724-45b4-560e-8cdc-fe459754fe32")
+		(uuid "e85df288-2535-52f0-a32d-22dc5ffd3a65")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 172.72 143.51 0)
 			(effects
@@ -1366,7 +1685,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "51ee6fbf-e3e1-5730-85fd-be0d5de02cba")
+		(uuid "d0bf9e7a-dbf5-57a3-b6f8-fe18bd08ed19")
 	)
 	(global_label "HALOW_IRQ"
 		(shape input)
@@ -1378,7 +1697,7 @@
 			)
 			(justify left)
 		)
-		(uuid "036cb5f9-8d2d-59bc-a563-11dae29ee9f5")
+		(uuid "ae68068c-7382-5bbf-a684-cc5f61f19401")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 172.72 133.35 0)
 			(effects
@@ -1397,7 +1716,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "cacc538d-af5e-5c95-b6cf-300dd33f0f6c")
+		(uuid "24c86483-32f7-5a7d-8e86-6ba202b75919")
 	)
 	(label "HALOW_D2_PD"
 		(at 172.72 146.05 0)
@@ -1407,7 +1726,7 @@
 			)
 			(justify left)
 		)
-		(uuid "b7a0621e-ba9e-5e26-a8b8-d3a49075be9a")
+		(uuid "06d627a8-84bd-587e-88a8-367e806cc267")
 	)
 	(wire
 		(pts
@@ -1417,7 +1736,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "a1dd0057-b3dd-5762-ab8a-ea743adc511b")
+		(uuid "196e3304-2377-5467-873d-5f944ea18311")
 	)
 	(global_label "HALOW_RESET_N"
 		(shape input)
@@ -1429,7 +1748,7 @@
 			)
 			(justify left)
 		)
-		(uuid "e85df288-2535-52f0-a32d-22dc5ffd3a65")
+		(uuid "bd781680-5852-5b47-a950-112a9514d6fa")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 172.72 166.37 0)
 			(effects
@@ -1448,7 +1767,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d0bf9e7a-dbf5-57a3-b6f8-fe18bd08ed19")
+		(uuid "4d12198c-db6c-546c-a84b-3764ec63d319")
 	)
 	(global_label "HALOW_WAKE"
 		(shape input)
@@ -1460,7 +1779,7 @@
 			)
 			(justify left)
 		)
-		(uuid "ae68068c-7382-5bbf-a684-cc5f61f19401")
+		(uuid "f1b088ad-e8c6-555d-893f-c79e6a7f1561")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 172.72 168.91 0)
 			(effects
@@ -1479,7 +1798,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "24c86483-32f7-5a7d-8e86-6ba202b75919")
+		(uuid "7e9b4de7-0fe6-5b40-a281-ddf6ab7590f3")
 	)
 	(global_label "HALOW_BUSY"
 		(shape input)
@@ -1491,7 +1810,7 @@
 			)
 			(justify left)
 		)
-		(uuid "814d0520-9ee5-53d7-b728-016c3930e8cb")
+		(uuid "14d18303-29c3-5d4d-9974-727c1db4c804")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 172.72 163.83 0)
 			(effects
@@ -1510,70 +1829,10 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "196e3304-2377-5467-873d-5f944ea18311")
+		(uuid "1354d8da-109e-59b4-9a00-bd44e1a99619")
 	)
 	(label "HALOW_JTAG_TCK"
 		(at 172.72 105.41 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "39b6eef8-6b8a-5d05-883a-463b7c7bcdd0")
-	)
-	(wire
-		(pts
-			(xy 170.18 107.95) (xy 172.72 107.95)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4d12198c-db6c-546c-a84b-3764ec63d319")
-	)
-	(label "HALOW_JTAG_TDI"
-		(at 172.72 107.95 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "52b37e1a-9c06-5c46-8e28-12054620209b")
-	)
-	(wire
-		(pts
-			(xy 170.18 113.03) (xy 172.72 113.03)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7e9b4de7-0fe6-5b40-a281-ddf6ab7590f3")
-	)
-	(label "HALOW_JTAG_TMS"
-		(at 172.72 113.03 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "04b379e4-90e7-5cfa-a155-4d8e145f5e6a")
-	)
-	(wire
-		(pts
-			(xy 170.18 115.57) (xy 172.72 115.57)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1354d8da-109e-59b4-9a00-bd44e1a99619")
-	)
-	(label "HALOW_JTAG_TRST_N"
-		(at 172.72 115.57 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1584,7 +1843,7 @@
 	)
 	(wire
 		(pts
-			(xy 170.18 118.11) (xy 172.72 118.11)
+			(xy 170.18 107.95) (xy 172.72 107.95)
 		)
 		(stroke
 			(width 0)
@@ -1592,8 +1851,8 @@
 		)
 		(uuid "3b0632e5-4275-55b8-ad7e-aa25cbac8b5d")
 	)
-	(label "HALOW_JTAG_TDO"
-		(at 172.72 118.11 0)
+	(label "HALOW_JTAG_TDI"
+		(at 172.72 107.95 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1604,7 +1863,7 @@
 	)
 	(wire
 		(pts
-			(xy 170.18 125.73) (xy 172.72 125.73)
+			(xy 170.18 113.03) (xy 172.72 113.03)
 		)
 		(stroke
 			(width 0)
@@ -1612,8 +1871,8 @@
 		)
 		(uuid "0921180e-eb86-55fa-8293-67bf24f7e8da")
 	)
-	(label "HALOW_GPIO_PD"
-		(at 172.72 125.73 0)
+	(label "HALOW_JTAG_TMS"
+		(at 172.72 113.03 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1624,7 +1883,7 @@
 	)
 	(wire
 		(pts
-			(xy 170.18 128.27) (xy 172.72 128.27)
+			(xy 170.18 115.57) (xy 172.72 115.57)
 		)
 		(stroke
 			(width 0)
@@ -1632,8 +1891,8 @@
 		)
 		(uuid "c4bb1b88-efed-5c45-b368-e1f25bbc0a62")
 	)
-	(label "HALOW_GPIO_PD"
-		(at 172.72 128.27 0)
+	(label "HALOW_JTAG_TRST_N"
+		(at 172.72 115.57 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1644,7 +1903,7 @@
 	)
 	(wire
 		(pts
-			(xy 170.18 130.81) (xy 172.72 130.81)
+			(xy 170.18 118.11) (xy 172.72 118.11)
 		)
 		(stroke
 			(width 0)
@@ -1652,8 +1911,8 @@
 		)
 		(uuid "5255b84f-2286-5aea-8beb-ae30a4712999")
 	)
-	(label "HALOW_GPIO_PD"
-		(at 172.72 130.81 0)
+	(label "HALOW_JTAG_TDO"
+		(at 172.72 118.11 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1664,7 +1923,7 @@
 	)
 	(wire
 		(pts
-			(xy 170.18 148.59) (xy 172.72 148.59)
+			(xy 170.18 125.73) (xy 172.72 125.73)
 		)
 		(stroke
 			(width 0)
@@ -1673,7 +1932,7 @@
 		(uuid "b5b2798f-df81-5f29-a1cb-006a1114738b")
 	)
 	(label "HALOW_GPIO_PD"
-		(at 172.72 148.59 0)
+		(at 172.72 125.73 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1684,7 +1943,7 @@
 	)
 	(wire
 		(pts
-			(xy 170.18 151.13) (xy 172.72 151.13)
+			(xy 170.18 128.27) (xy 172.72 128.27)
 		)
 		(stroke
 			(width 0)
@@ -1693,7 +1952,7 @@
 		(uuid "25e3458d-5aa2-5c47-ab6a-798e6c43c071")
 	)
 	(label "HALOW_GPIO_PD"
-		(at 172.72 151.13 0)
+		(at 172.72 128.27 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1704,7 +1963,7 @@
 	)
 	(wire
 		(pts
-			(xy 170.18 153.67) (xy 172.72 153.67)
+			(xy 170.18 130.81) (xy 172.72 130.81)
 		)
 		(stroke
 			(width 0)
@@ -1713,7 +1972,7 @@
 		(uuid "9a7c5a68-a65d-5ee2-bd1d-81469ab158bb")
 	)
 	(label "HALOW_GPIO_PD"
-		(at 172.72 153.67 0)
+		(at 172.72 130.81 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1724,7 +1983,7 @@
 	)
 	(wire
 		(pts
-			(xy 170.18 156.21) (xy 172.72 156.21)
+			(xy 170.18 148.59) (xy 172.72 148.59)
 		)
 		(stroke
 			(width 0)
@@ -1733,7 +1992,7 @@
 		(uuid "5d2291c9-8fe3-5150-8a14-328f89bca548")
 	)
 	(label "HALOW_GPIO_PD"
-		(at 172.72 156.21 0)
+		(at 172.72 148.59 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1744,7 +2003,7 @@
 	)
 	(wire
 		(pts
-			(xy 170.18 158.75) (xy 172.72 158.75)
+			(xy 170.18 151.13) (xy 172.72 151.13)
 		)
 		(stroke
 			(width 0)
@@ -1753,7 +2012,7 @@
 		(uuid "54641042-f904-5984-b90b-34a2c41adcfc")
 	)
 	(label "HALOW_GPIO_PD"
-		(at 172.72 158.75 0)
+		(at 172.72 151.13 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1764,7 +2023,7 @@
 	)
 	(wire
 		(pts
-			(xy 170.18 161.29) (xy 172.72 161.29)
+			(xy 170.18 153.67) (xy 172.72 153.67)
 		)
 		(stroke
 			(width 0)
@@ -1773,7 +2032,7 @@
 		(uuid "09e36e80-9865-5084-ac05-4487641e75e2")
 	)
 	(label "HALOW_GPIO_PD"
-		(at 172.72 161.29 0)
+		(at 172.72 153.67 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1784,13 +2043,73 @@
 	)
 	(wire
 		(pts
-			(xy 170.18 171.45) (xy 172.72 171.45)
+			(xy 170.18 156.21) (xy 172.72 156.21)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "dab10f95-49d9-59c7-b9b9-5e91991c9913")
+	)
+	(label "HALOW_GPIO_PD"
+		(at 172.72 156.21 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "4df2454f-cd84-5acd-81d8-f30368d9472c")
+	)
+	(wire
+		(pts
+			(xy 170.18 158.75) (xy 172.72 158.75)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3c9b129c-066b-532e-a432-c23d33537123")
+	)
+	(label "HALOW_GPIO_PD"
+		(at 172.72 158.75 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "16b417e6-901b-5134-a4a8-fc304f831d61")
+	)
+	(wire
+		(pts
+			(xy 170.18 161.29) (xy 172.72 161.29)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ad2bba54-77c2-5343-addb-4c856c748ecb")
+	)
+	(label "HALOW_GPIO_PD"
+		(at 172.72 161.29 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "876c3e23-db1d-5a82-a262-b08047dea6a3")
+	)
+	(wire
+		(pts
+			(xy 170.18 171.45) (xy 172.72 171.45)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "640558f3-a82a-539e-a41e-965eccdd72a9")
 	)
 	(label "HALOW_ANT_RF"
 		(at 172.72 171.45 0)
@@ -1800,19 +2119,19 @@
 			)
 			(justify left)
 		)
-		(uuid "4df2454f-cd84-5acd-81d8-f30368d9472c")
+		(uuid "c8d22483-95f4-581a-9bc0-cdba772ab48d")
 	)
 	(no_connect
 		(at 170.18 110.49)
-		(uuid "3c551d95-f538-5cf8-9439-a082e50be145")
+		(uuid "fb04546c-c57b-57cb-b6f8-e43e78a2115b")
 	)
 	(no_connect
 		(at 170.18 120.65)
-		(uuid "37c1e6d7-962e-5975-9efb-9cadd89ec554")
+		(uuid "2980fadd-2ff4-52bb-bf0b-2ae6dd21d27d")
 	)
 	(no_connect
 		(at 170.18 123.19)
-		(uuid "0c187027-6f9b-5d8b-8583-1306c364de94")
+		(uuid "45e24ed6-4264-5d68-a562-e9300f6780b4")
 	)
 	(wire
 		(pts
@@ -1822,13 +2141,13 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "3fe27bc7-188d-5136-ac69-e9f87b1a5da7")
+		(uuid "77fb7d88-5730-58ec-8f58-313bb44bc85d")
 	)
 	(junction
 		(at 123.19 133.35)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "0c2da130-09ca-51db-b94c-cc123e77b9bd")
+		(uuid "089070e2-19f9-5a40-9a94-ad82e949c27f")
 	)
 	(wire
 		(pts
@@ -1838,13 +2157,13 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d23ddee2-32f8-5b79-985d-4823af4172e4")
+		(uuid "8f9a7f16-f527-533b-953e-f24e26eb8c62")
 	)
 	(junction
 		(at 123.19 135.89)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "20d0ff57-f197-54c6-8270-f40dcf9d72fc")
+		(uuid "48e8a3c3-fbda-542f-a26c-d73fc7f62534")
 	)
 	(wire
 		(pts
@@ -1854,13 +2173,13 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "5fbfac72-b4be-59b1-8a29-ae5548ab876c")
+		(uuid "73dfeee4-5d28-5d0a-951e-38e982d02c62")
 	)
 	(junction
 		(at 123.19 138.43)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "173f26e3-a05d-5872-bc1e-bdcdbcdbcac5")
+		(uuid "6e0a3d96-02f9-57a0-893c-3b6bc66e7248")
 	)
 	(wire
 		(pts
@@ -1870,13 +2189,13 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "77fb7d88-5730-58ec-8f58-313bb44bc85d")
+		(uuid "1d541e09-f6ba-550e-aba0-0884a7ea96a3")
 	)
 	(junction
 		(at 123.19 140.97)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "089070e2-19f9-5a40-9a94-ad82e949c27f")
+		(uuid "0ff07ae4-6c34-5505-a044-1a1bd0b0f7ba")
 	)
 	(wire
 		(pts
@@ -1886,13 +2205,13 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "8f9a7f16-f527-533b-953e-f24e26eb8c62")
+		(uuid "0ae92a46-c9dc-5151-a07a-45a033ed5c9c")
 	)
 	(junction
 		(at 123.19 143.51)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "48e8a3c3-fbda-542f-a26c-d73fc7f62534")
+		(uuid "9f2b34b2-6aef-543a-b773-a51d250e1c38")
 	)
 	(wire
 		(pts
@@ -1902,13 +2221,13 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "73dfeee4-5d28-5d0a-951e-38e982d02c62")
+		(uuid "d0d64596-bbca-540e-8f1f-dc0e94aa78d5")
 	)
 	(junction
 		(at 123.19 146.05)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "6e0a3d96-02f9-57a0-893c-3b6bc66e7248")
+		(uuid "cf28a954-fb4a-57b9-b4cb-51d073398afb")
 	)
 	(wire
 		(pts
@@ -1918,13 +2237,13 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "1d541e09-f6ba-550e-aba0-0884a7ea96a3")
+		(uuid "bb7b088b-1106-5e2a-9cb2-70e147378c9a")
 	)
 	(junction
 		(at 123.19 148.59)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "0ff07ae4-6c34-5505-a044-1a1bd0b0f7ba")
+		(uuid "5af65a52-865f-527b-9762-d095a2b2280d")
 	)
 	(wire
 		(pts
@@ -1934,13 +2253,13 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "0ae92a46-c9dc-5151-a07a-45a033ed5c9c")
+		(uuid "6aed6c18-30b2-5c0e-8f50-1877dd91fdb2")
 	)
 	(junction
 		(at 123.19 151.13)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "9f2b34b2-6aef-543a-b773-a51d250e1c38")
+		(uuid "4c182b46-925b-571d-9467-50bd42f0cd01")
 	)
 	(wire
 		(pts
@@ -1950,7 +2269,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d0d64596-bbca-540e-8f1f-dc0e94aa78d5")
+		(uuid "d69ef4bf-0fef-504c-af73-216509dfbad3")
 	)
 	(wire
 		(pts
@@ -1960,7 +2279,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f73e53f3-8413-5b8e-a7f1-8c8219059436")
+		(uuid "e5bceba7-7096-5443-953f-6646bc0378b9")
 	)
 	(wire
 		(pts
@@ -1970,7 +2289,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "bb7b088b-1106-5e2a-9cb2-70e147378c9a")
+		(uuid "8ed8a799-567f-59de-bcb3-898a464f4143")
 	)
 	(wire
 		(pts
@@ -1980,7 +2299,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e77672e3-ed0d-5c2c-b21d-039230203971")
+		(uuid "57d0c47d-78e0-5c3d-b065-428175b0384d")
 	)
 	(wire
 		(pts
@@ -1990,7 +2309,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "6aed6c18-30b2-5c0e-8f50-1877dd91fdb2")
+		(uuid "f16ad0f3-749d-5f77-979c-d7def53fc194")
 	)
 	(wire
 		(pts
@@ -2000,7 +2319,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "3226e6cd-5bb4-5445-996a-77918d5d9d90")
+		(uuid "bef6ba56-41b0-5fb1-92f9-516cba4fa279")
 	)
 	(wire
 		(pts
@@ -2010,7 +2329,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d69ef4bf-0fef-504c-af73-216509dfbad3")
+		(uuid "a94b3565-71fc-56ae-95c4-8a6ba87d112b")
 	)
 	(wire
 		(pts
@@ -2020,7 +2339,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e5bceba7-7096-5443-953f-6646bc0378b9")
+		(uuid "e67904c7-27b0-58c3-b228-ab7c22bbc011")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -2030,8 +2349,8 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "c90b9b3f-2ec0-50ab-8865-4cf780d14b2f")
-		(property "Reference" "#PWR001"
+		(uuid "87fc9d59-7b4a-5397-b372-e140dd9fb446")
+		(property "Reference" "#PWR003"
 			(at 120.65 157.48 0)
 			(effects
 				(font
@@ -2076,12 +2395,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "8fa10bfa-8a7b-50f3-b27c-a393da17ad5a")
+			(uuid "9697641d-2e42-5f28-bf00-754a9d5a1b15")
 		)
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/07_halow.kicad_sch"
-					(reference "#PWR001")
+					(reference "#PWR003")
 					(unit 1)
 				)
 			)
@@ -2097,7 +2416,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "80d617af-6a64-552f-bef2-1713fec2c872")
+		(uuid "281b4abf-3230-5af1-b0ad-1bc0761198e5")
 	)
 	(text "10k pull-downs, as the datasheet requires -- pull-ups here raise"
 		(exclude_from_sim no)
@@ -2109,7 +2428,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "421ab4b8-df25-54f6-8c54-b6061d552dcd")
+		(uuid "5b176b6f-b5bd-54e7-b31a-ef4c1a94bec1")
 	)
 	(text "VDDIO leakage instead of preventing it."
 		(exclude_from_sim no)
@@ -2121,7 +2440,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "45658d57-3d57-53bd-a03b-8e5f7c8bc9c4")
+		(uuid "4be975ee-23fa-5d44-b64c-8d7d18362ede")
 	)
 	(text "PAD_23 (SDIO_D2) is unused in SPI mode and is pulled down with the"
 		(exclude_from_sim no)
@@ -2133,7 +2452,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "cabd6ffd-209d-52b8-af26-a937df8725c3")
+		(uuid "eeb43205-3b84-5f76-8182-ff357e73a8b3")
 	)
 	(text "GPIO bank rather than left floating."
 		(exclude_from_sim no)
@@ -2145,7 +2464,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "0f66b959-1d40-542f-81c7-28403b01383e")
+		(uuid "18fdbf4f-8f45-50f3-9da0-e56a43ba50cd")
 	)
 	(rectangle
 		(start 44.45 240.03)
@@ -2157,7 +2476,7 @@
 		(fill
 			(type none)
 		)
-		(uuid "79b26f71-48b6-59e8-b96a-36e90d12f21e")
+		(uuid "3e421158-aa26-5cb8-bc56-a661cecc10e1")
 	)
 	(text "SPI host interface  (25 Mbps max, 3.3 V)"
 		(exclude_from_sim no)
@@ -2169,7 +2488,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "281b4abf-3230-5af1-b0ad-1bc0761198e5")
+		(uuid "cc97b7ee-b937-54d5-b026-d7e9c3978dbb")
 	)
 	(symbol
 		(lib_id "Device:R_Small")
@@ -2248,7 +2567,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "bcaf27f5-dec8-51b8-8795-91959df18bf8")
+		(uuid "ba482ce7-c600-5eef-a700-3d76bd9b21c8")
 	)
 	(global_label "VCC_3V3"
 		(shape input)
@@ -2260,7 +2579,7 @@
 			)
 			(justify right)
 		)
-		(uuid "3c8606f1-1d7f-5268-a6bd-95d33d8435d0")
+		(uuid "2e9b79b8-108e-53f7-b952-1ee8d97507d5")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 66.04 270.51 0)
 			(effects
@@ -2279,7 +2598,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "cd6955bc-ef0d-50a8-8e5a-b0b04438060d")
+		(uuid "af7b0d95-f851-55f2-ad83-4c47f44ddc69")
 	)
 	(global_label "HALOW_SCK"
 		(shape input)
@@ -2290,7 +2609,7 @@
 			)
 			(justify right)
 		)
-		(uuid "d7dfff25-3438-598d-9090-943f3d778ae5")
+		(uuid "6b8840a9-ad1a-5274-9b71-628b0d186ac2")
 	)
 	(symbol
 		(lib_id "Device:R_Small")
@@ -2369,7 +2688,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "0e88db9f-7411-58ce-9bb1-b800d6cdde25")
+		(uuid "da528e8c-33cf-5966-a757-c87ce4bc5f76")
 	)
 	(global_label "VCC_3V3"
 		(shape input)
@@ -2381,7 +2700,7 @@
 			)
 			(justify right)
 		)
-		(uuid "3d0d62d3-ce91-554a-84d8-be1ad2dd0b19")
+		(uuid "46edd95a-814a-5209-a2ad-d38cd1c44591")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 105.41 270.51 0)
 			(effects
@@ -2400,7 +2719,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "ba482ce7-c600-5eef-a700-3d76bd9b21c8")
+		(uuid "73fafdf6-550f-561a-9f1e-2694d8b05f20")
 	)
 	(global_label "HALOW_MOSI"
 		(shape input)
@@ -2411,7 +2730,7 @@
 			)
 			(justify right)
 		)
-		(uuid "92a6dbd6-da75-52b1-ae77-217737bc8f4b")
+		(uuid "6b0eb7d6-7a8c-5331-8949-aedbd7d7fefd")
 	)
 	(symbol
 		(lib_id "Device:R_Small")
@@ -2490,7 +2809,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "af7b0d95-f851-55f2-ad83-4c47f44ddc69")
+		(uuid "9426ba97-3276-57e1-b672-5b3608d6890e")
 	)
 	(global_label "VCC_3V3"
 		(shape input)
@@ -2502,7 +2821,7 @@
 			)
 			(justify right)
 		)
-		(uuid "850c8820-49c5-5d85-bee3-e636d0e7b4d0")
+		(uuid "dc33a16e-c810-54c1-bcb8-28739ca6d141")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 146.05 270.51 0)
 			(effects
@@ -2521,7 +2840,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "da528e8c-33cf-5966-a757-c87ce4bc5f76")
+		(uuid "230ac442-7190-5f5f-898f-c2b3b5ffed33")
 	)
 	(global_label "HALOW_CSN"
 		(shape input)
@@ -2532,7 +2851,7 @@
 			)
 			(justify right)
 		)
-		(uuid "cb6a5734-f31f-519b-adbc-a78322be2fc7")
+		(uuid "323d46c4-220a-5679-a766-ed4c9ceaa735")
 	)
 	(symbol
 		(lib_id "Device:R_Small")
@@ -2611,7 +2930,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "73fafdf6-550f-561a-9f1e-2694d8b05f20")
+		(uuid "a0124712-04e7-5e2c-abd0-16abb5ecf49b")
 	)
 	(global_label "VCC_3V3"
 		(shape input)
@@ -2623,7 +2942,7 @@
 			)
 			(justify right)
 		)
-		(uuid "8badb50c-b020-5fdf-bf6e-01d96cd83375")
+		(uuid "9e16ad43-5fcf-507a-86d9-86da98020fe8")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 185.42 270.51 0)
 			(effects
@@ -2642,7 +2961,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "9426ba97-3276-57e1-b672-5b3608d6890e")
+		(uuid "def5b9cc-194e-5fb5-9a52-2ddf2615bf3e")
 	)
 	(global_label "HALOW_IRQ"
 		(shape input)
@@ -2653,7 +2972,7 @@
 			)
 			(justify right)
 		)
-		(uuid "b254cbef-bc5b-5354-ac77-010cd4e7e9f8")
+		(uuid "e6aa5d1c-78c3-560b-a243-8f030f270de8")
 	)
 	(text "10k pull-ups on SCK/MOSI/CS and on SPI_INT (open-drain). MISO is"
 		(exclude_from_sim no)
@@ -2665,7 +2984,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "362e1d51-7349-5fd7-a056-8e07304c185e")
+		(uuid "603230c4-65ab-5b2a-8a57-f7bd61f30c72")
 	)
 	(text "driven by the module in SPI mode, so it needs no pull-up."
 		(exclude_from_sim no)
@@ -2677,7 +2996,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "30356261-d090-5127-a3aa-1865b4909b03")
+		(uuid "56231c27-fa77-5dfb-b52b-d9d98c7452f5")
 	)
 	(text "SDIO-vs-SPI is a BOM variant on the same footprint: PAD_18/17/21/22"
 		(exclude_from_sim no)
@@ -2689,7 +3008,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "cedb86a2-883f-5f8c-9090-85ced911b928")
+		(uuid "a190a6cf-12ef-5476-876b-e8ded24607c4")
 	)
 	(text "carry CLK/D0/CMD/D3 in SDIO mode and SCK/MISO/MOSI/CS in SPI mode."
 		(exclude_from_sim no)
@@ -2701,7 +3020,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "ede82d56-b298-53d8-b696-f31076de54e4")
+		(uuid "57cde92d-89db-5ce7-b29e-0e0de121a708")
 	)
 	(text "No series resistors are fitted: at 25 Mbps the pads are not needed,"
 		(exclude_from_sim no)
@@ -2713,7 +3032,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "e6ff85e2-9379-5204-9954-890bcb64dd90")
+		(uuid "596b98d9-3c6d-54ba-9a22-c9501061a1ac")
 	)
 	(text "and the reference design fits plain 10k pull-ups only."
 		(exclude_from_sim no)
@@ -2725,7 +3044,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "60f5f824-9f75-56a2-a9a5-f807576ef7a4")
+		(uuid "9867391a-199a-50c0-8f1a-510d2e3892f0")
 	)
 	(rectangle
 		(start 267.97 52.07)
@@ -2737,7 +3056,7 @@
 		(fill
 			(type none)
 		)
-		(uuid "ee0f90f5-41f8-5e30-a23d-136f1335364b")
+		(uuid "84d9efe0-4dbd-581b-9dbe-e094070f8dfe")
 	)
 	(text "Module supply  (VBAT 3.3 V, VDD_FEM traded to 3.3 V)"
 		(exclude_from_sim no)
@@ -2749,7 +3068,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "56231c27-fa77-5dfb-b52b-d9d98c7452f5")
+		(uuid "7ea187bd-ccd8-5a7c-af34-641a47dff31a")
 	)
 	(symbol
 		(lib_id "Device:FerriteBead_Small")
@@ -2828,7 +3147,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "152a37b9-7434-528b-9e36-83df5db84da0")
+		(uuid "68e71374-c455-543e-8c07-a6a1123b7fd4")
 	)
 	(global_label "VCC_3V3"
 		(shape input)
@@ -2840,7 +3159,7 @@
 			)
 			(justify right)
 		)
-		(uuid "f6510af0-abfb-5c4b-8596-3248d5ece4a2")
+		(uuid "d76e6fef-5a2e-5c4c-a56b-55a3300081c8")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 284.48 78.74 0)
 			(effects
@@ -2859,9 +3178,10 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "9671a120-14f9-5d64-9745-864df0c2bd87")
+		(uuid "9845e950-7274-5216-a5e8-48af587c1760")
 	)
-	(label "HALOW_VBAT"
+	(global_label "HALOW_VBAT"
+		(shape input)
 		(at 284.48 88.9 180)
 		(effects
 			(font
@@ -2869,7 +3189,7 @@
 			)
 			(justify right)
 		)
-		(uuid "4a17ebe1-f21a-5655-9c3c-2c67e646af7f")
+		(uuid "8913b066-fbde-59c8-b020-5693d1122432")
 	)
 	(symbol
 		(lib_id "Device:C_Small")
@@ -2948,9 +3268,10 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "0101b745-61dc-5290-8016-732f47af3af3")
+		(uuid "f669800c-ac19-5145-a538-c133d0179936")
 	)
-	(label "HALOW_VBAT"
+	(global_label "HALOW_VBAT"
+		(shape input)
 		(at 320.04 78.74 180)
 		(effects
 			(font
@@ -2958,7 +3279,7 @@
 			)
 			(justify right)
 		)
-		(uuid "0d25ab24-9a60-536a-b36c-97858630b6e3")
+		(uuid "49ef840d-1e20-5aff-9a9d-6ba08fcf7ce8")
 	)
 	(wire
 		(pts
@@ -2968,7 +3289,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "68e71374-c455-543e-8c07-a6a1123b7fd4")
+		(uuid "16d6f6fd-6e96-5a04-82ca-13ffa32ed3f9")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -2978,8 +3299,8 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "7b101954-2e94-547a-a769-f90773699e99")
-		(property "Reference" "#PWR002"
+		(uuid "b2fcf3cf-5b6e-564c-bd36-c82e8d641896")
+		(property "Reference" "#PWR004"
 			(at 320.04 95.25 0)
 			(effects
 				(font
@@ -3024,12 +3345,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "be30d3ca-1091-5152-8e6f-ae6981ad49ef")
+			(uuid "713c1aa5-d112-54d2-a35c-1aec109e989d")
 		)
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/07_halow.kicad_sch"
-					(reference "#PWR002")
+					(reference "#PWR004")
 					(unit 1)
 				)
 			)
@@ -3112,9 +3433,10 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "4ceebd1a-a27d-5633-973d-abe8ff351d80")
+		(uuid "30bb5dd6-2b08-51bf-9ee9-f44ecbd6f8c0")
 	)
-	(label "HALOW_VBAT"
+	(global_label "HALOW_VBAT"
+		(shape input)
 		(at 347.98 78.74 180)
 		(effects
 			(font
@@ -3122,7 +3444,7 @@
 			)
 			(justify right)
 		)
-		(uuid "a508e5c0-863e-5794-9cfd-d202f0c0e884")
+		(uuid "ef876c90-0c01-5914-af22-2b7cd7fbc2a3")
 	)
 	(wire
 		(pts
@@ -3132,7 +3454,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "1390a1cc-573a-5662-969c-ac69405557b2")
+		(uuid "aebe594a-fb82-5c46-a90f-81bfd9eb96cc")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -3142,8 +3464,8 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "87fc9d59-7b4a-5397-b372-e140dd9fb446")
-		(property "Reference" "#PWR003"
+		(uuid "3e169e7d-16d7-5da4-a557-d84a381e3846")
+		(property "Reference" "#PWR005"
 			(at 347.98 95.25 0)
 			(effects
 				(font
@@ -3188,12 +3510,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "9697641d-2e42-5f28-bf00-754a9d5a1b15")
+			(uuid "fa0015c4-5d81-5319-894e-f6c880c58271")
 		)
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/07_halow.kicad_sch"
-					(reference "#PWR003")
+					(reference "#PWR005")
 					(unit 1)
 				)
 			)
@@ -3276,7 +3598,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f669800c-ac19-5145-a538-c133d0179936")
+		(uuid "3e37e479-4d9d-54e8-92c7-0e54ba65d86d")
 	)
 	(global_label "VCC_3V3"
 		(shape input)
@@ -3288,7 +3610,7 @@
 			)
 			(justify right)
 		)
-		(uuid "41bad8f3-5807-506c-af40-97a1bf4068cb")
+		(uuid "f5821fd6-8454-53fe-a8a8-a1563cc71b9f")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 396.24 78.74 0)
 			(effects
@@ -3307,7 +3629,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "16d6f6fd-6e96-5a04-82ca-13ffa32ed3f9")
+		(uuid "f56b1086-86c3-5487-90a6-3b57ca0766db")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -3317,8 +3639,8 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "b2fcf3cf-5b6e-564c-bd36-c82e8d641896")
-		(property "Reference" "#PWR004"
+		(uuid "85643fcb-6b64-58ce-a54c-2d53b546c5a5")
+		(property "Reference" "#PWR006"
 			(at 396.24 95.25 0)
 			(effects
 				(font
@@ -3363,12 +3685,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "713c1aa5-d112-54d2-a35c-1aec109e989d")
+			(uuid "628129c5-6d6c-5a5a-89c1-c7150eb4e34e")
 		)
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/07_halow.kicad_sch"
-					(reference "#PWR004")
+					(reference "#PWR006")
 					(unit 1)
 				)
 			)
@@ -3451,7 +3773,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "30bb5dd6-2b08-51bf-9ee9-f44ecbd6f8c0")
+		(uuid "2030ab97-ee12-53da-9af5-2ae4ea4b5135")
 	)
 	(global_label "VCC_3V3"
 		(shape input)
@@ -3463,7 +3785,7 @@
 			)
 			(justify right)
 		)
-		(uuid "815f2afc-6806-5142-9b78-827c55841fda")
+		(uuid "1927e1b5-4a64-5982-8280-098ea56c914d")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 424.18 78.74 0)
 			(effects
@@ -3482,7 +3804,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "aebe594a-fb82-5c46-a90f-81bfd9eb96cc")
+		(uuid "9db2614b-d7fe-5ee5-9ec1-ac671bfc9ab3")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -3492,8 +3814,8 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "3e169e7d-16d7-5da4-a557-d84a381e3846")
-		(property "Reference" "#PWR005"
+		(uuid "8506a653-46d3-5d17-aa72-9a3420713774")
+		(property "Reference" "#PWR007"
 			(at 424.18 95.25 0)
 			(effects
 				(font
@@ -3538,12 +3860,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "fa0015c4-5d81-5319-894e-f6c880c58271")
+			(uuid "44df1d45-ce70-585b-b312-a1786fa953fc")
 		)
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/07_halow.kicad_sch"
-					(reference "#PWR005")
+					(reference "#PWR007")
 					(unit 1)
 				)
 			)
@@ -3626,9 +3948,10 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "3e37e479-4d9d-54e8-92c7-0e54ba65d86d")
+		(uuid "d27a0644-c546-5584-9b72-a15a864de77c")
 	)
-	(label "HALOW_FEM_SEL"
+	(global_label "HALOW_FEM_SEL"
+		(shape input)
 		(at 472.44 78.74 180)
 		(effects
 			(font
@@ -3636,7 +3959,7 @@
 			)
 			(justify right)
 		)
-		(uuid "f1806310-9df8-5768-9635-22b5ddde81c5")
+		(uuid "b82a0183-02d0-5437-8e75-772eb8d1ca46")
 	)
 	(wire
 		(pts
@@ -3646,7 +3969,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f56b1086-86c3-5487-90a6-3b57ca0766db")
+		(uuid "9baf4b80-500b-5010-b785-63237f465567")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -3656,8 +3979,8 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "85643fcb-6b64-58ce-a54c-2d53b546c5a5")
-		(property "Reference" "#PWR006"
+		(uuid "e29a7e9e-5568-5636-ae82-25f4c5e9e40f")
+		(property "Reference" "#PWR008"
 			(at 472.44 95.25 0)
 			(effects
 				(font
@@ -3702,12 +4025,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "628129c5-6d6c-5a5a-89c1-c7150eb4e34e")
+			(uuid "48a17245-b94e-5b55-99f9-94081f752093")
 		)
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/07_halow.kicad_sch"
-					(reference "#PWR006")
+					(reference "#PWR008")
 					(unit 1)
 				)
 			)
@@ -3790,9 +4113,10 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "2030ab97-ee12-53da-9af5-2ae4ea4b5135")
+		(uuid "8064ed4b-9d4b-50f6-8589-36a679e93aff")
 	)
-	(label "HALOW_FEM_SEL"
+	(global_label "HALOW_FEM_SEL"
+		(shape input)
 		(at 500.38 78.74 180)
 		(effects
 			(font
@@ -3800,7 +4124,7 @@
 			)
 			(justify right)
 		)
-		(uuid "fbf45585-7eda-52f2-812e-44a1144f260a")
+		(uuid "3ffb55ff-2997-5831-8f7a-231dbe66f9da")
 	)
 	(wire
 		(pts
@@ -3810,7 +4134,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "9db2614b-d7fe-5ee5-9ec1-ac671bfc9ab3")
+		(uuid "e04d6ac5-5ce6-5920-8b8d-10e6f0e8d408")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -3820,8 +4144,8 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "8506a653-46d3-5d17-aa72-9a3420713774")
-		(property "Reference" "#PWR007"
+		(uuid "6e02ff87-8e3f-5621-b0a8-b5a6d9d18182")
+		(property "Reference" "#PWR009"
 			(at 500.38 95.25 0)
 			(effects
 				(font
@@ -3866,12 +4190,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "44df1d45-ce70-585b-b312-a1786fa953fc")
+			(uuid "1d9edb05-a991-5525-8825-addf4d32726d")
 		)
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/07_halow.kicad_sch"
-					(reference "#PWR007")
+					(reference "#PWR009")
 					(unit 1)
 				)
 			)
@@ -3887,7 +4211,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "11383099-6087-58ed-9598-02bd365c0d57")
+		(uuid "b3fec3ac-9c26-5519-a49b-00c2ecc5e7bc")
 	)
 	(text "C703/C704 decouple VDD_IO (pin 19), which is tied to VCC_3V3."
 		(exclude_from_sim no)
@@ -3899,7 +4223,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "1d5e2004-84c3-57f2-b069-a356f268ff50")
+		(uuid "b0cfeaa4-20f1-50cc-a2e4-d4da7de68485")
 	)
 	(text "C705/C706 sit on VDD_FEM, which is also VCC_3V3 here -- see R701."
 		(exclude_from_sim no)
@@ -3911,7 +4235,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "794f84d4-9c13-5c23-ba54-7239900feba4")
+		(uuid "27e8432f-feeb-518b-93ce-898cc3e911ae")
 	)
 	(symbol
 		(lib_id "Device:R_Small")
@@ -3990,7 +4314,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "8064ed4b-9d4b-50f6-8589-36a679e93aff")
+		(uuid "9a3060a2-c88f-5d96-b27a-93e5a3265d12")
 	)
 	(global_label "VCC_3V3"
 		(shape input)
@@ -4002,7 +4326,7 @@
 			)
 			(justify right)
 		)
-		(uuid "1016029f-306f-5efe-975a-7f12729af52d")
+		(uuid "4e9cd17c-f3a3-5c99-88b4-8fac76f07488")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 539.75 78.74 0)
 			(effects
@@ -4021,9 +4345,10 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e04d6ac5-5ce6-5920-8b8d-10e6f0e8d408")
+		(uuid "1108d2e9-6589-5a8f-8e77-29e69d3c2a69")
 	)
-	(label "HALOW_FEM_SEL"
+	(global_label "HALOW_FEM_SEL"
+		(shape input)
 		(at 539.75 88.9 180)
 		(effects
 			(font
@@ -4031,7 +4356,7 @@
 			)
 			(justify right)
 		)
-		(uuid "492c427b-9a4d-531a-a64d-da3ae5301e07")
+		(uuid "977e432e-73c8-5d45-abaf-ac967e4ed43d")
 	)
 	(text "R701: VDD_FEM on 3.3 V -> ~21 dBm, not the rated 27 dBm."
 		(exclude_from_sim no)
@@ -4043,7 +4368,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "b0cfeaa4-20f1-50cc-a2e4-d4da7de68485")
+		(uuid "8d266331-2395-5531-b090-04ca644fde50")
 	)
 	(text "Rework this pad to a 5 V rail if the link budget demands it."
 		(exclude_from_sim no)
@@ -4055,7 +4380,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "27e8432f-feeb-518b-93ce-898cc3e911ae")
+		(uuid "19bce883-b44c-5ba7-8086-080ed409040c")
 	)
 	(text "A 3V3->5V boost for an intermittent PA was judged not worth a"
 		(exclude_from_sim no)
@@ -4067,7 +4392,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "a249ebc1-1902-5349-9eed-08ab71a518d4")
+		(uuid "a68ad8ba-7b90-5114-8c41-0aab40f49c6c")
 	)
 	(text "switching node beside a 900 MHz receiver."
 		(exclude_from_sim no)
@@ -4079,7 +4404,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "e07dbd4c-fcc1-5110-8691-1a49666a6d59")
+		(uuid "d1e35c8e-057b-55b8-9e71-5e8ee604af92")
 	)
 	(rectangle
 		(start 267.97 139.7)
@@ -4091,7 +4416,7 @@
 		(fill
 			(type none)
 		)
-		(uuid "952be75d-3874-5c43-9da1-23267ba0a13e")
+		(uuid "38678666-9c32-58b7-921a-14c050c37133")
 	)
 	(text "JTAG and unused-GPIO pull-downs  (datasheet requirement)"
 		(exclude_from_sim no)
@@ -4103,7 +4428,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "23f5dc08-f3e1-5deb-bbc4-a39acbb1e4fb")
+		(uuid "c69d70fd-204b-5db2-8eec-1b9e2fbb8c72")
 	)
 	(symbol
 		(lib_id "Device:R_Small")
@@ -4182,7 +4507,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d856f957-532e-5a3d-9e71-29e43b9ee748")
+		(uuid "a400b610-de85-50de-8b91-2c846f32df55")
 	)
 	(label "HALOW_JTAG_TCK"
 		(at 288.29 171.45 180)
@@ -4192,7 +4517,7 @@
 			)
 			(justify right)
 		)
-		(uuid "cebb5210-40bd-5032-bf3c-0064a3db973c")
+		(uuid "affd95c7-3cb9-5f50-9352-234df1255210")
 	)
 	(wire
 		(pts
@@ -4202,7 +4527,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "21a86c63-fc0f-5cf5-84e2-04e68a7f3f89")
+		(uuid "cf8790d0-4db6-5606-831a-c15755e9c154")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -4212,8 +4537,8 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "e29a7e9e-5568-5636-ae82-25f4c5e9e40f")
-		(property "Reference" "#PWR008"
+		(uuid "7bd4229c-e2bf-5fb5-95b4-47bb4ac9d216")
+		(property "Reference" "#PWR010"
 			(at 288.29 187.96 0)
 			(effects
 				(font
@@ -4258,12 +4583,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "48a17245-b94e-5b55-99f9-94081f752093")
+			(uuid "e9c6eb86-2ffe-55e1-9760-922e909a7684")
 		)
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/07_halow.kicad_sch"
-					(reference "#PWR008")
+					(reference "#PWR010")
 					(unit 1)
 				)
 			)
@@ -4346,7 +4671,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "93cdee81-02aa-5997-9e9b-ee8b654739cc")
+		(uuid "769f6781-5017-540c-8b48-d6621a6b0124")
 	)
 	(label "HALOW_JTAG_TDI"
 		(at 340.36 171.45 180)
@@ -4356,7 +4681,7 @@
 			)
 			(justify right)
 		)
-		(uuid "06d7cc56-8d54-5109-a9ce-b8d52756ee5c")
+		(uuid "8809b564-1f81-5769-8369-6616a7907d11")
 	)
 	(wire
 		(pts
@@ -4366,7 +4691,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b197cd5a-40dc-5708-911d-5a8641584175")
+		(uuid "d3b6957a-bd1e-5992-a70b-f33d09a09fba")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -4376,8 +4701,8 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "6e02ff87-8e3f-5621-b0a8-b5a6d9d18182")
-		(property "Reference" "#PWR009"
+		(uuid "d4d5593b-3980-5f9b-ace5-a6bcd588f6a8")
+		(property "Reference" "#PWR011"
 			(at 340.36 187.96 0)
 			(effects
 				(font
@@ -4422,12 +4747,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "1d9edb05-a991-5525-8825-addf4d32726d")
+			(uuid "cc26d07c-a007-5f3f-a198-02809999bd3b")
 		)
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/07_halow.kicad_sch"
-					(reference "#PWR009")
+					(reference "#PWR011")
 					(unit 1)
 				)
 			)
@@ -4510,7 +4835,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "a400b610-de85-50de-8b91-2c846f32df55")
+		(uuid "b7830951-345e-5802-ba98-cb6495e0fd2d")
 	)
 	(label "HALOW_JTAG_TMS"
 		(at 392.43 171.45 180)
@@ -4520,7 +4845,7 @@
 			)
 			(justify right)
 		)
-		(uuid "affd95c7-3cb9-5f50-9352-234df1255210")
+		(uuid "f82eb72f-ed18-552d-8b25-2d43776d9ded")
 	)
 	(wire
 		(pts
@@ -4530,7 +4855,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "cf8790d0-4db6-5606-831a-c15755e9c154")
+		(uuid "5daf82fb-ed17-53f6-b781-1a39fa5b87c5")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -4540,8 +4865,8 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "7bd4229c-e2bf-5fb5-95b4-47bb4ac9d216")
-		(property "Reference" "#PWR010"
+		(uuid "51973f69-a5ab-593d-872a-73cfb4792b35")
+		(property "Reference" "#PWR012"
 			(at 392.43 187.96 0)
 			(effects
 				(font
@@ -4586,12 +4911,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "e9c6eb86-2ffe-55e1-9760-922e909a7684")
+			(uuid "c63f8608-ae06-5909-b86b-3eae4f8010b0")
 		)
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/07_halow.kicad_sch"
-					(reference "#PWR010")
+					(reference "#PWR012")
 					(unit 1)
 				)
 			)
@@ -4674,7 +4999,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "769f6781-5017-540c-8b48-d6621a6b0124")
+		(uuid "45196e1b-6459-57e4-8895-b08021fc084e")
 	)
 	(label "HALOW_JTAG_TRST_N"
 		(at 444.5 171.45 180)
@@ -4684,7 +5009,7 @@
 			)
 			(justify right)
 		)
-		(uuid "8809b564-1f81-5769-8369-6616a7907d11")
+		(uuid "cb46642b-d6e0-533e-9ec3-727e18408801")
 	)
 	(wire
 		(pts
@@ -4694,7 +5019,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d3b6957a-bd1e-5992-a70b-f33d09a09fba")
+		(uuid "8ffde2e4-0afc-514d-a181-13872381979d")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -4704,8 +5029,8 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "d4d5593b-3980-5f9b-ace5-a6bcd588f6a8")
-		(property "Reference" "#PWR011"
+		(uuid "b8f308f2-5ac2-5101-bf24-9652502049e8")
+		(property "Reference" "#PWR013"
 			(at 444.5 187.96 0)
 			(effects
 				(font
@@ -4750,12 +5075,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "cc26d07c-a007-5f3f-a198-02809999bd3b")
+			(uuid "16bc35cf-4117-5f21-bb2e-e4d48d2be36c")
 		)
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/07_halow.kicad_sch"
-					(reference "#PWR011")
+					(reference "#PWR013")
 					(unit 1)
 				)
 			)
@@ -4838,7 +5163,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b7830951-345e-5802-ba98-cb6495e0fd2d")
+		(uuid "e17eadd9-177b-5899-a10a-92d5f6b7f8d9")
 	)
 	(label "HALOW_JTAG_TDO"
 		(at 496.57 171.45 180)
@@ -4848,7 +5173,7 @@
 			)
 			(justify right)
 		)
-		(uuid "f82eb72f-ed18-552d-8b25-2d43776d9ded")
+		(uuid "8829ec15-62ed-5aac-bc69-fabbde398347")
 	)
 	(wire
 		(pts
@@ -4858,7 +5183,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "5daf82fb-ed17-53f6-b781-1a39fa5b87c5")
+		(uuid "7cbe317b-26cf-520f-b015-64fbb07d8d88")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -4868,8 +5193,8 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "51973f69-a5ab-593d-872a-73cfb4792b35")
-		(property "Reference" "#PWR012"
+		(uuid "d5a24e61-f522-5c00-ad20-46fd50976496")
+		(property "Reference" "#PWR014"
 			(at 496.57 187.96 0)
 			(effects
 				(font
@@ -4914,12 +5239,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "c63f8608-ae06-5909-b86b-3eae4f8010b0")
+			(uuid "56df027e-c02f-5097-876b-c30e96c7f05f")
 		)
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/07_halow.kicad_sch"
-					(reference "#PWR012")
+					(reference "#PWR014")
 					(unit 1)
 				)
 			)
@@ -5002,7 +5327,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "45196e1b-6459-57e4-8895-b08021fc084e")
+		(uuid "1b30cc0a-41b7-594e-800e-a9af5b9b429e")
 	)
 	(label "HALOW_GPIO_PD"
 		(at 288.29 210.82 180)
@@ -5012,7 +5337,7 @@
 			)
 			(justify right)
 		)
-		(uuid "cb46642b-d6e0-533e-9ec3-727e18408801")
+		(uuid "7e0200fa-77af-5d14-ad4f-2181e413b747")
 	)
 	(wire
 		(pts
@@ -5022,7 +5347,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "8ffde2e4-0afc-514d-a181-13872381979d")
+		(uuid "1960f1b3-e77f-5716-8f82-7cea95fbd6a1")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -5032,8 +5357,8 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "b8f308f2-5ac2-5101-bf24-9652502049e8")
-		(property "Reference" "#PWR013"
+		(uuid "738fb35a-235e-5097-91c8-80c1aeea5962")
+		(property "Reference" "#PWR015"
 			(at 288.29 227.33 0)
 			(effects
 				(font
@@ -5078,12 +5403,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "16bc35cf-4117-5f21-bb2e-e4d48d2be36c")
+			(uuid "1e54d3c0-d245-5ae5-99c7-b3943d88f126")
 		)
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/07_halow.kicad_sch"
-					(reference "#PWR013")
+					(reference "#PWR015")
 					(unit 1)
 				)
 			)
@@ -5166,7 +5491,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e17eadd9-177b-5899-a10a-92d5f6b7f8d9")
+		(uuid "e86a3c35-6c10-5c38-89a4-a50af0aa9119")
 	)
 	(label "HALOW_D2_PD"
 		(at 340.36 210.82 180)
@@ -5176,7 +5501,7 @@
 			)
 			(justify right)
 		)
-		(uuid "8829ec15-62ed-5aac-bc69-fabbde398347")
+		(uuid "1419e6ef-6e24-5cdc-8c87-7af9c4bde76a")
 	)
 	(wire
 		(pts
@@ -5186,7 +5511,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "7cbe317b-26cf-520f-b015-64fbb07d8d88")
+		(uuid "aeb6af6f-538c-598e-a3a9-581befd2df6e")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -5196,8 +5521,8 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "d5a24e61-f522-5c00-ad20-46fd50976496")
-		(property "Reference" "#PWR014"
+		(uuid "777e7d1b-ae03-56d7-a219-390c2312266f")
+		(property "Reference" "#PWR016"
 			(at 340.36 227.33 0)
 			(effects
 				(font
@@ -5242,12 +5567,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "56df027e-c02f-5097-876b-c30e96c7f05f")
+			(uuid "db383ec1-fed1-52b8-b116-1d0349469600")
 		)
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/07_halow.kicad_sch"
-					(reference "#PWR014")
+					(reference "#PWR016")
 					(unit 1)
 				)
 			)
@@ -5263,7 +5588,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "7f5f33d1-547e-5f50-9ee9-ea754ba58dec")
+		(uuid "cf9eb612-a184-5479-bc9e-042373171bf9")
 	)
 	(text "GPIO group (they share one net) and one more covers SDIO_D2."
 		(exclude_from_sim no)
@@ -5275,7 +5600,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "05ead91e-c063-5385-ae16-611fe2f002ed")
+		(uuid "9f6da446-ee4e-5104-b3bd-25e276510b9b")
 	)
 	(text "Pulling these UP is the common mistake: the datasheet asks for down."
 		(exclude_from_sim no)
@@ -5287,7 +5612,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "20688a74-f6e8-52b3-8b0d-792193174419")
+		(uuid "6fa74deb-d509-57a8-90f6-964cf908b463")
 	)
 	(rectangle
 		(start 267.97 256.54)
@@ -5299,7 +5624,7 @@
 		(fill
 			(type none)
 		)
-		(uuid "f1153394-c9ae-5000-b014-699e518d698a")
+		(uuid "18fcaf07-1ee7-578e-ab2e-686fc96bf04e")
 	)
 	(text "Antenna  (pi network, unpopulated shunts)"
 		(exclude_from_sim no)
@@ -5311,7 +5636,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "af6b3d7e-6539-5339-b65d-8b413fa62b61")
+		(uuid "2a368e9e-d83e-556b-819c-c74d2845a632")
 	)
 	(symbol
 		(lib_id "Device:C_Small")
@@ -5390,7 +5715,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "aeb6af6f-538c-598e-a3a9-581befd2df6e")
+		(uuid "41d736a1-e998-5ee5-995b-6991e18af29e")
 	)
 	(label "HALOW_ANT_RF"
 		(at 288.29 287.02 180)
@@ -5400,7 +5725,7 @@
 			)
 			(justify right)
 		)
-		(uuid "d66184b0-129a-5c26-8dd0-3834113256bf")
+		(uuid "1484e8c0-d9a3-542d-ae0e-ba40c0ee67c2")
 	)
 	(wire
 		(pts
@@ -5410,7 +5735,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "371a269b-ac4c-5130-ba71-30333923ce87")
+		(uuid "190b86f4-7c5a-552a-bea0-9d8e89bbb68a")
 	)
 	(label "HALOW_ANT"
 		(at 288.29 297.18 180)
@@ -5420,7 +5745,7 @@
 			)
 			(justify right)
 		)
-		(uuid "b3e83600-6bf7-5e80-8971-30c147b1e5e8")
+		(uuid "ccdfc216-12d9-57c0-be9b-c87d33edaa9e")
 	)
 	(symbol
 		(lib_id "Device:L_Small")
@@ -5499,7 +5824,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "62ad7c08-4112-5f21-87f0-30a21aa6ec53")
+		(uuid "6114e823-df63-5b6d-b98e-71b67a019aba")
 	)
 	(label "HALOW_ANT_RF"
 		(at 340.36 287.02 180)
@@ -5509,7 +5834,7 @@
 			)
 			(justify right)
 		)
-		(uuid "6db4ee4e-22d7-5469-a287-0b6ab5119fda")
+		(uuid "c50980d6-5750-5d8e-a757-0261a11adbf9")
 	)
 	(wire
 		(pts
@@ -5519,7 +5844,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "41d736a1-e998-5ee5-995b-6991e18af29e")
+		(uuid "a3003037-5fe9-5970-968a-31d3b0d550bf")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -5529,8 +5854,8 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "738fb35a-235e-5097-91c8-80c1aeea5962")
-		(property "Reference" "#PWR015"
+		(uuid "3cf0d58c-6e80-5aa7-a231-4dada6e088c6")
+		(property "Reference" "#PWR017"
 			(at 340.36 303.53 0)
 			(effects
 				(font
@@ -5575,12 +5900,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "1e54d3c0-d245-5ae5-99c7-b3943d88f126")
+			(uuid "7ffa2b43-cba6-5664-921e-b791db73b79e")
 		)
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/07_halow.kicad_sch"
-					(reference "#PWR015")
+					(reference "#PWR017")
 					(unit 1)
 				)
 			)
@@ -5663,7 +5988,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "bc01aabd-b73e-55ae-9257-4da3e861f139")
+		(uuid "c5da85a0-26c1-5f1f-857f-6f8f42331cfc")
 	)
 	(label "HALOW_ANT"
 		(at 392.43 287.02 180)
@@ -5673,7 +5998,7 @@
 			)
 			(justify right)
 		)
-		(uuid "57d9a693-7c79-5fa5-9783-a44d69f7197a")
+		(uuid "e638b30c-de5f-5d63-99d2-473563ffbc33")
 	)
 	(wire
 		(pts
@@ -5683,7 +6008,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f1d2405f-2618-5e01-9dec-e33375ef14fb")
+		(uuid "4bb8dac0-bd65-5157-8ec2-8279bcd43da6")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -5693,8 +6018,8 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "777e7d1b-ae03-56d7-a219-390c2312266f")
-		(property "Reference" "#PWR016"
+		(uuid "f2b6e4e9-a76f-5aec-adc7-105640a15681")
+		(property "Reference" "#PWR018"
 			(at 392.43 303.53 0)
 			(effects
 				(font
@@ -5739,12 +6064,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "db383ec1-fed1-52b8-b116-1d0349469600")
+			(uuid "eb0b4405-438e-57d2-9b2b-fedff7418c0f")
 		)
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/07_halow.kicad_sch"
-					(reference "#PWR016")
+					(reference "#PWR018")
 					(unit 1)
 				)
 			)
@@ -5760,7 +6085,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "52f5ac87-9edc-59d8-b632-6e6bf6c53e1f")
+		(uuid "37b54e88-7440-5e85-befc-d86081906293")
 	)
 	(text "are the unpopulated shunt elements of the pi match: the pads exist"
 		(exclude_from_sim no)
@@ -5772,7 +6097,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "82a48869-d015-52b8-a01f-47b7a591bd8a")
+		(uuid "48cb2745-cc28-50ed-a489-d83037e14a8a")
 	)
 	(text "so the 50 ohm match can be trimmed on a VNA after assembly."
 		(exclude_from_sim no)
@@ -5784,7 +6109,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "de08e7ac-952c-51a8-a395-e03282c515e5")
+		(uuid "9529bba7-c841-5dc0-83d4-696d62cfce1e")
 	)
 	(symbol
 		(lib_id "MHF1:U.FL-R-SMT-1")
@@ -5864,7 +6189,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "c5da85a0-26c1-5f1f-857f-6f8f42331cfc")
+		(uuid "0567c34f-2d90-550b-95dd-9a9d829cc137")
 	)
 	(label "HALOW_ANT"
 		(at 469.9 307.34 180)
@@ -5874,7 +6199,7 @@
 			)
 			(justify right)
 		)
-		(uuid "e638b30c-de5f-5d63-99d2-473563ffbc33")
+		(uuid "8ba7cf17-12d8-5435-8457-1413076c9464")
 	)
 	(wire
 		(pts
@@ -5884,7 +6209,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "4bb8dac0-bd65-5157-8ec2-8279bcd43da6")
+		(uuid "7900e901-5136-51a8-be60-87b9dcc41c32")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -5894,8 +6219,8 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "3cf0d58c-6e80-5aa7-a231-4dada6e088c6")
-		(property "Reference" "#PWR017"
+		(uuid "caae1b87-3cde-51ae-814e-81d8ef9c8f8c")
+		(property "Reference" "#PWR019"
 			(at 454.66 303.53 0)
 			(effects
 				(font
@@ -5940,12 +6265,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "7ffa2b43-cba6-5664-921e-b791db73b79e")
+			(uuid "c6fe8f18-619c-563f-8218-be1479f0dfa7")
 		)
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/07_halow.kicad_sch"
-					(reference "#PWR017")
+					(reference "#PWR019")
 					(unit 1)
 				)
 			)
@@ -5959,7 +6284,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "2269b021-d974-5687-ad60-bab4445e541f")
+		(uuid "790aeba4-ee3a-5445-b162-e363fe493ab6")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -5969,8 +6294,8 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "f2b6e4e9-a76f-5aec-adc7-105640a15681")
-		(property "Reference" "#PWR018"
+		(uuid "9915b44e-43ca-5f12-bc58-197181415a97")
+		(property "Reference" "#PWR020"
 			(at 485.14 303.53 0)
 			(effects
 				(font
@@ -6015,12 +6340,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "eb0b4405-438e-57d2-9b2b-fedff7418c0f")
+			(uuid "9264192b-089a-5f0f-a1b0-28532e288d67")
 		)
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/07_halow.kicad_sch"
-					(reference "#PWR018")
+					(reference "#PWR020")
 					(unit 1)
 				)
 			)
@@ -6036,7 +6361,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "48cb2745-cc28-50ed-a489-d83037e14a8a")
+		(uuid "72463c91-2020-57b6-8138-665b409011a7")
 	)
 	(text "connector of its own, so this is the whole RF section."
 		(exclude_from_sim no)
@@ -6048,7 +6373,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "9529bba7-c841-5dc0-83d4-696d62cfce1e")
+		(uuid "ea8e925b-798d-5701-b99e-e127a47a013e")
 	)
 	(text "No on-module USB, no SPI flash: the MM6108 boots over this bus."
 		(exclude_from_sim no)
@@ -6060,7 +6385,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "f2273c2f-e3fa-561a-a5d2-2f836462a584")
+		(uuid "bd5ce54b-d6ea-5e33-807d-ca3fa7e083db")
 	)
 	(text "Driver: mainline morsemicro/mm81x (SDIO/USB) plus the vendor"
 		(exclude_from_sim no)
@@ -6072,7 +6397,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "f0b6abbe-747d-511b-bb36-c6ba27960ac4")
+		(uuid "9bb20c5f-7fc6-537a-87d2-9d809b10ba03")
 	)
 	(text "morse_driver, which carries a Rockchip SPI workaround."
 		(exclude_from_sim no)
@@ -6084,7 +6409,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "5bbe3bec-70ce-53f8-97ac-ec85626447d8")
+		(uuid "836d2070-e4e2-52e6-9c46-ded77504741f")
 	)
 	(embedded_fonts no)
 )

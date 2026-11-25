@@ -12950,7 +12950,8 @@
 		)
 		(uuid "a12f9dcd-1448-5dd7-a405-c3766eab9caf")
 	)
-	(label "SPK_P"
+	(global_label "SPK_P"
+		(shape input)
 		(at 350.52 318.77 180)
 		(effects
 			(font
@@ -12970,7 +12971,8 @@
 		)
 		(uuid "e0c0c550-df6c-5dd5-a4f9-0b8bc98b7c82")
 	)
-	(label "SPK_N"
+	(global_label "SPK_N"
+		(shape input)
 		(at 350.52 321.31 180)
 		(effects
 			(font

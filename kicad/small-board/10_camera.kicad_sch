@@ -11863,7 +11863,8 @@
 		)
 		(uuid "25325092-5bcd-52ed-be80-1dfc2d15a7ab")
 	)
-	(label "CSI_D0N"
+	(global_label "CSI_D0N"
+		(shape input)
 		(at 120.65 233.68 180)
 		(effects
 			(font
@@ -11883,7 +11884,8 @@
 		)
 		(uuid "579c2781-ee79-5eeb-9779-5bcf446778a8")
 	)
-	(label "CSI_D0P"
+	(global_label "CSI_D0P"
+		(shape input)
 		(at 120.65 236.22 180)
 		(effects
 			(font
@@ -11978,7 +11980,8 @@
 		)
 		(uuid "db851d6a-8085-5e00-bae1-7fb6bbe78ed8")
 	)
-	(label "CSI_D1N"
+	(global_label "CSI_D1N"
+		(shape input)
 		(at 120.65 241.3 180)
 		(effects
 			(font
@@ -11998,7 +12001,8 @@
 		)
 		(uuid "060552db-214d-5862-985d-0dc865814b46")
 	)
-	(label "CSI_D1P"
+	(global_label "CSI_D1P"
+		(shape input)
 		(at 120.65 243.84 180)
 		(effects
 			(font
@@ -12093,7 +12097,8 @@
 		)
 		(uuid "7869e2f7-809d-5810-a00c-c19c9f84667c")
 	)
-	(label "CSI_CLK0N"
+	(global_label "CSI_CLK0N"
+		(shape input)
 		(at 120.65 248.92 180)
 		(effects
 			(font
@@ -12113,7 +12118,8 @@
 		)
 		(uuid "4b4362f2-080f-548c-aec1-3be6e7c71167")
 	)
-	(label "CSI_CLK0P"
+	(global_label "CSI_CLK0P"
+		(shape input)
 		(at 120.65 251.46 180)
 		(effects
 			(font
@@ -12208,7 +12214,8 @@
 		)
 		(uuid "eac5690b-0aa8-54cd-be20-11778f2db08d")
 	)
-	(label "CSI_D2N"
+	(global_label "CSI_D2N"
+		(shape input)
 		(at 120.65 256.54 180)
 		(effects
 			(font
@@ -12228,7 +12235,8 @@
 		)
 		(uuid "61dcbc83-dbd3-544b-b2ce-a5fbbe3b0187")
 	)
-	(label "CSI_D2P"
+	(global_label "CSI_D2P"
+		(shape input)
 		(at 120.65 259.08 180)
 		(effects
 			(font
@@ -12323,7 +12331,8 @@
 		)
 		(uuid "4d505804-fadd-58bc-a6e1-3e48a1a8c09b")
 	)
-	(label "CSI_D3N"
+	(global_label "CSI_D3N"
+		(shape input)
 		(at 120.65 264.16 180)
 		(effects
 			(font
@@ -12343,7 +12352,8 @@
 		)
 		(uuid "5705b7ee-4a33-5c35-a422-d03821bd07b2")
 	)
-	(label "CSI_D3P"
+	(global_label "CSI_D3P"
+		(shape input)
 		(at 120.65 266.7 180)
 		(effects
 			(font
@@ -12615,15 +12625,26 @@
 		)
 		(uuid "a4ec3ed5-8387-5830-bbbc-f5c65e5905fc")
 	)
-	(label "CAM_3V3"
+	(global_label "CAM_3V3"
+		(shape input)
 		(at 120.65 284.48 180)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right)
 		)
-		(uuid "157aecfc-360b-5001-8c56-c71dfd36c0b6")
+		(uuid "4c3769f0-42fd-5bed-92c4-f830025ddf8c")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 120.65 284.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 	)
 	(wire
 		(pts
@@ -12909,15 +12930,26 @@
 		)
 		(uuid "48b0f4c1-28fc-5059-8b30-54424f01e318")
 	)
-	(label "CAM_3V3"
+	(global_label "CAM_3V3"
+		(shape input)
 		(at 340.36 227.33 180)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right)
 		)
-		(uuid "cc80e5ff-30a7-534b-b08b-c133271068e9")
+		(uuid "19d4865f-bda8-5ae8-abcf-2c6491a46755")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 340.36 227.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 	)
 	(text "R1001 isolates the module's bulk capacitance from the 3V3 rail on hot-plug."
 		(exclude_from_sim no)

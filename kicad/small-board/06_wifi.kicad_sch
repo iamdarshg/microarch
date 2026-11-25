@@ -6007,7 +6007,8 @@
 		)
 		(uuid "93273a00-a2fc-5a6b-8040-92ccce5bccd4")
 	)
-	(label "WIFI_LPO"
+	(global_label "WIFI_LPO"
+		(shape input)
 		(at 400.05 190.5 180)
 		(effects
 			(font
