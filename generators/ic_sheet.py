@@ -232,7 +232,8 @@ class Res:
         self.kind = kind
         self.ref = ref
         self.libid = {"R": "Device:R_Small", "C": "Device:C_Small",
-                      "L": "Device:L_Small"}[kind]
+                      "L": "Device:L_Small",
+                      "FB": "Device:FerriteBead_Small"}[kind]
         self.x, self.y = S.comp(self.libid, ref, value, x, y, rot=rot,
                                 mirror=mirror, footprint=footprint)
         self.rot, self.mirror = rot, mirror

@@ -43,12 +43,12 @@ RAILS = [
     ("VDD_NPU",       ["10uF", "100nF"],          "shared with VDD_GPU"),
     ("VDD_LOGIC",     ["10uF", "100nF", "100nF"], "BUCK1 0.95V 2.5A"),
     ("VCC_DDR",       ["10uF", "100nF", "100nF"], "BUCK3 1.35V 1.5A"),
-    ("VCCIO1",        ["100nF"],                  "1V8/3V3 IO domain"),
-    ("VCCIO2",        ["100nF"],                  "1V8/3V3 IO domain"),
-    ("VCCIO3",        ["100nF"],                  "1V8/3V3 IO domain"),
-    ("VCCIO4",        ["100nF"],                  "1V8/3V3 IO domain"),
-    ("VCCIO5",        ["100nF"],                  "1V8/3V3 IO domain"),
-    ("VCCIO6",        ["100nF"],                  "1V8/3V3 IO domain"),
+    ("VCCIO1",        ["100nF"],                  "IO domain <- VCC_3V3 (0R)"),
+    ("VCCIO2",        ["100nF"],                  "IO domain <- VCC_3V3 (0R)"),
+    ("VCCIO3",        ["100nF"],                  "IO domain <- VCC_1V8 (0R)"),
+    ("VCCIO4",        ["100nF"],                  "IO domain <- VCC_3V3 (0R)"),
+    ("VCCIO5",        ["100nF"],                  "IO domain <- VCC_3V3 (0R)"),
+    ("VCCIO6",        ["100nF"],                  "IO domain <- VCC_3V3 (0R)"),
     ("VDDA_0V9",      ["1uF", "100nF"],           "LDO2 0.90V"),
     ("VCCA_1V8",      ["1uF", "100nF"],           "LDO7 1.80V"),
     ("VCCA_0V9_USB",  ["1uF"],                    "USB PHY analog"),
@@ -91,8 +91,40 @@ def build(sch):
             ("VCCA_1V8", "MIPI_DSI_AVDD_1V8"),
             ("VDDA_0V9", "MIPI_CSI_0V9"),
             ("VCCA_1V8", "MIPI_CSI_1V8"))):
-        S.series_res(src, dst, "0R", ref("R"), 40.0 + i * 30.48, 24.0)
-    S.text("Analog PHY rails are filtered taps of the PMIC analog LDOs",
+        S.series_res(src, dst, "0R", ref("R"), 40.0 + i * 30.48, 17.78)
+    # ---- IO domain sources ------------------------------------------------
+    # Each VCCIO domain is fed from a chosen rail through a 0 R, so the voltage
+    # is a BOM option rather than a layout change. The domain->bank map below is
+    # NOT published as a table by Rockchip; it was recovered from the TRM's
+    # per-pin spellings ("VCCIO3GPIO1b5", "VCCIO4GPIO1c6", "VCCIO1GPIO3a4", ...),
+    # which are unambiguous because a bank can straddle two domains:
+    #   VCCIO1=GPIO3_A1..B1, VCCIO3=GPIO1_B5/B6, VCCIO4=GPIO1_C1..D6,
+    #   VCCIO5=GPIO3_B2..C1, VCCIO6=GPIO3_C5..D6+GPIO4_A1/B6, VCCIO2=none.
+    # Only the two 1.8 V domains are electrically forced -- eMMC HS400
+    # (`mmc-hs400-1_8v` in every Rockchip DTS) on VCCIO3, and Wi-Fi SDIO SDR104
+    # (AP6256 requires VDDIO == host IO voltage) on VCCIO4.
+    for i, (dom, src, note) in enumerate((
+            ("VCCIO1", "VCC_3V3", "GPIO3: I2S0/PDM to 3V3 logic"),
+            ("VCCIO2", "VCC_3V3", "no GPIO ball - GMAC bank, unused"),
+            ("VCCIO3", "VCC_1V8", "GPIO1_A/B: eMMC HS400"),
+            ("VCCIO4", "VCC_1V8", "GPIO1_C/D: Wi-Fi SDIO SDR104"),
+            ("VCCIO5", "VCC_3V3", "GPIO3_B/C spare"),
+            ("VCCIO6", "VCC_3V3", "GPIO3_C/D, GPIO4 spare"))):
+        S.series_res(src, dom, "0R", ref("R"), 40.0 + i * 30.48, 33.02)
+    S.text("Domain->bank map is TRM-verified (per-pin 'VCCIOnGPIOx' spellings): "
+           "VCCIO3=GPIO1_A/B", 40.0, 38.0, size=1.016, italic=True)
+    S.text("(eMMC HS400), VCCIO4=GPIO1_C/D (Wi-Fi SDIO), VCCIO1=GPIO3_A/B "
+           "(I2S0/PDM). Both 1V8 domains MUST", 40.0, 41.0, size=1.016, italic=True)
+    S.text("stay 1V8 or HS400/SDR104 degrade silently. 0R links make each domain "
+           "a BOM option; verify", 40.0, 44.0, size=1.016, italic=True)
+    S.text("with poc_vccio<n>_vd (0=1.8V, 1=3.3V) at bring-up.",
+           40.0, 47.0, size=1.016, italic=True)
+
+    S.text("Rows are 15.24mm apart: a vertical R_Small with a label on each end "
+           "needs 13.8mm,", 40.0, 44.0, size=1.016, italic=True)
+    S.text("and two rows closer than that put different nets' label anchors "
+           "inside one", 40.0, 47.0, size=1.016, italic=True)
+    S.text("label height, which KiCad merges. Analog PHY rails are filtered taps of the PMIC analog LDOs",
            40.0, 17.78, size=1.016, italic=True)
 
     # ---- bypass banks: two balanced columns ------------------------------
@@ -124,8 +156,8 @@ def build(sch):
         "F26": "RECOVERY_N",
     }
     SYS_NC = (
-        "AE17", "AF18", "AF16", "AE15", "1M1", "1L1", "E1", "D3",
-        "AF17", "1R11", "AG17", "AE16",
+        "AE17", "AF18", "AF16", "AE15", "AG17", "1M1", "1L1", "E1", "D3",
+        "AF17", "1R11", "AE16",
         "AG19", "AE18", "AE19", "AF19",
         "AF15", "AF23", "AF22", "1R13", "AE24",
         "E25", "G26", "D25", "E26", "E27", "F25",

@@ -36,6 +36,13 @@ XSIG = {
     "BT_UART_TX", "BT_UART_RX", "BT_UART_CTS", "BT_UART_RTS",
     # Debug console: UART0 leaves sheet 01 to the test pads / header on sheet 12.
     "UART0_TX_M0", "UART0_RX_M0",
+    # WLAN SDIO: the RK3562 SDMMC1 balls on sheet 05 (the MEM unit has to be
+    # drawn somewhere) and the AP6256 SDIO pins on sheet 06.
+    "SDIO_CLK", "SDIO_CMD", "SDIO_DETN", "SDIO_PWREN",
+    "SDIO_D0", "SDIO_D1", "SDIO_D2", "SDIO_D3",
+    # AP6256 enable / wake. Driven by PMUIO0 GPIO0 at 3.3 V (sheet 01) and
+    # divided down to the module's 1.8 V VDDIO on sheet 06.
+    "WIFI_REG_ON", "WIFI_WAKE_HOST", "BT_REG_ON", "BT_WAKE", "BT_HOST_WAKE",
 }
 
 
