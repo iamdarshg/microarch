@@ -188,3 +188,28 @@ progress, not a result.
 
 **Status: no `.ses` yet.** The board is placed, poured and via'd; the copper is
 unrouted.
+
+
+## Run 7 — the last honest attempt, and what it measured
+
+After the `-mp` fix (the flag the CLI actually honours; see §"The two settings")
+the run completed fanout in **176 s, one pass** instead of 1 336 s over three,
+which confirms the fix, and then entered autoroute at 08:53 on 2026-11-26 with
+`baseline score 285.00 for 683 unrouted items`. It was still in autoroute when
+the deadline arrived — 5 864 CPU-seconds later, `rss 179 MB`, no session file.
+Autoroute emits no progress line at all until it finishes, so this is not
+distinguishable from a hang by observation; only the CPU counter shows it is
+working.
+
+That is the honest end state of the routing effort: **the pass limit, the RAM
+cap, the fanout geometry and the two real placement/API defects were all found
+and fixed, and the router still cannot finish this board's autoroute in the time
+available.** The board is a design-complete hand-off, not a fab-ready one.
+
+What a next session should do, in order:
+1. Split the board: route the DDR/MIPI/USB cluster on its own DSN first (freerouting
+   scales badly with net count — 277 nets here), then merge.
+2. Or route with a placement that puts the eMMC in the DRAM shadow's free half;
+   §"Why the shadow is recorded rather than removed" names the 226 mm² cost.
+3. Autoroute with `-mp 20` and leave it for a full day; the pass limit was the
+   only thing stopping it, and now it is set correctly.
