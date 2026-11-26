@@ -45,31 +45,43 @@ def census(path):
 
 def main(argv):
     fab = argv[0] if argv else os.path.join(ROOT, "fab")
+    # KICAD SPLITS MICROVIAS INTO THEIR OWN FILES, one per layer pair, named
+    # after the pair (e.g. `small-board-front-in1.drl`). Reading only PTH/NPTH
+    # therefore showed a drill package with NO 0.100 mm tool at all while the
+    # board had 245 of them -- and the census still printed "HDI claim is
+    # backed" because it counted any 0.200 mm hole as a microvia. Both mistakes
+    # are fixed here: glob every Excellon file, and require 0.100 mm.
+    files = sorted(f for f in os.listdir(fab) if f.endswith(".drl"))
+    if not files:
+        print("no .drl files in %s" % fab)
+        return 1
+
     total = 0
     micro = 0
-    for name in ("small-board-PTH.drl", "small-board-NPTH.drl"):
+    for name in files:
         p = os.path.join(fab, name)
-        if not os.path.exists(p):
-            print("%s missing" % name)
-            continue
         tools, counts = census(p)
+        used = [t for t in counts if counts[t] > 0]
+        if not used:
+            print("%s  (no holes)" % name)
+            continue
         print("%s" % name)
-        for t in sorted(counts, key=lambda k: tools.get(k, 0)):
+        for t in sorted(used, key=lambda k: tools.get(k, 0)):
             n = counts[t]
-            if n == 0:
-                continue
             dia = tools.get(t, 0.0)
-            tag = "  <- laser microvia" if abs(dia - 0.1) < 1e-6 else ""
+            # 0.100 mm is the laser-drilled microvia tool. A 0.200 mm hole is an
+            # ordinary mechanical drill and proves nothing about HDI.
+            tag = ""
+            if abs(dia - 0.1) < 1e-6:
+                tag = "  <- laser microvia"
+                micro += n
             print("   T%-3s %6.3f mm  %5d holes%s" % (t[1:], dia, n, tag))
             total += n
-            if abs(dia - 0.1) < 1e-6:
-                micro += n
-            elif abs(dia - 0.2) < 1e-6:
-                micro += n
-    print("\ntotal holes: %d   of which 0.10/0.20 mm: %d" % (total, micro))
+
+    print("\ntotal holes: %d   of which 0.100 mm (laser): %d" % (total, micro))
     if micro == 0:
-        print("NO MICROVIAS IN THE DRILL FILE -- the HDI claim is not backed "
-              "by the output")
+        print("NO 0.100 mm MICROVIAS IN THE DRILL PACKAGE -- the HDI claim is "
+              "not backed by the output")
         return 1
     print("HDI claim is backed by the drill file")
     return 0
