@@ -14,10 +14,45 @@ Measured on `small-board.kicad_pcb` (294 components, 277 nets, 42.0 × 42.0 mm,
 | 2 | microvia padstack injected, `-mp 1 -mt 4` | pass #1: **1259 pins fanned, 188 not routed, +388 vias** — the microvia works; passes 2–5 took 5–10 min each; no `.ses` at 90 min because the file is written only after the last pass |
 | 3 | same as 2, `-mp 1 -mt 4`, 1000 MB heap | 13 fanout passes, 412 → 371 pins fanned, **236–252 "not routed" and not decreasing**; killed |
 | 4 | `route.py` (export → patch → assert → route) | running |
+| 5 | native CLI, JVM replaced | 63–260 MB RSS (vs ~985 MB for the JVM); fanout still plateaued at 48–57 unrouted |
 
 **The plateau in run 3 is the finding.** Fanout does not converge: pass N+1 fans
-out fewer pins than pass N and the "not routed" count stays at 236–252. That is
-the geometry, not a bug in the flags — see below.
+out more pins than pass N and the "not routed" count stays at 48–57. That is
+the geometry plus one placement defect, not a bug in the flags — see below.
+
+## The two settings and one defect that actually governed the run
+
+1. **`"fanout_max_passes": 20`** in `%APPDATA%\freerouting\freerouting.json`
+   (default; found by scanning the jar's class files, not documented anywhere).
+   At 9 minutes per pass the router would spend **three hours in fanout alone**
+   before autoroute even began. Set to 3 for this board; fanout then completed
+   in 1287 s and autoroute started.
+2. **The fanout counter is cumulative, the "not routed" counter is per-pass.**
+   Reading `89 / 128 / 143 / 132 …` as "not converging" was wrong — the first
+   field accumulates toward the 1447 SMD pins. Several runs were killed while
+   making real progress because of this misreading.
+3. **The eMMC (B.Cu) sat in the through-via shadow of U201 (F.Cu).** Their pad
+   boxes overlap by 5.0 × 5.6 mm. The router said so directly:
+   `committed 0/92 escape routes for U202 (71 rejected by DRC)` and
+   `FixedVia#4419 [EMMC_CLK] <-> U201.M7 [DDR3_A15]`. That is a placement
+   defect, not a router setting.
+
+### Why the shadow is recorded rather than removed
+
+`pack.py` now models the asymmetry (a through-escape BGA reserves both faces; a
+via-in-pad BGA reserves only its own, because a laser microvia stops at In1.Cu
+from the front and In6.Cu from the back and never reaches the far face). Enforcing
+the full shadow — reserving both faces for U201 and U202 as well — was **measured
+to make the board unplaceable at 42 × 42 mm**:
+
+```
+AssertionError: C502 could not be placed: no free 3.45 x 2.01 mm on either side of a 42 x 42 board
+```
+
+226 mm² of shadow across two faces is exactly the back-side area the 289 passives
+need. The honest options are a larger board (the brief allows 42 mm as a stretch
+limit) or a different floorplan; neither is available, so the overlap stays and
+is named here instead of being silently ignored.
 
 ## Why fanout cannot converge by routing alone
 
