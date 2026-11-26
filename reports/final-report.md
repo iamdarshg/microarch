@@ -106,14 +106,15 @@ pour adds zone connectivity expectations), `clearance`, `silk_*`,
 
 ## 5. What is NOT done — read this before ordering
 
-1. **The board is not routed.** `tracks = 423` (all via-in-pad microvias),
-   `unconnected = 730`. The copper Gerbers for In1/In3/In4/In6 and both outer
-   layers contain only the ground pours, pad flashes and those microvias.
-   **`fab/fab-package.zip` is a correctly-formed package of an unrouted board and
-   must not be sent for fabrication as a working design.** The copper
-   Gerbers for In1/In3/In4/In6 and both outer layers contain only the ground
-   pours and pad flashes. **`fab/fab-package.zip` is a correctly-formed package of
-   an unrouted board and must not be sent for fabrication as a working design.**
+1. **The board is not routed.** `tracks = 245` (all via-in-pad microvias),
+   `unconnected = 499`. Every copper Gerber — the two outer layers and In1–In6 —
+   contains only the ground pours, pad flashes and those microvias.
+   **`fab/fab-package.zip` is a correctly-formed package of an UNROUTED board
+   and must not be sent for fabrication as a working design.** It is complete as
+   a package (8 copper + 2 mask + 2 paste + 2 silk + Fab + Edge + job file, PTH/
+   NPTH plus the two laser-microvia Excellon files, centroid, two assembly SVGs,
+   STEP, schematic PDF), so the mechanical, assembly and documentation checks it
+   enables are real; only the electrical copper is missing.
 2. **DDR length matching is not implemented.** Rockchip publishes none for
    RK3562 — verified by searching the TRM Part 1 and by inspecting the TL3562 EVB
    Altium project, which has no Length or MatchedLengths rule at all. The targets

@@ -54,6 +54,21 @@ def main():
     if not os.path.exists(BOARD):
         raise SystemExit("no board at %s" % BOARD)
     os.makedirs(GERB, exist_ok=True)
+    # KiCad 9 can emit either protelean names (.gtl/.gbl/...) or one .gbr per
+    # layer, and a run that switches convention leaves the OLD set behind. Two
+    # namings in one archive is a trap: a fab that picks the stale .gbr set gets
+    # a board with no ground planes (measured: In1/In3/In4/In6 at 1 461 B versus
+    # 13 526/20 851 B for the poured ones). Clear the directory so exactly one
+    # convention survives each export.
+    stale = 0
+    for name in os.listdir(GERB):
+        if name.lower().endswith((".gbr", ".gtl", ".gbl", ".gts", ".gbs",
+                                  ".gto", ".gbo", ".gtp", ".gbp", ".gm1",
+                                  ".g1", ".g2", ".g3", ".g4", ".g5", ".g6")):
+            os.remove(os.path.join(GERB, name))
+            stale += 1
+    if stale:
+        print("removed %d stale gerber(s) so only one naming survives" % stale)
     print("exporting from %s" % os.path.basename(BOARD))
 
     run([KCLI, "pcb", "export", "gerbers", "-o", GERB + os.sep,

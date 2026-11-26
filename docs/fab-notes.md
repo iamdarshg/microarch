@@ -4,6 +4,17 @@ Board: **42.0 × 42.0 mm**, 1.60 mm, 8 layers, 1 oz outer copper, ENIG, 1.0 mm
 corner radius, double-sided assembly. Every number below is read from the board
 file or the BOM, not from a target sheet.
 
+## Coordinate convention in `fab/centroid.csv`
+
+`PosX/PosY` come from `kicad-cli pcb export pos`, which writes **Y-up**: a part
+at board coordinate `y = 13.97 mm` appears as `-13.970000`, so the file spans
+`x 1.46..40.53`, `y −41.00..−2.36`. That is KiCad's convention and is what
+PCBWay/JLCPCB expect from a KiCad export, but it is not the Gerber convention
+(Gerbers are Y-down from a bottom-left origin, per the `%MO`/`%TF` headers). A
+placement engineer who reads the CPL against the Gerber origin without flipping
+Y mirrors every part about the board's centre line. It is one sign, but it has
+to be applied deliberately — recorded here so nobody has to rediscover it.
+
 ## What the fab must be told
 
 | Item | Value | Why |
