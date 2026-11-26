@@ -1,0 +1,34 @@
+"""Summarise a routed board: what the router actually put back."""
+import sys, collections
+import pcbnew
+
+p = sys.argv[1]
+b = pcbnew.LoadBoard(p)
+fps = list(b.GetFootprints())
+tracks = list(b.GetTracks())
+seg = [t for t in tracks if t.Type() == pcbnew.PCB_TRACE_T]
+vias = [t for t in tracks if t.Type() == pcbnew.PCB_VIA_T]
+kinds = collections.Counter()
+for v in vias:
+    kinds["micro" if v.GetViaType() == pcbnew.VIATYPE_MICROVIA else "thru"] += 1
+spans = collections.Counter()
+for v in vias:
+    # PCB_VIA has SetLayerPair but no getter in this pcbnew build; the
+    # layer set is the reliable read.
+    ls = [b.GetLayerName(l) for l in v.GetLayerSet().Seq()]
+    spans[ls[0] + " -> " + ls[-1]] += 1
+print("file", p)
+print("footprints", len(fps))
+print("pads", sum(len(list(f.Pads())) for f in fps))
+print("tracks", len(tracks), "segments", len(seg), "vias", len(vias), dict(kinds))
+print("via spans", dict(spans))
+print("nets", b.GetNetCount())
+print("zones", len(list(b.Zones())))
+bb = b.GetBoardEdgesBoundingBox()
+print("outline %.2f x %.2f mm" % (bb.GetWidth() / 1e6, bb.GetHeight() / 1e6))
+un = b.GetConnectivity().GetUnconnectedCount(False)
+print("unconnected (ratsnest)", un)
+# how many pads have a net at all
+nopad = [f.GetReference() for f in fps if not list(f.Pads())]
+if nopad:
+    print("footprints with no pads:", nopad[:10])

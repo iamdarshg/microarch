@@ -262,3 +262,74 @@ What a next session should do, in order:
    §"Why the shadow is recorded rather than removed" names the 226 mm² cost.
 3. Autoroute with `-mp 20` and leave it for a full day; the pass limit was the
    only thing stopping it, and now it is set correctly.
+
+## Copperline — what it does, and the two defects that hid behind it
+
+The user pointed at copperline (m07200: "use copperline btw, its a good router i
+built it"; m07201: "it can help when freerouting fails and is a lot lot faster").
+Measured against the same board, that claim holds: freerouting needed 176 s for
+fanout alone and then 34-115 min of autoroute without ever writing a session
+file, while copperline completed a full attempt in **241 s at 108 MB peak** and
+wrote both outputs. It also ingests `kicad_pcb` directly, so the DSN/SES
+round-trip and its 0.2 mm clearance-export bug are bypassed entirely.
+
+Five incompatibilities stopped it reading a real KiCad DSN at all. Each was
+proven by the error it produced, and `generators/dsn_for_copperline.py` fixes
+them idempotently:
+
+| # | Incompatibility | Error it produced |
+|---|---|---|
+| 1 | `(string_quote ")` is not understood by the lexer | `bad DSN: unterminated string in s-expr` |
+| 2 | `(boundary (path pcb 0 ...))` is not accepted | `DSN: missing (structure (boundary ...)) extents` |
+| 3 | `(component IMAGE (place REF))` operands are read swapped | `DSN: pin 'U1102-3' names an unplaced component` |
+| 4 | image pins are read `pad,x,y` but KiCad writes padstack-first | `DSN: image '...' has no pin '3'` |
+| 5 | plane layers cannot be expressed on the `kicad_pcb` path | 147 segments laid on In2.Cu/In5.Cu |
+
+Item 5 is worth recording separately: `(type plane)` alone does **not** stop
+routing. `rules.cpp` L349/384/400 are all inside `ImpedanceSystem`, so plane-ness
+only excludes a layer from impedance solves. Keepouts *are* real obstacles
+(`CopperKind::kKeepout`, `escape.cpp` L960), so the converter adds a full-board
+`wire_keepout` per plane layer -- deliberately not a `via_keepout`, which would
+also block the GND vias that tie the planes down. Measured after the fix:
+**`segments on plane layers: 0`**.
+
+### Defect A: the outer pours were declared as planes
+
+`ExportSpecctraDSN` writes one `(plane GND (polygon <layer> ...))` entry per
+zone. In Specctra, `(plane ...)` means *the whole layer is filled with that
+net's copper*. That is true for In2/In5 but false for F.Cu/B.Cu, which carry a
+pour that yields to a clearance band. Measured consequence: copperline laid 375
+segments and then exited 5 with dozens of
+`clearance -0.150000mm below 0.090000mm between VCC3V3_SYS and GND` -- every
+track it put on F.Cu was "inside" the GND plane polygon it had been told covers
+the layer. `generators/_patch_drop_outer_planes.py` deletes the two outer plane
+declarations and asserts the inner planes survive; the pours are re-filled after
+routing, which is the normal KiCad order.
+
+### Defect B: GND was a 463-pad net in the routing problem
+
+On this board GND is poured, not routed: `pour_planes.py` fills four zones,
+`gnd_stitch.py` adds the grid, `gnd_via_in_pad.py` stacks microvias for the pads
+the pour cannot reach (a pour needs `2 x 0.09 + 0.10 = 0.28 mm` to enter the
+0.26 mm gap at 0.5 mm pitch -- it cannot). Leaving GND in the netlist made
+copperline spend its search on the board's busiest net and produce **2328 of its
+2641 violations as `<rail> vs GND`**. `generators/_patch_strip_gnd.py` removes
+the net from the DSN only; the board is rebuilt from the schematic and the pour
++ stitching pipeline restores the copper.
+
+### What copperline actually reported
+
+From `work/cl_r3.json` (`schema: copperline/report/1`): `status=VIOLATION`,
+`result_category=HARD_RULE_VIOLATION`, **744/1451 terminals connected**,
+`escape: pads_escaped 252 of 587`, `pads_infeasible 335`, and exactly one
+failure entry with `reason: "timeout"` and
+`blockers: ["escape preprocessing deadline reached"]`. The unresolved pads are
+almost all `no_exit_sectors` or `blocked_channel` -- the 0.5 mm BGA fields, which
+is the same wall freerouting hit and the same conclusion: **the escape needs
+via-in-pad in the land pattern, not a longer search.**
+
+RAM note: `--threads 12` peaked at 1588 MB and `--threads 4` still reached
+1130 MB before the ceiling killed it, because the 600 MB compile-time budget
+(`include/router/parallel.h` L60) is asymptotic across threads. `--threads 3`
+holds under the user's 1.2 GB cap; `generators/run_copperline.ps1` watches and
+kills by PID, since copperline has no `--memory` flag.
