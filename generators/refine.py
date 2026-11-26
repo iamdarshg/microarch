@@ -117,7 +117,7 @@ def _pad_geometry(footprint_path):
     n = os.path.basename(footprint_path)[:-len(".kicad_mod")]
     fp = pcbnew.FootprintLoad(d, n)
     if fp is None:
-        return None, {}
+        return None, {}, []
     centres = {}
     xs, ys = [], []
     for p in fp.Pads():
@@ -151,6 +151,47 @@ def _pad_geometry(footprint_path):
         cx, cy = c.x / MM, c.y / MM
         holes.append((cx - hw, cy - hh, cx + hw, cy + hh))
     return (min(xs), min(ys), max(xs), max(ys)), centres, holes
+
+
+def _min_pad_gap(footprint_path):
+    """Smallest rectangle-to-rectangle gap between any two pads, in mm.
+
+    This is the number that decides whether a part can escape without
+    via-in-pad: a through-via needs its diameter plus twice the clearance to
+    fit BETWEEN two neighbouring pads.
+
+    Rectangle-to-rectangle, not centre-to-centre. The first version of the
+    escape census subtracted pad-centre coordinates and took the widest pad as
+    the pad size, which reported the RK3562 as "0.050 pitch, 0.240 pads ->
+    PADS TOUCH -- pattern defect". A footprint that DRC loads clean cannot have
+    touching pads, so that arithmetic was wrong; this is the honest measure.
+
+    Returns None when fewer than 2 pads.
+    """
+    import pcbnew
+    d = os.path.dirname(footprint_path)
+    n = os.path.basename(footprint_path)[:-len(".kicad_mod")]
+    fp = pcbnew.FootprintLoad(d, n)
+    if fp is None:
+        return None
+    rects = []
+    for p in fp.Pads():
+        bb = p.GetBoundingBox()
+        rects.append((bb.GetLeft() / MM, bb.GetTop() / MM,
+                      bb.GetRight() / MM, bb.GetBottom() / MM))
+    if len(rects) < 2:
+        return None
+    best = None
+    for i in range(len(rects)):
+        a = rects[i]
+        for j in range(i + 1, len(rects)):
+            b = rects[j]
+            dx = max(a[0] - b[2], b[0] - a[2], 0.0)
+            dy = max(a[1] - b[3], b[1] - a[3], 0.0)
+            g = math.hypot(dx, dy)
+            if best is None or g < best:
+                best = g
+    return best
 
 
 def _courtyard_rect(footprint_path):
@@ -238,6 +279,17 @@ class Board:
             if holes:
                 self.holes[ref] = holes
         self.tht = set(self.holes)
+
+        # Parts that must own both sides of the board (see _sides_of).
+        # Measured by escape_census: the gap between neighbouring pads must
+        # exceed a via diameter + 2x clearance = 0.38 mm.
+        VIA_NEED = 0.38
+        self.owns_both = set()
+        for ref, p in footprints.items():
+            rect, centres, _holes = _pad_geometry(p)
+            gap = _min_pad_gap(p)
+            if gap is not None and gap < VIA_NEED and len(centres) >= 64:
+                self.owns_both.add(ref)
 
         self.nets = []
         self.netname = []
@@ -356,7 +408,28 @@ class Board:
                 yield (gx, gy)
 
     def _sides_of(self, ref):
-        """A courtyard occupies one side; drilled pads are checked separately."""
+        """Which occupancy grids this part's COURTYARD occupies.
+
+        Normally one side. THE EXCEPTION IS A PART THAT CANNOT ESCAPE WITHOUT
+        VIA-IN-PAD -- a BGA whose pad pitch leaves no room for a through-via
+        between neighbouring pads. `escape_census` measures that: the RK3562
+        (0.260 mm gap) and the eMMC (0.250 mm) both fail the 0.38 mm
+        diameter+2x0.09 requirement, the two DRAMs (0.406 mm) pass.
+
+        Such a part must own BOTH sides, because every one of its balls has to
+        carry a via, and a via drops straight through the board. The failure
+        this prevents was measured on the real router: the eMMC sat on B.Cu
+        directly opposite U201 on F.Cu, overlapping 5.0 x 5.6 mm, and
+        freerouting rejected 71 of 71 DDR escapes with
+        `FixedVia#4419 [EMMC_CLK] <-> U201.M7 [DDR3_A15]` -- 0 pins escaped, so
+        fanout never converged and no session file was ever written.
+
+        A part held to one side while the opposite side is occupied by a
+        via-in-pad package cannot route, so this is a placement constraint, not
+        a routing preference.
+        """
+        if ref in self.owns_both:
+            return ("F", "B")
         return (self.side[ref],)
 
     def _add(self, ref, x, y, rot):

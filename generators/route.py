@@ -144,7 +144,9 @@ def main(argv):
     with open(LOG, "w", encoding="utf-8") as lf:
         proc = subprocess.Popen(
             [FRCLI, "-de", DSN, "-do", SES,
-             "-mp", passes, "-mt", threads, "-l", "en"],
+             "--router.autorouter.max_passes=" + passes,
+             "--router.max_threads=" + threads,
+             "-l", "en"],
             stdout=lf, stderr=subprocess.STDOUT)
         th = threading.Thread(target=watch, args=(proc,), daemon=True)
         th.start()

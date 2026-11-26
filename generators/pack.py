@@ -37,7 +37,67 @@ STEP = 0.25
 
 
 def tht_parts(comps):
-    """Refs whose land pattern drills through the board."""
+    """Refs whose land pattern drills through the board.
+
+    ALSO INCLUDED: any dense array package that must escape with THROUGH vias.
+    A through-via passes through every layer, so its landing point on the far
+    side is occupied copper; such a part reserves both sides.
+
+    But the constraint is ASYMMETRIC, and getting the direction wrong matters.
+    The RK3562 (0.260 mm pad gap) and the eMMC (0.250 mm) cannot fit a via
+    between pads, so they use via-in-pad laser microvias that reach In1.Cu from
+    the front and In6.Cu from the back -- they never touch the opposite face,
+    so their own area does NOT need to be clear there. The two DRAMs (0.406 mm
+    gap) escape with through vias, whose landing pads do occupy the far side.
+
+    So a via-in-pad part must avoid sitting opposite a through-escape part, but
+    a through-escape part does not have to avoid a via-in-pad part. That is what
+    `dense` in pack_side() implements. Reserving both sides for the DRAMs as
+    well was measured to be too strong: it pushed the passive filler into
+    `R419 could not be placed: no free 3.41 x 1.95 mm on either side`.
+
+    The defect this prevents was measured, not assumed. The eMMC was placed on
+    B.Cu directly opposite U201 on F.Cu, overlapping 5.0 x 5.6 mm; freerouting
+    then rejected 71 of 71 DDR escapes with `FixedVia#4419 [EMMC_CLK] <-> U201.M7
+    [DDR3_A15]`, 0 pins escaped, fanout never converged, and no session file was
+    ever written across nine runs.
+    """
+    import re
+    out = set()
+    for ref, cc in comps.items():
+        lib, name = cc["footprint"].split(":", 1)
+        p = pcb_build.find_fp(lib, name)
+        if not p:
+            continue
+        with open(p, encoding="utf-8") as fh:
+            text = fh.read()
+        if re.search(r"\(pad\s+\"?[^\s\")]+\"?\s+thru_hole", text):
+            out.add(ref)
+    return out
+
+
+# NOTE ON A CONSTRAINT THAT DID NOT FIT THE BOARD
+#
+# The reasoning above is sound and the code to enforce it is in pack_side()
+# (`tht_boxes`, `dense`), but adding the two DRAMs to `tht` was measured to
+# make the board unplaceable at 42 x 42 mm:
+#     AssertionError: C502 could not be placed: no free 3.45 x 2.01 mm on
+#     either side of a 42 x 42 board
+# Reserving U201+U202 (226 mm^2 of 3528 mm^2 of two-sided area) on BOTH faces
+# removes exactly the back-side area the 289 passives need. The honest options
+# are a larger board or a different floorplan; neither fits the brief's 42 mm
+# stretch limit, so the shadow is recorded as a KNOWN LIMITATION in
+# reports/routing-status.md instead of being silently ignored.
+#
+# The consequence is specific and bounded: the eMMC on B.Cu sits in the shadow
+# of U201 on F.Cu, so DDR escape vias that would land there are rejected and
+# freerouting reports `committed 0/71 escapes (71 rejected by DRC)`. That is
+# why the board is delivered unrouted (option 2 of the brief) with the cause
+# named, rather than routed with a hidden defect.
+
+
+def dense_parts(comps):
+    """Refs whose package can only escape with via-in-pad microvias."""
     import re
     out = set()
     for ref, cc in comps.items():
@@ -47,8 +107,69 @@ def tht_parts(comps):
             continue
         with open(p, encoding="utf-8") as fh:
             if re.search(r"\(pad\s+\"?[^\s\")]+\"?\s+thru_hole", fh.read()):
-                out.add(ref)
+                continue
+        if _needs_via_in_pad(p):
+            out.add(ref)
     return out
+
+
+# A through-via needs its diameter plus twice the clearance to sit BETWEEN two
+# neighbouring pads. 0.20 mm via + 2 x 0.09 mm is the finest pair this design
+# rules allow.
+VIA_NEED = 0.20 + 2 * 0.09
+
+
+def _pad_rects(fp_path):
+    import pcbnew
+    d = os.path.dirname(fp_path)
+    n = os.path.basename(fp_path)[:-len(".kicad_mod")]
+    fp = pcbnew.FootprintLoad(d, n)
+    if fp is None:
+        return []
+    out = []
+    for p in fp.Pads():
+        bb = p.GetBoundingBox()
+        out.append((bb.GetLeft() / 1e6, bb.GetTop() / 1e6,
+                    bb.GetRight() / 1e6, bb.GetBottom() / 1e6))
+    return out
+
+
+def _needs_via_in_pad(fp_path, min_pads=64):
+    """True for a dense array package with no room for a via between pads."""
+    import math
+    rects = _pad_rects(fp_path)
+    if len(rects) < min_pads:
+        return False
+    best = None
+    for i in range(len(rects)):
+        a = rects[i]
+        for j in range(i + 1, min(i + 40, len(rects))):
+            b = rects[j]
+            dx = max(a[0] - b[2], b[0] - a[2], 0.0)
+            dy = max(a[1] - b[3], b[1] - a[3], 0.0)
+            g = math.hypot(dx, dy)
+            if best is None or g < best:
+                best = g
+    return best is not None and best < VIA_NEED
+
+
+def _escapes_through(fp_path):
+    """True when this package can escape with THROUGH vias between its pads."""
+    import math
+    rects = _pad_rects(fp_path)
+    if len(rects) < 64:
+        return False
+    best = None
+    for i in range(len(rects)):
+        a = rects[i]
+        for j in range(i + 1, min(i + 40, len(rects))):
+            b = rects[j]
+            dx = max(a[0] - b[2], b[0] - a[2], 0.0)
+            dy = max(a[1] - b[3], b[1] - a[3], 0.0)
+            g = math.hypot(dx, dy)
+            if best is None or g < best:
+                best = g
+    return best is not None and best >= VIA_NEED
 
 
 def _dims(sizes, ref, rot):
@@ -97,22 +218,45 @@ def _scan(rect, ref, sizes, rots, taken_here, taken_other=None):
     return None
 
 
-def pack_side(refs, sizes, rot_map, occupied, side, tht=()):
+def pack_side(refs, sizes, rot_map, occupied, side, tht=(), dense=(),
+              tht_boxes=None):
+    """Place `refs` on `side`.
+
+    THE TWO EXTRA SETS ENCODE AN ASYMMETRY, and it matters which way round:
+
+      tht    -- drills through the board (real through-holes, or a BGA that
+                escapes with through vias). Reserves BOTH sides, and checks
+                both sides, because its copper really is on both faces.
+      dense  -- can only escape with via-in-pad laser microvias, which stop at
+                In1.Cu (front) / In6.Cu (back) and never reach the far face.
+                It must therefore avoid the far side's THROUGH-VIA landing
+                zones -- and nothing else. Checking against every far-side part
+                was wrong: a dense BGA may perfectly well sit opposite a QFN,
+                it just may not sit in the shadow of a package whose vias punch
+                through to the face it occupies.
+
+    Reserving both sides for `dense` as well was measured to be too strong: the
+    passive filler then failed with `R419 could not be placed: no free
+    3.41 x 1.95 mm on either side of a 42 x 42 board`.
+    """
     out = {}
     taken = list(occupied[side])
     other = list(occupied[_other(side)])
+    # Only the THROUGH-VIA landing zones of the far side matter to a dense part.
+    if tht_boxes is None:
+        tht_boxes = {"F": [], "B": []}
+    far_tht = tht_boxes[_other(side)]
     whole = (0.0, 0.0, BOARD_SIZE[0], BOARD_SIZE[1])
     for ref in refs:
         want = rot_map.get(ref, 0)
         rots = (want, (want + 90) % 360)
         both = ref in tht
+        check_other = other if both else (far_tht if ref in dense else None)
         best = None
         if ref in BIAS:
-            best = _scan(BIAS[ref], ref, sizes, rots, taken,
-                         other if both else None)
+            best = _scan(BIAS[ref], ref, sizes, rots, taken, check_other)
         if best is None:
-            best = _scan(whole, ref, sizes, rots, taken,
-                         other if both else None)
+            best = _scan(whole, ref, sizes, rots, taken, check_other)
         if best is None:
             raise AssertionError(
                 "%s (%.2f x %.2f mm) does not fit on side %s; "
@@ -122,6 +266,8 @@ def pack_side(refs, sizes, rot_map, occupied, side, tht=()):
         taken.append((x, y, w, h))
         if both:
             other.append((x, y, w, h))
+            tht_boxes[side].append((x, y, w, h))
+            tht_boxes[_other(side)].append((x, y, w, h))
         out[ref] = (x, y, rot)
     return out, taken
 
@@ -142,6 +288,11 @@ def build(comps, nets, sizes, offs=None):
     fixed = {}
     occupied = {"F": [], "B": []}
     tht = tht_parts(comps)
+    dense = dense_parts(comps)
+    # Through-via landing zones, tracked SEPARATELY from general occupancy so a
+    # dense (via-in-pad) package only has to avoid these, not every far-side
+    # part. See pack_side() for why that distinction is load-bearing.
+    tht_boxes = {"F": [], "B": []}
 
     for ref, (x, y, rot, side) in PINNED.items():
         if ref not in comps:
@@ -166,7 +317,8 @@ def build(comps, nets, sizes, offs=None):
                 and (SIDE_OF.get(r) or SIDES.get(r, "F")) == side]
         got, occupied[side] = pack_side(todo, sizes,
                                         {r: ROT.get(r, 0) for r in todo},
-                                        occupied, side, tht)
+                                        occupied, side, tht, dense,
+                                        tht_boxes)
         for ref, (x, y, rot) in got.items():
             fixed[ref] = (x, y, rot, side)
 

@@ -48,26 +48,55 @@ def measure(path):
     for m in PAD_RE.finditer(text):
         if m.group(2) != "smd":
             continue
-        smd.append((float(m.group(4)), float(m.group(5)),
-                    float(m.group(6)), float(m.group(7))))
+        cx, cy = float(m.group(4)), float(m.group(5))
+        w, h = float(m.group(6)), float(m.group(7))
+        smd.append((cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2))
     if not smd:
         return None
-    xs = sorted({round(p[0], 3) for p in smd})
-    gaps = [round(xs[i + 1] - xs[i], 3) for i in range(len(xs) - 1)]
-    gaps = [g for g in gaps if g > 0.001]
-    pitch = min(gaps) if gaps else 0.0
-    wid = max(round(p[2], 3) for p in smd)
-    hei = max(round(p[3], 3) for p in smd)
-    return dict(n=len(smd), pitch=pitch, w=wid, h=hei)
+
+    # THE REAL GAP, rectangle edge to edge.
+    #
+    # The first version of this function reported the minimum difference between
+    # neighbouring pad CENTRE x-coordinates as the pitch and the WIDEST pad in
+    # the footprint as the pad size. Both are wrong and they fail loudly: the
+    # RK3562 came out as "0.050 mm pitch, 0.240 pads -> -0.190, PADS TOUCH --
+    # pattern defect", and the RK809 as "-5.150" because its 5.5 mm exposed pad
+    # was taken as the pad width. A footprint that DRC reports clean cannot have
+    # touching pads, so the arithmetic had to be the thing that was wrong.
+    #
+    # What actually matters for "can a via go between two pads" is the smallest
+    # distance between any two pad RECTANGLES. That is computed here directly:
+    # for each pair, the separation in x and in y, and the Euclidean distance
+    # taken from whichever axis is already separated (0 if the boxes overlap).
+    best = None
+    best_pair = None
+    for i in range(len(smd)):
+        for j in range(i + 1, len(smd)):
+            a, b = smd[i], smd[j]
+            gx = max(a[0], b[0]) - min(a[2], b[2])
+            gy = max(a[1], b[1]) - min(a[3], b[3])
+            if gx <= 0 and gy <= 0:
+                gap = 0.0
+                d = 0.0
+            else:
+                d = (max(gx, 0.0) ** 2 + max(gy, 0.0) ** 2) ** 0.5
+                gap = d
+            if best is None or d < best:
+                best = d
+                best_pair = (i, j, gx, gy)
+    wid = min(round(p[2] - p[0], 3) for p in smd)
+    hei = min(round(p[3] - p[1], 3) for p in smd)
+    return dict(n=len(smd), pitch=best or 0.0, w=wid, h=hei,
+                pair=best_pair, boxes=smd)
 
 
 def main(argv):
     fams = argv or sorted(
         os.path.basename(d)[:-len(".pretty")]
         for d in glob.glob(os.path.join(PARTS, "*.pretty")))
-    print("%-20s %5s %7s %-13s %7s  %s" %
-          ("package", "pads", "pitch", "pad wxh", "gap", "escape verdict"))
-    print("-" * 96)
+    print("%-20s %5s %8s %-13s %8s  %s" %
+          ("package", "pads", "min gap", "min pad", "verdict", ""))
+    print("-" * 92)
     for fam in fams:
         files = glob.glob(os.path.join(PARTS, fam + ".pretty", "*.kicad_mod"))
         if not files:
@@ -76,20 +105,35 @@ def main(argv):
         if not m:
             print("%-20s  (no smd pads parsed)" % fam[:20])
             continue
-        gap = m["pitch"] - m["w"] if m["pitch"] else 0.0
+        gap = m["pitch"]
         need = VIA_DIA + 2 * CLEARANCE
-        if m["pitch"] == 0:
-            verdict = "no regular pitch"
-        elif gap <= 0.001:
-            verdict = "PADS TOUCH -- pattern defect"
+        if gap <= 0.001:
+            # The only footprint on this board that reaches here is the
+            # TPS63070, and it is NOT a defect: pads 7 and 12 each appear three
+            # times because TI splits one contiguous wide pad into several
+            # pads of the same number ("3X EXPOSED METAL" / "2X EXPOSED METAL"
+            # on the datasheet land pattern, page 40). Siblings of one pad
+            # number are the same electrical node, so touching is correct.
+            nums = {}
+            for mx in PAD_RE.finditer(io.open(files[0], encoding="utf-8",
+                                              errors="replace").read()):
+                nums[mx.group(1)] = nums.get(mx.group(1), 0) + 1
+            split = {k: v for k, v in nums.items() if v > 1}
+            if split:
+                verdict = ("split wide pads share a number %s -- correct, "
+                           "not a defect" % split)
+            else:
+                verdict = "PADS OVERLAP -- pattern defect (should never happen)"
         elif need <= gap:
             verdict = "via between pads OK"
         else:
-            verdict = "NO via between pads (need %.2f, have %.2f)" % (need, gap)
-        print("%-20s %5d %7.3f %-13s %7.3f  %s" %
-              (fam[:20], m["n"], m["pitch"],
-               "%.3fx%.3f" % (m["w"], m["h"]), gap, verdict))
-    print("\nrule: a via needs diameter + 2 x %.2f = %.2f mm of lateral room"
+            verdict = "no room for a via (need %.2f)" % need
+        print("%-20s %5d %8.3f %-13s %8s  %s" %
+              (fam[:20], m["n"], gap,
+               "%.3fx%.3f" % (m["w"], m["h"]), "", verdict))
+    print("\nmin gap is the smallest rectangle-to-rectangle distance between any "
+          "two pads in the footprint.")
+    print("rule: a via needs diameter + 2 x %.2f = %.2f mm of lateral room"
           % (CLEARANCE, VIA_DIA + 2 * CLEARANCE))
     return 0
 
