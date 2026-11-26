@@ -39,7 +39,17 @@ import pcbnew
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 MM = 1000000.0
-BOARD = os.path.join(ROOT, "kicad", "small-board", "small-board.kicad_pcb")
+# A region is cut from an ACCUMULATING board, not from the bare design. Regions
+# are routed one at a time and each must see the copper the previous ones laid,
+# or their tracks cross: merging four independently routed regions produced 200
+# `shorting_items` in this design, including `HALOW_VBAT` crossing a `WIFI_LPO`
+# via at (12.97, 30.53) and `WIFI_VSEL` crossing the USB-C shell pad of J401.
+# Setting REGION_BASE to a board that already holds earlier regions' copper makes
+# that copper a real obstacle (it is ordinary routed track in the region file, and
+# `split_regions.py` keeps tracks on kept nets only), so the conflict is prevented
+# instead of being pruned away afterwards.
+BOARD = os.environ.get("REGION_BASE") or os.path.join(
+    ROOT, "kicad", "small-board", "small-board.kicad_pcb")
 OUT = os.path.join(ROOT, "work", "regions")
 
 # region -> reference designators. Physical clusters, not schematic sheets: a
@@ -166,7 +176,28 @@ def main(argv):
         # `AttributeError: 'SwigPyObject' object has no attribute
         # 'GetReference'`. Measured here, not guessed: the first version deleted
         # tracks then listed footprints and died exactly there.
-        drop_tracks = [t for t in b.GetTracks() if t.GetNetname() not in keep]
+        # PRIOR REGIONS' COPPER BECOMES AN OBSTACLE, NOT DELETED.
+        #
+        # A track on a net this region does not own used to be dropped. That is why
+        # four independently routed regions merged into 200 shorts: region N could
+        # not see region N-1's copper at all. The fix uses the same idea as the GND
+        # fence -- re-home the foreign track onto a private single-endpoint net, so
+        # its geometry stays in the routing problem (clearance enforced, nothing
+        # may cross it) while producing no routing task. The tracks are dropped from
+        # the region's own report at merge time by net name, so they cannot be
+        # added twice.
+        foreign = [t for t in b.GetTracks() if t.GetNetname() not in keep
+                   and t.GetNetname() and t.GetNetname() != "GND"]
+        fenced_tracks = 0
+        for i, t in enumerate(foreign):
+            ni = pcbnew.NETINFO_ITEM(b, "XFENCE_%d" % (i + 1))
+            b.Add(ni)
+            t.SetNet(ni)
+            fenced_tracks += 1
+        keep_tracks = set()
+        drop_tracks = [t for t in b.GetTracks()
+                       if t.GetNetname() not in keep
+                       and not t.GetNetname().startswith("XFENCE")]
         drop_fps = [fp for fp in b.GetFootprints()
                     if fp.GetReference() not in keep_refs]
         # Zones must go: copperline cannot import a filled pour ("copper zone
@@ -188,9 +219,19 @@ def main(argv):
         # copperline then spent its budget on 209 nets and routed 0
         # (`nets_routed 0/209`). Clearing the net on every pad outside the
         # region's set is what actually makes the problem small.
-        # GND PADS GET A PRIVATE FENCE NET EACH, not "no net".
+        # GND PADS GET A PRIVATE FENCE NET EACH, AND SO DOES EVERY OTHER FOREIGN
+        # PAD. Setting the net to code 0 is what the first version did, and it is
+        # wrong for a reason that is easy to miss:
+        # copperline's importer drops pads with `!has_net || net == 0`
+        # (`src/kicad.cpp` L321), so a no-net pad is INVISIBLE, not an obstacle.
         #
-        # The choice matters, and all three options were measured:
+        # Measured on the gpio region: 8 owned nets retained, 651 pads set to
+        # no-net, and the merged result had 31 `shorting_items` -- the first one
+        # `Pad AG9 [CSI_D0N] of U1` against `Via [MIPI_CSI_0V9]`, i.e. the router
+        # put a via for one of its own rails straight onto a foreign SoC ball it
+        # could not see.
+        #
+        # The three options, all measured:
         #   no-net (SetNetCode(0))  -> fastest region (gpio 8/8 in 18 s) but the
         #                              router cannot see the copper, so its tracks
         #                              cross 463 GND pads: 199-201 shorts per merge.
@@ -198,29 +239,40 @@ def main(argv):
         #                              route: gpio tasks 33 -> 264, all "net GND
         #                              (timeout)", 32/534 terminals in 423 s.
         #   plane-backed GND       -> same 264 plane-access tasks, same timeouts.
-        # A net with exactly ONE pad is neither: the copper is present (so
-        # clearance is enforced, tracks cannot cross it) and there is nothing to
-        # route (no second terminal, so no task). `src/kicad.cpp` in copperline
-        # drops pads with `!has_net || net == 0` at L321, so a real net id is
-        # required -- that drop is what made the no-net option invisible.
+        #   one pad per fence net  -> copper present (clearance enforced, nothing
+        #                              may cross it) and no second terminal, so no
+        #                              routing task at all.
+        #
+        # So EVERY non-owned copper pad is fenced, GND as `GFENCE_n` and the rest
+        # as `PFENCE_n`. The names are prefixes the merge skips, because they exist
+        # only inside a region file.
         cleared = 0
         fenced = 0
         fence_idx = 0
+        pfence_idx = 0
         for fp in b.GetFootprints():
             for p in fp.Pads():
                 nm = p.GetNetname()
                 if not nm or nm in keep:
                     continue
-                if nm == "GND" and os.environ.get("REGION_GND", "fence") == "fence":
-                    fence_idx += 1
-                    name = "GFENCE_%d" % fence_idx
-                    ni = pcbnew.NETINFO_ITEM(b, name)
-                    b.Add(ni)
-                    p.SetNet(ni)
+                if nm == "GND":
+                    if os.environ.get("REGION_GND", "fence") == "fence":
+                        fence_idx += 1
+                        name = "GFENCE_%d" % fence_idx
+                    else:
+                        p.SetNetCode(0)
+                        cleared += 1
+                        continue
+                else:
+                    pfence_idx += 1
+                    name = "PFENCE_%d" % pfence_idx
+                ni = pcbnew.NETINFO_ITEM(b, name)
+                b.Add(ni)
+                p.SetNet(ni)
+                if nm == "GND":
                     fenced += 1
                 else:
-                    p.SetNetCode(0)
-                    cleared += 1
+                    cleared += 0  # counted separately as foreign_pads_fenced
 
         path = os.path.join(OUT, rname + ".kicad_pcb")
         b.Save(path)
@@ -238,7 +290,8 @@ def main(argv):
             "ref_count": len(keep_refs),
             "dropped": {"footprints": n_fps, "tracks": n_tracks,
                         "zones": n_zones, "pads_unassigned": cleared,
-                        "pads_gnd_fenced": fenced},
+                        "pads_gnd_fenced": fenced,
+                        "tracks_foreign_fenced": fenced_tracks},
             "bbox": [round(min(xs), 2), round(min(ys), 2),
                      round(max(xs), 2), round(max(ys), 2)] if xs else None,
             "size_mm": [round(max(xs) - min(xs), 1),

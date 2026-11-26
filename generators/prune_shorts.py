@@ -48,7 +48,8 @@ import pcbnew
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-BOARD = os.path.join(ROOT, "kicad", "small-board", "small-board.kicad_pcb")
+BOARD = os.environ.get("MERGE_TARGET") or os.path.join(
+    ROOT, "kicad", "small-board", "small-board.kicad_pcb")
 CLI = r"C:\Program Files\KiCad\9.0\bin\kicad-cli.exe"
 RPT = os.path.join(os.environ.get("TEMP", "."), "prune.rpt")
 

@@ -60,11 +60,15 @@ def collect(path, have):
         name = t.GetNetname()
         # GFENCE_* is the per-pad ground fence that `split_regions.py` puts on
         # every GND pad so the router can see ground as an obstacle without being
-        # asked to route it. Those nets exist only inside a region file; a track
-        # on one would be a track to a single pad, which is not a net. Skipping
-        # them is correct, and counting them as "unknown" made a successful merge
-        # look like 82 refusals.
-        if not name or name in SKIP_NETS or name.startswith("GFENCE"):
+        # asked to route it. XFENCE_* is the same trick applied to EARLIER
+        # REGIONS' copper: a region cut from an accumulating board carries the
+        # copper already laid, re-homed onto single-endpoint nets so it blocks
+        # without generating tasks. Both exist only inside a region file; neither
+        # may be merged, because the real net already owns that copper on the
+        # target board. Counting them as "unknown" made a successful merge look
+        # like 82 refusals.
+        if (not name or name in SKIP_NETS
+                or name.startswith("GFENCE") or name.startswith("XFENCE")):
             continue
         if name not in have:
             unknown.add(name)
