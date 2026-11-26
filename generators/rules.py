@@ -113,6 +113,53 @@ def class_of(net):
     return "Default"
 
 
+def write_board_settings(path):
+    """Set the board-level clearances the netclasses cannot override.
+
+    WHY THIS EXISTS
+
+    Netclasses set `clearance` per net, but KiCad also has board-wide limits
+    that apply to every object no matter what class it is on:
+
+        m_HoleClearance   default 0.25 mm  -- hole to copper
+        m_HoleToHoleMin   default 0.25 mm  -- hole to hole
+        m_CopperEdgeClearance 0.50 mm
+
+    0.25 mm is fatal here. A 0.5 mm-pitch BGA leaves 0.26 mm between pads, so a
+    microvia in that gap has 0.09 mm to each neighbour; the default demands 0.25
+    and every escape is rejected. This is the value that made freerouting report
+    `committed 0/92 escape routes (71 rejected by DRC)` on **every single run**,
+    and it is why the DSN carried `(clearance 200)` while the netclasses said
+    0.08-0.15. The export takes the board minimum, not the class.
+
+    The values below are the same ones rules.py already argues for, applied at
+    board scope so the exported DSN agrees with the design.
+    """
+    import pcbnew
+
+    board = pcbnew.LoadBoard(path)
+    ds = board.GetDesignSettings()
+    before = (pcbnew.ToMM(ds.m_HoleClearance),
+              pcbnew.ToMM(ds.m_HoleToHoleMin),
+              pcbnew.ToMM(ds.m_CopperEdgeClearance))
+    ds.m_HoleClearance = int(0.09 * MILLION)
+    ds.m_HoleToHoleMin = int(0.09 * MILLION)
+    ds.m_CopperEdgeClearance = int(0.30 * MILLION)
+    ds.m_MinThroughDrill = int(0.10 * MILLION)
+    ds.m_TrackMinWidth = int(0.08 * MILLION)
+    ds.m_MinClearance = int(0.08 * MILLION)
+    board.Save(path)
+    after = (pcbnew.ToMM(ds.m_HoleClearance),
+             pcbnew.ToMM(ds.m_HoleToHoleMin),
+             pcbnew.ToMM(ds.m_CopperEdgeClearance))
+    print("board clearance: hole %.3f->%.3f, hole-hole %.3f->%.3f, edge %.3f->%.3f"
+          % (before[0], after[0], before[1], after[1], before[2], after[2]))
+    return after
+
+
+MILLION = 1000000.0
+
+
 def write_dru(path):
     """Per-net and per-area custom rules, so the tight numbers stay local.
 
