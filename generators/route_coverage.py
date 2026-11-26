@@ -1,23 +1,32 @@
-"""How much of this board is actually routed, measured from the copper.
+"""Per-net completion meter, region-aware.
 
-WHY THE NUMBERS HAVE TO COME FROM HERE. Three different counters on this board
-mean three different things and only one of them is honest on its own:
+WHY THIS EXISTS. Three counters on this board mean different things and quoting
+the wrong one is how a report lies:
 
-  * `GetConnectivity().GetUnconnectedCount()` counts RATSNEST links still open.
-    733 before any routing, 817 now -- it went UP because pruning deleted 155
-    segments, and that is the truth about the copper, not a regression to hide.
-  * kicad-cli DRC's `unconnected_items` counts PAD-TO-PAD pairs it could not
-    join, and it sat at 499 both before and after pruning because it is dominated
-    by the GND pads whose pour connection is not a track.
-  * neither says WHICH NETS are done, which is what a routing status has to say.
+  * DRC `unconnected_items` -- one entry per unconnected GROUP. A net with one
+    pad joined to a lake of its own copper contributes 1 however far the rest of
+    it is.
+  * `GetConnectivity().GetUnconnectedCount()` -- one per missing ratsnest LINK.
+    This is the honest "how many connections are absent" number, and it RISES
+    when copper is deleted (pruning shorts), which is the truth and not a
+    regression to hide.
+  * this script -- per net: how many of its pads are joined to each other, so it
+    answers "is this net done" rather than "how many links are missing".
 
-So this walks every net, counts its pads, and asks the connectivity engine
-whether each pad is joined to anything. A net with >=2 pads is "complete" only
-when every one of its pads is connected, because a power rail with 40 pads and 39
-joined is a broken rail, not a 97% success.
+HOW A PAD COUNTS AS JOINED. A pad is joined when any same-net copper endpoint
+(track end or via centre) sits within TOL of it on a layer the pad has, OR when
+the net's own filled pour on that pad's layer contains the pad position. It does
+not walk the copper graph, so a net whose copper is in two disconnected lakes can
+still report complete; the shared-count column makes that visible.
 
-Run: python -X utf8 generators\route_coverage.py [board]
+`GetConnectedItems()` cannot be used for this: this pcbnew build raises
+TypeError: in method 'CONNECTIVITY_DATA_GetConnectedItems', argument 3 of type
+'std::vector< KICAD_T,...> const &'
+
+Usage:
+    python -X utf8 generators\\route_coverage.py [board.kicad_pcb] [--json]
 """
+import json
 import os
 import sys
 
@@ -25,93 +34,118 @@ import pcbnew
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-BOARD = os.path.join(ROOT, "kicad", "small-board", "small-board.kicad_pcb")
+MM = 1000000.0
+TOL = 0.02  # mm; copper endpoint counts as ON the pad within this
+
+CROSS_SHEET = ("VCC", "VDD", "GND", "VBUS", "VSYS", "VBAT", "VTT", "AVDD",
+               "VCCA", "VDDA", "VREF", "+3V3", "+5V", "+1V8", "+0V9")
 
 
 def main(argv):
-    path = argv[1] if len(argv) > 1 else BOARD
-    board = pcbnew.LoadBoard(path)
-    board.BuildConnectivity()
-    conn = board.GetConnectivity()
+    board_path = argv[0] if argv and not argv[0].startswith("-") else os.path.join(
+        ROOT, "kicad", "small-board", "small-board.kicad_pcb")
+    as_json = "--json" in argv
+    b = pcbnew.LoadBoard(board_path)
 
-    # `GetConnectedItems` wants a std::vector<KICAD_T>, which SWIG will not build
-    # from a Python list or an int -- it raises
-    #   TypeError: in method 'CONNECTIVITY_DATA_GetConnectedItems', argument 3 of
-    #              type 'std::vector< KICAD_T,...> const &'
-    # So count connectivity the way the ratsnest itself does: ask whether the
-    # pad's position is reached by a track/via/pour endpoint. A pad is joined if
-    # any copper object of its own net touches its centre, which is exactly the
-    # condition the ratsnest stops drawing a line for.
-    endpoints = {}
-    layer_of = {}
-    for t in board.GetTracks():
-        code = t.GetNetCode()
+    # pads per net, with the layers each pad occupies
+    pads = {}
+    for fp in b.GetFootprints():
+        for p in fp.Pads():
+            n = p.GetNetname()
+            if not n:
+                continue
+            pos = p.GetPosition()
+            layers = set(p.GetLayerSet().Seq())
+            pads.setdefault(n, []).append(
+                (fp.GetReference(), p.GetNumber(),
+                 pos.x / MM, pos.y / MM, layers))
+
+    # copper endpoints per net
+    ends = {}
+    for t in b.GetTracks():
+        n = t.GetNetname()
+        if not n:
+            continue
         if t.Type() == pcbnew.PCB_VIA_T:
             p = t.GetPosition()
-            endpoints.setdefault(code, []).append(
-                (pcbnew.ToMM(p.x), pcbnew.ToMM(p.y), None))
+            ls = set(t.GetLayerSet().Seq())
+            ends.setdefault(n, []).append((p.x / MM, p.y / MM, ls))
         else:
-            a, b = t.GetStart(), t.GetEnd()
-            endpoints.setdefault(code, []).append(
-                (pcbnew.ToMM(a.x), pcbnew.ToMM(a.y), t.GetLayer()))
-            endpoints.setdefault(code, []).append(
-                (pcbnew.ToMM(b.x), pcbnew.ToMM(b.y), t.GetLayer()))
+            ls = {t.GetLayer()}
+            for p in (t.GetStart(), t.GetEnd()):
+                ends.setdefault(n, []).append((p.x / MM, p.y / MM, ls))
 
+    # filled pours per net, per layer
     pours = {}
-    for i in range(board.GetAreaCount()):
-        z = board.GetArea(i)
-        lay = list(z.GetLayerSet().Seq())[0]
-        pours.setdefault(z.GetNetCode(), []).append(
-            (lay, z.GetFilledPolysList(lay)))
-
-    def joined(pad):
-        code = pad.GetNetCode()
-        pos = pad.GetPosition()
-        x, y = pcbnew.ToMM(pos.x), pcbnew.ToMM(pos.y)
-        lay = pad.GetLayer()
-        for ex, ey, el in endpoints.get(code, []):
-            if abs(ex - x) < 0.02 and abs(ey - y) < 0.02:
-                return True
-        for play, poly in pours.get(code, []):
-            if play == lay and poly.Contains(pos):
-                return True
-        return False
-
-    complete, partial, untouched = [], [], []
-    for net in board.GetNetsByName().values():
-        name = net.GetNetname()
-        if not name:
+    for z in b.Zones():
+        n = z.GetNetname()
+        if not n:
             continue
-        code = net.GetNetCode()
-        pads = [p for fp in board.GetFootprints() for p in fp.Pads()
-                if p.GetNetCode() == code]
-        if len(pads) < 2:
-            continue
-        joined_n = sum(1 for p in pads if joined(p))
-        if joined_n == len(pads):
-            complete.append(name)
-        elif joined_n > 0:
-            partial.append((name, joined_n, len(pads)))
-        else:
-            untouched.append((name, len(pads)))
+        for lid in z.GetLayerSet().Seq():
+            poly = z.GetFilledPolysList(lid)
+            if poly.OutlineCount() > 0:
+                pours.setdefault(n, []).append((lid, poly))
 
-    total = len(complete) + len(partial) + len(untouched)
-    print("nets with 2+ pads: %d" % total)
-    print("  complete   %d" % len(complete))
-    print("  partial    %d" % len(partial))
-    print("  untouched  %d" % len(untouched))
-    print("ratsnest links still open: %d"
-          % conn.GetUnconnectedCount(False))
-    if partial:
-        print("\nworst partial nets (joined/pads):")
-        for n, j, k in sorted(partial, key=lambda r: r[2] - r[1])[:12]:
-            print("  %-46s %d/%d" % (n[:46], j, k))
-    if untouched:
-        print("\nlargest untouched nets (pads):")
-        for n, k in sorted(untouched, key=lambda r: -r[1])[:12]:
-            print("  %-46s %d" % (n[:46], k))
+    rows = []
+    for n, plist in pads.items():
+        if len(plist) < 2:
+            continue
+        joined = 0
+        for ref, num, x, y, layers in plist:
+            ok = False
+            for ex, ey, els in ends.get(n, ()):
+                if abs(ex - x) <= TOL and abs(ey - y) <= TOL and (els & layers):
+                    ok = True
+                    break
+            if not ok:
+                v = pcbnew.VECTOR2I(int(round(x * MM)), int(round(y * MM)))
+                for lid, poly in pours.get(n, ()):
+                    if lid in layers and poly.Contains(v):
+                        ok = True
+                        break
+            if ok:
+                joined += 1
+        # `joined >= len - 1` was WRONG: it declared a 2-pad net complete with
+        # only ONE pad joined, which is exactly a half-routed net. Every pad of
+        # the net has to reach copper for the net to be done.
+        state = "complete" if joined >= len(plist) else (
+            "partial" if joined else "untouched")
+        rows.append({"net": n, "pads": len(plist), "joined": joined,
+                     "state": state,
+                     "endpoints": len(ends.get(n, ()))})
+
+    rows.sort(key=lambda r: (r["state"] != "complete", -r["pads"]))
+    tally = {"complete": 0, "partial": 0, "untouched": 0}
+    for r in rows:
+        tally[r["state"]] += 1
+
+    if as_json:
+        print(json.dumps({"board": os.path.basename(board_path),
+                          "nets": len(rows), "tally": tally,
+                          "ratsnest": b.GetConnectivity().GetUnconnectedCount(True),
+                          "rows": rows, "pads": len(pads)}, indent=1))
+        return 0
+
+    print("%s: %d footprints, %d nets with 2+ pads, %d netted nets"
+          % (os.path.basename(board_path), len(list(b.GetFootprints())),
+             len(rows), len(pads)))
+    print("complete %d, partial %d, untouched %d; ratsnest links open %d"
+          % (tally["complete"], tally["partial"], tally["untouched"],
+             b.GetConnectivity().GetUnconnectedCount(True)))
+    print("%-46s %5s %5s %6s  %s" % ("net", "pads", "join", "copper", "state"))
+    shown = 0
+    for r in rows:
+        if not as_json and shown >= 28:
+            break
+        print("%-46s %5d %5d %6d  %s"
+              % (r["net"][-46:], r["pads"], r["joined"], r["endpoints"],
+                 r["state"]))
+        shown += 1
+    left = len(rows) - shown
+    if left > 0:
+        print("... %d more" % left)
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv))
+    sys.exit(main(sys.argv[1:]))

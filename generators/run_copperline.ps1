@@ -29,7 +29,10 @@ if (-not (Test-Path $exe)) { throw "copperline not built at $exe" }
 if (Test-Path $Out) { Remove-Item $Out -Force }
 if (Test-Path $Report) { Remove-Item $Report -Force }
 
-$argv = @("route", $Board, "--json", "--seed", $Seed, "--threads", $Threads,
+# NO --json: with it the router dumps the whole report to stdout (1.4-40 KB),
+# which is pure context waste when --report already writes the same data to a
+# file. Learning from a run that printed 40 KB of nested JSON for 8 nets.
+$argv = @("route", $Board, "--seed", $Seed, "--threads", $Threads,
           "--output", $Out, "--report", $Report, "--no-board-echo")
 if ($Extra -ne "") { $argv += ($Extra -split '\s+' | Where-Object { $_ -ne "" }) }
 

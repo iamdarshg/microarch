@@ -1,0 +1,228 @@
+"""Split the board into routing regions, one self-contained kicad_pcb each.
+
+WHY A REGION IS A DIFFERENT PROBLEM, measured. The whole-board routing problem
+does not converge: both routers spend 1000+ s and time out or exit on a
+violation. Copperline's report says why -- `nets_routed 1`, `tasks_routed 0`,
+`hierarchy_fallback_tasks 29`, `pads_infeasible 335` -- 275 nets and 1451
+terminals in one search, with the 0.5 mm ball field as the wall.
+
+A region is small: the PMIC cluster is one QFN, five inductors, their caps and
+~40 nets inside 20 mm. That is a search a router can finish.
+
+WHY THE MERGE IS EXACT. A net belongs to exactly one region -- the one holding
+most of its pads. Two regions therefore never both lay copper on the same net, so
+merging is "copy every track whose net is owned by this region", keyed by net
+name. No arbitration needed, and no geometric negotiation.
+
+WHAT EACH REGION FILE CONTAINS, and why it is built by deletion:
+  * every footprint that owns a pad on one of the region's nets. That includes
+    the SoC for the nets that reach it, so a region is never asked to reach a pin
+    it cannot see.
+  * every track already routed on a region net, so a router does not redo work
+    and the merge is idempotent.
+  * nothing else. Deleting the rest is what makes the problem small.
+Footprints are deleted by reference; `board.Remove()` is safe here because this
+process deletes, exports and exits without reusing the board object (the SWIG
+corruption documented in reports/routing-status.md only bites on reuse).
+
+OUTPUT:
+  work/regions/<name>.kicad_pcb   the region problem
+  work/regions/<name>.json        manifest: nets, refs, pad count, bbox, size
+  work/regions/regions.json       all manifests, plus the net->region map
+"""
+import json
+import os
+import sys
+
+import pcbnew
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+MM = 1000000.0
+BOARD = os.path.join(ROOT, "kicad", "small-board", "small-board.kicad_pcb")
+OUT = os.path.join(ROOT, "work", "regions")
+
+# region -> reference designators. Physical clusters, not schematic sheets: a
+# region has to be a place on the copper, so it is defined by parts that sit
+# next to each other. Ranges are written out because a prefix match would put
+# C101 (SoC decoupling) in the SoC region and C1101 (audio) in audio, which is
+# right, but also put C201 (DDR VREF) in a "C2" bucket -- explicit is safer.
+REGIONS = {
+    "ddr": ["U201", "U202", "U203"]
+           + ["R2%02d" % i for i in range(1, 40)]
+           + ["C2%02d" % i for i in range(1, 40)],
+    "pmic": ["U301", "Y301"]
+            + ["L3%02d" % i for i in range(1, 6)]
+            + ["R3%02d" % i for i in range(1, 20)]
+            + ["C3%02d" % i for i in range(1, 40)],
+    "powerin": ["J401", "U401", "U402", "U403", "U404", "J402", "SW401"]
+               + ["L4%02d" % i for i in range(1, 6)]
+               + ["R4%02d" % i for i in range(1, 30)]
+               + ["C4%02d" % i for i in range(1, 30)],
+    "storage": ["U501"] + ["R5%02d" % i for i in range(1, 12)]
+               + ["C5%02d" % i for i in range(1, 12)],
+    "wifi": ["U601", "Y601", "J601", "L601"]
+            + ["R6%02d" % i for i in range(1, 20)]
+            + ["C6%02d" % i for i in range(1, 20)],
+    "halow": ["U701", "Y701", "J701", "L701"]
+             + ["R7%02d" % i for i in range(1, 30)]
+             + ["C7%02d" % i for i in range(1, 20)],
+    "display": ["J901"] + ["R9%02d" % i for i in range(1, 12)]
+               + ["C9%02d" % i for i in range(1, 12)],
+    "camera": ["J1001"] + ["R10%02d" % i for i in range(1, 12)]
+              + ["C10%02d" % i for i in range(1, 12)],
+    "audio": ["U1101", "U1102", "J1101", "J1102", "J1103"]
+             + ["R11%02d" % i for i in range(1, 12)]
+             + ["C11%02d" % i for i in range(1, 12)],
+    "gpio": ["D101", "SW1201", "J1201", "TP1201", "TP1202"]
+            + ["R1%02d" % i for i in range(1, 6)]
+            + ["C12%02d" % i for i in range(1, 6)],
+}
+
+SOC = "U1"
+
+
+def net_pads(board):
+    out = {}
+    for fp in board.GetFootprints():
+        ref = fp.GetReference()
+        for p in fp.Pads():
+            n = p.GetNetname()
+            if n:
+                out.setdefault(n, []).append((ref, p.GetNumber()))
+    return out
+
+
+def main(argv):
+    only = argv[0] if argv else None
+    board = pcbnew.LoadBoard(BOARD)
+    npads = net_pads(board)
+
+    owner = {}
+    for net, pads in npads.items():
+        votes = {}
+        for ref, _ in pads:
+            for rname, refs in REGIONS.items():
+                if ref in refs:
+                    votes[rname] = votes.get(rname, 0) + 1
+                    break
+        owner[net] = (max(votes.items(), key=lambda kv: kv[1])[0]
+                      if votes else None)
+
+    ref_region = {}
+    for rname, refs in REGIONS.items():
+        for r in refs:
+            ref_region[r] = rname
+
+    os.makedirs(OUT, exist_ok=True)
+    manifests = {}
+    for rname, refs in REGIONS.items():
+        if only and rname != only:
+            continue
+        nets = sorted(n for n, o in owner.items() if o == rname)
+        if not nets:
+            print("%-8s no nets -- skipped" % rname)
+            continue
+        keep_refs = set()
+        for net in nets:
+            for ref, _ in npads[net]:
+                keep_refs.add(ref)
+
+        b = pcbnew.LoadBoard(BOARD)
+        keep = set(nets)
+        # GND IS AN OBSTACLE, NOT A MEMBER, FOR REGIONS THAT DO NOT OWN IT.
+        #
+        # Measured, and it explains the 199 shorts on every merge attempt:
+        # `gpio.kicad_pcb` came out with 0 GND pads and 549 pads with NO NET,
+        # while `ddr.kicad_pcb` (which does own GND) kept all 463. Clearing a pad
+        # to "no net" makes it invisible to the router, so copperline drew tracks
+        # straight across 463 GND pads on the real board and DRC called every one
+        # a short. The fix is to KEEP the GND net on those pads while still not
+        # asking the router to route GND: keep GND in `keep` for pad/net purposes,
+        # and let the runner's config simply not list it.
+        for fp in b.GetFootprints():
+            for p in fp.Pads():
+                if p.GetNetname() == "GND":
+                    keep_refs.add(fp.GetReference())
+                    keep.add("GND")
+                    break
+        # COLLECT FIRST, DELETE SECOND. `board.Remove()` corrupts this pcbnew
+        # build's SWIG wrapper for objects fetched afterwards -- calling
+        # `list(b.GetFootprints())` once tracks have been removed raises
+        # `AttributeError: 'SwigPyObject' object has no attribute
+        # 'GetReference'`. Measured here, not guessed: the first version deleted
+        # tracks then listed footprints and died exactly there.
+        drop_tracks = [t for t in b.GetTracks() if t.GetNetname() not in keep]
+        drop_fps = [fp for fp in b.GetFootprints()
+                    if fp.GetReference() not in keep_refs]
+        # Zones must go: copperline cannot import a filled pour ("copper zone
+        # ignored with warning: degenerate polygon or over vertex cap (16384)"),
+        # and a region is a routing problem, not a board. Measured on the gpio
+        # region: In4.Cu and In6.Cu pours were both dropped by the importer.
+        drop_zones = list(b.Zones())
+        n_tracks, n_fps, n_zones = len(drop_tracks), len(drop_fps), len(drop_zones)
+        for fp in drop_fps:
+            b.Remove(fp)
+        for t in drop_tracks:
+            b.Remove(t)
+        for z in drop_zones:
+            b.Remove(z)
+
+        # AND THE NETS THEMSELVES. Keeping a footprint keeps every net on it, so
+        # the first version of this script produced a "gpio" region with 8 owned
+        # nets but 209 nets in the file -- U1 alone drags in the whole netlist.
+        # copperline then spent its budget on 209 nets and routed 0
+        # (`nets_routed 0/209`). Clearing the net on every pad outside the
+        # region's set is what actually makes the problem small.
+        cleared = 0
+        for fp in b.GetFootprints():
+            for p in fp.Pads():
+                if p.GetNetname() and p.GetNetname() not in keep:
+                    p.SetNetCode(0)
+                    cleared += 1
+
+        path = os.path.join(OUT, rname + ".kicad_pcb")
+        b.Save(path)
+        xs, ys = [], []
+        for fp in pcbnew.LoadBoard(path).GetFootprints():
+            p = fp.GetPosition()
+            xs.append(p.x / MM)
+            ys.append(p.y / MM)
+        man = {
+            "region": rname,
+            "file": os.path.basename(path),
+            "nets": nets,
+            "net_count": len(nets),
+            "refs": sorted(keep_refs),
+            "ref_count": len(keep_refs),
+            "dropped": {"footprints": n_fps, "tracks": n_tracks,
+                        "zones": n_zones, "pads_unassigned": cleared},
+            "bbox": [round(min(xs), 2), round(min(ys), 2),
+                     round(max(xs), 2), round(max(ys), 2)] if xs else None,
+            "size_mm": [round(max(xs) - min(xs), 1),
+                        round(max(ys) - min(ys), 1)] if xs else None,
+        }
+        with open(os.path.join(OUT, rname + ".json"), "w", encoding="utf-8") as fh:
+            json.dump(man, fh, indent=1)
+        manifests[rname] = man
+        print("%-8s %3d nets %3d refs  %-16s %s"
+              % (rname, man["net_count"], man["ref_count"],
+                 "x".join(str(v) for v in (man["size_mm"] or [])),
+                 os.path.basename(path)))
+
+    total = sum(m["net_count"] for m in manifests.values())
+    print("regions %d, nets covered %d of %d"
+          % (len(manifests), total, len(npads)))
+
+    # nets whose pads are only on the SoC or on no owned part: nobody routes
+    # them by region, so they are reported, not silently dropped.
+    lost = sorted(n for n, o in owner.items() if o is None)
+    print("unassigned nets: %d" % len(lost))
+    with open(os.path.join(OUT, "regions.json"), "w", encoding="utf-8") as fh:
+        json.dump({"regions": manifests, "unassigned": lost,
+                   "owner": owner}, fh, indent=1)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
