@@ -113,7 +113,8 @@ pour adds zone connectivity expectations), `clearance`, `silk_*`,
 ## 5. What is NOT done — read this before ordering
 
 1. **The board is not routed.** `tracks = 245` (all via-in-pad microvias),
-   `unconnected = 499`. Every copper Gerber — the two outer layers and In1–In6 —
+   **499 unconnected DRC items / 787 missing ratsnest connections**. Every copper
+   Gerber — the two outer layers and In1–In6 —
    contains only the ground pours, pad flashes and those microvias.
    **`fab/fab-package.zip` is a correctly-formed package of an UNROUTED board
    and must not be sent for fabrication as a working design.** It is complete as
@@ -157,7 +158,12 @@ pour adds zone connectivity expectations), `clearance`, `silk_*`,
    and the 245 microvias added geometry that DRC now has an opinion about. The
    remaining error classes and what each is:
    - `unconnected_items 499` — **the board is not routed.** This is the headline
-     limitation; see §5.1 and `reports/routing-status.md`.
+     limitation; see §5.1 and `reports/routing-status.md`. Note the two
+     "unconnected" figures that appear in this report are different metrics and
+     both are correct: **499** is the DRC violation count (one entry per
+     unconnected group), while **787** is `GetConnectivity().GetUnconnectedCount()`
+     — one entry per missing connection (ratsnest line). Quote whichever one the
+     context needs, but do not mix them.
    - `via_dangling 199` — microvias whose net exists on F.Cu but whose far end
      reaches In1.Cu, where this stackup has **no plane** (ground planes are In2
      and In5). They are signal vias placed for the 0.5 mm BGA escape; they are
