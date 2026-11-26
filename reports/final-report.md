@@ -224,6 +224,27 @@ The other recurring cost was silent patch failure: `str.replace` and
 printing success. Every patch in `generators/_patch_*.py` now asserts on an
 anchor, and the re-generation order in §8 exists for the same reason.
 
+**Three further defects were silent in a way no log could reveal**, and each was
+found only by checking an artefact against its own promise:
+
+- **Reference designators were placed on `F.Cu`/`B.Cu`** — the copper layer —
+  rather than silk, so 543 of the clearance violations were text that would have
+  been etched into the board.
+- **199 GND via-in-pad microvias could never connect.** A GND ball already
+  reaches the pour on its own face, and a F.Cu microvia stops at In1.Cu, where
+  this stackup has no plane. DRC said `via_dangling`; the mechanism is that the
+  far end had nothing to reach.
+- **The drill census passed on a package with no microvias.** KiCad writes one
+  Excellon file per layer pair, and the census read only `PTH`/`NPTH`. It now
+  globs every `*.drl` and requires a 0.100 mm tool before it will say the HDI
+  claim is backed.
+
+**The router flag that made four runs fruitless** was `--router.autorouter.max_passes`:
+the CLI documents it as the modern spelling of `-mp`, but the namespace does not
+exist in v2.6.0, so it parsed and was ignored and every run silently used the
+default 20 autoroute passes. `-mp` works. That single correction took fanout from
+1 336 s to 176 s.
+
 ---
 
 ## 8. Regeneration order
