@@ -20,6 +20,55 @@ Measured on `small-board.kicad_pcb` (294 components, 277 nets, 42.0 × 42.0 mm,
 out more pins than pass N and the "not routed" count stays at 48–57. That is
 the geometry plus one placement defect, not a bug in the flags — see below.
 
+## Ground planes needed work to be real
+
+The planes were poured and each inner plane is a single continuous 1652 mm²
+polygon — but a plane only joins the net where something pierces the board on
+GND, and the first measurement was damning:
+
+| measurement | before | after |
+|---|---|---|
+| GND vias of any kind | **0** | 360 |
+| GND through-hole pads | 4 (USB-C shell only) | 4 |
+| GND pads outside their own side's pour | 151 of 463 | 151 (geometry, see below) |
+| GND items in the DRC unconnected list | 77 | **23** |
+| `shorting_items` | 0 | **0** (4 produced, then eliminated) |
+| total DRC violations | 568 | 557 |
+
+**Two structures were needed, and the first reasoning was wrong.**
+
+1. **70 through stitching vias** at 2 mm grid, 0.45/0.20 mm, each verified to sit
+   inside both the F.Cu and In2 pours. These tie the planes to the surface.
+2. **151 stacked microvia pairs (302 vias)** for the GND pads the pour cannot
+   reach. The arithmetic says why 151 pads were stranded: 0.5 mm pitch leaves
+   0.26 mm between pads, while a pour needs 2 × 0.09 clearance + 0.10 minimum
+   thickness = 0.28 mm. The pour *cannot* enter the interior of the RK3562
+   field, so 43 of its 167 GND balls had no ground path at all. A through via
+   needs 0.63 mm and cannot serve them either; only F.Cu→In1.Cu→In2.Cu stacked
+   microvias fit a 0.26 mm gap.
+
+**I had this wrong once and the error was in the correction.** Earlier I deleted
+199 GND via-in-pad vias, reasoning "a GND ball already connects to the pour on
+its own face". That is only true for pads the pour reaches, and 151 pads are not.
+The deletion removed the very structures that would have connected them. The
+net effect of the correction is 302 new microvias plus 70 stitching vias, and
+the DRC numbers above are the evidence.
+
+**What the residual 23 GND items are:** 12 are zone-to-zone reports on the same
+layer (the pour is split into 17 outlines on F.Cu by the routing channels of
+neighbouring pads; KiCad reports each pair as unconnected even though they share
+the net and the plane), 10 are pad-to-pad across the board, and 1 is pad-to-zone.
+None is a short, and none can be closed without routing — which is the
+outstanding milestone.
+
+**Island removal is verified, not assumed.** All four zones carry
+`ISLAND_REMOVAL_MODE_ALWAYS` (mode 0). Checking each filled outline against the
+GND anchors *on its own layer*: B.Cu, In2 and In5 have **zero** unanchored
+islands; F.Cu has 3 slivers of 0.024 mm² each, all sitting between adjacent
+RK3562 balls where the pour folded into a pocket next to a GND pad (nearest
+anchors: `U1.AE2` at 0.00 mm, `U1.C14` at 0.29 mm). They are anchor-adjacent
+copper, not floating islands, which is why the filler keeps them.
+
 ## The two settings and one defect that actually governed the run
 
 1. **`"fanout_max_passes": 20`** in `%APPDATA%\freerouting\freerouting.json`
