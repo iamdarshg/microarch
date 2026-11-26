@@ -195,11 +195,11 @@ unrouted.
 After the `-mp` fix (the flag the CLI actually honours; see §"The two settings")
 the run completed fanout in **176 s, one pass** instead of 1 336 s over three,
 which confirms the fix, and then entered autoroute at 08:53 on 2026-11-26 with
-`baseline score 285.00 for 683 unrouted items`. It was still in autoroute when
-the deadline arrived — 5 864 CPU-seconds later, `rss 179 MB`, no session file.
-Autoroute emits no progress line at all until it finishes, so this is not
+`baseline score 285.00 for 683 unrouted items`. It ran **114.6 min, peak RSS
+507 MB** (inside the 1.2 GB cap) and was stopped at the deadline with no session
+file. Autoroute emits no progress line at all until it finishes, so this is not
 distinguishable from a hang by observation; only the CPU counter shows it is
-working.
+working — it burned 6 667 CPU-seconds at ~100 % of one core.
 
 That is the honest end state of the routing effort: **the pass limit, the RAM
 cap, the fanout geometry and the two real placement/API defects were all found

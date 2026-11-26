@@ -1,7 +1,6 @@
 # small-board — final report
 
 RK3562 compute board, 42.0 × 42.0 mm, 8-layer HDI, 294 components, 277 nets.
-Board: 42.0 × 42.0 mm, 1.60 mm, 8 layers, 294 components, 277 nets.
 Deadline 2026-11-26 11:00 IST. This report states what is done, what is proven,
 and what is not — the last section is the one to read first if you are deciding
 whether to send this to a fab.
