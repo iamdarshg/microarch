@@ -492,3 +492,76 @@ the copper; `net.SetNetClass()` is not usable through SWIG
 (`TypeError: ... argument 2 of type 'std::shared_ptr<NETCLASS>'`), so it uses
 `ns.SetNetclassPatternAssignment()`, the same call `pcb_api.py` makes at build
 time.
+
+## The GND fence: making ground an obstacle without making it a task
+
+Route regions with GND stripped and the copper is fast and complete (gpio 8/8
+nets, 33/33 tasks, 0 unconnected, 18 s, 98 MB) but visibly wrong: the router
+cannot see the 463 GND pads, so it draws straight across them and every merge
+attempt starts at 199-201 `shorting_items`. Keep GND with its net and the router
+treats all 463 pads as terminals to join -- gpio went from 33 tasks to 264, every
+one reporting `failed: net GND (timeout)`, and connected 32 of 534 terminals in
+423 s. Giving GND a plane on In2/In5 changed nothing: the plane removes
+pad-to-pad routing but not the accessibility tasks, so it was still 264 tasks and
+the same timeouts.
+
+The third option is the one that works: **give every GND pad its own single-pad
+net** (`GFENCE_1`, `GFENCE_2`, ...). A net with exactly one pad has no second
+terminal, so the router creates no task for it; the copper is still real, so
+clearance is still enforced and its tracks cannot cross it. `src/kicad.cpp` L321
+in copperline drops pads with `!has_net || net == 0`, which is precisely why the
+no-net variant was invisible -- a genuine net id is required for the pad to exist
+in the routing problem at all.
+
+Measured on the gpio region, same 300 s budget, before vs after:
+
+| GND handling | terminals | tasks | status |
+|---|---|---|---|
+| stripped to no-net | not reported (invisible) | 33 | 8/8 nets, 0 unconnected, 18 s |
+| routed as net GND | 32/534 | 264 | all `net GND (timeout)`, 423 s |
+| plane on In2/In5 | 32/534 | 264 | same timeouts, 423 s |
+| **fenced, one net per pad** | **198/223** | **31** | timeouts only on the analog rails |
+
+`split_regions.py` implements it and reports the count as
+`pads_gnd_fenced` in each region manifest (gpio: 180 fenced, 250 unassigned).
+`REGION_GND=keep` restores the routed-GND variant, `REGION_GND=off` the no-net one,
+so the comparison stays reproducible rather than remembered.
+
+The remaining gpio failures are all analog supply rails (`VCCA_0V9_USB`,
+`VCCA_1V8`, `VDDA_0V9`, `MIPI_CSI_0V9`, `MIPI_DSI_AVDD_0V9/1V8`) -- they are
+wide, they span the region, and each needs a real path rather than a stub, so they
+run out of time before the small digital nets. That is a budget problem, not a
+modelling one, which is why the re-run uses 900 s.
+
+### Region results after the netclass injection
+
+KiCad 9 stores net classes in the `.kicad_pro` file, not the board, so
+`small-board.kicad_pcb` contains zero `(net_class ...)` blocks. Copperline's
+`src/kicad.cpp::parse_net_classes()` takes the board-wide clearance from that
+block and there is no config key that overrides it -- `RuleResolver::from_config`
+reads `width_classes`, `ampacity`, `impedance`, `voltage_table`, `class_pairs`,
+`pair_rules` and `via_classes`, but the fallback is
+`board.defaults.clearance_nm`, which only the net_class block sets. So every run
+before this was routed to a compiled-in **0.15 mm** default (`include/router/rules.h`
+L418) while the board's real Default class is 0.09 mm, and every region exited 5
+on clearance violations that do not exist.
+
+`generators/inject_netclass.py` writes a `(net_class "Default" ...)` block into the
+region file, translating the project file into the form the parser reads. No
+geometry and no rule changes: 0.09 mm is exactly what `generators/rules.py` writes
+into the project file. Verified by `analyze --json` reporting
+`net.required_width_mm = 0.09` and `width_source = board_default` afterwards.
+
+Measured effect on the two regions that have been through both pipelines:
+
+| region | before injection | after injection |
+|---|---|---|
+| gpio | 202/223 terminals, 14/31 tasks | **222/223 terminals, 30/31 tasks** |
+| audio | 199/199 terminals but 4 clearance violations at 0.15 mm | **199/199 terminals**, violations all at 0.09 mm |
+| wifi | 8/27 nets, 34 unconnected | **268/303 terminals (88%)** |
+
+The residual violations in every region are `GFENCE_n` pairs -- two fenced GND pads
+whose own edges are 0.09 mm apart, which the injected class now permits and the
+fence geometry occasionally does not meet, because a fence pad inherits the
+rectangle of the pad plus its mask. They are pads, not router copper, and they
+disappear when the fence is removed at merge time.

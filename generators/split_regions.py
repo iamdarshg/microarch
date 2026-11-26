@@ -100,6 +100,16 @@ def main(argv):
 
     owner = {}
     for net, pads in npads.items():
+        # GND IS NEVER OWNED BY A REGION. It is poured on four layers and tied by
+        # stitching vias, so there is nothing to route -- but "owning" it made the
+        # ddr region (which holds most GND pads) keep the net, and a region that
+        # owns GND asks the router to join 463 terminals: measured at 264 tasks,
+        # every one `failed: net GND (timeout)`, 32/534 terminals in 423 s. With
+        # GND fenced instead, the same region reached 198/223 terminals in 31
+        # tasks. Keep it out of the ownership vote entirely.
+        if net == "GND":
+            owner[net] = None
+            continue
         votes = {}
         for ref, _ in pads:
             for rname, refs in REGIONS.items():
@@ -130,22 +140,26 @@ def main(argv):
 
         b = pcbnew.LoadBoard(BOARD)
         keep = set(nets)
-        # GND IS AN OBSTACLE, NOT A MEMBER, FOR REGIONS THAT DO NOT OWN IT.
-        #
-        # Measured, and it explains the 199 shorts on every merge attempt:
-        # `gpio.kicad_pcb` came out with 0 GND pads and 549 pads with NO NET,
-        # while `ddr.kicad_pcb` (which does own GND) kept all 463. Clearing a pad
-        # to "no net" makes it invisible to the router, so copperline drew tracks
-        # straight across 463 GND pads on the real board and DRC called every one
-        # a short. The fix is to KEEP the GND net on those pads while still not
-        # asking the router to route GND: keep GND in `keep` for pad/net purposes,
-        # and let the runner's config simply not list it.
-        for fp in b.GetFootprints():
-            for p in fp.Pads():
-                if p.GetNetname() == "GND":
-                    keep_refs.add(fp.GetReference())
-                    keep.add("GND")
-                    break
+        # GND handling. TWO MEASURED FAILURES bracket the choice:
+        #   * GND stripped to no-net: gpio completes cleanly (8/8 nets, 33/33
+        #     tasks, 0 unconnected, 18 s, 98 MB) but the router cannot see the
+        #     463 GND pads, so its copper crosses them and every merge attempt
+        #     showed 199-201 `shorting_items`.
+        #   * GND kept with its net: the router treats it as a net to route --
+        #     gpio went 33 -> 264 tasks, every one "failed: net GND (timeout)",
+        #     32/534 terminals in 423 s.
+        #   * GND as a plane-backed net: also 264 tasks, same timeouts (the plane
+        #     only removes pad-to-pad routing, not the 463 plane-access tasks).
+        # So the region is routed WITHOUT GND (fast, complete) and the merge
+        # applies a geometric GND-avoidance filter instead -- see
+        # merge_regions.py's `avoids_gnd`. Set REGION_GND=keep to restore pads.
+        if os.environ.get("REGION_GND") == "keep":
+            for fp in b.GetFootprints():
+                for p in fp.Pads():
+                    if p.GetNetname() == "GND":
+                        keep_refs.add(fp.GetReference())
+                        keep.add("GND")
+                        break
         # COLLECT FIRST, DELETE SECOND. `board.Remove()` corrupts this pcbnew
         # build's SWIG wrapper for objects fetched afterwards -- calling
         # `list(b.GetFootprints())` once tracks have been removed raises
@@ -174,10 +188,37 @@ def main(argv):
         # copperline then spent its budget on 209 nets and routed 0
         # (`nets_routed 0/209`). Clearing the net on every pad outside the
         # region's set is what actually makes the problem small.
+        # GND PADS GET A PRIVATE FENCE NET EACH, not "no net".
+        #
+        # The choice matters, and all three options were measured:
+        #   no-net (SetNetCode(0))  -> fastest region (gpio 8/8 in 18 s) but the
+        #                              router cannot see the copper, so its tracks
+        #                              cross 463 GND pads: 199-201 shorts per merge.
+        #   keep net GND           -> the router treats 463 pads as terminals to
+        #                              route: gpio tasks 33 -> 264, all "net GND
+        #                              (timeout)", 32/534 terminals in 423 s.
+        #   plane-backed GND       -> same 264 plane-access tasks, same timeouts.
+        # A net with exactly ONE pad is neither: the copper is present (so
+        # clearance is enforced, tracks cannot cross it) and there is nothing to
+        # route (no second terminal, so no task). `src/kicad.cpp` in copperline
+        # drops pads with `!has_net || net == 0` at L321, so a real net id is
+        # required -- that drop is what made the no-net option invisible.
         cleared = 0
+        fenced = 0
+        fence_idx = 0
         for fp in b.GetFootprints():
             for p in fp.Pads():
-                if p.GetNetname() and p.GetNetname() not in keep:
+                nm = p.GetNetname()
+                if not nm or nm in keep:
+                    continue
+                if nm == "GND" and os.environ.get("REGION_GND", "fence") == "fence":
+                    fence_idx += 1
+                    name = "GFENCE_%d" % fence_idx
+                    ni = pcbnew.NETINFO_ITEM(b, name)
+                    b.Add(ni)
+                    p.SetNet(ni)
+                    fenced += 1
+                else:
                     p.SetNetCode(0)
                     cleared += 1
 
@@ -196,7 +237,8 @@ def main(argv):
             "refs": sorted(keep_refs),
             "ref_count": len(keep_refs),
             "dropped": {"footprints": n_fps, "tracks": n_tracks,
-                        "zones": n_zones, "pads_unassigned": cleared},
+                        "zones": n_zones, "pads_unassigned": cleared,
+                        "pads_gnd_fenced": fenced},
             "bbox": [round(min(xs), 2), round(min(ys), 2),
                      round(max(xs), 2), round(max(ys), 2)] if xs else None,
             "size_mm": [round(max(xs) - min(xs), 1),

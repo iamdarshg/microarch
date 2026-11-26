@@ -14,9 +14,22 @@
 # 1072 MB (ddr, killed at 474 s). Two at a time is what crossed 1.2 GB, so the cap
 # has to be enforced on the PROCESS COUNT, not on a concurrency target.
 #
-# Usage:  .\route_regions_seq.ps1 [-Timeout 900] [-Regions gpio,audio]
+# Usage:  .\route_regions_seq.ps1 [-Timeout 900] [-Regions gpio,audio] [-CeilingMB 1150]
+#
+# THREADS = 1 IS DELIBERATE, and the ceiling is 1150 not 950. Copperline's memory
+# is driven by thread count far more than by board size: --threads 12 measured
+# 1588 MB on this board, --threads 4 measured 1130 MB, --threads 3 838 MB. The
+# per-pad GND fence also enlarges the problem (one net per GND pad), so regions
+# that ran in 98 MB before the fence now peak at 1.4 GB at 2 threads. One thread
+# is the setting that fits the user's 1.2 GB cap with room to finish a region.
+#
+# The ceiling kills at 1150 MB rather than exactly 1200 so the kill lands before
+# the OS starts paging: a killed run writes no session file, so overshooting the
+# cap wastes the whole run either way.
 param(
     [int]$Timeout = 900,
+    [int]$CeilingMB = 1150,
+    [int]$Threads = 1,
     [string[]]$Regions = @("gpio", "audio", "halow", "storage", "camera",
                            "display", "wifi", "pmic", "powerin", "ddr")
 )
@@ -41,7 +54,7 @@ foreach ($r in $Regions) {
 
     $log = Join-Path $dir "$r`_seq.log"
     Write-Output "[$(Get-Date -Format HH:mm:ss)] routing $r ..."
-    & $runner -Board $board -Out $out -Report $rep -Threads 2 -CeilingMB 950 `
+    & $runner -Board $board -Out $out -Report $rep -Threads $Threads -CeilingMB $CeilingMB `
         -Extra "--config $cfg --timeout $Timeout" *> $log
     $tail = Get-Content $log -Tail 2
     $ok = (Test-Path $out) -and (Test-Path $rep)

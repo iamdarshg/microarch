@@ -58,7 +58,13 @@ def collect(path, have):
     segs, vias, unknown = [], [], set()
     for t in src.GetTracks():
         name = t.GetNetname()
-        if not name or name in SKIP_NETS:
+        # GFENCE_* is the per-pad ground fence that `split_regions.py` puts on
+        # every GND pad so the router can see ground as an obstacle without being
+        # asked to route it. Those nets exist only inside a region file; a track
+        # on one would be a track to a single pad, which is not a net. Skipping
+        # them is correct, and counting them as "unknown" made a successful merge
+        # look like 82 refusals.
+        if not name or name in SKIP_NETS or name.startswith("GFENCE"):
             continue
         if name not in have:
             unknown.add(name)
