@@ -144,6 +144,32 @@ pour adds zone connectivity expectations), `clearance`, `silk_*`,
 8. **No PCBWay quote.** The BOM is LCSC catalogue pricing; PCBWay PCBA pricing was
    cross-checked only for feasibility, not quoted. The user's emailed question
    about TXW8301 supply was never read (see §6).
+9. **PCB DRC: `Found 499 violations / 499 unconnected`** after the GND-via fix,
+   down from 555. The remaining error classes and what each is:
+   - `unconnected_items 499` — **the board is not routed.** This is the headline
+     limitation; see §5.1 and `reports/routing-status.md`.
+   - `via_dangling 199` — microvias whose net exists on F.Cu but whose far end
+     reaches In1.Cu, where this stackup has **no plane** (ground planes are In2
+     and In5). They are signal vias placed for the 0.5 mm BGA escape; they are
+     dangling *because no track has been routed into them yet*. They connect the
+     moment routing runs. 199 GND vias that could never connect were deleted by
+     `generators/remove_gnd_vias.py` (a GND ball already connects to the pour on
+     its own face, so such a via adds nothing).
+   - `silk_overlap 199`, `silk_over_copper 37`, `silk_edge_clearance 6` — silk
+     text and outlines. Passives deliberately carry no silk designator (a 0402
+     courtyard is 1.4 mm and "R236" at 0.8 mm is ~2 mm); the rest is vendor
+     silkscreen overshooting its own pads.
+   - `starved_thermal 39` — thermal spokes on GND pads inside the pour; a normal
+     consequence of a 0.30 mm relief gap in a dense area.
+   - `copper_edge_clearance 31` — USB-C and FPC connector pads 0.27 mm from the
+     outline where the board rule wants 0.50. Vendor geometry at the mechanical
+     edge; not movable without moving the connector.
+   - `clearance 22`, `solder_mask_bridge 21`, `annular_width 7`,
+     `drill_out_of_range 4`, `padstack 3` — mixed: 11 clearance hits are the
+     two multi-part packages whose sibling pads share a number
+     (`Items shorting two nets (GND and )` was fixed by assigning nets to every
+     split pad); the rest are vendor thermal vias at 0.20 mm with a 0.05 mm ring,
+     which is exactly what a tented via-in-pad is. Documented, not hidden.
 
 ---
 

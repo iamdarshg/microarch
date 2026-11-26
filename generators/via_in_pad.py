@@ -156,16 +156,26 @@ def main(argv):
         else:
             top, bottom = "F.Cu", "In1.Cu"
         n = 0
+        skipped_gnd = 0
         for pad in fp.Pads():
             net = pad.GetNet()
             if net is None or not net.GetNetname():
                 continue
+            # A GND BALL DOES NOT NEED A VIA. The F.Cu (or B.Cu) GND pour already
+            # touches every GND pad on that face, so a via here adds nothing --
+            # and it DANGLES: the microvia lands on In1.Cu, where there is no
+            # plane (the planes are on In2/In5). DRC reported exactly that, 199
+            # times: `[via_dangling]: Micro Via [GND] on F.Cu - In1.Cu`.
+            if net.GetNetname() == "GND":
+                skipped_gnd += 1
+                continue
             add_via(board, pad.GetPosition(), net, top=top, bottom=bottom)
             n += 1
         added += n
-        print("%s: %d via-in-pad %s -> %s (%s at %.2f/%.2f mm, %s)"
+        print("%s: %d via-in-pad %s -> %s (%s at %.2f/%.2f mm, %s), "
+              "%d GND balls left to the pour"
               % (ref, n, top, bottom, "microvia", VIA_DIA, VIA_DRILL,
-                 "B.Cu" if top == "B.Cu" else "F.Cu"))
+                 "B.Cu" if top == "B.Cu" else "F.Cu", skipped_gnd))
 
     board.Save(pcb)
     print("\nvias added: %d   saved %s" % (added, os.path.basename(pcb)))
