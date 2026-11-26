@@ -565,3 +565,67 @@ whose own edges are 0.09 mm apart, which the injected class now permits and the
 fence geometry occasionally does not meet, because a fence pad inherits the
 rectangle of the pad plus its mask. They are pads, not router copper, and they
 disappear when the fence is removed at merge time.
+
+## Foreign pads were invisible, and that is what made every merge short
+
+The GND fence fixed GND. It did not fix the rest of the board, and the gpio
+merge is what proved it: the first `shorting_items` on the merged board was
+
+```
+[shorting_items]: Items shorting two nets (nets CSI_D0N and MIPI_CSI_0V9)
+    @(4.9700 mm, 20.4700 mm): Pad AG9 [CSI_D0N] of U1 on F.Cu
+    @(5.0350 mm, 20.3850 mm): Via [MIPI_CSI_0V9] on F.Cu - B.Cu
+```
+
+A via for one of the region's own rails, placed on top of a foreign SoC ball.
+The cause is the same importer rule that made GND fail: copperline drops pads
+with `!has_net || net == 0` (`src/kicad.cpp` L321). `split_regions.py` had been
+clearing every non-owned pad to net code 0, so **500 foreign pads in the gpio
+region were invisible** -- not obstacles, just absent. A router cannot avoid
+what it cannot see.
+
+Measured on the region file before the fix: `segments 846, vias 383, GFENCE net
+decls 360, all net decls 874` -- and 500 pads with no net. After the fix
+(`PFENCE_n` fencing, one single-pad net per foreign pad): `GFENCE decls 360,
+PFENCE decls 500, no-net pads 0`.
+
+| gpio region, same 300 s budget | terminals | tasks | vias | length |
+|---|---|---|---|---|
+| foreign pads cleared to no-net | 210/223 | 21/31 | 46 | 614.2 mm |
+| foreign pads fenced as `PFENCE_n` | **770/773 nets, 27/32 tasks** | | 71 | 714.9 mm |
+
+The fence is the general form of the GND fix: a single-pad net is real copper
+that must be cleared around, with no second terminal, so it creates no routing
+task. GND gets `GFENCE_n`; everything else gets `PFENCE_n`.
+
+## Chaining regions cannot converge, and the reason is measurable
+
+The plan was to route each region on the board produced by the previous one, so
+prior copper is an obstacle. That does not work, and the failed merge says why:
+
+```
+[shorting_items]: Items shorting two nets (nets VCCA_1V8 and /07 .../HALOW_JTAG_TDI)
+    @(12.3850 mm, 15.0850 mm): Via [VCCA_1V8] on F.Cu - B.Cu
+    @(12.6200 mm, 13.1200 mm): Track [/07 802.11ah HaLow - H...
+```
+
+copperline imports pre-routed copper (it reports `prerouted_traces` and
+`prerouted_vias` and re-homes them onto single-endpoint `XFENCE` nets so they
+create no tasks) but it does **not** treat that copper as a clearance obstacle.
+Every chained region therefore lays its own fresh copper with clearance to
+nothing where the previous region's copper sits, so chaining accumulates shorts
+faster than it accumulates connectivity.
+
+Verified end-to-end: three regions spliced onto a clean base and pruned to zero
+shorts give **complete 31, partial 155, untouched 89, ratsnest 917** against the
+clean base board's **complete 25, partial 157, untouched 93, ratsnest 882**. The
+merge is worth +6 complete nets and -15 open links *after* paying the prune cost,
+which is a real but small return for a whole routing run per region.
+
+The alternative -- route the whole board as one problem, with GND fenced -- is
+the only path with no merge step and therefore no cross-region collisions. It
+was attempted with `generators/fence_board_gnd.py` (463 GND pads fenced, netclass
+injected, `work/whole_rules.json` with 16 nets) and ran 2011 CPU-seconds without
+writing output, so it has not converged either. It remains the most promising
+single-problem formulation and is the first thing to retry with a longer budget
+and a single thread.

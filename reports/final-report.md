@@ -113,12 +113,16 @@ pour adds zone connectivity expectations), `clearance`, `silk_*`,
 ## 5. What is NOT done — read this before ordering
 
 1. **The board is partially routed, and the copper that exists is short-free.**
-   Measured on `kicad/small-board/small-board.kicad_pcb`: **273 segments on
-   F.Cu/In1.Cu, 0 segments on any plane layer, 117 through vias, 290 microvias,
-   `shorting_items = 0`, `tracks_crossing = 0`, DRC 765 violations.** The 817
-   open ratsnest links are concentrated in the power rails — `VCC_DDR` 56 pads,
-   `VCC_3V3` 53, `VTT` 33, `VCC3V3_SYS` 32, `VCC_1V8` 25 — so the honest
-   description is "signals partially routed, rails not yet distributed".
+   Measured on `kicad/small-board/small-board.kicad_pcb` (2026-11-27 04:08):
+   **823 segments, 401 vias, 0 segments on any plane layer, `shorting_items = 0`,
+   `unconnected_items = 499`, DRC 1366 violations.** Three of the ten routing
+   regions are merged and pruned — gpio, audio and wifi — which is
+   **31 nets complete, 155 partial, 89 untouched, 917 open ratsnest links**
+   (from 25/157/93 at the clean base board, so the merge is worth +6 complete
+   nets and -15 open links net of the pruned copper). The 917 open links are
+   concentrated in the power rails — `VCC_DDR` 56 pads, `VCC_3V3` 53, `VTT` 33,
+   `VCC3V3_SYS` 32, `VCC_1V8` 25 — so the honest description is "signals
+   partially routed, rails not yet distributed".
    **`fab/fab-package.zip` is a correctly-formed package of a board whose copper
    is incomplete and must not be sent for fabrication as a working design.** It is
    complete as a package (8 copper + 2 mask + 2 paste + 2 silk + Fab + Edge + job
