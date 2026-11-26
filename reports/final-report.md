@@ -1,9 +1,16 @@
 # small-board — final report
 
 RK3562 compute board, 42.0 × 42.0 mm, 8-layer HDI, 294 components, 277 nets.
+Board: 42.0 × 42.0 mm, 1.60 mm, 8 layers, 294 components, 277 nets.
 Deadline 2026-11-26 11:00 IST. This report states what is done, what is proven,
 and what is not — the last section is the one to read first if you are deciding
 whether to send this to a fab.
+
+**Bottom line in one sentence:** the system design, schematic and BOM are
+complete and validated against vendor references where references exist; the
+board is placed, poured and carries its HDI microvias; **the copper is not
+routed, so this is a design-complete hand-off, not a fab-ready one** — the
+honest split the brief's option 2 allows.
 
 ---
 
@@ -20,11 +27,11 @@ whether to send this to a fab.
 | Fab notes | `docs/fab-notes.md` | HDI mandatory, via fill/cap, MSL3, assembly counts |
 | Routing plan | `docs/routing-plan.md` | net priorities, length targets **labelled ours** |
 | BOM | `bom/bom-priced.csv`, `bom/BOM.md` | 85 lines, 295 parts, **₹6,595**, 0 unpriced |
-| Gerbers + drill | `fab/gerbers/`, `fab/*.drl` | 36 files + job file, PTH/NPTH + maps |
+| Gerbers + drill | `fab/gerbers/`, `fab/*.drl` | 19 gerbers + job file, PTH/NPTH + 2 microvia files + maps |
 | Centroid / CPL | `fab/centroid.csv` | 21 KB, mm units, drill origin |
 | Assembly drawings | `fab/assembly-{top,bottom}.svg` | both sides |
 | STEP | `fab/step/small-board.step` | 3D, all parts |
-| Fab zip | `fab/fab-package.zip` | 9.0 MB, 44 entries |
+| Fab zip | `fab/fab-package.zip` | 9.2 MB, 33 entries, one gerber naming only |
 | Vendor validation | `reports/validation-against-vendor-refs.md` | 811 lines, 153 VERIFIED / 22 INFERRED / 17 UNCONFIRMED |
 | Routing status | `reports/routing-status.md` | measured, with the geometry that explains it |
 
@@ -145,8 +152,11 @@ pour adds zone connectivity expectations), `clearance`, `silk_*`,
 8. **No PCBWay quote.** The BOM is LCSC catalogue pricing; PCBWay PCBA pricing was
    cross-checked only for feasibility, not quoted. The user's emailed question
    about TXW8301 supply was never read (see §6).
-9. **PCB DRC: `Found 499 violations / 499 unconnected`** after the GND-via fix,
-   down from 555. The remaining error classes and what each is:
+9. **PCB DRC, final measured run: `Found 568 violations / 499 unconnected items`**
+   (from the project directory, `--severity-all --units mm`). The 568 is the sum
+   of the classes below; the count rose from 499 to 568 because the ground pours
+   and the 245 microvias added geometry that DRC now has an opinion about. The
+   remaining error classes and what each is:
    - `unconnected_items 499` — **the board is not routed.** This is the headline
      limitation; see §5.1 and `reports/routing-status.md`.
    - `via_dangling 199` — microvias whose net exists on F.Cu but whose far end
