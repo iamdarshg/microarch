@@ -104,25 +104,36 @@ unconnected while the page looked complete; reference designators placed on
 split-pad packages where only the last pad per number kept its net; a HaLow land
 pattern with zero gap on its long sides.
 
-**DRC on the placed board.** `unconnected_items 499 → 788` after the pour (the
-pour adds zone connectivity expectations), `clearance`, `silk_*`,
-`copper_edge_clearance` all catalogued in `reports/routing-status.md`.
+**DRC on the routed board (2026-11-27 05:14).** `Found 1701 violations,
+499 unconnected items`, `shorting_items = 0`. Census: `clearance 500`,
+`unconnected_items 499`, `track_dangling 199`, `via_dangling 199`,
+`holes_co_located 199`, `silk_overlap 199`, `copper_edge_clearance 86`,
+`solder_mask_bridge 85`, `starved_thermal 84`, `hole_clearance 72`,
+`silk_over_copper 37`, `tracks_crossing 27`, `hole_to_hole 14`,
+`annular_width 9`, `silk_edge_clearance 6`. Each class has a cause recorded in
+`reports/routing-status.md`; the three counters that matter are DRC groups (499),
+ratsnest links (919) and complete nets (55), and they are different metrics.
 
 ---
 
 ## 5. What is NOT done — read this before ordering
 
 1. **The board is partially routed, and the copper that exists is short-free.**
-   Measured on `kicad/small-board/small-board.kicad_pcb` (2026-11-27 04:08):
-   **823 segments, 401 vias, 0 segments on any plane layer, `shorting_items = 0`,
-   `unconnected_items = 499`, DRC 1366 violations.** Three of the ten routing
-   regions are merged and pruned — gpio, audio and wifi — which is
-   **31 nets complete, 155 partial, 89 untouched, 917 open ratsnest links**
-   (from 25/157/93 at the clean base board, so the merge is worth +6 complete
-   nets and -15 open links net of the pruned copper). The 917 open links are
-   concentrated in the power rails — `VCC_DDR` 56 pads, `VCC_3V3` 53, `VTT` 33,
-   `VCC3V3_SYS` 32, `VCC_1V8` 25 — so the honest description is "signals
-   partially routed, rails not yet distributed".
+   Measured on `kicad/small-board/small-board.kicad_pcb` (2026-11-27 05:14):
+   **1683 segments, 534 vias, 0 segments on any plane layer, `shorting_items = 0`,
+   `unconnected_items = 499`, DRC 1701 violations.** All ten routing regions are
+   merged and pruned, which is **55 nets complete, 166 partial, 54 untouched,
+   919 open ratsnest links** (from 25/157/93 and 882 links at the clean base
+   board). The pre-stitch splice measured 56 complete and 1011 open links, so
+   re-stitching the ground structure closes 92 links (1011 → 919) at a cost of
+   one complete net — it is kept because a board whose ground plane is not tied
+   down is not a board, and the link count is the measurement that reflects that.
+   The 919 open links are concentrated in the power rails —
+   `VCC_DDR` 56 pads, `VCC_3V3` 53, `VTT` 33, `VCC3V3_SYS` 32, `VCC_1V8` 25 — so
+   the honest description is "signals partially routed, rails not yet distributed".
+   Per-region connectivity before the merge: audio 199/199, camera 201/210,
+   ddr 321/545, display 205/214, gpio 460/473, halow 211/246, pmic 285/360,
+   powerin 368/470, storage 199/208, wifi 262/303.
    **`fab/fab-package.zip` is a correctly-formed package of a board whose copper
    is incomplete and must not be sent for fabrication as a working design.** It is
    complete as a package (8 copper + 2 mask + 2 paste + 2 silk + Fab + Edge + job
@@ -130,18 +141,35 @@ pour adds zone connectivity expectations), `clearance`, `silk_*`,
    assembly SVGs, STEP, schematic PDF), so the mechanical, assembly and
    documentation checks it enables are real; only the electrical copper is
    incomplete.
-   - **Short-free was not the starting state.** The first merge produced **199
-     shorts**, all of the same shape: router copper laid where a GND pad or pour
-     now sat, because the router cannot be told about a pour (`net_a` is 0 in
-     **3097 of 3097** of copperline's own `verification.violations` entries).
+   - **Short-free was not the starting state.** The ten-region merge produced
+     **199 shorts**, all of the same shape: router copper laid where a GND pad,
+     a foreign pad or a pour now sat. Two causes, both measured. First, the
+     router cannot be told about a pour (`net_a` is 0 in **3097 of 3097** of
+     copperline's own `verification.violations` entries). Second — and this was
+     my defect — `split_regions.py` cleared non-owned pads to net code 0, and
+     copperline's importer **drops pads with `!has_net || net == 0`**
+     (`src/kicad.cpp` L321), so 500 foreign pads per region were invisible; the
+     router laid a rail via straight through a SoC ball it could not see.
+     Foreign pads are now fenced as one-pad nets (`PFENCE_n`, `GFENCE_n`), which
+     makes them real obstacles without creating a routing task.
      `generators/prune_shorts.py` deletes the offending copper and refills, and it
-     took the board 199 → 0. That cost 155 segments (428 → 273) — the honest
-     trade, and the reason the coverage number moved rather than improved.
-   - Two of my own placement guards were the cause of a further 47 of those
-     shorts: `gnd_stitch.py` did not treat routed tracks as obstacles, and
+     took the board 199 → 0 in eleven passes
+     (`199, 199, 199, 81, 24, 11, 6, 1, 2, 2, 0`). Re-stitching GND afterwards
+     reintroduced 4 shorts, pruned in two more passes.
+   - Two of my own placement guards were the cause of a further 47 shorts:
+     `gnd_stitch.py` did not treat routed tracks as obstacles, and
      `gnd_via_in_pad.py` did not treat routed vias as obstacles. Both now do, with
      the failing DRC text quoted in each docstring so the fix cannot be undone by
      accident.
+   - **Two of my verification tools were lying, and both are fixed.** The chained
+     merge called itself successful while writing nothing — MD5 proved the target
+     file byte-identical to the base — because a pcbnew SWIG crash happened after
+     the plan was printed and stderr was redirected to `$null`. Merging is now an
+     s-expression text splice (`generators/splice_region.py`) with a paren-balance
+     check and a block-count delta assertion. And piping `kicad-cli` into
+     `Select-Object -First 2` killed it before it wrote its report, so short counts
+     were read from stale files; reports are now deleted first and a missing report
+     is fatal.
 2. **DDR length matching is not implemented.** Rockchip publishes none for
    RK3562 — verified by searching the TRM Part 1 and by inspecting the TL3562 EVB
    Altium project, which has no Length or MatchedLengths rule at all. The targets
