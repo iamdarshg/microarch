@@ -27,11 +27,22 @@ the geometry plus one placement defect, not a bug in the flags — see below.
    At 9 minutes per pass the router would spend **three hours in fanout alone**
    before autoroute even began. Set to 3 for this board; fanout then completed
    in 1287 s and autoroute started.
-2. **The fanout counter is cumulative, the "not routed" counter is per-pass.**
+2. **The autoroute pass limit was silently ignored for four runs.** The CLI's
+   own `--help` names `--router.autorouter.max_passes` as the replacement for
+   the deprecated `-mp`, but **that namespace does not exist in v2.6.0**.
+   Scanning all 26 815 classes in `freerouting-executable.jar`
+   (`generators/fr_keys.py`) finds exactly four `router.*` keys:
+   `router.autoroute_pass`, `router.java`, `router.max_passes`,
+   `router.max_threads`. So `--router.autorouter.max_passes=N` parsed, was
+   ignored, and the router ran its default 20 autoroute passes — which is why
+   runs 5–8 each burned 2.5–4 hours in autoroute and produced no session file.
+   **`-mp` is the flag that works**, and `-mp 2` visibly changed the run:
+   fanout finished in 176 s (one pass) instead of 1287 s.
+3. **The fanout counter is cumulative, the "not routed" counter is per-pass.**
    Reading `89 / 128 / 143 / 132 …` as "not converging" was wrong — the first
    field accumulates toward the 1447 SMD pins. Several runs were killed while
    making real progress because of this misreading.
-3. **The eMMC (B.Cu) sat in the through-via shadow of U201 (F.Cu).** Their pad
+4. **The eMMC (B.Cu) sat in the through-via shadow of U201 (F.Cu).** Their pad
    boxes overlap by 5.0 × 5.6 mm. The router said so directly:
    `committed 0/92 escape routes for U202 (71 rejected by DRC)` and
    `FixedVia#4419 [EMMC_CLK] <-> U201.M7 [DDR3_A15]`. That is a placement

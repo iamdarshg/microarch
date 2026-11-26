@@ -64,8 +64,8 @@ def main(argv):
     with open(log, "w", encoding="utf-8") as lf:
         proc = subprocess.Popen(
             [FRCLI, "-de", dsn, "-do", ses,
-             "--router.autorouter.max_passes=" + passes,
-             "--router.max_threads=" + threads,
+             "-mp", passes,
+             "-mt", threads,
              "-l", "en"],
             stdout=lf, stderr=subprocess.STDOUT)
 

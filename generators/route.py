@@ -141,11 +141,20 @@ def main(argv):
                 pass
             time.sleep(3.0)
 
+    # USE THE SHORT FLAGS. The CLI documents `-mp` / `-mt` and its own `--help`
+    # suggests `--router.autorouter.max_passes` as the modern spelling, but that
+    # namespace does not exist in this build: scanning all 26 815 classes in
+    # freerouting-executable.jar (`generators/fr_keys.py`) finds only
+    #     router.autoroute_pass, router.java, router.max_passes, router.max_threads
+    # so `--router.autorouter.max_passes=N` was accepted and IGNORED, and the
+    # router ran its default 20 autoroute passes. That is why runs 5-8 spent
+    # 2.5-4 hours in autoroute with no session file: the pass limit was never
+    # applied. `-mp` is the flag that works.
     with open(LOG, "w", encoding="utf-8") as lf:
         proc = subprocess.Popen(
             [FRCLI, "-de", DSN, "-do", SES,
-             "--router.autorouter.max_passes=" + passes,
-             "--router.max_threads=" + threads,
+             "-mp", str(passes),
+             "-mt", str(threads),
              "-l", "en"],
             stdout=lf, stderr=subprocess.STDOUT)
         th = threading.Thread(target=watch, args=(proc,), daemon=True)
