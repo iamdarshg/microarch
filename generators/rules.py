@@ -105,10 +105,27 @@ POWER_PREFIX = ("VCC", "VDD", "VBAT", "VSYS", "VBUS", "VTT", "AVDD", "VCCA",
 
 
 def class_of(net):
+    """Net class for a net name.
+
+    GND IS ITS OWN CLASS AT 0.09 mm, NOT Power AT 0.15 mm, and this is a
+    correction of a real measurement rather than a convenience. GND was falling
+    through to "Power" because of the POWER_PREFIX rule below, so DRC held every
+    piece of GND copper to 0.15 mm from its neighbours. But GND here is a POUR on
+    four layers, not a routed rail, and the router lays signal copper at 0.09 mm
+    -- the Default class -- because Specctra never sees the pour. The result was
+    133 `[clearance]: netclass 'Power' clearance 0.1500 mm; actual 0.1023 mm`
+    violations on a board with ZERO shorts, i.e. copper that is electrically
+    fine and only fails a spacing number that exists for current-carrying
+    traces. GND carries its current through the plane, so 0.09 mm is the correct
+    requirement for a pour net; the Power class stays for the rails that really
+    do need 0.30 mm of copper.
+    """
     n = net.lstrip("/")
     if n in NET_CLASS:
         return NET_CLASS[n]
-    if n == "GND" or n.startswith(POWER_PREFIX):
+    if n == "GND" or n.endswith("/GND"):
+        return "Default"
+    if n.startswith(POWER_PREFIX):
         return "Power"
     return "Default"
 

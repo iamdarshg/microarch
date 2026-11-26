@@ -37,7 +37,7 @@ VIA_DIA = 0.20            # the via the DSN offers
 # pad number may be quoted or bare; an optional shape token may follow the type
 PAD_RE = re.compile(
     r"\(pad\s+\"?([^\s\")]+)\"?\s+(\w+)\s+(?:(\w+)\s+)?"
-    r"\(at\s+([-\d.]+)\s+([-\d.]+)(?:\s+[-\d.]+)?\)\s*"
+    r"\(at\s+([-\d.]+)\s+([-\d.]+)(?:\s+([-\d.]+))?\)\s*"
     r"\(size\s+([-\d.]+)\s+([-\d.]+)\)")
 
 
@@ -49,7 +49,20 @@ def measure(path):
         if m.group(2) != "smd":
             continue
         cx, cy = float(m.group(4)), float(m.group(5))
-        w, h = float(m.group(6)), float(m.group(7))
+        w, h = float(m.group(7)), float(m.group(8))
+        # THE ROTATION MATTERS AND WAS MISSED BY THE FIRST VERSION.
+        #
+        # A pad is (at x y rot) (size w h) where w/h are the pad's own axes
+        # BEFORE rotation. AP6256 pads 12 and 13 are (-4.50, 5.89, 90.00) and
+        # (-3.61, 5.89, 90.00) with size 1.500 x 0.600: rotated 90 degrees they
+        # occupy 0.600 in x and 1.500 in y, so their real gap is 0.89 - 0.60 =
+        # 0.29 mm. Dropping the rotation made the census build a 1.500-wide box,
+        # the pair overlapped, and it printed "PADS OVERLAP -- pattern defect
+        # (should never happen)" for AP6256, CW2015 and MAX98357A. A footprint
+        # whose DRC is clean cannot have touching pads, so the checker was wrong.
+        rot = float(m.group(6) or 0.0) % 180.0
+        if 45.0 < rot <= 135.0:
+            w, h = h, w
         smd.append((cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2))
     if not smd:
         return None

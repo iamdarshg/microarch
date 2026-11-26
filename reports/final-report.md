@@ -112,16 +112,32 @@ pour adds zone connectivity expectations), `clearance`, `silk_*`,
 
 ## 5. What is NOT done — read this before ordering
 
-1. **The board is not routed.** `tracks = 245` (all via-in-pad microvias),
-   **499 unconnected DRC items / 787 missing ratsnest connections**. Every copper
-   Gerber — the two outer layers and In1–In6 —
-   contains only the ground pours, pad flashes and those microvias.
-   **`fab/fab-package.zip` is a correctly-formed package of an UNROUTED board
-   and must not be sent for fabrication as a working design.** It is complete as
-   a package (8 copper + 2 mask + 2 paste + 2 silk + Fab + Edge + job file, PTH/
-   NPTH plus the two laser-microvia Excellon files, centroid, two assembly SVGs,
-   STEP, schematic PDF), so the mechanical, assembly and documentation checks it
-   enables are real; only the electrical copper is missing.
+1. **The board is partially routed, and the copper that exists is short-free.**
+   Measured on `kicad/small-board/small-board.kicad_pcb`: **273 segments on
+   F.Cu/In1.Cu, 0 segments on any plane layer, 117 through vias, 290 microvias,
+   `shorting_items = 0`, `tracks_crossing = 0`, DRC 765 violations.** The 817
+   open ratsnest links are concentrated in the power rails — `VCC_DDR` 56 pads,
+   `VCC_3V3` 53, `VTT` 33, `VCC3V3_SYS` 32, `VCC_1V8` 25 — so the honest
+   description is "signals partially routed, rails not yet distributed".
+   **`fab/fab-package.zip` is a correctly-formed package of a board whose copper
+   is incomplete and must not be sent for fabrication as a working design.** It is
+   complete as a package (8 copper + 2 mask + 2 paste + 2 silk + Fab + Edge + job
+   file, PTH/NPTH plus the two laser-microvia Excellon files, centroid, two
+   assembly SVGs, STEP, schematic PDF), so the mechanical, assembly and
+   documentation checks it enables are real; only the electrical copper is
+   incomplete.
+   - **Short-free was not the starting state.** The first merge produced **199
+     shorts**, all of the same shape: router copper laid where a GND pad or pour
+     now sat, because the router cannot be told about a pour (`net_a` is 0 in
+     **3097 of 3097** of copperline's own `verification.violations` entries).
+     `generators/prune_shorts.py` deletes the offending copper and refills, and it
+     took the board 199 → 0. That cost 155 segments (428 → 273) — the honest
+     trade, and the reason the coverage number moved rather than improved.
+   - Two of my own placement guards were the cause of a further 47 of those
+     shorts: `gnd_stitch.py` did not treat routed tracks as obstacles, and
+     `gnd_via_in_pad.py` did not treat routed vias as obstacles. Both now do, with
+     the failing DRC text quoted in each docstring so the fix cannot be undone by
+     accident.
 2. **DDR length matching is not implemented.** Rockchip publishes none for
    RK3562 — verified by searching the TRM Part 1 and by inspecting the TL3562 EVB
    Altium project, which has no Length or MatchedLengths rule at all. The targets
@@ -157,13 +173,18 @@ pour adds zone connectivity expectations), `clearance`, `silk_*`,
    of the classes below; the count rose from 499 to 568 because the ground pours
    and the 245 microvias added geometry that DRC now has an opinion about. The
    remaining error classes and what each is:
-   - `unconnected_items 499` — **the board is not routed.** This is the headline
-     limitation; see §5.1 and `reports/routing-status.md`. Note the two
+   - `unconnected_items 499` — **the board's copper is incomplete.** This is the
+     headline limitation; see §5.1 and `reports/routing-status.md`. Note the two
      "unconnected" figures that appear in this report are different metrics and
      both are correct: **499** is the DRC violation count (one entry per
-     unconnected group), while **787** is `GetConnectivity().GetUnconnectedCount()`
+     unconnected group), while **817** is `GetConnectivity().GetUnconnectedCount()`
      — one entry per missing connection (ratsnest line). Quote whichever one the
-     context needs, but do not mix them.
+     context needs, but do not mix them. By net, the 499 are dominated by the
+     power rails: `VCC_DDR` 112, `VCC_3V3` 104, `GND` 64, `VTT` 64, `VCC3V3_SYS`
+     60, `VCC_1V8` 50 — so what is missing is rail distribution, not signal
+     routing, and `generators/route_coverage.py` reports the per-net truth
+     (275 nets with 2+ pads: 0 complete, 1 partial — GND at 420/463 — 274
+     untouched).
    - `via_dangling 199` — microvias whose net exists on F.Cu but whose far end
      reaches In1.Cu, where this stackup has **no plane** (ground planes are In2
      and In5). They are signal vias placed for the 0.5 mm BGA escape; they are

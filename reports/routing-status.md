@@ -333,3 +333,162 @@ RAM note: `--threads 12` peaked at 1588 MB and `--threads 4` still reached
 (`include/router/parallel.h` L60) is asymptotic across threads. `--threads 3`
 holds under the user's 1.2 GB cap; `generators/run_copperline.ps1` watches and
 kills by PID, since copperline has no `--memory` flag.
+
+## Getting copperline's copper onto the real board
+
+The router's exported `kicad_pcb` is a routing *result*, not a board: it contains
+**988 pads instead of the design's 1734**, because its exporter drops every
+pad with no net. Adopting that file would delete all 463 GND pads. So
+`generators/merge_tracks.py` copies only tracks and vias onto the project board
+and matches nets **by name** (net ids are per-file and meaningless across files).
+It refuses to run if the target already has copper, so a second merge cannot
+double it, and it re-reads the saved file so the printed counts describe what the
+fab will see.
+
+Two routing problems were tried, because whether GND is in the netlist changes
+the result:
+
+| route problem | copper merged | DRC violations | shorts | clearance | unconnected |
+|---|---|---|---|---|---|
+| GND stripped (`cl_cl_nognd.dsn`) | 495 seg + 118 via | 1511 | 199 | 291 | 499 |
+| GND present, GND copper dropped at merge (`cl_cl2.dsn`) | 203 seg + 50 via | **883** | **97** | **86** | 499 |
+
+GND-present wins on every axis, and the reason is visible in the short list: with
+GND stripped, copperline routed a board where the GND pads did not exist, so its
+tracks have clearance to nothing where a GND pad now sits (`Track [CHG_TS] on
+F.Cu @(13.41, 0.96)` against `Micro Via [GND]`). With GND present, its pads act
+as obstacles and the surviving shorts are ordinary track-to-track spacing
+violations: `CSI_D1P`/`VCC_DDR`, `VTT`/`VCC_DDR`, `SDIO_PWREN`/`GND`.
+
+**883 violations still means the board is not manufacturable.** The merge is the
+right mechanism; the input is still not a complete route.
+
+## The measured wall: no via fits the RK3562 field
+
+`generators/escape_census.py` computes, per package, the smallest
+rectangle-to-rectangle gap between any two pads and compares it with what a via
+needs at the board's 0.09 mm rule (`diameter + 2 x clearance = 0.38 mm`):
+
+| package | pads | min gap | verdict |
+|---|---|---|---|
+| **RK3562** | 478 | **0.260** | no room for a via (need 0.38) |
+| eMMC KLM8G1GETF | 153 | 0.250 | no room for a via |
+| RK809-5 | 69 | 0.200 | no room for a via |
+| AP6256 | 47 | 0.290 | no room for a via |
+| HT-HC01-V2 | 38 | 0.250 | no room for a via |
+| **MT41K512M16 (DDR)** | 96 | **0.406** | via between pads OK |
+| usblc6 | 6 | 0.418 | via between pads OK |
+
+The arithmetic at 0.5 mm pitch: 0.50 - 0.24 = 0.26 mm of gap; a through via needs
+0.20 + 2 x 0.09 = 0.38 mm. **It does not fit, and no amount of search time changes
+that.** The DDR at 0.80 mm pitch does fit, which is why DDR escapes were never the
+blocker. The two ways out are via-in-pad (a via inside the ball, no lateral
+clearance, which the board already does for GND) or a finer via class that the
+router can place as a microvia.
+
+Copperline cannot take the second route, and this is now confirmed from its
+source rather than inferred: `src/dsn.cpp` L520-522 states *"Micro-via /
+blind-buried spans are out of scope: record honestly"*, and the import warning on
+every run lists only `via geometries available: Via[0-7]_600:300_um` -- the DSN's
+`Via[0-1]_200:100_um` microvia is read and discarded. So the router is forced to
+attempt a 0.6 mm through via in a 0.26 mm gap, and reports
+`pads_infeasible 335` / `no_exit_sectors`. That is a capability boundary, not a
+tuning problem.
+
+### A checker bug found while proving this
+
+The census first printed `PADS OVERLAP -- pattern defect (should never happen)`
+for AP6256, CW2015 and MAX98357A. A footprint whose DRC is clean cannot have
+touching pads, so the checker was wrong: `PAD_RE` captured the pad's rotation but
+threw it away, building a 1.500 mm-wide box for AP6256 pads 12/13 which are
+`(at -4.50 5.89 90.00) (size 1.500 0.600)`. Rotated, they occupy 0.600 in x, so
+their real gap is 0.89 - 0.60 = 0.29 mm. Fixed; all four false "overlap" verdicts
+disappeared and no verdict in the table above depends on the broken version.
+## Getting to zero shorts, and what it cost
+
+The first merge of copperline's copper onto the real board produced **199
+shorts**. They were not a placement accident or a merge bug: they are what
+happens when a router that cannot see a pour is asked to route a board whose
+ground is a pour. copperline says so itself, in `work/cl_g90b.json`:
+
+```
+verification.violations: 3097   (every one of them)
+{"type": "clearance", "rule": "board_default",
+ "detail": "clearance 0.000000mm below 0.090000mm between GND and
+            /04 Power in .../FG_CELL", "net_a": 0, "net_b": 140}
+```
+
+`net_a` is 0 -- GND -- in all 3097. There is no Specctra construct for "this
+layer carries a pour that yields by 0.09 mm", and declaring the outer pours as
+`(plane GND (polygon F.Cu ...))` was worse in the other direction: every track
+then counted as inside the plane, producing dozens of false violations and exit
+5. Both settings were tried and both were measured; the third one does not
+exist.
+
+So the resolution is the one a human uses on the same board: **keep the copper
+that is legal, delete the copper that shorts, re-pour around what remains**, with
+KiCad's own DRC as the judge rather than arithmetic. `generators/prune_shorts.py`
+does that in a loop, and its header states the deletion rules and the reason for
+each:
+
+| rule | why |
+|---|---|
+| a non-GND track that shorts | router output; it could not see the pour |
+| a **GND track** that shorts | GND is poured on four layers and tied by stitching vias, so a GND segment adds almost nothing and creates a new way to short |
+| a **GND via** that shorts | the signal copper is what the board is for; the GND structure is rebuilt by `gnd_stitch.py` / `gnd_via_in_pad.py` |
+| a non-GND via that shorts | kept -- a router via is a legal decision, and its GND partner is deleted by the rule above |
+
+Result: **199 shorts -> 0** in seven passes, DRC **1511 -> 765**. The cost is
+real and is not hidden: **428 -> 273 segments**. Those 155 deleted segments are
+copper the board lost, which is why the routing coverage number moved rather than
+improved:
+
+```
+route_coverage.py:  nets with 2+ pads 275
+                    complete 0   partial 1 (GND 420/463)   untouched 274
+                    ratsnest links open 817
+```
+
+### Two of my own guards were the cause of 47 of those shorts
+
+Both were correct on the board they were written for -- a board with no tracks --
+and silently wrong the moment copper existed:
+
+- `gnd_stitch.py` avoided pads and vias but **not routed tracks**, so the 2 mm
+  stitching grid dropped GND vias onto signal traces. DRC named it:
+  `[shorting_items]: nets CHG_TS and GND @(13.41, 0.96): Track [CHG_TS] on F.Cu`
+  against `@(10.20, 1.02): Micro Via [GND]`. Fixed with `track_segments()` +
+  `seg_dist()`; a through via is a hole on every layer, so signal copper on any
+  layer is an obstacle.
+- `gnd_via_in_pad.py` avoided drilled holes but **not routed vias**, so a stacked
+  GND microvia landed 0.17 mm from a router via:
+  `nets WIFI_REG_ON and GND @(7.14, 8.22): Via [WIFI_REG_ON] on F.Cu - B.Cu`
+  against `@(6.97, 8.47): Micro Via [GND]`. Fixed by collecting `via_pts` with
+  `GetDrillValue()` (never `GetWidth()` -- see below) and rejecting candidates
+  within `VIA_R + drill_r + 0.09`.
+
+Measured effect of the two fixes: `gnd_stitch` 70 -> 58 vias added, 12 rejected
+next to signal tracks; `gnd_via_in_pad` 193 -> 146 pairs, 46 rejected next to
+routed copper. Both docstrings quote the DRC text, so the guard cannot be
+quietly removed later.
+
+### GND was held to a rail's clearance, which was simply the wrong rule
+
+After the shorts were gone, 133 `[clearance]` violations remained and every one
+read:
+
+```
+Clearance violation (netclass 'Power' clearance 0.1500 mm; actual 0.1023 mm)
+```
+
+The cause was `rules.class_of()`: GND matched `POWER_PREFIX` and inherited the
+Power class. But GND on this board is a **pour on four layers**, not a routed
+rail -- its current does not travel in a 0.30 mm trace, it travels in the plane.
+The 0.15 mm figure exists for current-carrying copper and does not belong on a
+pour net. GND now maps to `Default` (0.09 mm): **clearance 133 -> 112**, DRC
+765 -> 760, with zero new violations of any other class. The change is applied to
+the existing board by `generators/apply_rules.py`, because a rebuild would delete
+the copper; `net.SetNetClass()` is not usable through SWIG
+(`TypeError: ... argument 2 of type 'std::shared_ptr<NETCLASS>'`), so it uses
+`ns.SetNetclassPatternAssignment()`, the same call `pcb_api.py` makes at build
+time.

@@ -36,6 +36,7 @@ ground return, which is what makes the planes meaningful.
 """
 import os
 import sys
+import math
 
 import pcbnew
 
@@ -46,6 +47,8 @@ BOARD = os.path.join(os.path.dirname(HERE), "kicad", "small-board",
 MM = 1000000.0
 VIA_DIA = 0.20
 VIA_DRILL = 0.10
+VIA_R = VIA_DIA / 2.0    # mm, half the microvia diameter
+CLEAR = 0.09             # mm, the board's Default netclass clearance
 
 
 def add_micro(board, pos, net_code, top, bottom):
@@ -92,6 +95,60 @@ def main():
             if t.GetNetname() == "GND":
                 have.add((p.x, p.y))
             blocked.append((p.x, p.y))
+
+    # SIGNAL COPPER IS AN OBSTACLE TOO, ON EVERY LAYER. A stacked microvia pair
+    # at a pad's centre is a hole at that x,y in F.Cu, In1.Cu and In2.Cu (or the
+    # B-side mirror), so any routed segment passing over that point on ANY of
+    # those layers is a short. The router laid 428 segments on F.Cu/In1.Cu while
+    # this script still tested only drilled holes, and DRC named the result:
+    #     [shorting_items]: Items shorting two nets (nets GND and VBUS_C)
+    #         @(16.2400, 20.6200): Micro Via [GND] on F.Cu - In1.Cu
+    #         @(16.5301, 20.0974): Track [VBUS_C] on In1.Cu, length 1.0903 mm
+    # Point-to-segment distance is the test, with the track's half-width added to
+    # the via's own radius so touching copper is rejected, not only overlap.
+    segs = []
+    for t in board.GetTracks():
+        if t.Type() == pcbnew.PCB_VIA_T:
+            continue
+        a, b = t.GetStart(), t.GetEnd()
+        segs.append((a.x / 1e6, a.y / 1e6, b.x / 1e6, b.y / 1e6,
+                     t.GetWidth() / 2e6))
+
+    # ROUTED VIAS ARE OBSTACLES TOO, and the first version of this guard missed
+    # them because it only collected non-via tracks. The router lays through
+    # vias; a GND microvia stack placed 0.17 mm from one is a short between the
+    # two barrels, which DRC reported exactly:
+    #     [shorting_items]: nets WIFI_REG_ON and GND
+    #         @(7.1400, 8.2200): Via [WIFI_REG_ON] on F.Cu - B.Cu
+    #         @(6.9700, 8.4700): Micro Via [GND] on F.Cu - In1.Cu
+    # Drill diameter is the spacing number that matters for a barrel, not the
+    # pad diameter, because two drills that do not touch are two holes.
+    via_pts = []
+    for t in board.GetTracks():
+        if t.Type() != pcbnew.PCB_VIA_T:
+            continue
+        if t.GetNetname() in ("", "GND"):
+            continue
+        p = t.GetPosition()
+        via_pts.append((p.x / 1e6, p.y / 1e6,
+                        t.GetDrillValue() / 2e6))
+
+    def near_track(px, py):
+        x, y = px / 1e6, py / 1e6
+        for ax, ay, bx, by, hw in segs:
+            dx, dy = bx - ax, by - ay
+            if dx == 0.0 and dy == 0.0:
+                d = math.hypot(x - ax, y - ay)
+            else:
+                u = ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy)
+                u = max(0.0, min(1.0, u))
+                d = math.hypot(x - (ax + u * dx), y - (ay + u * dy))
+            if d < VIA_R + hw + CLEAR:
+                return True
+        for vx, vy, vr in via_pts:
+            if math.hypot(x - vx, y - vy) < VIA_R + vr + CLEAR:
+                return True
+        return False
     for fp in board.GetFootprints():
         for p in fp.Pads():
             if p.GetAttribute() in (pcbnew.PAD_ATTRIB_PTH,
@@ -100,7 +157,7 @@ def main():
                 if p.GetDrillSize().x > 0:
                     blocked.append((c.x, c.y))
 
-    front = back = done = blocked_by_hole = 0
+    front = back = done = blocked_by_hole = blocked_by_track = 0
     for fp in board.GetFootprints():
         fp_layer = fp.GetLayer()
         for p in fp.Pads():
@@ -119,6 +176,10 @@ def main():
                    for bx, by in blocked):
                 blocked_by_hole += 1
                 continue
+            # and refuse to drill through routed copper on any layer
+            if near_track(pos.x, pos.y):
+                blocked_by_track += 1
+                continue
             if fp_layer == pcbnew.B_Cu:
                 add_micro(board, pos, code, "B.Cu", "In6.Cu")
                 add_micro(board, pos, code, "In6.Cu", "In5.Cu")
@@ -130,8 +191,8 @@ def main():
             have.add((pos.x, pos.y))
 
     print("stacked microvia pairs: front %d, back %d  (%d already had a via, "
-          "%d blocked by an existing hole)"
-          % (front, back, done, blocked_by_hole))
+          "%d blocked by an existing hole, %d blocked by routed copper)"
+          % (front, back, done, blocked_by_hole, blocked_by_track))
     if front + back == 0:
         raise SystemExit("nothing to do -- no GND pad is outside its pour")
 

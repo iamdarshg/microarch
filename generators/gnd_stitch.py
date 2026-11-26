@@ -91,6 +91,46 @@ def existing_vias(board):
     return out
 
 
+def track_segments(board, skip_net=None):
+    """Every routed segment as an axis-aligned-ish line, for obstacle testing.
+
+    WHY THIS EXISTS. This script originally tested only pads and other vias, on
+    the correct reasoning that the board had no copper yet (it had 0 tracks when
+    the grid was written). Once the router's copper was merged in, that
+    assumption was false: the grid started dropping GND stitching vias straight
+    onto signal tracks, and DRC reported it as real shorts --
+
+        [shorting_items]: Items shorting two nets (nets CHG_TS and GND)
+            @(13.4100 mm, 0.9600 mm): Track [CHG_TS] on F.Cu, length 3.5478 mm
+            @(10.2000 mm, 1.0175 mm): Micro Via [GND] on F.Cu - In1.Cu
+
+    A through via is a hole through every layer, so it must stay clear of every
+    segment on every layer unless the segment is on the same net.
+    """
+    out = []
+    for t in board.GetTracks():
+        if t.Type() == pcbnew.PCB_VIA_T:
+            continue
+        if skip_net is not None and t.GetNetname() == skip_net:
+            continue
+        a, b = t.GetStart(), t.GetEnd()
+        halfw = pcbnew.ToMM(t.GetWidth()) / 2.0
+        out.append((pcbnew.ToMM(a.x), pcbnew.ToMM(a.y),
+                    pcbnew.ToMM(b.x), pcbnew.ToMM(b.y), halfw))
+    return out
+
+
+def seg_dist(s, x, y):
+    """Distance from a point to a segment (0 if it lands on it)."""
+    ax, ay, bx, by, _hw = s
+    dx, dy = bx - ax, by - ay
+    if dx == 0.0 and dy == 0.0:
+        return math.hypot(x - ax, y - ay)
+    t = ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy)
+    t = max(0.0, min(1.0, t))
+    return math.hypot(x - (ax + t * dx), y - (ay + t * dy))
+
+
 def board_box(board):
     """Board outline extent, from the Edge.Cuts drawing items."""
     xs, ys = [], []
@@ -116,14 +156,15 @@ def main():
 
     rects = pad_rects(board)
     vias = existing_vias(board)
+    segs = track_segments(board, skip_net="GND")
     x0, y0, x1, y1 = board_box(board)
-    print("board %.2f x %.2f mm, %d pads, %d vias"
-          % (x1 - x0, y1 - y0, len(rects), len(vias)))
+    print("board %.2f x %.2f mm, %d pads, %d vias, %d signal segments"
+          % (x1 - x0, y1 - y0, len(rects), len(vias), len(segs)))
 
     via_r = VIA_DIA / 2.0
     reach = via_r + CLEARANCE
 
-    added = skipped_pad = skipped_via = 0
+    added = skipped_pad = skipped_via = skipped_track = 0
     y = y0 + EDGE
     while y <= y1 - EDGE:
         x = x0 + EDGE
@@ -135,6 +176,10 @@ def main():
             elif any(math.hypot(x - vx, y - vy) < reach + vr / 2.0
                      for vx, vy, _n, vr in vias):
                 skipped_via += 1
+            elif any(seg_dist(s, x, y) < reach + s[4] for s in segs):
+                # a through via is a hole on every layer, so signal copper on
+                # ANY layer is an obstacle (see track_segments docstring)
+                skipped_track += 1
             else:
                 v = pcbnew.PCB_VIA(board)
                 v.SetPosition(pcbnew.VECTOR2I(int(x * MM), int(y * MM)))
@@ -149,8 +194,9 @@ def main():
             x += PITCH
         y += PITCH
 
-    print("added %d GND stitching vias (skipped %d next to pads, %d next to vias)"
-          % (added, skipped_pad, skipped_via))
+    print("added %d GND stitching vias (skipped %d next to pads, %d next to "
+          "vias, %d next to signal tracks)"
+          % (added, skipped_pad, skipped_via, skipped_track))
     if added == 0:
         raise SystemExit("added nothing -- the grid found no legal spot")
 
