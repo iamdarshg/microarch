@@ -28,6 +28,8 @@ THREE CONSTRAINTS, EACH MEASURED ON THIS BOARD RATHER THAN ASSUMED:
 
 import sys
 
+import math
+
 import pcbnew
 
 MM = 1000000.0
@@ -51,6 +53,24 @@ def rect_zone(b, box, net, layer_id, priority=PRIORITY, clearance=CLEARANCE):
         o.Append(int(x * MM), int(y * MM))
     b.Add(z)
     return z
+
+
+def seg_dist(s, px, py):
+    """Distance from a point to a track SEGMENT, minus half the track width.
+
+    Why this exists next to `blocked`: the first version tested a candidate via
+    against each track's two ENDPOINTS only, so a via at a pad centre 5 mm along
+    another net's track passed the test and shorted WIFI_VBAT to SDIO_D1 at
+    (6.175, 32.580). Identical point-sampling mistake to rail_via_offset.py.
+    """
+    ax, ay, bx, by, hw = s
+    dx, dy = bx - ax, by - ay
+    L2 = dx * dx + dy * dy
+    if L2 <= 0.0:
+        return math.hypot(px - ax, py - ay) - hw
+    t = ((px - ax) * dx + (py - ay) * dy) / L2
+    t = 0.0 if t < 0.0 else (1.0 if t > 1.0 else t)
+    return math.hypot(px - (ax + t * dx), py - (ay + t * dy)) - hw
 
 
 def main(argv):
@@ -104,7 +124,13 @@ def main(argv):
     # fits; the count per size is printed so a silent downgrade is impossible.
     SIZES = ((0.45, 0.20), (0.35, 0.15), (0.30, 0.15))
     CLEAR = CLEARANCE
+    # A track is a SEGMENT, not two points. The first version stored only its
+    # endpoints, so a via dropped at a pad centre 5 mm along another net's track
+    # passed the test and shorted WIFI_VBAT to SDIO_D1 at (6.175, 32.580). Same
+    # point-sampling mistake as rail_via_offset.py; the fix is the same: measure
+    # the distance from the via to the SEGMENT.
     blocked = []
+    segs = []
     for t in b.GetTracks():
         if t.GetNetname() == want:
             continue
@@ -112,8 +138,9 @@ def main(argv):
             p = t.GetPosition()
             blocked.append((p.x / MM, p.y / MM, (t.GetDrillValue() / MM) / 2.0))
         else:
-            for p in (t.GetStart(), t.GetEnd()):
-                blocked.append((p.x / MM, p.y / MM, t.GetWidth() / MM / 2.0))
+            a, c = t.GetStart(), t.GetEnd()
+            segs.append((a.x / MM, a.y / MM, c.x / MM, c.y / MM, t.GetWidth() / MM / 2.0))
+
     padboxes = []
     for fp in b.GetFootprints():
         for p in fp.Pads():
@@ -144,6 +171,11 @@ def main(argv):
                 if (px - bx) ** 2 + (py - by) ** 2 < (R + br + CLEAR) ** 2:
                     hit = True
                     break
+            if not hit:
+                for sg in segs:
+                    if seg_dist(sg, px, py) < R + CLEAR:
+                        hit = True
+                        break
             if not hit:
                 for bx0, by0, bx1, by1 in padboxes:
                     nx = min(max(px, bx0), bx1)
