@@ -540,6 +540,81 @@ BUCK3/4 `0.47uH/3A` + `22uF`. Sheet `BUCKS` is exactly that. **No contradiction.
 *"68.1k over 100k gives 1.35V"* is arithmetically true while the datasheet's own diagram shows
 values that would produce 1.97 V. The comment was right; the comparison was still worth making.
 
+---
+
+## 9. Test-suite run after the edit — **RED, and pre-existing**
+
+Run at 01:57 IST after the edit was in the tree, with the KiCad-bundled interpreter
+(`C:\Program Files\KiCad\9.0\bin\python.exe -X utf8 generators\<test>`). There is no pytest
+or CI config in this repo; each `test_*.py` / `check_*.py` is a standalone script whose exit
+code is the verdict.
+
+```
+PASS 13 / 14
+FAIL: test_bom_parts.py
+```
+
+Passing: `check_landpattern.py`, `check_part_integrity.py`, `check_symbol_grid.py`,
+`test_hier.py`, `test_label_attach.py`, `test_label_matrix.py`,
+`test_local_across_sheets.py`, `test_multiunit.py`, `test_rk3562_symbol.py`,
+`test_sch_emitter.py`, `test_sheet12.py`, `test_xform.py`, `check_board.py`.
+
+`check_board.py` **needs its board path as `argv[1]`** — invoked with no argument it dies
+`IndexError: list index out of range`. With the argument it passes:
+`board 42.0 x 42.0 mm, 294 footprints, 276 nets · pads outside the outline: 0`.
+
+### The one failure is not mine, and it is D6 seen from the other side
+
+```
+FAIL: C1201 C1202 C423 C426 C427 J1201 J1301 R1201–R1205 R421–R426 SW1301 U1201 U406
+      are on a sheet but not in the BOM  (22 refs)
+FAIL: R401 R402 R403 R803 TP101 TP102 TP801–TP804 are in the BOM but on no sheet  (10 refs)
+FAIL: U1202 (TPS2561 host VBUS switch) is not on the BOM at all
+```
+
+**Baseline check — the same failure exists at HEAD.** I stashed my `sheet_03_pmic.py` change
+(`git stash push --include-untracked -- generators/sheet_03_pmic.py`), re-ran the test, got
+the identical `FAIL: U1201 … FAIL: U1202 …` pair, and popped the stash. The BOM/ref diff is
+**22 on-sheet-not-in-BOM / 10 in-BOM-not-on-sheet both at HEAD and with my edit** — unchanged
+by anything I did. Cause: `bom/bom-priced.csv` is dated **23:55** while sheets were rewritten
+until **01:52**, so the priced BOM is simply stale. `U406` missing and `U1202` phantom are
+exactly D6. `[VERIFIED]`
+
+### The assembled-project gate is also red — before *and* after, by a shrinking margin
+
+`generators/verify_project.py` — the project's own gate, the one that matters:
+
+| Tree | Exit | Problems |
+|---|---|---|
+| **B — without my edit** | 1 | **49** |
+| **A — with my edit** | 1 | **46** |
+
+Problems that disappear when my edit is present (5 lines, all D1):
+
+```
+- single-node net /03 PMIC …/BAT_PACK       [('U301','62')]
+- single-node net /03 PMIC …/PMIC_CLK32K    [('U301','68')]
+- single-node net PMIC_CLK32K               [('R604','1')]
+- cross-sheet net PMIC_CLK32K has 1 node(s)
+- single-node net /03 PMIC …/SYS_RESET_N    [('U301','67')]
+```
+
+Problems that appear (2 lines) are **the same defect renamed, not a new one**: with a global
+label the net loses its `/03 PMIC …/` prefix, so `SYS_RESET_N [('U301','67')]` is counted
+under the bare name instead. Same node, same count, same physical fault.
+
+**Honest conclusion: my edit is a strict improvement (49 → 46, zero new defects) but it does
+NOT turn the gate green, and nothing I am permitted to touch would.** The remaining 46 are
+D1's other 24 split names (drawn by `soc_pins.py` and `sheet_04_power.py`) plus a tree other
+agents were rewriting during the run.
+
+**The green state is reachable and was demonstrated** on the scratch A tree: after
+`generators/fix_cross_sheet_labels.py`, the gate drops to **2 problems** —
+`USB_HOST_DN`/`USB_HOST_DP` single-node, both from `08_usb` being mid-rewrite at that moment
+(its labels are the 24th split name). `SPLITS = 0` and 307 nets. The integrating agent should
+run that script last, then re-run: `verify_project.py` + `test_bom_parts.py` after
+`make_bom.py`. `[VERIFIED]`
+
 **Live-tree caveat.** Other agents rewrote `01_soc` (00:33), `12_gpio` (00:37, 01:17),
 `04_power` (00:57) and `08_usb` (01:00, 01:16) during this audit; I wrote only
 `sheet_03_pmic.py` + `03_pmic.kicad_sch`. Net counts across five exports: 281 → 314 → 334 →

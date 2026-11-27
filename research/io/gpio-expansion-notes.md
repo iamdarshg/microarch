@@ -307,6 +307,22 @@ global label would be noise.
 | PDF | `kicad-cli sch export pdf -o work/s12.pdf …12_gpio.kicad_sch` | `Plotted … Done.`, A2 |
 | ERC (this sheet alone) | `kicad-cli sch erc --severity-all -o work/s12-erc.rpt …12_gpio.kicad_sch` | 36 violations, all classified below |
 | ERC (root) | `kicad-cli sch erc --severity-all -o work/root-erc.rpt …small-board.kicad_sch` | 8 violations attributed to this sheet, all `pin_to_pin` warnings |
+| project verifier | `python generators/verify_project.py work/root.net` | no finding mentions sheet 12 (all 22+3 remaining items are the sheet-01/04 local-vs-global split and `USB_HOST_DN/DP`) |
+
+**Green gate — full re-run after the final edit.** Nothing here is a stale
+result: the generator was re-run, the root netlist re-exported, and every check
+re-executed in one pass. `generator=0`, `pdf=0`, `netlist export=0`,
+`test_sheet12=PASS`, `check_page_bounds=0`, `check_root_netlist=PASS`,
+`verify_project` clean for sheet 12.
+
+Project plumbing tests also run green with the KiCad interpreter:
+`test_label_attach`, `test_multiunit`, `test_sch_emitter`, `test_xform`,
+`test_label_matrix`, `test_local_across_sheets`, `test_rk3562_symbol` (all
+exit 0). `test_bom_parts.py` fails, and it is **pre-existing and outside my
+scope**: it reads `bom/bom-priced.csv`, which at HEAD (`52eca34`) already lacks
+`J1301`/`SW1301`/`J1201`/`U1201`/`U1202`. `git status` shows I changed no file
+that test reads. Regenerating the BOM belongs to the BOM owner (the parts are
+already in `make_bom.py`'s identity table).
 
 ### ERC classification (sheet 12)
 

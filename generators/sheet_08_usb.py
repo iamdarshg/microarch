@@ -132,6 +132,37 @@ def vpass(S, kind, ref, value, net_top, net_bot, x, y, footprint=None):
     return r
 
 
+def hpass(S, kind, ref, value, net_left, net_right, x, y, footprint=None):
+    """A two-pin passive laid out HORIZONTALLY, with its fields clear of the body.
+
+    Two reasons this exists instead of `series_res(..., rot=90)`:
+
+    1. `Res`/`series_res` only move the Ref/Value fields aside for a VERTICAL
+       part (rot % 180 == 0). At rot=90 the fields follow the library default,
+       which for R_Small/C_Small sits on the body -- the render showed "C1201"
+       and "100nF" printed straight through the capacitor symbol.
+    2. A vertical part also puts its two net labels at rot 90/270, i.e. text
+       running up the page. Five stacked in one column overlapped into an
+       unreadable band of vertical text.
+
+    Horizontal placement plus fields above/below fixes both. The pins of
+    R_Small/C_Small are at symbol (0, +-2.54), so at rot=90 they land at
+    x-2.54 / x+2.54 -- pin 1 on the left, pin 2 on the right.
+    """
+    import fp_defaults
+    lib = {"R": "Device:R_Small", "C": "Device:C_Small",
+           "L": "Device:L_Small", "FB": "Device:FerriteBead_Small"}[kind]
+    if footprint is None:
+        footprint = fp_defaults.for_passive(lib, value, ref)
+    # justify None = let KiCad centre the text on the given point.
+    S.comp(lib, ref, value, x, y, rot=90, footprint=footprint,
+           field_pos={"Reference": (0.0, -3.81, 0, None),
+                      "Value": (0.0, 3.81, 0, None)})
+    S.pin_label(lib, ref, x, y, 90, None, "1", net_left)
+    S.pin_label(lib, ref, x, y, 90, None, "2", net_right)
+    return ref
+
+
 def build(sch):
     S = Sheet(sch, PROJECT)
 
@@ -174,42 +205,43 @@ def build(sch):
            42.0, 142.5, size=NOTE, italic=True)
 
     # ====================================================== SoC unit 10 =====
-    # 1M2 (PCIE20_PERSTN_M1) and L2 (PCIE20_WAKEN_M1) live in symbol unit 10.
-    # The M0 sideband balls are AF16/AE15, which are the panel reset and TE on
-    # sheet 09 -- the touchscreen stays on the main board, so those are not
-    # available and the M1 pair is used instead.
+    # NOT PLACED HERE. A multi-unit symbol must have each unit placed exactly
+    # once in the project, and unit 10 already belongs to sheet 11 (it carries
+    # the I2S0/PDM pins there). An earlier revision of this page instantiated
+    # unit 10 a second time just to reach `1M2` (PCIE20_PERSTN_M1) and `L2`
+    # (PCIE20_WAKEN_M1); that is a duplicate reference and it made
+    # `kicad-cli sch export netlist` report "annotation errors" for the whole
+    # project, so it is gone.
     #
-    # This unit is ALSO placed on sheet 11 (they are I2S0_SDO3/SDO2 there). The
-    # 19 pins that are not the two sidebands are therefore drawn here with
-    # exactly the nets sheet 11 gives them, so the two instances agree and only
-    # 1M2/L2 differ. Without that, ERC reports every pin of the second
-    # instance as a contradiction.
-    S.section("RK3562 unit 10 - the two PCIe sidebands  (PCIe M1 pair)",
-              40.0, 160.0, w=115.0)
-    soc10 = Part(S, SOC, "U1", "RK3562", 80.0, 200.0, unit=10,
-                 footprint=SOC_FP,
-                 description="RK3562 I2S/PDM unit, placed here only for the "
-                             "PCIe sidebands")
-    soc10.global_nets.update({"I2S0_SCLK", "I2S0_LRCK", "I2S0_SDO",
-                              "PDM_CLK", "PDM_DATA"})
-    soc10.wire({
-        # the two balls this page exists for
-        "1M2": "PCIE_PERST_N",     # PCIE20_PERSTN_M1 / GPIO3_B0
-        "L2": "PCIE_WAKE_N",       # PCIE20_WAKEN_M1  / GPIO3_A7
-        # ...and the five balls sheet 11 drives, repeated with the same nets so
-        # the two placements agree
-        "L3": "I2S0_SCLK", "L1": "I2S0_LRCK", "K3": "I2S0_SDO",
-        "J1": "PDM_CLK", "J2": "PDM_DATA",
-    }, nc=("E2", "F2", "G1", "G2", "G3", "H2", "H3", "D1",
-           "1J15", "1H15", "V27", "W25", "W26", "K2"))
-    S.text("1M2 = PCIE20_PERSTN_M1 (GPIO3_B0) and L2 = PCIE20_WAKEN_M1 "
-           "(GPIO3_A7). They are unit 10,", 42.0, 222.0, size=NOTE, italic=True)
-    S.text("not unit 7. The M0 sideband balls AF16/AE15 are the touch panel's "
-           "reset and TE on sheet 09,", 42.0, 225.5, size=NOTE, italic=True)
-    S.text("and the panel stays on the main board, so the M1 pair is used and the "
-           "other 19 pins of this", 42.0, 229.0, size=NOTE, italic=True)
-    S.text("unit are repeated from sheet 11 unchanged (see the header of this "
-           "file).", 42.0, 232.5, size=NOTE, italic=True)
+    # The two balls are reached instead through GLOBAL labels: this page names
+    # the nets PCIE_PERST_N and PCIE_WAKE_N, and the sheet that already owns
+    # unit 10 binds those names to 1M2 and L2. `PCIE_CLKREQ_N` is different --
+    # its ball AG24 is in unit 7, which THIS page owns, so it is driven here.
+    #
+    # The M0 sideband balls AF16/AE15 are the touch panel's reset and TE on
+    # sheet 09; the panel stays on the main board, so those stay unavailable and
+    # the M1 pair is the correct source.
+    S.section("PCIe sideband sources  (1M2 / L2 arrive from sheet 11)", 40.0, 160.0,
+              w=115.0)
+    # A stub + global label for each incoming sideband, so the reader can see
+    # where the name comes from without hunting through the hierarchy.
+    for i, (net, ball, note) in enumerate((
+        ("PCIE_PERST_N", "1M2", "PCIE20_PERSTN_M1 / GPIO3_B0"),
+        ("PCIE_WAKE_N", "L2", "PCIE20_WAKEN_M1 / GPIO3_A7"),
+    )):
+        gy = 176.0 + i * 10.16
+        S.global_label(net, 44.0, gy, rot=0, shape="input", justify="left")
+        S.wire(44.0, gy, 52.0, gy)
+        S.text("%s  <- U1 ball %s  (%s), bound on sheet 11" % (net, ball, note),
+               55.0, gy + 0.635, size=NOTE, italic=True)
+    S.text("Unit 10 is owned by sheet 11 (it carries I2S0/PDM there), so this page "
+           "must not place it:", 42.0, 200.0, size=NOTE, italic=True)
+    S.text("two instances of one unit is a duplicate reference and makes the whole "
+           "project's netlist", 42.0, 203.5, size=NOTE, italic=True)
+    S.text("report annotation errors. The nets join by name instead. CLKREQ# needs "
+           "no handoff:", 42.0, 207.0, size=NOTE, italic=True)
+    S.text("its ball AG24 is unit 7, which this page places, so it is driven here.",
+           42.0, 210.5, size=NOTE, italic=True)
 
     # ============================================ PCIe AC coupling + sidebands
     S.section("PCIe reference clock AC coupling and open-drain sidebands",
@@ -218,20 +250,32 @@ def build(sch):
     # on this board, so the caps sit between the balls and the connector: the
     # daughterboard may add its own, but a missing pair at the source is a link
     # that does not train.
-    S.series_res("PCIE_REFCLKP_SOC", "PCIE_REFCLKP", "100nF", "C1201", 182.0, 92.0)
-    S.series_res("PCIE_REFCLKN_SOC", "PCIE_REFCLKN", "100nF", "C1202", 182.0, 112.0)
+    # rot=90 lays these parts HORIZONTALLY, which is what keeps the net labels
+    # readable: a vertical two-pin part puts its labels at rot 90/270, i.e. text
+    # running up the page, and five of them in one column overlap into an
+    # unreadable band -- exactly how the first render of this block came out.
+    # `hpass` also moves Ref/Value off the body, which `series_res(rot=90)`
+    # does not do (Res only repositions fields for a vertical part).
+    hpass(S, "C", "C1201", "100nF", "PCIE_REFCLKP_SOC", "PCIE_REFCLKP",
+          206.0, 86.0)
+    hpass(S, "C", "C1202", "100nF", "PCIE_REFCLKN_SOC", "PCIE_REFCLKN",
+          206.0, 102.0)
     # PERST#, CLKREQ# and WAKE# are open-drain on the endpoint side. An
     # undriven open-drain line floats, which reads as "assert" -- so each gets a
     # 10k pull-up to the 3.3 V rail, which is the PCIe CEM recommendation.
-    S.pullup("PCIE_PERST_N", "VCC_3V3", "10k", "R1201", 236.0, 92.0)
-    S.pullup("PCIE_CLKREQ_N", "VCC_3V3", "10k", "R1202", 236.0, 112.0)
-    S.pullup("PCIE_WAKE_N", "VCC_3V3", "10k", "R1203", 236.0, 132.0)
+    # PERST# and WAKE# are named globally: their SoC balls live in unit 10,
+    # which sheet 11 owns.
+    hpass(S, "R", "R1201", "10k", "PCIE_PERST_N", "VCC_3V3", 206.0, 124.0,
+          force_global={"PCIE_PERST_N"})
+    hpass(S, "R", "R1202", "10k", "PCIE_CLKREQ_N", "VCC_3V3", 206.0, 140.0)
+    hpass(S, "R", "R1203", "10k", "PCIE_WAKE_N", "VCC_3V3", 206.0, 156.0,
+          force_global={"PCIE_WAKE_N"})
     S.text("REFCLK is AC-coupled at the SOURCE (the SoC), 100 nF each leg, per the "
-           "PCIe base spec.", 172.0, 148.0, size=NOTE, italic=True)
+           "PCIe base spec.", 172.0, 166.0, size=NOTE, italic=True)
     S.text("PERST#/CLKREQ#/WAKE# are open-drain endpoint-side signals: 10k pull-ups "
-           "to VCC_3V3 stop", 172.0, 151.5, size=NOTE, italic=True)
+           "to VCC_3V3 stop", 172.0, 169.5, size=NOTE, italic=True)
     S.text("them floating, which would read to the SoC as permanently asserted.",
-           172.0, 155.0, size=NOTE, italic=True)
+           172.0, 173.0, size=NOTE, italic=True)
 
     # ================================================ SuperSpeed ESD ========
     S.section("SuperSpeed / PCIe ESD  (TPD4E05U06DQAR, 0.42-0.5 pF)",

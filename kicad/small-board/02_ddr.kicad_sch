@@ -15238,7 +15238,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "7efa868a-e04b-59c7-bf2c-c80ec654a1f0")
-		(property "Reference" "#PWR001"
+		(property "Reference" "#PWR039"
 			(at 215.9 104.14 0)
 			(effects
 				(font
@@ -15288,7 +15288,7 @@
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/02_ddr.kicad_sch"
-					(reference "#PWR001")
+					(reference "#PWR039")
 					(unit 1)
 				)
 			)
@@ -15797,7 +15797,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "033faa27-0b43-5cb0-9c8e-04462e10900d")
-		(property "Reference" "#PWR002"
+		(property "Reference" "#PWR040"
 			(at 284.48 101.6 0)
 			(effects
 				(font
@@ -15847,7 +15847,7 @@
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/02_ddr.kicad_sch"
-					(reference "#PWR002")
+					(reference "#PWR040")
 					(unit 1)
 				)
 			)
@@ -18877,7 +18877,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "144cb6be-391c-5d76-9271-751abd12ea39")
-		(property "Reference" "#PWR003"
+		(property "Reference" "#PWR041"
 			(at 386.08 104.14 0)
 			(effects
 				(font
@@ -18927,7 +18927,7 @@
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/02_ddr.kicad_sch"
-					(reference "#PWR003")
+					(reference "#PWR041")
 					(unit 1)
 				)
 			)
@@ -19436,7 +19436,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "467500a7-136d-5e45-8788-3ef5e29ca402")
-		(property "Reference" "#PWR004"
+		(property "Reference" "#PWR042"
 			(at 454.66 101.6 0)
 			(effects
 				(font
@@ -19486,7 +19486,7 @@
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/02_ddr.kicad_sch"
-					(reference "#PWR004")
+					(reference "#PWR042")
 					(unit 1)
 				)
 			)
@@ -21867,7 +21867,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "3cf2be82-98e5-5cc7-8ffd-cc250974db03")
-		(property "Reference" "#PWR005"
+		(property "Reference" "#PWR043"
 			(at 234.95 351.79 0)
 			(effects
 				(font
@@ -21917,7 +21917,7 @@
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/02_ddr.kicad_sch"
-					(reference "#PWR005")
+					(reference "#PWR043")
 					(unit 1)
 				)
 			)
@@ -22079,7 +22079,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "8f38f605-2136-5e8b-b483-496fadd1b815")
-		(property "Reference" "#PWR006"
+		(property "Reference" "#PWR044"
 			(at 430.53 351.79 0)
 			(effects
 				(font
@@ -22129,7 +22129,7 @@
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/02_ddr.kicad_sch"
-					(reference "#PWR006")
+					(reference "#PWR044")
 					(unit 1)
 				)
 			)
@@ -22243,7 +22243,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "48bb23cd-ed0a-55d4-9f67-12b4d99a5e3b")
-		(property "Reference" "#PWR007"
+		(property "Reference" "#PWR045"
 			(at 455.93 351.79 0)
 			(effects
 				(font
@@ -22293,7 +22293,7 @@
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/02_ddr.kicad_sch"
-					(reference "#PWR007")
+					(reference "#PWR045")
 					(unit 1)
 				)
 			)
@@ -22407,7 +22407,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "ec9a6c2e-d050-5acc-91c2-47330764e9bd")
-		(property "Reference" "#PWR008"
+		(property "Reference" "#PWR046"
 			(at 480.06 351.79 0)
 			(effects
 				(font
@@ -22457,7 +22457,7 @@
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/02_ddr.kicad_sch"
-					(reference "#PWR008")
+					(reference "#PWR046")
 					(unit 1)
 				)
 			)
@@ -22581,7 +22581,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "3ebcd0a1-f746-56ba-9be0-2980a74363b4")
-		(property "Reference" "#PWR009"
+		(property "Reference" "#PWR047"
 			(at 299.72 347.98 0)
 			(effects
 				(font
@@ -22631,7 +22631,7 @@
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/02_ddr.kicad_sch"
-					(reference "#PWR009")
+					(reference "#PWR047")
 					(unit 1)
 				)
 			)
@@ -22731,7 +22731,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "e6d83d55-c3ce-550d-9994-4cdd6b3364d8")
-		(property "Reference" "#PWR010"
+		(property "Reference" "#PWR048"
 			(at 311.15 347.98 0)
 			(effects
 				(font
@@ -22781,7 +22781,7 @@
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/02_ddr.kicad_sch"
-					(reference "#PWR010")
+					(reference "#PWR048")
 					(unit 1)
 				)
 			)
@@ -22881,7 +22881,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "b43a7a2a-1338-5c72-a8ff-d6c67345d8a8")
-		(property "Reference" "#PWR011"
+		(property "Reference" "#PWR049"
 			(at 322.58 347.98 0)
 			(effects
 				(font
@@ -22931,7 +22931,7 @@
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/02_ddr.kicad_sch"
-					(reference "#PWR011")
+					(reference "#PWR049")
 					(unit 1)
 				)
 			)
@@ -23031,7 +23031,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "77599102-419a-51d5-927d-bd9248d38a25")
-		(property "Reference" "#PWR012"
+		(property "Reference" "#PWR050"
 			(at 334.01 347.98 0)
 			(effects
 				(font
@@ -23081,7 +23081,7 @@
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/02_ddr.kicad_sch"
-					(reference "#PWR012")
+					(reference "#PWR050")
 					(unit 1)
 				)
 			)
@@ -23557,7 +23557,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "c27aa4cd-d6d7-5c5a-a057-f1a80a80d812")
-		(property "Reference" "#PWR013"
+		(property "Reference" "#PWR051"
 			(at 41.91 355.6 0)
 			(effects
 				(font
@@ -23607,7 +23607,7 @@
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/02_ddr.kicad_sch"
-					(reference "#PWR013")
+					(reference "#PWR051")
 					(unit 1)
 				)
 			)
@@ -23632,7 +23632,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "38e2ffb9-6a26-5ace-ba4f-edaa7f9b4d69")
-		(property "Reference" "#PWR014"
+		(property "Reference" "#PWR052"
 			(at 77.47 355.6 0)
 			(effects
 				(font
@@ -23682,7 +23682,7 @@
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/02_ddr.kicad_sch"
-					(reference "#PWR014")
+					(reference "#PWR052")
 					(unit 1)
 				)
 			)
@@ -23707,7 +23707,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "a0596eec-dec6-597e-9629-cfe4af28fb6d")
-		(property "Reference" "#PWR015"
+		(property "Reference" "#PWR053"
 			(at 77.47 347.98 0)
 			(effects
 				(font
@@ -23757,7 +23757,7 @@
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/02_ddr.kicad_sch"
-					(reference "#PWR015")
+					(reference "#PWR053")
 					(unit 1)
 				)
 			)
@@ -24013,7 +24013,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "d6dc5645-ace4-512a-9781-a1c740db29b1")
-		(property "Reference" "#PWR016"
+		(property "Reference" "#PWR054"
 			(at 129.54 359.41 0)
 			(effects
 				(font
@@ -24063,7 +24063,7 @@
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/02_ddr.kicad_sch"
-					(reference "#PWR016")
+					(reference "#PWR054")
 					(unit 1)
 				)
 			)
@@ -24319,7 +24319,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "7b6b7b33-634d-5951-8f65-682b7c455dac")
-		(property "Reference" "#PWR017"
+		(property "Reference" "#PWR055"
 			(at 100.33 383.54 0)
 			(effects
 				(font
@@ -24369,7 +24369,7 @@
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/02_ddr.kicad_sch"
-					(reference "#PWR017")
+					(reference "#PWR055")
 					(unit 1)
 				)
 			)
@@ -24481,7 +24481,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "7c46b287-7c9e-5d8a-9cc8-a8c6d1de6b29")
-		(property "Reference" "#PWR018"
+		(property "Reference" "#PWR056"
 			(at 39.37 397.51 0)
 			(effects
 				(font
@@ -24531,7 +24531,7 @@
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/02_ddr.kicad_sch"
-					(reference "#PWR018")
+					(reference "#PWR056")
 					(unit 1)
 				)
 			)
@@ -24631,7 +24631,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "8943889b-ace1-5a93-a49c-d7caece127d5")
-		(property "Reference" "#PWR019"
+		(property "Reference" "#PWR057"
 			(at 50.8 397.51 0)
 			(effects
 				(font
@@ -24681,7 +24681,7 @@
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/02_ddr.kicad_sch"
-					(reference "#PWR019")
+					(reference "#PWR057")
 					(unit 1)
 				)
 			)
@@ -24781,7 +24781,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "b7e6e5cb-a31f-51e9-9764-7c62aec86055")
-		(property "Reference" "#PWR020"
+		(property "Reference" "#PWR058"
 			(at 62.23 397.51 0)
 			(effects
 				(font
@@ -24831,7 +24831,7 @@
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/02_ddr.kicad_sch"
-					(reference "#PWR020")
+					(reference "#PWR058")
 					(unit 1)
 				)
 			)

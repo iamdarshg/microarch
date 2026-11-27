@@ -12,6 +12,146 @@
 		(comment 2 "One Multi-PHY: PCIe on the SS pairs, USB2 kept")
 	)
 	(lib_symbols
+		(symbol "Device:C_Small"
+				(pin_numbers
+					(hide yes)
+				)
+				(pin_names
+					(offset 0.254)
+					(hide yes)
+				)
+				(exclude_from_sim no)
+				(in_bom yes)
+				(on_board yes)
+				(property "Reference" "C"
+					(at 0.254 1.778 0)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+						(justify left)
+					)
+				)
+				(property "Value" "C_Small"
+					(at 0.254 -2.032 0)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+						(justify left)
+					)
+				)
+				(property "Footprint" ""
+					(at 0 0 0)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+						(hide yes)
+					)
+				)
+				(property "Datasheet" "~"
+					(at 0 0 0)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+						(hide yes)
+					)
+				)
+				(property "Description" "Unpolarized capacitor, small symbol"
+					(at 0 0 0)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+						(hide yes)
+					)
+				)
+				(property "ki_keywords" "capacitor cap"
+					(at 0 0 0)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+						(hide yes)
+					)
+				)
+				(property "ki_fp_filters" "C_*"
+					(at 0 0 0)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+						(hide yes)
+					)
+				)
+				(symbol "C_Small_0_1"
+					(polyline
+						(pts
+							(xy -1.524 0.508) (xy 1.524 0.508)
+						)
+						(stroke
+							(width 0.3048)
+							(type default)
+						)
+						(fill
+							(type none)
+						)
+					)
+					(polyline
+						(pts
+							(xy -1.524 -0.508) (xy 1.524 -0.508)
+						)
+						(stroke
+							(width 0.3302)
+							(type default)
+						)
+						(fill
+							(type none)
+						)
+					)
+				)
+				(symbol "C_Small_1_1"
+					(pin passive line
+						(at 0 2.54 270)
+						(length 2.032)
+						(name "~"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+						(number "1"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+					)
+					(pin passive line
+						(at 0 -2.54 90)
+						(length 2.032)
+						(name "~"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+						(number "2"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+					)
+				)
+				(embedded_fonts no)
+			)
 		(symbol "Device:R_Small"
 				(pin_numbers
 					(hide yes)
@@ -13642,8 +13782,8 @@
 		(uuid "c2d7807f-3606-5827-8ad0-fe150b575efb")
 	)
 	(symbol
-		(lib_id "Device:R_Small")
-		(at 181.61 91.44 0)
+		(lib_id "Device:C_Small")
+		(at 205.74 86.36 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -13651,7 +13791,7 @@
 		(dnp no)
 		(uuid "f8e66f08-3e55-568b-8309-41a1a9f76355")
 		(property "Reference" "C1201"
-			(at 181.61 91.44 90)
+			(at 205.74 82.55 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13659,16 +13799,15 @@
 			)
 		)
 		(property "Value" "100nF"
-			(at 183.388 91.44 90)
+			(at 205.74 90.17 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
-			(at 181.61 91.44 0)
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+			(at 205.74 86.36 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13677,7 +13816,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 181.61 91.44 0)
+			(at 205.74 86.36 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13686,7 +13825,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 181.61 91.44 0)
+			(at 205.74 86.36 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13711,7 +13850,7 @@
 	)
 	(wire
 		(pts
-			(xy 181.61 88.9) (xy 181.61 86.36)
+			(xy 203.2 86.36) (xy 200.66 86.36)
 		)
 		(stroke
 			(width 0)
@@ -13720,18 +13859,18 @@
 		(uuid "7d45fc25-d4c8-554d-9a43-5bd36dc256ff")
 	)
 	(label "PCIE_REFCLKP_SOC"
-		(at 181.61 86.36 90)
+		(at 200.66 86.36 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left)
+			(justify right)
 		)
 		(uuid "c11a72b7-ee5b-5b0d-9607-ca7e3e9f72fe")
 	)
 	(wire
 		(pts
-			(xy 181.61 93.98) (xy 181.61 96.52)
+			(xy 208.28 86.36) (xy 210.82 86.36)
 		)
 		(stroke
 			(width 0)
@@ -13740,7 +13879,7 @@
 		(uuid "f8f2ee83-89a7-55cb-a754-d740843281b6")
 	)
 	(label "PCIE_REFCLKP"
-		(at 181.61 96.52 270)
+		(at 210.82 86.36 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -13750,8 +13889,8 @@
 		(uuid "05f35df9-0885-507b-84a4-c3086ff8c5e3")
 	)
 	(symbol
-		(lib_id "Device:R_Small")
-		(at 181.61 111.76 0)
+		(lib_id "Device:C_Small")
+		(at 205.74 101.6 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -13759,7 +13898,7 @@
 		(dnp no)
 		(uuid "3418b8e3-f458-5d0e-ad5e-cf9441ade0ed")
 		(property "Reference" "C1202"
-			(at 181.61 111.76 90)
+			(at 205.74 97.79 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13767,16 +13906,15 @@
 			)
 		)
 		(property "Value" "100nF"
-			(at 183.388 111.76 90)
+			(at 205.74 105.41 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
-			(at 181.61 111.76 0)
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+			(at 205.74 101.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13785,7 +13923,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 181.61 111.76 0)
+			(at 205.74 101.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13794,7 +13932,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 181.61 111.76 0)
+			(at 205.74 101.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13819,7 +13957,7 @@
 	)
 	(wire
 		(pts
-			(xy 181.61 109.22) (xy 181.61 106.68)
+			(xy 203.2 101.6) (xy 200.66 101.6)
 		)
 		(stroke
 			(width 0)
@@ -13828,18 +13966,18 @@
 		(uuid "b3683c2e-6826-5188-86a5-2784e9ecfbbd")
 	)
 	(label "PCIE_REFCLKN_SOC"
-		(at 181.61 106.68 90)
+		(at 200.66 101.6 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left)
+			(justify right)
 		)
 		(uuid "ed1c01d4-324c-541d-b7d4-6462059f0eca")
 	)
 	(wire
 		(pts
-			(xy 181.61 114.3) (xy 181.61 116.84)
+			(xy 208.28 101.6) (xy 210.82 101.6)
 		)
 		(stroke
 			(width 0)
@@ -13848,7 +13986,7 @@
 		(uuid "1a5fdf93-2598-5c9d-bef8-6ed6d4a11386")
 	)
 	(label "PCIE_REFCLKN"
-		(at 181.61 116.84 270)
+		(at 210.82 101.6 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -13859,7 +13997,7 @@
 	)
 	(symbol
 		(lib_id "Device:R_Small")
-		(at 236.22 91.44 0)
+		(at 205.74 124.46 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -13867,7 +14005,7 @@
 		(dnp no)
 		(uuid "b7df3321-8471-5ba5-835f-cb2f47ee4600")
 		(property "Reference" "R1201"
-			(at 236.22 91.44 90)
+			(at 205.74 120.65 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13875,16 +14013,15 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 237.998 91.44 90)
+			(at 205.74 128.27 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 236.22 91.44 0)
+			(at 205.74 124.46 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13893,7 +14030,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 236.22 91.44 0)
+			(at 205.74 124.46 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13902,7 +14039,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 236.22 91.44 0)
+			(at 205.74 124.46 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13927,7 +14064,7 @@
 	)
 	(wire
 		(pts
-			(xy 236.22 88.9) (xy 236.22 86.36)
+			(xy 203.2 124.46) (xy 200.66 124.46)
 		)
 		(stroke
 			(width 0)
@@ -13936,18 +14073,18 @@
 		(uuid "9eb6d94d-c653-56e2-b562-834da7e86f2e")
 	)
 	(label "PCIE_PERST_N"
-		(at 236.22 86.36 90)
+		(at 200.66 124.46 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left)
+			(justify right)
 		)
 		(uuid "9ec4486f-d9dc-52b1-bd2a-ce60ec35e8e3")
 	)
 	(wire
 		(pts
-			(xy 236.22 93.98) (xy 236.22 96.52)
+			(xy 208.28 124.46) (xy 210.82 124.46)
 		)
 		(stroke
 			(width 0)
@@ -13957,7 +14094,7 @@
 	)
 	(global_label "VCC_3V3"
 		(shape input)
-		(at 236.22 96.52 270)
+		(at 210.82 124.46 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -13967,7 +14104,7 @@
 		)
 		(uuid "6d831d4b-c45b-5e7f-a050-c277781464df")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 236.22 96.52 0)
+			(at 210.82 124.46 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13978,7 +14115,7 @@
 	)
 	(symbol
 		(lib_id "Device:R_Small")
-		(at 236.22 111.76 0)
+		(at 205.74 139.7 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -13986,7 +14123,7 @@
 		(dnp no)
 		(uuid "81ca7b8e-c0e2-57ad-8d30-6196b7cd7b3c")
 		(property "Reference" "R1202"
-			(at 236.22 111.76 90)
+			(at 205.74 135.89 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13994,16 +14131,15 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 237.998 111.76 90)
+			(at 205.74 143.51 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 236.22 111.76 0)
+			(at 205.74 139.7 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14012,7 +14148,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 236.22 111.76 0)
+			(at 205.74 139.7 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14021,7 +14157,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 236.22 111.76 0)
+			(at 205.74 139.7 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14046,7 +14182,7 @@
 	)
 	(wire
 		(pts
-			(xy 236.22 109.22) (xy 236.22 106.68)
+			(xy 203.2 139.7) (xy 200.66 139.7)
 		)
 		(stroke
 			(width 0)
@@ -14055,18 +14191,18 @@
 		(uuid "27676ec0-826c-5940-8651-c7e2c4c19fe8")
 	)
 	(label "PCIE_CLKREQ_N"
-		(at 236.22 106.68 90)
+		(at 200.66 139.7 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left)
+			(justify right)
 		)
 		(uuid "c7998d9b-75f4-5cb2-8fef-4adc414a3589")
 	)
 	(wire
 		(pts
-			(xy 236.22 114.3) (xy 236.22 116.84)
+			(xy 208.28 139.7) (xy 210.82 139.7)
 		)
 		(stroke
 			(width 0)
@@ -14076,7 +14212,7 @@
 	)
 	(global_label "VCC_3V3"
 		(shape input)
-		(at 236.22 116.84 270)
+		(at 210.82 139.7 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -14086,7 +14222,7 @@
 		)
 		(uuid "50937e6f-5f10-5a46-93db-f15bafe21a5a")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 236.22 116.84 0)
+			(at 210.82 139.7 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14097,7 +14233,7 @@
 	)
 	(symbol
 		(lib_id "Device:R_Small")
-		(at 236.22 132.08 0)
+		(at 205.74 156.21 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -14105,7 +14241,7 @@
 		(dnp no)
 		(uuid "1bd3bf3c-2c98-5d9d-a2b9-0a69de14403c")
 		(property "Reference" "R1203"
-			(at 236.22 132.08 90)
+			(at 205.74 152.4 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14113,16 +14249,15 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 237.998 132.08 90)
+			(at 205.74 160.02 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 236.22 132.08 0)
+			(at 205.74 156.21 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14131,7 +14266,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 236.22 132.08 0)
+			(at 205.74 156.21 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14140,7 +14275,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 236.22 132.08 0)
+			(at 205.74 156.21 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14165,7 +14300,7 @@
 	)
 	(wire
 		(pts
-			(xy 236.22 129.54) (xy 236.22 127)
+			(xy 203.2 156.21) (xy 200.66 156.21)
 		)
 		(stroke
 			(width 0)
@@ -14174,18 +14309,18 @@
 		(uuid "84828658-2a03-5c8e-a893-5f891854092b")
 	)
 	(label "PCIE_WAKE_N"
-		(at 236.22 127 90)
+		(at 200.66 156.21 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left)
+			(justify right)
 		)
 		(uuid "4f28293f-61ed-526c-8600-585a30018c49")
 	)
 	(wire
 		(pts
-			(xy 236.22 134.62) (xy 236.22 137.16)
+			(xy 208.28 156.21) (xy 210.82 156.21)
 		)
 		(stroke
 			(width 0)
@@ -14195,7 +14330,7 @@
 	)
 	(global_label "VCC_3V3"
 		(shape input)
-		(at 236.22 137.16 270)
+		(at 210.82 156.21 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -14205,7 +14340,7 @@
 		)
 		(uuid "b59189e9-abba-59ef-9d6a-6fd517ce5769")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 236.22 137.16 0)
+			(at 210.82 156.21 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14216,7 +14351,7 @@
 	)
 	(text "REFCLK is AC-coupled at the SOURCE (the SoC), 100 nF each leg, per the PCIe base spec."
 		(exclude_from_sim no)
-		(at 172 148 0)
+		(at 172 166 0)
 		(effects
 			(font
 				(size 1.016 1.016)
@@ -14228,7 +14363,7 @@
 	)
 	(text "PERST#/CLKREQ#/WAKE# are open-drain endpoint-side signals: 10k pull-ups to VCC_3V3 stop"
 		(exclude_from_sim no)
-		(at 172 151.5 0)
+		(at 172 169.5 0)
 		(effects
 			(font
 				(size 1.016 1.016)
@@ -14240,7 +14375,7 @@
 	)
 	(text "them floating, which would read to the SoC as permanently asserted."
 		(exclude_from_sim no)
-		(at 172 155 0)
+		(at 172 173 0)
 		(effects
 			(font
 				(size 1.016 1.016)
@@ -14464,7 +14599,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "2e1801d0-6069-5b6f-a4d3-7a86a8bcaca6")
-		(property "Reference" "#PWR001"
+		(property "Reference" "#PWR217"
 			(at 237.49 218.44 0)
 			(effects
 				(font
@@ -14514,7 +14649,7 @@
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/08_usb.kicad_sch"
-					(reference "#PWR001")
+					(reference "#PWR217")
 					(unit 1)
 				)
 			)
@@ -14539,7 +14674,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "8c617755-6e6f-56a3-853a-858f153bf106")
-		(property "Reference" "#PWR002"
+		(property "Reference" "#PWR218"
 			(at 262.89 218.44 0)
 			(effects
 				(font
@@ -14589,7 +14724,7 @@
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/08_usb.kicad_sch"
-					(reference "#PWR002")
+					(reference "#PWR218")
 					(unit 1)
 				)
 			)
@@ -15179,7 +15314,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "c87b5cdb-c043-5734-aff0-75b55c3dcadf")
-		(property "Reference" "#PWR003"
+		(property "Reference" "#PWR219"
 			(at 485.14 295.91 0)
 			(effects
 				(font
@@ -15229,7 +15364,7 @@
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/08_usb.kicad_sch"
-					(reference "#PWR003")
+					(reference "#PWR219")
 					(unit 1)
 				)
 			)
@@ -16023,7 +16158,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "ca29e891-ac4f-5592-a805-f49b8b6135b0")
-		(property "Reference" "#PWR004"
+		(property "Reference" "#PWR220"
 			(at 505.46 186.69 0)
 			(effects
 				(font
@@ -16073,7 +16208,7 @@
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/08_usb.kicad_sch"
-					(reference "#PWR004")
+					(reference "#PWR220")
 					(unit 1)
 				)
 			)
@@ -16098,7 +16233,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "7dafd068-167b-549b-a801-3353c84382ca")
-		(property "Reference" "#PWR005"
+		(property "Reference" "#PWR221"
 			(at 505.46 306.07 0)
 			(effects
 				(font
@@ -16148,7 +16283,7 @@
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/08_usb.kicad_sch"
-					(reference "#PWR005")
+					(reference "#PWR221")
 					(unit 1)
 				)
 			)
@@ -16764,7 +16899,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "4fcbb336-9573-58d7-af28-2d6ecd549ae4")
-		(property "Reference" "#PWR006"
+		(property "Reference" "#PWR222"
 			(at 69.85 345.44 0)
 			(effects
 				(font
@@ -16814,7 +16949,7 @@
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/08_usb.kicad_sch"
-					(reference "#PWR006")
+					(reference "#PWR222")
 					(unit 1)
 				)
 			)
@@ -17114,7 +17249,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "70c5dfda-6fc2-5271-a553-6617baac8a37")
-		(property "Reference" "#PWR007"
+		(property "Reference" "#PWR223"
 			(at 210.82 336.55 0)
 			(effects
 				(font
@@ -17164,7 +17299,7 @@
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/08_usb.kicad_sch"
-					(reference "#PWR007")
+					(reference "#PWR223")
 					(unit 1)
 				)
 			)
