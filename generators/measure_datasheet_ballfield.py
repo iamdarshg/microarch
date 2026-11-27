@@ -10,7 +10,7 @@ from collections import Counter
 
 import pymupdf
 
-PDF = r"D:\codeporjects\small-board\research\rk3562\RK3562_datasheet_LCSC.pdf"
+PDF = r"D:\CodeProjects\small-board\research\rk3562\RK3562_datasheet_LCSC.pdf"
 doc = pymupdf.open(PDF)
 page = doc[15]  # page 16, Fig.2-3
 print("page rect:", page.rect)

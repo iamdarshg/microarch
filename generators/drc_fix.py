@@ -21,7 +21,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import pcbnew                                                      # noqa: E402
 
 MM = 1000000.0
-BOARD = r"D:\codeporjects\small-board\kicad\small-board\small-board.kicad_pcb"
+BOARD = r"D:\CodeProjects\small-board\kicad\small-board\small-board.kicad_pcb"
 
 
 def hide_passive_values(board):

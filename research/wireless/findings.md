@@ -563,7 +563,7 @@ listed gains are low/negative at 868 MHz and the two radios need separate feeds 
 
 ## 4. Files — everything cited, downloaded and verified
 
-All in `D:\codeporjects\small-board\research\wireless\pdf\`, all confirmed > 20 KB with a `%PDF-` header.
+All in `D:\CodeProjects\small-board\research\wireless\pdf\`, all confirmed > 20 KB with a `%PDF-` header.
 
 **AP6256 / AMPAK**
 | File | Bytes |

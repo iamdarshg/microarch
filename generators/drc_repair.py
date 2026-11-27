@@ -19,7 +19,7 @@ import autoplace                                                   # noqa: E402
 import refine                                                      # noqa: E402
 
 MM = 1000000.0
-BOARD = r"D:\codeporjects\small-board\kicad\small-board\small-board.kicad_pcb"
+BOARD = r"D:\CodeProjects\small-board\kicad\small-board\small-board.kicad_pcb"
 
 
 def blamed(report_path):

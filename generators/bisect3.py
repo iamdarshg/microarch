@@ -1,5 +1,5 @@
 import os,sys,subprocess,tempfile
-sys.path.insert(0,r"D:\codeporjects\small-board\generators")
+sys.path.insert(0,r"D:\CodeProjects\small-board\generators")
 import kicad_sch as K
 CLI=r"C:\Program Files\KiCad\9.0\bin\kicad-cli.exe"
 d=tempfile.mkdtemp(prefix="bisect3-")

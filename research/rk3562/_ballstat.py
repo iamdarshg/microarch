@@ -1,5 +1,5 @@
 import json, collections
-p = r'D:\codeporjects\small-board\research\rk3562\ball_map.json'
+p = r'D:\CodeProjects\small-board\research\rk3562\ball_map.json'
 bm = json.load(open(p))
 c = collections.Counter(b['zone'] for b in bm)
 print('total', len(bm), dict(c))

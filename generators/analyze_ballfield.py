@@ -15,7 +15,7 @@ import json
 import re
 from collections import Counter, defaultdict
 
-pads = json.load(open(r"D:\codeporjects\small-board\research\rk3562\fp_pads.json"))["pads"]
+pads = json.load(open(r"D:\CodeProjects\small-board\research\rk3562\fp_pads.json"))["pads"]
 print(f"pads: {len(pads)}")
 
 xs = sorted({round(p["x"], 3) for p in pads})

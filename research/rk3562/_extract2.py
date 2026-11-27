@@ -1,6 +1,6 @@
 import os, pypdf, traceback
-srcs = [r"D:\codeporjects\small-board\research\rk3562\FET3562-UP4-SoM-Product-Brief.pdf",
-        r"D:\codeporjects\small-board\research\rk3562\FET3562-C-SoM-OK3562-C-SBC-brief.pdf"]
+srcs = [r"D:\CodeProjects\small-board\research\rk3562\FET3562-UP4-SoM-Product-Brief.pdf",
+        r"D:\CodeProjects\small-board\research\rk3562\FET3562-C-SoM-OK3562-C-SBC-brief.pdf"]
 for src in srcs:
     print("=====", os.path.basename(src))
     try:

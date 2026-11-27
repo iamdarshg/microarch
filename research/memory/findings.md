@@ -146,7 +146,7 @@ instead of 2, and higher load on the 32-bit bus — verify with a DDR eye-scan r
 **Do not choose topology B.** 4 Gbit x8 is the cheapest per bit ($22.77 for a 2 GiB set) but the entire
 world's supply visible to LCSC is **1 piece at MOQ 2**. It is not a producible BOM in 2026.
 
-## 8. Files verified / downloaded (`D:\codeporjects\small-board\research\memory\`)
+## 8. Files verified / downloaded (`D:\CodeProjects\small-board\research\memory\`)
 
 | File | Size | Purpose |
 |---|---|---|

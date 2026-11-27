@@ -1,6 +1,6 @@
 import re, json, collections
 
-D = r'D:\codeporjects\small-board\research\rk3562'
+D = r'D:\CodeProjects\small-board\research\rk3562'
 trm = open(D + r'\RK3562_TRM_V1.0_Part1.txt', encoding='utf-8', errors='replace').read()
 dsp = open(D + r'\ds_pinlist_layout.txt', encoding='utf-8', errors='replace').read()
 

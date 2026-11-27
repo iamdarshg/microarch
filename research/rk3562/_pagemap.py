@@ -20,8 +20,8 @@ def find(path, patterns, label):
                 hits.append(num)
         print(f'  {pat!r} -> pages {hits[:12]}')
 
-ds = r'D:\codeporjects\small-board\research\rk3562\RK3562_datasheet_V2.1.txt'
-trm1 = r'D:\codeporjects\small-board\research\rk3562\RK3562_TRM_V1.0_Part1.txt'
+ds = r'D:\CodeProjects\small-board\research\rk3562\RK3562_datasheet_V2.1.txt'
+trm1 = r'D:\CodeProjects\small-board\research\rk3562\RK3562_TRM_V1.0_Part1.txt'
 
 find(ds, [
     r'FCCSP478L',

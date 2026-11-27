@@ -1,6 +1,6 @@
 import re
 
-p = r'D:\codeporjects\small-board\research\rk3562\raw\lcsc_C29779896.html'
+p = r'D:\CodeProjects\small-board\research\rk3562\raw\lcsc_C29779896.html'
 h = open(p, encoding='utf-8', errors='ignore').read()
 keys = ['MSL', 'moisture', 'minPacketNumber', 'productModel', 'encapStandard', 'stockNumber',
         'pdfUrl', 'productUnit', 'minPacketUnit', 'isReel', 'split', 'minBuyNumber',

@@ -12,7 +12,7 @@ def find(path, patterns, label):
         hits = [num for num, body in pm if re.search(pat, body)]
         print(f'  {pat!r} -> {hits[:14]}')
 
-ds = r'D:\codeporjects\small-board\research\rk3562\RK3562_datasheet_V2.1.txt'
+ds = r'D:\CodeProjects\small-board\research\rk3562\RK3562_datasheet_V2.1.txt'
 
 find(ds, [
     r'FCCSP478L \(body',

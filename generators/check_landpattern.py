@@ -9,7 +9,7 @@ import json
 import math
 from collections import Counter
 
-pads = json.load(open(r"D:\codeporjects\small-board\research\rk3562\fp_pads.json"))["pads"]
+pads = json.load(open(r"D:\CodeProjects\small-board\research\rk3562\fp_pads.json"))["pads"]
 print(f"pads: {len(pads)}")
 
 # 1. duplicate coordinate check

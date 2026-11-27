@@ -10,7 +10,7 @@ import json
 import re
 from collections import defaultdict
 
-pads = json.load(open(r"D:\codeporjects\small-board\research\rk3562\fp_pads.json"))["pads"]
+pads = json.load(open(r"D:\CodeProjects\small-board\research\rk3562\fp_pads.json"))["pads"]
 
 OUT_ROWS = ["A","B","C","D","E","F","G","H","J","K","L","M","N","P","R","T",
             "U","V","W","Y","AA","AB","AC","AD","AE","AF","AG"]

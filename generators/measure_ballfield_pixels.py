@@ -15,7 +15,7 @@ from collections import Counter, defaultdict
 import pymupdf
 from PIL import Image
 
-OUT = r"D:\codeporjects\small-board\research\rk3562"
+OUT = r"D:\CodeProjects\small-board\research\rk3562"
 PDF = os.path.join(OUT, "RK3562_datasheet_LCSC.pdf")
 
 doc = pymupdf.open(PDF)

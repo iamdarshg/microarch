@@ -1,7 +1,7 @@
 # RK3562 Power Subsystem — Rail Table, Sequencing and External Components
 
-Research folder: `D:\codeporjects\small-board\research\power\`
-Board context: `D:\codeporjects\small-board\docs\brief.md` rev 0.1 (25 Nov 2026) — 1S protected Li-ion/LiPo, USB-C 5 V in, 35×40 mm, 8–10 layer HDI, DDR3L-1600 32-bit single rank target.
+Research folder: `D:\CodeProjects\small-board\research\power\`
+Board context: `D:\CodeProjects\small-board\docs\brief.md` rev 0.1 (25 Nov 2026) — 1S protected Li-ion/LiPo, USB-C 5 V in, 35×40 mm, 8–10 layer HDI, DDR3L-1600 32-bit single rank target.
 
 ## Evidence tagging
 

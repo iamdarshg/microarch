@@ -19,7 +19,7 @@ when diagnosing the packer itself.
 import os
 import sys
 
-sys.path.insert(0, r"D:\codeporjects\small-board\generators")
+sys.path.insert(0, r"D:\CodeProjects\small-board\generators")
 import netlist                                                    # noqa: E402
 import autoplace                                                  # noqa: E402
 import pack                                                       # noqa: E402
@@ -28,7 +28,7 @@ import pcb_build                                                  # noqa: E402
 from placement import BOARD_SIZE                                  # noqa: E402
 
 NET = os.path.join(os.environ["TEMP"], "proj.net")
-OUT = r"D:\codeporjects\small-board\kicad\small-board\small-board.kicad_pcb"
+OUT = r"D:\CodeProjects\small-board\kicad\small-board\small-board.kicad_pcb"
 
 
 def footprints_for(comps):

@@ -11,7 +11,7 @@ import re
 import sys
 from collections import Counter, defaultdict
 
-FP = r"D:\codeporjects\small-board\kicad\parts\RK3562.pretty\BGA-478_L13.9-W13.9_RK3562.kicad_mod"
+FP = r"D:\CodeProjects\small-board\kicad\parts\RK3562.pretty\BGA-478_L13.9-W13.9_RK3562.kicad_mod"
 
 text = open(FP, encoding="utf-8").read()
 
@@ -105,6 +105,6 @@ json_out = {
     "pads": pads,
 }
 import json
-with open(r"D:\codeporjects\small-board\research\rk3562\fp_pads.json", "w") as fh:
+with open(r"D:\CodeProjects\small-board\research\rk3562\fp_pads.json", "w") as fh:
     json.dump(json_out, fh, indent=0)
 print("\nwrote research/rk3562/fp_pads.json")

@@ -13,7 +13,7 @@ from collections import defaultdict
 
 import pymupdf
 
-RES = r"D:\codeporjects\small-board\research\rk3562"
+RES = r"D:\CodeProjects\small-board\research\rk3562"
 doc = pymupdf.open(rf"{RES}\RK3562_datasheet_LCSC.pdf")
 
 BALL_RE = re.compile(r"^\d?[A-Z]{1,2}\d{1,2}$")

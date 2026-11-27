@@ -1,7 +1,7 @@
 """Diagnose the via objects already on the board (type, span, size, DRC limits)."""
 import pcbnew
 
-b = pcbnew.LoadBoard(r"D:\codeporjects\small-board\kicad\small-board\small-board.kicad_pcb")
+b = pcbnew.LoadBoard(r"D:\CodeProjects\small-board\kicad\small-board\small-board.kicad_pcb")
 vs = [t for t in b.GetTracks() if isinstance(t, pcbnew.PCB_VIA)]
 print("vias:", len(vs))
 v = vs[0]

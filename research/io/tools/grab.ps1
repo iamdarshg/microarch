@@ -7,7 +7,7 @@ param(
 )
 
 $UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36'
-$Root = 'D:\codeporjects\small-board\research\io'
+$Root = 'D:\CodeProjects\small-board\research\io'
 $DsDir = Join-Path $Root 'datasheets'
 New-Item -ItemType Directory -Force -Path $DsDir | Out-Null
 $Results = @()

@@ -39,7 +39,7 @@ def add_net():
 
 step("net item", add_net)
 
-P = (r"D:\codeporjects\small-board\kicad\parts\RK3562.pretty",
+P = (r"D:\CodeProjects\small-board\kicad\parts\RK3562.pretty",
      "BGA-478_L13.9-W13.9_RK3562")
 
 
