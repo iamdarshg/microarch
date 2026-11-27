@@ -123,7 +123,7 @@ unconnected while the page looked complete; reference designators placed on
 split-pad packages where only the last pad per number kept its net; a HaLow land
 pattern with zero gap on its long sides.
 
-**DRC on the routed board (2026-11-27 08:18).** `Found 603 violations,
+**DRC on the routed board (2026-11-27 09:33).** `Found 601 violations,
 499 unconnected items`, `shorting_items = 0`, and **no copper closer than the
 0.09 mm process floor**. `generators/drc_classes.py` splits every violation into
 the three buckets that matter, because the total on its own is not a quality
@@ -131,8 +131,8 @@ statement:
 
 | bucket | count | meaning |
 |---|---|---|
-| **FAB** | **32** | a real fabrication/assembly defect in the copper that exists |
-| **ROUTING** | **825** | disappears when the net is routed; not a defect in what is there |
+| **FAB** | **31** | a real fabrication/assembly defect in the copper that exists |
+| **ROUTING** | **824** | disappears when the net is routed; not a defect in what is there |
 | **COSMETIC** | **244** | silkscreen, plus one documented kicad-cli artefact |
 
 FAB detail: `copper_edge_clearance 30`, `clearance 1`, `solder_mask_bridge 1`.
@@ -195,12 +195,12 @@ connection; higher because one group can hold several), and nets complete 40 of
      opposite of what a "cost of deleting copper" would predict and is worth
      stating plainly. A severed ground plane under the DDR/MIPI buses would have
      passed DRC and failed in the lab.
-   - Note the board carries **704 vias of which 352 are through-hole**:
+   - Note the board carries **707 vias of which 355 are through-hole**:
      `rail_vias.py` and `pour_all_rails.py` added the vias that let each rail pad
      reach its pour, `prune_shorts.py` and `drop_vias_in_pads.py` removed the
      copper that shorted. The via audit confirms no through-barrel is used as a
      microvia and every laser drill is 0.100 mm. `drill_census` totals
-     **724 holes, 509 of them at 0.100 mm**. The four inter-layer Excellon files
+     **727 holes, 509 of them at 0.100 mm**. The four inter-layer Excellon files
      hold `109 + 107 + 68 + 68 = 352` laser holes, exactly the 352 microvias
      `via_audit` counts -- that agreement is the check that the HDI claim is real
      rather than a number in a README. The through file carries the remaining
@@ -275,12 +275,12 @@ connection; higher because one group can hold several), and nets complete 40 of
 8. **No PCBWay quote.** The BOM is LCSC catalogue pricing; PCBWay PCBA pricing was
    cross-checked only for feasibility, not quoted. The user's emailed question
    about TXW8301 supply was never read (see §6).
-9. **PCB DRC, final measured run: `Found 603 violations / 499 unconnected
+9. **PCB DRC, final measured run: `Found 601 violations / 499 unconnected
    items`** (from the project directory, `kicad-cli pcb drc --severity-all
    --units mm`), with `shorting_items = 0` and **no copper closer than 0.09 mm
    to another net**. `generators/drc_classes.py` buckets every violation, because
    the total alone is not a quality statement:
-   - **FAB 32** — real defects in copper that exists: `copper_edge_clearance 30`
+   - **FAB 31** — real defects in copper that exists: `copper_edge_clearance 30`
      (FPC and USB-C pads 0.27 mm from the outline where the rule wants 0.30; the
      parts are where they must be, so this is a documented acceptance, not an
      oversight), `starved_thermal 0` (0.30 mm relief in a dense pour — the pads
@@ -293,7 +293,7 @@ connection; higher because one group can hold several), and nets complete 40 of
      are where they must be, so this is a documented acceptance), `clearance 1`
      (measured directly with `generators/verify_clearance.py`, `actual >=
      required`), and `solder_mask_bridge 1`.
-   - **ROUTING 825** — disappears when the net is routed, not a defect in what
+   - **ROUTING 824** — disappears when the net is routed, not a defect in what
      exists: `unconnected_items 499`, `track_dangling 199`
      `via_dangling 128` (signal vias whose far end has no track yet).
    - **COSMETIC 244** — `silk_overlap 199`, `silk_over_copper 37`,
