@@ -93,8 +93,17 @@ def main(argv):
     # A via at each pad so the pad can actually reach the pour. Collision guard:
     # a through via is a hole on every layer, so other-net copper anywhere is an
     # obstacle - the same rule gnd_stitch.py had to learn.
-    VIA_DIA, VIA_DRILL, CLEAR = 0.45, 0.20, 0.09
-    R = VIA_DIA / 2.0
+    #
+    # SIZE LADDER, because one size does not fit. The first attempt at 0.45/0.20
+    # reached only 6 of VTT's 33 pads: 27 were rejected because the VTT
+    # termination bank is 0402 resistors packed at ~1 mm pitch, so a 0.45 mm via
+    # plus 0.09 mm clearance does not fit between neighbours. A bypass/termination
+    # pad carries milliamps, so a smaller barrel is electrically fine there and
+    # `via_classes SMALL 0.35/0.15` already exists in the copperline config for
+    # exactly this. The ladder is tried in order and each pad takes the first that
+    # fits; the count per size is printed so a silent downgrade is impossible.
+    SIZES = ((0.45, 0.20), (0.35, 0.15), (0.30, 0.15))
+    CLEAR = CLEARANCE
     blocked = []
     for t in b.GetTracks():
         if t.GetNetname() == want:
@@ -105,9 +114,6 @@ def main(argv):
         else:
             for p in (t.GetStart(), t.GetEnd()):
                 blocked.append((p.x / MM, p.y / MM, t.GetWidth() / MM / 2.0))
-    for fp in b.GetFootprints():
-        if fp.GetReference().startswith("U1") is False and False:
-            continue
     padboxes = []
     for fp in b.GetFootprints():
         for p in fp.Pads():
@@ -123,40 +129,49 @@ def main(argv):
             p = t.GetPosition()
             have.add((round(p.x / MM, 2), round(p.y / MM, 2)))
 
-    added = skipped = 0
+    added = {}
+    skipped = 0
     for p in pads:
         px, py = p.GetPosition().x / MM, p.GetPosition().y / MM
         if (round(px, 2), round(py, 2)) in have:
             skipped += 1
             continue
-        hit = False
-        for bx, by, br in blocked:
-            if (px - bx) ** 2 + (py - by) ** 2 < (R + br + CLEAR) ** 2:
-                hit = True
-                break
-        if not hit:
-            for bx0, by0, bx1, by1 in padboxes:
-                nx = min(max(px, bx0), bx1)
-                ny = min(max(py, by0), by1)
-                if (px - nx) ** 2 + (py - ny) ** 2 < (R + CLEAR) ** 2:
+        placed = None
+        for dia, drill in SIZES:
+            R = dia / 2.0
+            hit = False
+            for bx, by, br in blocked:
+                if (px - bx) ** 2 + (py - by) ** 2 < (R + br + CLEAR) ** 2:
                     hit = True
                     break
-        if hit:
+            if not hit:
+                for bx0, by0, bx1, by1 in padboxes:
+                    nx = min(max(px, bx0), bx1)
+                    ny = min(max(py, by0), by1)
+                    if (px - nx) ** 2 + (py - ny) ** 2 < (R + CLEAR) ** 2:
+                        hit = True
+                        break
+            if not hit:
+                placed = (dia, drill)
+                break
+        if placed is None:
             skipped += 1
             continue
+        dia, drill = placed
         v = pcbnew.PCB_VIA(b)
         v.SetPosition(pcbnew.VECTOR2I(int(round(px * MM)), int(round(py * MM))))
-        v.SetWidth(int(VIA_DIA * MM))
-        v.SetDrill(int(VIA_DRILL * MM))
+        v.SetWidth(int(dia * MM))
+        v.SetDrill(int(drill * MM))
         v.SetLayerPair(0, b.GetCopperLayerCount() - 1)
         v.SetNet(net)
         b.Add(v)
-        added += 1
+        added[dia] = added.get(dia, 0) + 1
 
     pcbnew.ZONE_FILLER(b).Fill(b.Zones())
     b.Save(board_path)
-    print("vias added %d, pads already vias %d, skipped %d; filled and saved"
-          % (added, skipped, 0))
+    print("vias added %s, skipped %d"
+          % (", ".join("%.2f mm x%d" % (k, v) for k, v in sorted(added.items()))
+             or "none", skipped))
     return 0
 
 
