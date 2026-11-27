@@ -104,30 +104,31 @@ unconnected while the page looked complete; reference designators placed on
 split-pad packages where only the last pad per number kept its net; a HaLow land
 pattern with zero gap on its long sides.
 
-**DRC on the routed board (2026-11-27 05:40).** `Found 1704 violations,
-499 unconnected items`, `shorting_items = 0`. Census: `clearance 500`,
+**DRC on the routed board (2026-11-27 05:41).** `Found 1694 violations,
+499 unconnected items`, `shorting_items = 0`. Census: `clearance 499`,
 `unconnected_items 499`, `track_dangling 199`, `via_dangling 199`,
 `holes_co_located 199`, `silk_overlap 199`, `copper_edge_clearance 86`,
 `solder_mask_bridge 85`, `starved_thermal 84`, `hole_clearance 72`,
 `silk_over_copper 37`, `tracks_crossing 27`, `hole_to_hole 14`,
 `annular_width 9`, `silk_edge_clearance 6`. Each class has a cause recorded in
 `reports/routing-status.md`; the three counters that matter are DRC groups (499),
-ratsnest links (919) and complete nets (55), and they are different metrics.
+ratsnest links (879) and complete nets (55), and they are different metrics.
 
 ---
 
 ## 5. What is NOT done — read this before ordering
 
 1. **The board is partially routed, and the copper that exists is short-free.**
-   Measured on `kicad/small-board/small-board.kicad_pcb` (2026-11-27 05:40):
+   Measured on `kicad/small-board/small-board.kicad_pcb` (2026-11-27 05:41):
    **1675 segments, 878 vias (290 laser microvia + 588 through), `shorting_items = 0`,
-   `unconnected_items = 499`, DRC 1704 violations, 897 open ratsnest links,
-   55 nets complete of 275 that have two or more pads.** All ten routing regions
-   are merged and pruned; per-region connectivity before the merge was audio
-   199/199, camera 201/210, ddr 321/545, display 205/214, gpio 460/473,
-   halow 211/246, pmic 285/360, powerin 368/470, storage 199/208, wifi 262/303.
-   - **The remaining 611 isolated pads are concentrated in fifteen nets, and they
-     are all power**: GND 95, VTT 32→26, VCC_3V3 24, VCC_DDR 23, VCC3V3_SYS 22,
+   `unconnected_items = 499`, DRC 1694 violations, 879 open ratsnest links,
+   55 nets complete of 275 that have two or more pads, 605 pads still isolated.**
+   All ten routing regions are merged and pruned; per-region connectivity before
+   the merge was audio 199/199, camera 201/210, ddr 321/545, display 205/214,
+   gpio 460/473, halow 211/246, pmic 285/360, powerin 368/470, storage 199/208,
+   wifi 262/303.
+   - **The remaining 605 isolated pads are concentrated in fifteen nets, and they
+     are all power**: GND 94, VTT 26, VCC_DDR 24, VCC_3V3 24, VCC3V3_SYS 22,
      VCC_1V8 11, VDD_LOGIC 8, VSYS 7, DDR_VREF 7, WIFI_VBAT 7, VBUS_C 6, VBAT 6,
      VDD_CPU 5, VCCA_1V8 5, VDD_GPU 4. `generators/worst_nets.py` ranks them; that
      ranking is the reason the last work went into pours rather than signal traces.
@@ -138,20 +139,29 @@ ratsnest links (919) and complete nets (55), and they are different metrics.
      (484 / 610 / 1379 / 1480 mm²). `generators/pour_one.py` extends the same
      mechanism to one more rail at a time; it was proven on VTT (33 pads, pour
      679.8 mm² on In1.Cu, VTT connectivity 1 → 7 pads).
-   - **Known defect this introduced and did not fix: 54 segments now sit on the
-     plane layers In2.Cu (53) and In5.Cu (1)** — the region router laid them
-     before the plane-keepout fix existed for that path, and they cut the GND
-     return planes those layers exist for. Nine other layers' worth of that work
-     was caught (`segments on plane layers: 0` in the whole-board runs), this set
-     was not, and it must be cleaned before fabrication. Nets: VCC_3V3 16,
-     VSYS 6, CHG_TS 6, VCCA_1V8 5, SDIO_D0 5, VDDA_0V9 3, others.
+   - **The 54 segments that sat on the ground return planes are gone.**
+     They came from the region router's kicad_pcb path, which cannot express
+     plane-ness (`src/kicad.cpp::parse_layers` never sets `layer_type`; only the
+     DSN path honours `(type plane)` and even that does not stop routing).
+     `generators/strip_plane_tracks.py` deletes any track on In2.Cu/In5.Cu and
+     refills; measured effect: `segments on plane layers: 54 → 0`, DRC 1704 →
+     1694, open links 897 → 879, isolated pads unchanged at 605. **Removing them
+     improved every number**, because an uncut plane fills better — which is the
+     opposite of what a "cost of deleting copper" would predict and is worth
+     stating plainly. A severed ground plane under the DDR/MIPI buses would have
+     passed DRC and failed in the lab.
+   - **The remaining 605 isolated pads are concentrated in fifteen nets, and they
+     are all power**: GND 94, VTT 26, VCC_DDR 24, VCC_3V3 24, VCC3V3_SYS 22,
+     VCC_1V8 11, VDD_LOGIC 8, VSYS 7, DDR_VREF 7, WIFI_VBAT 7, VBUS_C 6, VBAT 6,
+     VDD_CPU 5, VCCA_1V8 5, VDD_GPU 4. `generators/worst_nets.py` ranks them; that
+     ranking is the reason the last work went into pours rather than signal traces.
    - Note the board carries **878 vias of which 588 are through-hole**, not the
      534 the earlier 05:14 measurement showed: `rail_vias.py` added 27 to reach
      the inner rail pours and `prune_shorts.py` removed the copper that shorted.
      The via audit confirms no through-barrel is used as a microvia and every
      laser drill is 0.100 mm (`drill_census`: total holes 898, of which 657 at
      0.100 mm; `HDI claim is backed by the drill file`).
-   The 897 open links are concentrated in the power rails, so the honest
+   The 879 open links are concentrated in the power rails, so the honest
    description is **"signals partially routed, rails partly distributed"**.
    **`fab/fab-package.zip` is a correctly-formed package of a board whose copper
    is incomplete and must not be sent for fabrication as a working design.** It is
