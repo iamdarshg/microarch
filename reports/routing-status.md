@@ -710,3 +710,26 @@ through), 24 zones, 1146.7 mm of track, 0 plane segments, 0 shorts, DRC 601
 (FAB 31 / ROUTING 824 / COSMETIC 244), 40 nets complete / 165 partial / 70
 untouched, 753 open links, 938 of 1464 netted pads connected (64.1 %)**, 727
 drill hits of which 509 are 0.100 mm laser.
+
+
+## The longer DDR run was better in the router and worse on the board
+
+Re-running the DDR region with a 900 s budget instead of 300 s made a real
+improvement in isolation: **357/545 terminals connected (was 321), 237 nets
+routed (was 232), 123 vias (was 90), 912.5 mm**. Splicing it onto the live board
+produced **199 shorts** -- the usual shape, router copper landing where another
+region's copper or a GND pad now sits -- and after the prune loop took those to
+zero the board measured **complete 38 / 782 links / FAB 112**, i.e. **two fewer
+complete nets and 30 more open links than before the splice**. Reverted.
+
+That is the clearest measurement yet of why chaining regions this way loses:
+the router's own metric improves while the merged board degrades, because each
+region is solved against a picture of the board that the merge invalidates.
+A region result is not additive; it has to be judged after the merge, and the
+merge has to be judged after the prune.
+
+Also measured this pass: giving the three occupied inner rails (VCC_DDR on In3,
+VCC_3V3 on In4, VCC_1V8 on In6) their second and third centre vias with
+`pour_one.py` moved the board from 753 to **752 open links and 938 to 939
+connected pads** -- real but small, because a pour already joins every pad it
+physically reaches and the remaining pads are the ones it cannot.
