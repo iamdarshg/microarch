@@ -22,6 +22,7 @@
 # consumes anyway -- partial copper that is short-free is worth more than no
 # copper at all.
 param(
+    [string]$RegionList = 'halow,storage,camera,display,pmic,powerin,ddr',
     [int]$Timeout = 300,
     [int]$CeilingMB = 1150
 )
@@ -29,7 +30,8 @@ $ErrorActionPreference = "Continue"
 $root = Split-Path -Parent (Split-Path -Parent $MyInvocation.MyCommand.Path)
 Set-Location $root
 
-$regions = @('halow', 'storage', 'camera', 'display', 'pmic', 'powerin', 'ddr')
+# the list comes from the caller so a partial re-run is one argument, not an edit
+$regions = $RegionList -split ',' | ForEach-Object { $_.Trim() }
 $runner  = Join-Path $root 'generators\run_copperline.ps1'
 
 foreach ($r in $regions) {

@@ -37,8 +37,14 @@ VIA_DIA, VIA_DRILL = 0.35, 0.15      # SMALL class: 0.6 A, enough for a bypass p
 # Offsets tried in order, closest first. 0.55 mm is the smallest that clears a
 # 0402 neighbour at 0.09 mm with a 0.35 mm via; 1.1 mm is the last before the
 # stub itself becomes the problem.
+# Radii beyond 0.85 mm are tried last and are MEASURED to be a net loss on this
+# board: 1.10/1.40 mm placed 41 vias instead of 34, but introduced 4 shorts and
+# left one more ratsnest link open (754 vs 753), because a 1.4 mm stub is long
+# enough to clip routed copper in the gaps the shorter reach refuses outright. The
+# shipped board was built with the first three radii only; keep them listed so a
+# future run can be judged against this measurement rather than rediscovering it.
 OFFSETS = []
-for r in (0.55, 0.70, 0.85):
+for r in (0.55, 0.70, 0.85, 1.10, 1.40):
     for deg in range(0, 360, 30):
         OFFSETS.append((r * math.cos(math.radians(deg)),
                         r * math.sin(math.radians(deg))))
