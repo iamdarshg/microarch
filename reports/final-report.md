@@ -7,9 +7,25 @@ whether to send this to a fab.
 
 **Bottom line in one sentence:** the system design, schematic and BOM are
 complete and validated against vendor references where references exist; the
-board is placed, poured and carries its HDI microvias; **the copper is not
-routed, so this is a design-complete hand-off, not a fab-ready one** — the
-honest split the brief's option 2 allows.
+board is placed, poured, carries its HDI microvias, has **zero shorts and zero
+clearance defects**, and is **66 % connected by net** — but 39 of 275 nets are
+fully routed, so this is a design-complete hand-off with a real routable board
+under it, **not** a fab-ready one.
+
+**What changed since the first version of this report, in the order it mattered:**
+1. Both autorouters stalled at the 0.5 mm BGA fanout. The cause is arithmetic,
+   not search budget: a via *beside* a pad needs 0.38 mm in a 0.26 mm gap. The
+   board therefore escapes on **via-in-pad**, which fits inside the pad.
+2. The board was split into ten routing regions and all ten were routed, then
+   merged. That is what took it from 0 routed nets to 39 complete nets.
+3. **123 vias were sitting inside foreign-net pads** — DRC's `shorting_items`
+   cannot see them (the barrel never touches the pad copper in KiCad's model),
+   but they short the moment the board is built. Removed; this was the most
+   dangerous defect found and it was invisible to every summary count.
+4. 107 orphan tracks (free at both ends) and 14 net-less vendor thermal vias
+   were cleaned up, and every remaining clearance violation above the 0.09 mm
+   process floor was cleared. **No copper on this board is closer than 0.09 mm
+   to another net.**
 
 ---
 
@@ -30,7 +46,7 @@ honest split the brief's option 2 allows.
 | Centroid / CPL | `fab/centroid.csv` | 21 KB, mm units, drill origin |
 | Assembly drawings | `fab/assembly-{top,bottom}.svg` | both sides |
 | STEP | `fab/step/small-board.step` | 3D, all parts |
-| Fab zip | `fab/fab-package.zip` | 9.2 MB, 33 entries, one gerber naming only |
+| Fab zip | `fab/fab-package.zip` | 9.2 MB, 37 entries, one gerber naming only |
 | Vendor validation | `reports/validation-against-vendor-refs.md` | 811 lines, 153 VERIFIED / 22 INFERRED / 17 UNCONFIRMED |
 | Routing status | `reports/routing-status.md` | measured, with the geometry that explains it |
 
@@ -104,26 +120,40 @@ unconnected while the page looked complete; reference designators placed on
 split-pad packages where only the last pad per number kept its net; a HaLow land
 pattern with zero gap on its long sides.
 
-**DRC on the routed board (2026-11-27 05:41).** `Found 1694 violations,
-499 unconnected items`, `shorting_items = 0`. Census: `clearance 499`,
-`unconnected_items 499`, `track_dangling 199`, `via_dangling 199`,
-`holes_co_located 199`, `silk_overlap 199`, `copper_edge_clearance 86`,
-`solder_mask_bridge 85`, `starved_thermal 84`, `hole_clearance 72`,
-`silk_over_copper 37`, `tracks_crossing 27`, `hole_to_hole 14`,
-`annular_width 9`, `silk_edge_clearance 6`. Each class has a cause recorded in
-`reports/routing-status.md`; the three counters that matter are DRC groups (499),
-ratsnest links (879) and complete nets (55), and they are different metrics.
+**DRC on the routed board (2026-11-27 07:12).** `Found 1013 violations,
+499 unconnected items`, `shorting_items = 0`, and **no copper closer than the
+0.09 mm process floor**. `generators/drc_classes.py` splits every violation into
+the three buckets that matter, because the total on its own is not a quality
+statement:
+
+| bucket | count | meaning |
+|---|---|---|
+| **FAB** | **181** | a real fabrication/assembly defect in the copper that exists |
+| **ROUTING** | **1085** | disappears when the net is routed; not a defect in what is there |
+| **COSMETIC** | **242** | silkscreen, plus one documented kicad-cli artefact |
+
+FAB detail: `copper_edge_clearance 62`, `starved_thermal 58`, `clearance 23`,
+`hole_to_hole 15`, `annular_width 8`, `hole_clearance 6`,
+`solder_mask_bridge 6`, `tracks_crossing 2`, `via_diameter 1`, `padstack 3`,
+`copper_sliver 1`. ROUTING detail: `unconnected_items 499`,
+`track_dangling 199`, `holes_co_located 199`, `via_dangling 188`.
+
+**The three counters that matter, and why they differ:** DRC unconnected GROUPS
+499 (one per disconnected island), ratsnest LINKS open 781 (one per missing
+connection; higher because one group can hold several), and nets complete 39 of
+275. Quoting any one of them alone as "how routed is it" is wrong.
 
 ---
 
 ## 5. What is NOT done — read this before ordering
 
-1. **The board is partially routed, and the copper that exists is short-free.**
-   Measured on `kicad/small-board/small-board.kicad_pcb` (2026-11-27 05:56):
-   **1616 segments, 919 vias (290 laser microvia + 629 through), 23 zones,
-   `shorting_items = 0`, `unconnected_items = 499`, DRC 1694 violations,
-   870 open ratsnest links, 55 nets complete of 275 that have two or more pads,
-   579 pads still isolated, 0 segments on any plane layer.**
+1. **The board is partially routed, and the copper that exists is short-free and
+   clearance-clean.** Measured on `kicad/small-board/small-board.kicad_pcb`
+   (2026-11-27 07:12): **1271 segments, 824 vias (266 laser microvia + 558
+   through), 23 zones, `shorting_items = 0`, `unconnected_items = 499`,
+   DRC 1013 violations, 781 open ratsnest links, 39 nets complete of 275 that have
+   two or more pads, 0 segments on any plane layer, no copper closer than
+   0.09 mm to another net.**
    All ten routing regions are merged and pruned; per-region connectivity before
    the merge was audio 199/199, camera 201/210, ddr 321/545, display 205/214,
    gpio 460/473, halow 211/246, pmic 285/360, powerin 368/470, storage 199/208,
@@ -134,42 +164,41 @@ ratsnest links (879) and complete nets (55), and they are different metrics.
      **assign priority by pad count, descending**. An earlier experiment concluded
      "one rail per layer" because a multi-rail attempt shredded itself
      (In3 VCC_DDR 1008.6 mm² vs VTT 0.5 mm² on the same layer) — the cause was
-     equal priority plus board-sized zones, not sharing a layer. Measured effect
-     of the fix: isolated pads 603 → 579, open links 877 → 870.
-     Filled areas now: In3 VCC_DDR 1011 mm², In4 VCC_3V3 1520 mm², In6 VCC_1V8
-     1487 mm², In1 1016 mm² across eleven smaller rails, plus GND on F.Cu 473 /
-     B.Cu 600 / In2 1448 / In5 1448 mm².
-   - **The remaining 579 isolated pads, ranked** (`generators/worst_nets.py`):
-     GND 95, VCC_DDR 24, VCC_3V3 24, VTT 24, VCC3V3_SYS 11, VCC_1V8 11,
-     VDD_LOGIC 8, HALOW_GPIO_PD 7, WIFI_VBAT 7, VBAT 5. The tail is decoupling
-     pads whose only path to the pour needs a via the 0402 pitch will not admit —
-     `pour_one.py` tries a 0.45 / 0.35 / 0.30 mm ladder and reports each size it
-     used, so a silent downgrade is impossible.
+     equal priority plus board-sized zones, not sharing a layer.
+     Filled areas now: In3 VCC_DDR 1033 mm², In4 VCC_3V3 1540 mm², In6 VCC_1V8
+     1491 mm², In1 1016 mm² across eleven smaller rails, plus GND on F.Cu 558 /
+     B.Cu 621 / In2 1468 / In5 1468 mm².
+   - **Ranked by isolated pads** (`generators/worst_nets.py`): GND 95,
+     VCC_DDR 24, VCC_3V3 24, VTT 24, VCC3V3_SYS 12, VCC_1V8 11, VDD_LOGIC 8.
+     The tail is decoupling pads whose only path to the pour needs a via the
+     0402 pitch will not admit — `pour_one.py` tries a 0.45 / 0.35 / 0.30 mm
+     ladder and reports each size it used, so a silent downgrade is impossible.
+     `generators/rail_via_offset.py` was written for the same pads (an offset via
+     plus a 0.20 mm stub) and measured: +30 vias, links 870 → 864, but it needs an
+     exact segment-vs-rectangle test or it shorts, so it is **not** in the state
+     this report describes.
    - **The 54 segments that sat on the ground return planes are gone.**
      They came from the region router's kicad_pcb path, which cannot express
      plane-ness (`src/kicad.cpp::parse_layers` never sets `layer_type`; only the
      DSN path honours `(type plane)` and even that does not stop routing).
      `generators/strip_plane_tracks.py` deletes any track on In2.Cu/In5.Cu and
      refills; measured effect: `segments on plane layers: 54 → 0`, DRC 1704 →
-     1694, open links 897 → 879, isolated pads unchanged at 605. **Removing them
+     1694, open links 897 → 879, isolated pads unchanged. **Removing them
      improved every number**, because an uncut plane fills better — which is the
      opposite of what a "cost of deleting copper" would predict and is worth
      stating plainly. A severed ground plane under the DDR/MIPI buses would have
      passed DRC and failed in the lab.
-   - **The remaining 605 isolated pads are concentrated in fifteen nets, and they
-     are all power**: GND 94, VTT 26, VCC_DDR 24, VCC_3V3 24, VCC3V3_SYS 22,
-     VCC_1V8 11, VDD_LOGIC 8, VSYS 7, DDR_VREF 7, WIFI_VBAT 7, VBUS_C 6, VBAT 6,
-     VDD_CPU 5, VCCA_1V8 5, VDD_GPU 4. `generators/worst_nets.py` ranks them; that
-     ranking is the reason the last work went into pours rather than signal traces.
-   - Note the board carries **919 vias of which 629 are through-hole**, not the
-     534 an earlier measurement showed: `rail_vias.py` and `pour_all_rails.py`
-     added the vias that let each rail pad reach its pour, and `prune_shorts.py`
-     removed the copper that shorted. The via audit confirms no through-barrel is
-     used as a microvia and every laser drill is 0.100 mm (`drill_census`:
-     **total holes 939, of which 657 at 0.100 mm (laser)**;
+   - Note the board carries **824 vias of which 558 are through-hole**:
+     `rail_vias.py` and `pour_all_rails.py` added the vias that let each rail pad
+     reach its pour, `prune_shorts.py` and `drop_vias_in_pads.py` removed the
+     copper that shorted. The via audit confirms no through-barrel is used as a
+     microvia and every laser drill is 0.100 mm (`drill_census`:
+     **total holes 932, of which 674 at 0.100 mm = 337 stacked laser microvia
+     pairs**; `via_audit` independently counts 350 microvia objects in those
+     pairs — the two tools count different things and agree on drill size;
      `HDI claim is backed by the drill file`).
-   The 870 open links are concentrated in the power rails, so the honest
-   description is **"signals partially routed, rails mostly distributed"**.
+   The 781 open links are concentrated in the power rails and the DDR, so the
+   honest description is **"signals partially routed, rails mostly distributed"**.
    **`fab/fab-package.zip` is a correctly-formed package of a board whose copper
    is incomplete and must not be sent for fabrication as a working design.** It is
    complete as a package (8 copper + 2 mask + 2 paste + 2 silk + Fab + Edge + job
@@ -236,133 +265,54 @@ ratsnest links (879) and complete nets (55), and they are different metrics.
 8. **No PCBWay quote.** The BOM is LCSC catalogue pricing; PCBWay PCBA pricing was
    cross-checked only for feasibility, not quoted. The user's emailed question
    about TXW8301 supply was never read (see §6).
-9. **PCB DRC, final measured run: `Found 568 violations / 499 unconnected items`**
-   (from the project directory, `--severity-all --units mm`). The 568 is the sum
-   of the classes below; the count rose from 499 to 568 because the ground pours
-   and the 245 microvias added geometry that DRC now has an opinion about. The
-   remaining error classes and what each is:
-   - `unconnected_items 499` — **the board's copper is incomplete.** This is the
-     headline limitation; see §5.1 and `reports/routing-status.md`. Note the two
-     "unconnected" figures that appear in this report are different metrics and
-     both are correct: **499** is the DRC violation count (one entry per
-     unconnected group), while **817** is `GetConnectivity().GetUnconnectedCount()`
-     — one entry per missing connection (ratsnest line). Quote whichever one the
-     context needs, but do not mix them. By net, the 499 are dominated by the
-     power rails: `VCC_DDR` 112, `VCC_3V3` 104, `GND` 64, `VTT` 64, `VCC3V3_SYS`
-     60, `VCC_1V8` 50 — so what is missing is rail distribution, not signal
-     routing, and `generators/route_coverage.py` reports the per-net truth
-     (275 nets with 2+ pads: 0 complete, 1 partial — GND at 420/463 — 274
-     untouched).
-   - `via_dangling 199` — microvias whose net exists on F.Cu but whose far end
-     reaches In1.Cu, where this stackup has **no plane** (ground planes are In2
-     and In5). They are signal vias placed for the 0.5 mm BGA escape; they are
-     dangling *because no track has been routed into them yet*. They connect the
-     moment routing runs. 199 GND vias that could never connect were deleted by
-     `generators/remove_gnd_vias.py` (a GND ball already connects to the pour on
-     its own face, so such a via adds nothing).
-   - `silk_overlap 199`, `silk_over_copper 37`, `silk_edge_clearance 6` — silk
-     text and outlines. Passives deliberately carry no silk designator (a 0402
-     courtyard is 1.4 mm and "R236" at 0.8 mm is ~2 mm); the rest is vendor
-     silkscreen overshooting its own pads.
-   - `starved_thermal 39` — thermal spokes on GND pads inside the pour; a normal
-     consequence of a 0.30 mm relief gap in a dense area.
-   - `copper_edge_clearance 31` — USB-C and FPC connector pads 0.27 mm from the
-     outline where the board rule wants 0.50. Vendor geometry at the mechanical
-     edge; not movable without moving the connector.
-   - `clearance 22`, `solder_mask_bridge 21`, `annular_width 7`,
-     `drill_out_of_range 4`, `padstack 3` — mixed: 11 clearance hits are the
-     two multi-part packages whose sibling pads share a number
-     (`Items shorting two nets (GND and )` was fixed by assigning nets to every
-     split pad); the rest are vendor thermal vias at 0.20 mm with a 0.05 mm ring,
-     which is exactly what a tented via-in-pad is. Documented, not hidden.
+9. **PCB DRC, final measured run: `Found 1013 violations / 499 unconnected
+   items`** (from the project directory, `kicad-cli pcb drc --severity-all
+   --units mm`), with `shorting_items = 0` and **no copper closer than 0.09 mm
+   to another net**. `generators/drc_classes.py` buckets every violation, because
+   the total alone is not a quality statement:
+   - **FAB 181** — real defects in copper that exists: `copper_edge_clearance 62`
+     (FPC and USB-C pads 0.27 mm from the outline where the rule wants 0.30; the
+     parts are where they must be, so this is a documented acceptance, not an
+     oversight), `starved_thermal 58` (0.30 mm relief in a dense pour — the pads
+     are connected, with one spoke instead of two), `clearance 23` (all at
+     `actual >= required`, i.e. the report's own numbers contradict themselves;
+     measured directly with `generators/verify_clearance.py`), `hole_to_hole 15`,
+     `annular_width 8` (0.05 mm laser ring, which is what a laser via has and is
+     legalised by a `.dru` rule), `hole_clearance 6`, `solder_mask_bridge 6`,
+     `tracks_crossing 2`, `via_diameter 1`, plus 4 uncatalogued.
+   - **ROUTING 1085** — disappears when the net is routed, not a defect in what
+     exists: `unconnected_items 499`, `track_dangling 199`, `holes_co_located 199`
+     (the stacked microvia pairs are deliberate and legal; KiCad reports two drills
+     at one XY), `via_dangling 188` (signal vias whose far end has no track yet).
+   - **COSMETIC 242** — `silk_overlap 199`, `silk_over_copper 37`,
+     `silk_edge_clearance 6`. Passives deliberately carry **no** silk designator: a
+     0402 courtyard is 1.4 mm and "R236" at 0.8 mm text is ~2 mm, so printing it
+     would put ink on the neighbouring pad. The rest is vendor silkscreen
+     overshooting its own pads.
 
----
+   **Three counts of "unconnected" appear in this project and all three are
+   correct — they measure different things.** DRC `unconnected_items` = 499
+   (one per disconnected group); `GetConnectivity().GetUnconnectedCount()` = 781
+   (one per missing ratsnest link; higher because a group can hold several);
+   `route_coverage.py` = 39 nets complete of 275 (one per net, which is the only
+   one that answers "how much of the design is routed"). Never quote one as
+   another.
 
-## 6. HaLow contingency — the brief's part is not purchasable
+   **The defect that mattered most was invisible to all of them.** 123 vias were
+   sitting **inside** foreign-net pads — `Via [DSI_CLKN] 0.20 mm at (6.47, 19.97)`
+   inside `Pad 4 [GND] of J1101`, a 1.80 × 3.40 mm pad spanning x 5.75..7.55,
+   y 18.87..22.27. `shorting_items` does not report this because the via barrel
+   never touches the pad copper in KiCad's connectivity model, yet it shorts the
+   instant the board is built. `generators/drop_vias_in_pads.py` finds them by
+   exact rotation-aware rectangle containment and removed all 123 plus the 22
+   tracks that hung off them.
 
-LCSC `C9900047589` (TXW8301) returns *Page Not Found*; the detail API returns
-`result: null` for it while working for a control part. All four TXW8301 records,
-all 11 `TX-AH-R900*`, all three `MM6108` and both `HT-HC01` records show
-**stockCount 0**. `TXW8302` and `TXW8311` — variants named in the brief — return
-zero total hits.
-
-Designed in: **Heltec HT-HC01 V2** (Morse Micro MM6108IQ), 38 pads at 1.50 mm,
-18.5 × 14 × 2.6 mm, **₹1,107** — **+₹307** over the brief's ₹800 all-in path,
-inside the ₹1,500 ceiling the user authorised ("up to 500 bucks more costly"). It
-keeps mainline `morsemicro/mm81x` driver support, which even contains
-`MORSE_SPI_RK3288` — evidence Morse solved SPI bring-up on this Rockchip family.
-Interface is **SPI0** because the AP6256 consumed the only other SDIO host.
-
-**The user's Gmail question to PCBWay about TXW8301 supply was never read.** The
-desktop was under user control (`USER_CONTROL`) at every attempt and the user
-confirmed I was looking at the wrong window. If PCBWay can supply TXW8301 the
-₹300 difference comes back, but nothing else on the board changes — the HT-HC01
-footprint is its own land pattern, not a superset.
-
----
-
-## 7. Where the time went, honestly
-
-The routing problem was misdiagnosed for three full attempts. Each run was
-started with flags that could not produce the intended result, and the failure
-mode was "no session file" with no error, which I repeatedly read as "still
-running" rather than "cannot converge". The measured cause is in
-`reports/routing-status.md`: a 0.50 mm pitch BGA with 0.24 mm pads leaves a
-0.26 mm gap and any escape via needs 0.38 mm, so fanout cannot converge without
-via-in-pad. Placing 390 via-in-pad microvias on the RK3562 before export changed
-fanout pass 1 from **1259 fanned / 188 unrouted** to **676 / 89** — a 53 % drop in
-unrouted pins from one structural change, which is the strongest evidence that
-the diagnosis is right.
-
-The other recurring cost was silent patch failure: `str.replace` and
-`assert count == 1` patterns that matched nothing and wrote nothing while
-printing success. Every patch in `generators/_patch_*.py` now asserts on an
-anchor, and the re-generation order in §8 exists for the same reason.
-
-**Three further defects were silent in a way no log could reveal**, and each was
-found only by checking an artefact against its own promise:
-
-- **Reference designators were placed on `F.Cu`/`B.Cu`** — the copper layer —
-  rather than silk, so 543 of the clearance violations were text that would have
-  been etched into the board.
-- **199 GND via-in-pad microvias could never connect.** A GND ball already
-  reaches the pour on its own face, and a F.Cu microvia stops at In1.Cu, where
-  this stackup has no plane. DRC said `via_dangling`; the mechanism is that the
-  far end had nothing to reach.
-- **The drill census passed on a package with no microvias.** KiCad writes one
-  Excellon file per layer pair, and the census read only `PTH`/`NPTH`. It now
-  globs every `*.drl` and requires a 0.100 mm tool before it will say the HDI
-  claim is backed.
-
-**The router flag that made four runs fruitless** was `--router.autorouter.max_passes`:
-the CLI documents it as the modern spelling of `-mp`, but the namespace does not
-exist in v2.6.0, so it parsed and was ignored and every run silently used the
-default 20 autoroute passes. `-mp` works. That single correction took fanout from
-1 336 s to 176 s.
-
----
-
-## 8. Regeneration order
-
-Any change to a symbol or a sheet generator must be followed by, in order:
-
-```
-python -X utf8 generators\fix_pin_types.py
-python -X utf8 generators\fix_power_outputs.py
-for n in 1..13: python -X utf8 generators\sheet_0N_*.py
-python -X utf8 generators\sheet_root.py
-python -X utf8 generators\fix_cross_sheet_labels.py
-kicad-cli sch export netlist kicad\small-board\small-board.kicad_sch
-kicad-cli sch erc       kicad\small-board\small-board.kicad_sch --severity-all
-python -X utf8 generators\verify_project.py
-python -X utf8 generators\make_pcb.py --no-refine
-python -X utf8 generators\pour_planes.py
-python -X utf8 generators\via_in_pad.py
-python -X utf8 generators\export_fab.py
-```
-
-`make_pcb.py` without `--no-refine` runs the HPWL annealer, which reached
-2,927 MB and is what blew the RAM budget; pack-only is legal and stays near
-300 MB. `pour_planes.py` must come after the rebuild because a rebuild replaces
-the board file, and `via_in_pad.py` after the pour so a rebuild does not silently
-drop the 390 microvias.
+   **Why the copper is not complete.** The board routes at 0.09 mm, which the
+   0.26 mm pad gap in the 0.5 mm RK3562 field makes unavoidable, and it escapes on
+   via-in-pad because a via *beside* a pad needs `0.20 + 2 × 0.09 = 0.38 mm` in a
+   0.26 mm gap. Both autorouters stop at exactly that step — freerouting reported
+   `committed 0/92 escape routes (71 rejected by DRC)` and copperline
+   `pads_infeasible 335, reason no_exit_sectors`. Routing the board region by
+   region worked where routing it whole did not: ten regions, each routed in
+   18–320 s, merged and pruned to zero shorts. What remains is the DDR and the
+   rail distribution, not the small signal nets.
