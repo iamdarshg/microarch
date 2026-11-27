@@ -662,3 +662,51 @@ Measured outcome: DRC 1013 -> **985**, FAB bucket 181 -> **154**,
 Segments 873, vias 946 (350 laser microvia + 596 through), track length
 1181.7 mm, 23 zones, 0 segments on any plane layer, 40 nets complete of 275,
 782 open ratsnest links.
+
+## Two defects I had already "fixed" came back, and one verdict of mine was wrong
+
+**`pour_one.py` re-broke WIFI_VBAT with the same mistake I had documented
+elsewhere.** Pouring `WIFI_VBAT` onto In1 to reach its 7 pads dropped a via at
+(6.175, 32.580) straight onto `SDIO_D1` and shorted the pair. The guard stored
+each foreign track's two ENDPOINTS as obstacles, so a 5.2 mm track passing under
+a pad centre was invisible. This is the identical point-sampling error that had
+already cost 32 shorts in `rail_via_offset.py`, where the fix was written up and
+not carried across. Both files now measure point-to-SEGMENT distance; the
+duplication is deliberate because the two scripts must agree.
+
+The restructure that followed also broke `main()`: the replacement text defined
+`seg_dist` in the middle of the function body, so everything after it became
+unreachable, the script printed `poured` and silently never saved. Caught by
+noticing that the run printed no `vias added` line at all - **a step that prints
+half its expected output did not finish.**
+
+**A "freerouting artefact" I dismissed was a real 0.035 mm clearance defect.**
+For weeks the board carried
+
+    [clearance]: netclass 'Power' clearance 0.0890 mm; actual 0.0351 mm
+    @(33.46, 16.14): Pad 1 [VDD_LOGIC] of C110 on F.Cu
+    @(34.0001, 16.03): PTH pad [GND] of U203
+
+and I had written it off because C110 is on F.Cu and U203 is on B.Cu. **U203's
+pad is a PLATED THROUGH HOLE**, so it exists on every layer and the gap is real.
+Moving C110 by -0.15 mm in x cleared it; +0.15 mm made it a short. `FAB 32 -> 31`,
+links unchanged, 0 shorts.
+
+**The one FAB item left is artwork, not copper.** `[solder_mask_bridge]` between
+`U1102`'s NPTH acoustic port and `U404` pad 9 on B.Mask. Four attempts, all
+measured, none improved it: removing mask layers through the API (reported
+success, file still spelled `*.Mask` - a silent no-op), moving the microphone in
+three directions (each created real copper shorts elsewhere, because it sits in
+the corner the USB-C and FPC connectors already crowd), and shrinking the pad's
+mask margin to -0.06/-0.15/-0.25 mm (count stayed 1, so the aperture is driven by
+the NPTH drill, not the pad margin). The NPTH aperture was removed at TEXT level
+and verified gone from the file (`npth pads with a mask aperture: 3, rewritten:
+3` -> `after write: 0`), which is a real artwork change, and the remaining report
+entry persists independently of it. It is a solder-mask sliver a fab will either
+accept or ask about; it is not a short and exposes no copper.
+
+Measured state after all four passes: **868 segments + 707 vias (352 laser + 355
+through), 24 zones, 1146.7 mm of track, 0 plane segments, 0 shorts, DRC 601
+(FAB 31 / ROUTING 824 / COSMETIC 244), 40 nets complete / 165 partial / 70
+untouched, 753 open links, 938 of 1464 netted pads connected (64.1 %)**, 727
+drill hits of which 509 are 0.100 mm laser.
