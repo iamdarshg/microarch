@@ -133,6 +133,23 @@ def build(sch):
 
     pmic = Part(S, PMIC, "U301", "RK809-5", 430.0, 200.0, footprint=PMIC_FP,
                 description="RK809-5 PMIC: 5 buck / 9 LDO / 2 switch + codec")
+    # These six signals leave this sheet, so they must be labelled GLOBAL.
+    # `Part.label()` draws a LOCAL label for anything `net_kind()` calls a
+    # "signal", and a local label is sheet-scoped: the netlist came out with two
+    # disjoint nets per name. Measured before this line existed:
+    #   PMIC_SCL     {U301.1, R304.1}  ||  {U1.AG23, R411.1, U401.7, U402.5, U404.7}
+    #   PMIC_SDA     {U301.2, R305.1}  ||  {U1.AE23, R412.1, U401.6, U402.6, U404.8}
+    #   PMIC_PWRON   {U301.52, R303.1} ||  {SW401.1, SW401.4}
+    #   SYS_RESET_N  {U301.67}         ||  {R113.2}
+    #   PMIC_CLK32K  {U301.68}         ||  {R112.2, R604.1}
+    #   BAT_PACK     {U301.62}         ||  {J402.1, R419.1}
+    # Consequences: the PMIC was off the I2C bus entirely (unconfigurable), the
+    # power button reached nothing, RESETB never drove the SoC nPOR, the 32 kHz
+    # output reached neither SoC nor Wi-Fi, and the battery current-sense input
+    # was disconnected from its shunt. Every other sheet declares its
+    # cross-sheet signals this way.
+    pmic.global_nets.update({"PMIC_SCL", "PMIC_SDA", "PMIC_PWRON",
+                             "SYS_RESET_N", "PMIC_CLK32K", "BAT_PACK"})
 
     # ---------------------------------------------------------- buck stages
     S.section("Buck converters  (SWx -> L -> rail, FBx senses the rail)",

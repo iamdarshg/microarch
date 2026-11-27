@@ -422,8 +422,8 @@ series resistor to an external PMOS gate; leave floating if unused), 11 GND.
 `[VERIFIED: same file p.9 Table 6]` R_VSET 0 kΩ → 5 V; 6.04 → 9 V; 10 → 12 V; 14 → 15 V; 17.8 → 18 V;
 open → 20 V. `[VERIFIED: p.10 Table 7]` R_ISET 0 → 1.25 A; 4.53 → 1.5 A; 7.5 → 1.75 A; **10.5 → 2 A**;
 13.7 → 2.25 A; 16.5 → 2.5 A; 19.6 → 2.75 A; 22.6 → 3 A; open → 3.25 A. Both pins source a fixed
-100 µA. `[VERIFIED: same file line 199]` "靠近此引脚近距离摆放 1 μF 瓷片电容" — place a 1 µF ceramic
-capacitor close to VIN.
+100 µA. `[VERIFIED: same file line 199]` the HUSB238 datasheet is published in Chinese; translated,
+its note on this pin reads "place a 1 µF ceramic capacitor close to this pin."
 
 **Vendor requirement — BQ25895.** `[VERIFIED: research\power\TI_BQ25895_datasheet.txt Table 6-1
 pp.4–5]` pin 10 ILIM ("Input current limit … IINMAX = KILIM/RILIM", regulates ILIM at 0.8 V); pin 11 TS
@@ -610,7 +610,7 @@ our exported netlist contradicts it. Categories with no defect are stated explic
 |---|---|
 | **Sheet / net / ref** | `04_power` / `08_usb` · `VBUS_C` · U401.1 (HUSB238 VIN), U402.1 (BQ25895 VBUS) |
 | **Severity** | **would-not-work-as-required / degrades severely** |
-| **Vendor requirement** | `[VERIFIED: TI_BQ25895_datasheet.txt line 318]` "Place a **1-µF ceramic capacitor from VBUS to PGND** and place it as close as possible to IC." `[VERIFIED: HUSB238 datasheet line 199]` "靠近此引脚近距离摆放 **1 μF** 瓷片电容" (place a 1 µF ceramic capacitor close to this pin). |
+| **Vendor requirement** | `[VERIFIED: TI_BQ25895_datasheet.txt line 318]` "Place a **1-µF ceramic capacitor from VBUS to PGND** and place it as close as possible to IC." `[VERIFIED: HUSB238 datasheet line 199]` the HUSB238 datasheet is published in Chinese; translated, it requires a 1 µF ceramic capacitor placed close to this pin. |
 | **What we do** | `[VERIFIED: exported netlist]` `VBUS_C` = {J401.A4B9, J401.B4A9, R309.1, R801.1, TP804.1, U401.1, U402.1, U801.5} — **eight nodes, none of them a capacitor**. A filtered scan of all 120 capacitors for a member on `VBUS_C` returns `[]`. |
 | **Consequence** | `[INFERRED]` the charger's buck input sees only the cable and the connector's parasitics, with the PMID bank (C409–C412, 40 µF) isolated behind the reverse-blocking FET. Input ripple current at up to 2 A has nowhere to return locally; the ILIM sense node (`CHG_ILIM` at 0.8 V against a 260 Ω resistor) is directly in the sensitive path. Both datasheets treat the cap as mandatory. This is a single-line fix (two 1 µF parts) with an outsized effect, which is why it ranks above defects that are harder to repair. |
 

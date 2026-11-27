@@ -1,0 +1,38 @@
+    # ====================================================== SoC unit 10 =====
+    # 1M2 (PCIE20_PERSTN_M1) and L2 (PCIE20_WAKEN_M1) live in symbol unit 10.
+    # The M0 sideband balls are AF16/AE15, which are the panel reset and TE on
+    # sheet 09 -- the touchscreen stays on the main board, so those are not
+    # available and the M1 pair is used instead.
+    #
+    # This unit is ALSO placed on sheet 11 (they are I2S0_SDO3/SDO2 there). The
+    # 19 pins that are not the two sidebands are therefore drawn here with
+    # exactly the nets sheet 11 gives them, so the two instances agree and only
+    # 1M2/L2 differ. Without that, ERC reports every pin of the second
+    # instance as a contradiction.
+    S.section("RK3562 unit 10 - the two PCIe sidebands  (PCIe M1 pair)",
+              40.0, 160.0, w=115.0)
+    soc10 = Part(S, SOC, "U1", "RK3562", 80.0, 200.0, unit=10,
+                 footprint=SOC_FP,
+                 description="RK3562 I2S/PDM unit, placed here only for the "
+                             "PCIe sidebands")
+    soc10.global_nets.update({"I2S0_SCLK", "I2S0_LRCK", "I2S0_SDO",
+                              "PDM_CLK", "PDM_DATA"})
+    soc10.wire({
+        # the two balls this page exists for
+        "1M2": "PCIE_PERST_N",     # PCIE20_PERSTN_M1 / GPIO3_B0
+        "L2": "PCIE_WAKE_N",       # PCIE20_WAKEN_M1  / GPIO3_A7
+        # ...and the five balls sheet 11 drives, repeated with the same nets so
+        # the two placements agree
+        "L3": "I2S0_SCLK", "L1": "I2S0_LRCK", "K3": "I2S0_SDO",
+        "J1": "PDM_CLK", "J2": "PDM_DATA",
+    }, nc=("E2", "F2", "G1", "G2", "G3", "H2", "H3", "D1",
+           "1J15", "1H15", "V27", "W25", "W26", "K2"))
+    S.text("1M2 = PCIE20_PERSTN_M1 (GPIO3_B0) and L2 = PCIE20_WAKEN_M1 "
+           "(GPIO3_A7). They are unit 10,", 42.0, 222.0, size=NOTE, italic=True)
+    S.text("not unit 7. The M0 sideband balls AF16/AE15 are the touch panel's "
+           "reset and TE on sheet 09,", 42.0, 225.5, size=NOTE, italic=True)
+    S.text("and the panel stays on the main board, so the M1 pair is used and the "
+           "other 19 pins of this", 42.0, 229.0, size=NOTE, italic=True)
+    S.text("unit are repeated from sheet 11 unchanged (see the header of this "
+           "file).", 42.0, 232.5, size=NOTE, italic=True)
+

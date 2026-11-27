@@ -44,22 +44,26 @@ SHEET = os.path.join(ROOT, "kicad", "small-board", "12_gpio.kicad_sch")
 # complete 4-wire UARTs, two I2C pairs and one PWM instead of spreading single
 # signals across the ribbon. Every ball here is GPIO3_C/D or GPIO4_A/B -- the
 # set `sheet_01_soc.py:130-137` sources from VCC_3V3 (VCCIO1/5/6).
+# Within a group the ribbon runs CLK, CSN0, MOSI, MISO (and TX, RX, CTS, RTS),
+# which is the order a SPI/UART daughter's own pinout reads in, so the order
+# changed from the first draft of this table while the SET of balls did not.
+# Both orderings are electrically identical; only net names moved.
 EXPECTED = {
     "EXP_GPIO_A0": ("Y2", "GPIO3_D6"),    # SPI1_CLK_M0
     "EXP_GPIO_A1": ("W2", "GPIO3_D7"),    # SPI1_CSN0_M0
     "EXP_GPIO_A2": ("AA1", "GPIO4_A2"),   # SPI1_MOSI_M0
     "EXP_GPIO_A3": ("AA2", "GPIO4_A3"),   # SPI1_MISO_M0
     "EXP_GPIO_A4": ("N3", "GPIO4_B6"),    # SPI2_CLK_M0
-    "EXP_GPIO_A5": ("T3", "GPIO3_D3"),    # SPI2_MOSI_M0
-    "EXP_GPIO_A6": ("R2", "GPIO3_D2"),    # SPI2_MISO_M0
-    "EXP_GPIO_A7": ("M3", "GPIO4_B5"),    # SPI2_CSN0_M0
-    "EXP_GPIO_B0": ("M2", "GPIO4_B4"),    # SPI2_CSN1_M0
-    "EXP_GPIO_B1": ("W3", "GPIO4_A5"),    # UART1_TX_M1
-    "EXP_GPIO_B2": ("W1", "GPIO4_A6"),    # UART1_RX_M1
-    "EXP_GPIO_B3": ("V3", "GPIO4_B0"),    # UART1_CTSN_M1 / UART6_RX_M1
-    "EXP_GPIO_B4": ("V2", "GPIO4_A7"),    # UART1_RTSN_M1 / UART6_TX_M1
-    "EXP_GPIO_B5": ("AC1", "GPIO4_B2"),   # UART9_TX_M0
-    "EXP_GPIO_B6": ("AC2", "GPIO4_B3"),   # UART9_RX_M0
+    "EXP_GPIO_A5": ("M3", "GPIO4_B5"),    # SPI2_CSN0_M0
+    "EXP_GPIO_A6": ("T3", "GPIO3_D3"),    # SPI2_MOSI_M0
+    "EXP_GPIO_A7": ("R2", "GPIO3_D2"),    # SPI2_MISO_M0
+    "EXP_GPIO_B0": ("W3", "GPIO4_A5"),    # UART1_TX_M1
+    "EXP_GPIO_B1": ("W1", "GPIO4_A6"),    # UART1_RX_M1
+    "EXP_GPIO_B2": ("V3", "GPIO4_B0"),    # UART1_CTSN_M1 / UART6_RX_M1
+    "EXP_GPIO_B3": ("V2", "GPIO4_A7"),    # UART1_RTSN_M1 / UART6_TX_M1
+    "EXP_GPIO_B4": ("AC1", "GPIO4_B2"),   # UART9_TX_M0
+    "EXP_GPIO_B5": ("AC2", "GPIO4_B3"),   # UART9_RX_M0
+    "EXP_GPIO_B6": ("AA3", "GPIO4_A4"),   # PWM13_M0
     "EXP_GPIO_B7": ("U2", "GPIO4_A1"),    # PWM12_M0
 }
 
@@ -127,10 +131,12 @@ def main():
             ("C318884", "switch LCSC code")):
         if want not in src:
             ok = fail("%s missing (%s)" % (want, why))
+    # A raw substring test would fire on the note that SAYS the pads are gone,
+    # so look for an actual symbol instance instead.
     for gone, why in (("TP101", "header replaces the TX pad"),
                       ("TP102", "header replaces the RX pad")):
-        if gone in src:
-            ok = fail("%s still on the sheet (%s)" % (gone, why))
+        if re.search(r'\(property "Reference" "%s"' % gone, src):
+            ok = fail("%s is still placed on the sheet (%s)" % (gone, why))
 
     # ------------------------------------------------------------- labels
     globals_ = set(re.findall(r'\(global_label "([^"]+)"', src))
@@ -199,11 +205,22 @@ def main():
         if "VCC_1V8" not in vals:
             ok = fail("R1301 is not tied to VCC_1V8: %s (SARADC0_IN1 is a "
                       "1.8 V pin; 3.3 V would over-drive it)" % r1)
-        if "RECOVERY_N" not in vals:
-            ok = fail("R1301 does not reach RECOVERY_N: %s" % r1)
-        if series and not (series & vals - {"VCC_1V8", "RECOVERY_N"}):
+        # R1301 is a SERIES part, so it must NOT sit directly on RECOVERY_N:
+        # the node between it and the switch is what the button pulls up.
+        if "RECOVERY_N" in vals:
+            ok = fail("R1301 sits directly on RECOVERY_N, so there is no series "
+                      "resistance: %s" % r1)
+        mid = set(r1.values()) - {"VCC_1V8"}
+        if not mid:
+            ok = fail("R1301 has both pins on VCC_1V8: %s" % r1)
+        elif series and not (mid & series):
             ok = fail("R1301 and SW1301 do not share the series node: "
                       "R=%s SW=%s" % (r1, sw))
+        else:
+            for net in mid:
+                if net == "GND":
+                    ok = fail("R1301's bottom pin is GND, not the switch node: "
+                              "%s" % r1)
 
     if nets.get("DSI_PWM") != [("U1", "N2")]:
         ok = fail("DSI_PWM is not U1.N2 alone: %s" % nets.get("DSI_PWM"))

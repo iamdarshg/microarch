@@ -33,28 +33,28 @@
 
 This is the anchor price and it is fully verifiable, including machine-readable stock.
 
-**Product page** — <https://heltec.org/project/ht-hc01-v2-wifi-halow-module/> (HTTP 200, 949,668 bytes). Rendered header shows `$13.90 $11.90` (list struck through → sale price), and the page's own JSON-LD carries `"price":"11.90","priceCurrency":"USD","availability":"https://schema.org/InStock"` for **both** frequency variants.
+**Product page** — <https://heltec.org/project/ht-hc01-v2-wifi-halow-module/> (HTTP 200, 949,668 bytes). Rendered header shows `$13.90 $11.90` (list struck through → sale price), and the page's own JSON-LD carries `"price":"11.90priceCurrency":"USDavailability":"https://schema.org/InStock"` for **both** frequency variants.
 
 **Store JSON API** (undocumented but live) — <https://heltec.org/api/products/ht-hc01-v2-wifi-halow-module> → HTTP 200 `application/json`, 13,898 bytes:
 
 ```
-title            HT-HC01 V2 High TX Power Wi-Fi HaLow Module
-subTitle         MM6108 + FEM, 27±1 dBm high TX power
-price            11.90        regularPrice 13.90        salesQuantity 11
-variations[0]    variationId 01a181f2521e7e19a0428b297946efd3  skuCode ZC-337
-                 Frequency 863~870MHz   price 11.90  regularPrice 13.90
-variations[1]    variationId 01a1914820b87b7b9037618d7be78d80  skuCode ZC-325
-                 Frequency 902-928MHz   price 11.90  regularPrice 13.90
+title HT-HC01 V2 High TX Power Wi-Fi HaLow Module
+subTitle MM6108 + FEM, 27±1 dBm high TX power
+price 11.90 regularPrice 13.90 salesQuantity 11
+variations[0] variationId 01a181f2521e7e19a0428b297946efd3 skuCode ZC-337
+ Frequency 863~870MHz price 11.90 regularPrice 13.90
+variations[1] variationId 01a1914820b87b7b9037618d7be78d80 skuCode ZC-325
+ Frequency 902-928MHz price 11.90 regularPrice 13.90
 ```
 
 **Stock API** — <https://heltec.org/api/products/ht-hc01-v2-wifi-halow-module/stock> → HTTP 200:
 
 ```json
-{"productId":"01a17d31d1c475dfb8debf982325fb20","warehouses":[
+{"productId":"01a17d31d1c475dfb8debf982325fb20warehouses":[
  {"warehouseId":"01a17c04074d71f481489d55ed336e71",
-  "warehouseName":"CN(China)Local Warehouse",
-  "items":[{"productId":"01a181f2521e7e19a0428b297946efd3","stock":21},
-           {"productId":"01a1914820b87b7b9037618d7be78d80","stock":20}]}]}
+ "warehouseName":"CN(China)Local Warehouse",
+ "items":[{"productId":"01a181f2521e7e19a0428b297946efd3stock":21},
+ {"productId":"01a1914820b87b7b9037618d7be78d80stock":20}]}]}
 ```
 
 So: **20 units of the 902–928 MHz variant in stock at Heltec's China warehouse**, priced USD 11.90 each, no MOQ. Both variants carry `realStock: false` on the variation object itself, but the dedicated `/stock` endpoint is authoritative and returns real counts.
@@ -101,7 +101,7 @@ What was tried, and what happened:
 | `curl.exe` with browser UA, 30 s timeout | same 13,897-byte denial (HTTP 200, `pagetype":"access_denied"`) |
 | `r.jina.ai` reader proxy | same denial verbatim, Reference-ID `#0.a472cd17.1795783083.3ab16b25` |
 | `api.allorigins.win`, `corsproxy.io` | **522** / **403** |
-| Mouser Search API `https://api.mouser.com/api/v1/search/keyword?apiKey=…` | **Reachable and it is JSON, not a block page** — but gated on a valid key: with a dummy key it answers HTTP 200 `{"Errors":[{"Id":0,"Code":"Required","Message":"Required",…,"PropertyName":"Request"}],"SearchResults":null}`, and without the `apiKey` parameter the route is 404. So no data without a Mouser account key. |
+| Mouser Search API `https://api.mouser.com/api/v1/search/keyword?apiKey=…` | **Reachable and it is JSON, not a block page** — but gated on a valid key: with a dummy key it answers HTTP 200 `{"Errors":[{"Id":0,"Code":"RequiredMessage":"Required",…,"PropertyName":"Request"}],"SearchResults":null}`, and without the `apiKey` parameter the route is 404. So no data without a Mouser account key. |
 
 **Mouser data was therefore obtained only indirectly, through Octopart's crawled Mouser price breaks** (Octopart is a real page I loaded and its rows are labelled by distributor SKU). Those rows are quoted in §1 and §5 and are the closest thing to a Mouser price available here — but I am labelling them as *Octopart-reported Mouser prices*, not as prices I read on mouser.com.
 
@@ -177,7 +177,7 @@ I could not obtain a single real quote, and I am not going to invent one. What w
 - **DHL** — all `dhl.com/in-en/*` and `dhl.com/cn-en/*` paths time out from PowerShell (22–45 s); via `r.jina.ai` they return **404** pages for `/in-en/import-duty-taxes.html`, `/in-en/home/express/shipping-rates.html`, `/in-en/home/express/rate-guide.html`, `/cn-en/home/express/shipping-rates.html`; `/in-en/home/get-a-quote.html` loads but is only a calculator shell with no rates.
 - **FedEx** — `fedex.com/en-in/shipping/rates.html` returns HTTP 200 but 1,756 bytes of bait page; the "rate card PDF" URL returns `text/html`, not a PDF; the reader version loads 55 k chars of "How to Get Rates and Transit Times" with **no rate table**; "FedEx Ship Manager Lite is currently under maintenance".
 - **UPS India** rates page → 235-byte shell. **Royal Mail** → 403. **DHL.de** → 404. **stamps.com** → 404. **Aramex** calculator → 403. **ParcelHero** → 403.
-- **Forwarders/aggregators** — parcelmonkey 278-byte stub; interparcel, easyship load but expose no price; shopandship.com times out; **superbuy** freight tool → "Page not found" and its API returns `{"state":10008,…,"msg":"请先登录","data":null}` (login required); cssbuy 403/JS; 4px.com 404/empty; ems.com.cn empty; yanwen.com 422; jcex 422; sf-international loads with no rates; PFC Express loads 26 k chars with zero price strings.
+- **Forwarders/aggregators** — parcelmonkey 278-byte stub; interparcel, easyship load but expose no price; shopandship.com times out; **superbuy** freight tool → "Page not found" and its API returns `{"state":10008,…,"msg":data":null}` (login required); cssbuy 403/JS; 4px.com 404/empty; ems.com.cn empty; yanwen.com 422; jcex 422; sf-international loads with no rates; PFC Express loads 26 k chars with zero price strings.
 - **Indian couriers** — dtdc.in international page loads 8,541 chars with no rate; shiprocket.in is domestic-only (international route 404).
 - **AliExpress** does not server-render freight at all: grepping the item dump for `freight`, `shippingFee`, `deliveryFee`, `logistics`, `freeShipping` returned **0 hits for every key**, and the logistics API endpoints return the HTML shell rather than JSON.
 

@@ -214,9 +214,12 @@ def build(sch):
            "ROM samples the pin", 42.0, 309.5, size=NOTE, italic=True)
     S.text("HIGH at power-up to come up in USB download mode. So the button pulls UP, "
            "not down.", 42.0, 313.0, size=NOTE, italic=True)
-    r1301 = Res(S, "R", "R1301", "1k", 80.0, 350.0)
+    # Symbols live in the right half of the section so the explanation column
+    # (x=42..115) cannot run into them; the two halves are joined by the
+    # RECOVERY_PU / RECOVERY_N net names, not by drawn wires.
+    r1301 = Res(S, "R", "R1301", "1k", 170.0, 345.0)
     r1301.both("VCC_1V8", "RECOVERY_PU")
-    sw = Part(S, SW, "SW1301", "RECOVERY", 120.0, 352.0, footprint=SW_FP,
+    sw = Part(S, SW, "SW1301", "RECOVERY", 215.0, 368.0, footprint=SW_FP,
               description="tact switch, maskrom recovery / USB download")
     sw.global_nets.update({"RECOVERY_N"})
     sw.wire({"1": "RECOVERY_N", "2": "RECOVERY_PU",
@@ -225,24 +228,29 @@ def build(sch):
            "contacts are wired in", 42.0, 324.0, size=NOTE, italic=True)
     S.text("parallel (1+4 = RECOVERY_N, 2+3 = RECOVERY_PU) so either one closing "
            "releases the strap.", 42.0, 327.5, size=NOTE, italic=True)
-    S.text("R1301 1k is not optional: RECOVERY_N is also held low by R116, so a direct "
-           "1V8 connection would", 42.0, 333.0, size=NOTE, italic=True)
-    S.text("short the rail to GND through the switch (~180 mA). 1k limits it to 1.8 mA "
-           "while still beating", 42.0, 336.5, size=NOTE, italic=True)
-    S.text("the 10k pull-down by 10:1.", 42.0, 340.0, size=NOTE, italic=True)
-    S.text("VCC_1V8 and not VCC_3V3: SARADC0_IN1 is an analog input in the 1.8 V "
-           "domain, so 3.3 V would", 42.0, 368.0, size=NOTE, italic=True)
-    S.text("over-drive the pad even though the digital level looks the same.",
-           42.0, 371.5, size=NOTE, italic=True)
+    S.text("R1301 1k is there for the runtime case, not for the rail: with only R116 the "
+           "pin would sink", 42.0, 333.0, size=NOTE, italic=True)
+    S.text("1V8/10k = 0.18 mA, which the rail does not care about. It matters if the SoC "
+           "drives this pad", 42.0, 336.5, size=NOTE, italic=True)
+    S.text("LOW at runtime (it is also a SARADC input): a bare switch would then put the "
+           "1V8 rail straight onto", 42.0, 340.0, size=NOTE, italic=True)
+    S.text("a driven-low pad. 1k caps that at 1.8 mA. Divider check: 1k + 10k leaves "
+           "1.64 V at the pin,", 42.0, 343.5, size=NOTE, italic=True)
+    S.text("still above the 1.8 V-domain VIH (~1.26 V), so the strap reads HIGH.",
+           42.0, 347.0, size=NOTE, italic=True)
+    S.text("VCC_1V8 and not VCC_3V3: F26 is SARADC0_IN1, and the die has a dedicated "
+           "SARADC0_AVDD_1V8", 42.0, 372.0, size=NOTE, italic=True)
+    S.text("ball (1E14), so the analog pad is a 1.8 V pin - 3.3 V would over-drive it "
+           "even though the", 42.0, 375.5, size=NOTE, italic=True)
+    S.text("digital level would look the same.", 42.0, 379.0, size=NOTE, italic=True)
     S.text("PROCEDURE: hold SW1301, apply power, release. The boot ROM enumerates the "
-           "USB OTG port (sheet 08)", 42.0, 377.0, size=NOTE, bold=True)
+           "USB OTG port (sheet 08)", 42.0, 383.0, size=NOTE, bold=True)
     S.text("as the rockusb / MaskROM device. Releasing before power-up returns to "
-           "normal eMMC boot.", 42.0, 380.5, size=NOTE, bold=True)
-    S.text("[OPEN] RECOVERY_N is a LOCAL label on sheet 01 today, so this global label "
-           "does not reach it yet;", 42.0, 386.0, size=NOTE, italic=True)
-    S.text("sheet 01 must draw it global. Flagged to the sheet-01 owner and recorded in "
-           "research/io/gpio-expansion-notes.md.", 42.0, 389.5, size=NOTE,
-           italic=True)
+           "normal eMMC boot.", 42.0, 386.5, size=NOTE, bold=True)
+    S.text("[CONSUMERS] RECOVERY_N is global on sheet 01 too, so this button and R116 "
+           "are one net; netlist", 42.0, 390.0, size=NOTE, italic=True)
+    S.text("shows R116.1 + SW1301.1/4 + U1.F26 = 4 nodes across sheets 01 and 12.",
+           42.0, 393.5, size=NOTE, italic=True)
 
     # -------------------------------------------------- expansion pin table
     S.section("GPIO expansion pinout  -  every EXP net is one real SoC ball",

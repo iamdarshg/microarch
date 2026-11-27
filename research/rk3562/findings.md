@@ -31,7 +31,7 @@ Document short-names used in tags:
 - Occupied fine-pitch rows and their ball counts: 1A 15, 1B 15, 1C 14, 1D 14, 1E 15, 1F 13, 1G 15, 1H 15, 1J 15, 1K 15, 1L 15, 1M 15, 1N 15, 1P 15 (there is no 1I row). [INFERRED: census over PIN]
 - Depopulated fine-pitch balls, confirmed absent from the pin list: **1C8, 1D5, 1F6, 1F8**. [INFERRED: census over PIN]
 - Occupied coarse rows and counts: B 27, C 27, AC 27, AE 27, AF 27, AG 23, AA 6, AB 5, AD 6, D 5, E 6, F 4, G 6, H 5, J 5, K 5, L 5, M 6, N 5, P 5, Q 2, R 5, T 5, U 5, V 5, W 5, Y 5. (Q row has only 2 balls; the widest rows are the outer columns.) [INFERRED: census over PIN]
-- **Land pattern / escape recommendation: does not exist in the public documents.** Searches for "land pattern", "escape", "NSMD", "SMD pad", "recommended land", "reflow" over DS21 and TRM1 return zero hits ("stencil" hits only the display-transparency blurb). You must derive the pad geometry from Fig.2-5 yourself. [VERIFIED: DS21 + TRM1, §grep-absence]
+- **Land pattern / escape recommendation: does not exist in the public documents.** Searches for "land patternescapeNSMDSMD padrecommended landreflow" over DS21 and TRM1 return zero hits ("stencil" hits only the display-transparency blurb). You must derive the pad geometry from Fig.2-5 yourself. [VERIFIED: DS21 + TRM1, §grep-absence]
 - MSL3, lead finish / ball material SnAgCu. [VERIFIED: DS21, p17 §2.4 and §2.5]
 - Top marking: line 1 part number, then internal control code, die lot, `YYWW` date code, sub-lot. [VERIFIED: DS21, p15 §2.2]
 
@@ -45,15 +45,15 @@ Document short-names used in tags:
 - **Max total capacity 8 GB.** [VERIFIED: DS21, p7 §1.2.3; TRM1, p760 "Support up to 8GB capacity"]
 - Max density per rank is therefore 8 GB / (ranks): 4 GB/rank for a 2-rank DDR3L/DDR4 build, 2 GB/rank for a 4-rank LPDDR4 build. [INFERRED: arithmetic on the two documented limits above]
 - Burst: "Support DDR burst8 for DDR3/DDR3L/DDR4/LPDDR3 and burst16 for LPDDR4". [VERIFIED: TRM1, p760 §13.1]
-- Bank/bank-group: "Support up to 64-bank (including bank group)"; "Support up to 20-type address mapping". [VERIFIED: TRM1, p760 §13.1]
-- Training present in hardware: "Support RX DQS gate training, write leveling training, write training and read training"; "Support command bus training for LPDDR3/LPDDR4". [VERIFIED: TRM1, p760 §13.1]
+- Bank/bank-group: "Support up to 64-bank (including bank group)Support up to 20-type address mapping". [VERIFIED: TRM1, p760 §13.1]
+- Training present in hardware: "Support RX DQS gate training, write leveling training, write training and read trainingSupport command bus training for LPDDR3/LPDDR4". [VERIFIED: TRM1, p760 §13.1]
 - Asymmetric builds allowed: "Support inconsistent DDR capacity within a rank". [VERIFIED: TRM1, p760 §13.1]
 - DDRPHY_VDDQ must track the DRAM type — exact windows (min/typ/max): DDR3 1.425/1.5/1.575 V; DDR3L 1.283/1.35/1.417 V; LPDDR3 0.994/1.2/1.3 V; DDR4 0.994/1.2/1.3 V; LPDDR4 1.0/1.1/1.21 V; LPDDR4X 0.54/0.6/0.66 V. [VERIFIED: DS21, p24 Table 3-2]
 - DDRPHY_VDDQ absolute max 1.65 V. [VERIFIED: DS21, p23 Table 3-1]
 - DDR VREF is generated on-chip and brought out: **DDR_VREFOUT is ball 1C9**; **DDR_RZQ is ball 1D4**. [VERIFIED: PIN]
 - VDDQ is split across ten balls that must all be fed: **DDRPHY_VDDQ_1..6 = 1E3, 1E5, 1D6, 1E7, 1E9, 1D11**; **DDRPHY_VDDQL_1..4 = 1E4, 1E6, 1E8, 1E10** (the `L` set is the separate low-voltage/termination-adjacent supply). [VERIFIED: PIN]
 - DDR speed bins that Rockchip actually ships DDR init binaries for, from the rkbin `bin/rk35` directory (v1.10 family): 1560, 1392, 1332, 1056, 920 MHz, plus dedicated eye-scan builds `rk3562_ddr_1332MHz_D3_LP3_eyescan_v1.10.bin` and `rk3562_ddr_1332MHz_D4_LP4_4x_eyescan_v1.10.bin`. The naming `{D3_LP3, D4_LP4_4x}` splits DDR3/LPDDR3 tuning from DDR4/LPDDR4/LPDDR4X tuning. [VERIFIED: RKBIN, bin/rk35 listing]
-  → So at the datasheet's 2133 MT/s DDR3L claim, the shipped 1560 MHz DDR clock corresponds to DDR3L-1600-class operation in the common case; treating DDR3L-1600 as the safe design point is [INFERRED] from the available bins, not a datasheet statement.
+ → So at the datasheet's 2133 MT/s DDR3L claim, the shipped 1560 MHz DDR clock corresponds to DDR3L-1600-class operation in the common case; treating DDR3L-1600 as the safe design point is [INFERRED] from the available bins, not a datasheet statement.
 - rkbin release note v1.10 (2026-05-22) verbatim: "Support single channel LPDDR4/LPDDR4X drams." and "Support LPDDR3 with 4cs cs0/cs1 row > cs2/cs3 row." [VERIFIED: RKBIN, doc/release/RK3562_EN.md §v1.10]
 - rkbin v1.09 (2025-12-03) fixed "Support 4rank cs0/2_row > cs1/3_row LPDDR4" and "2cs 64 bit LPDDR4 compatibility" — note the reference to a **64-bit LPDDR4** configuration in the bin's bug list, which is wider than the 32-bit datasheet maximum and is not a supported board configuration. [VERIFIED: RKBIN §v1.09] / [UNCONFIRMED] as a usable width.
 - DDR4 support was added late: rkbin v1.06 (2024-08-13) "Add DDR4 support." [VERIFIED: RKBIN §rk3562_ddr_1056MHz_ultra_v1.06.bin]
@@ -104,7 +104,7 @@ DDR:
 
 RTC / battery:
 - **There is no RTC/VBAT pin on this SoC.** A grep for `BAT|RTC|VBAT` over the entire pin list returns nothing, and the full power-ball inventory contains no battery-backed rail. RTC retention is done with an external I2C RTC chip on the board. [VERIFIED: PIN, exhaustive power-ball inventory]
-- Vendor boards confirm the practice: Forlinx puts an RX8010SJ on I2C1 with a CR2032; the topeet SOM exposes a `VCC_BAT 1.8V RTC 供电` connector pin. [VERIFIED: FLX-C §3.5.7; TOPEET-DB pin table row 14]
+- Vendor boards confirm the practice: Forlinx puts an RX8010SJ on I2C1 with a CR2032; the topeet SOM exposes a `VCC_BAT 1.8V RTC ` connector pin. [VERIFIED: FLX-C §3.5.7; TOPEET-DB pin table row 14]
 
 32 kHz:
 - The only 32.768 kHz access on the SoC is the **CLK_32K_IN / CLK0_32K_OUT / PCIE20_BUTTONRSTN pin, ball AF21**. [VERIFIED: PIN]
@@ -138,7 +138,7 @@ Voltage/power domain architecture (drives the PMIC channel count):
 
 ## 5. Boot mode and straps
 
-- Boot media supported, verbatim from the TRM: "Serial Nor Flash, 1bit or 4bits data width(device layout in FSPI IO)"; "Serial Nand Flash, 1bit data width(device layout in FSPI IO)"; "eMMC Interface, 8bits data width"; "SDMMC Card, 4bits data width"; plus "Support system code download by USB OTG". [VERIFIED: TRM1, p12 §1.2]
+- Boot media supported, verbatim from the TRM: "Serial Nor Flash, 1bit or 4bits data width(device layout in FSPI IO)Serial Nand Flash, 1bit data width(device layout in FSPI IO)eMMC Interface, 8bits data widthSDMMC Card, 4bits data width"; plus "Support system code download by USB OTG". [VERIFIED: TRM1, p12 §1.2]
 - **Boot priority is a fixed scan, not a strap.** TRM Fig.1-1 flow: CPU starts at 0xFFFF0000 in BootRom → check ID BLOCK of external SPI Nand → if bad check external eMMC → if bad check external SPI Nor → if bad check external SDMMC card → if all fail, initialise USB and wait for download. [VERIFIED: TRM1, p13 Fig.1-1 — decoded from the flow text]
 - The Tronlong schematic states the same thing in a note, verbatim: "Check the startup program from eMMC FLASH, SD Card, and USB PORT~1in sequence, and start from the first device that has a startup~1program, no BOOT SET configuration is required". [VERIFIED: TL-SCH, note text]
 - Forlinx states it for their SoM: "The device OK3562-C determines the boot method by measuring the voltage at the SARADC0_BOOT pin. The SoM is already configured for this circuit, with the default boot priority as follows: FSPI, eMMC, TF Card, and then USB." [VERIFIED: FLX-C §3.5.4]
@@ -181,7 +181,7 @@ Counts are from the datasheet feature list; ball-level pinmux is in DS21 Table 2
 
 ## 7. DDR routing / length-matching rules
 
-- **Rockchip publishes no board-level DDR length-match numbers in any public document I could obtain.** Searches for "board delay", "PCB delay", "guideline", "trace length matching" over TRM Part1 return zero hits; "layout" occurs only in the FSPI phrase "device layout in FSPI IO". [VERIFIED: TRM1, grep-absence]
+- **Rockchip publishes no board-level DDR length-match numbers in any public document I could obtain.** Searches for "board delayPCB delayguidelinetrace length matching" over TRM Part1 return zero hits; "layout" occurs only in the FSPI phrase "device layout in FSPI IO". [VERIFIED: TRM1, grep-absence]
 - What the silicon does instead: the DDR PHY carries per-bit de-skew for CMD/CA/CS per rank, per-bit A0..A9 skew for LPDDR3, TX/RX per-bit de-skew bypass, `reg_pbit_deskew_offset_for_lpddr4`, `reg_cmd_perbit_skew_bp`, `reg_ca_perbit_skew_update`, and min/max per-bit skew pass readbacks for channel A/B ranks 0..3. Combined with "RX DQS gate training, write leveling training, write training and read training" and "command bus training for LPDDR3/LPDDR4", skew is compensated by training rather than by a published PCB rule. [VERIFIED: TRM1, p760 §13.1 + DDR PHY register descriptions]
 - The datasheet's only board-related statement: "Compensation for board delays and variable latencies through programmable pipelines" and "Programmable output and ODT impedance with dynamic PVT compensation". [VERIFIED: DS21, p7 §1.2.3]
 - The Tronlong EVB Altium project contains **no Length or MatchedLengths design rule at all** — the rule census shows Clearance, SupplyNets, RoomDefinition, FanoutControl, DiffPairsRouting, RoutingVias, RoutingTopology, RoutingCorners, Width, PlaneConnect, PlaneClearance, PolygonConnect, HoleSize, HoleToHoleClearance, LayerPairs, SolderMaskExpansion, SilkToSilk/SilkToSolderMask/SilkToBoardRegion clearances, ShortCircuit, UnRoutedNet, NetAntennae, MinimumSolderMaskSliver, PasteMaskExpansion, Height, ComponentClearance, RoutingPriority, RoutingLayers, Fabrication/Assembly testpoints, UnpouredPolygon — and nothing about length. [INFERRED: rule-kind census over PCB1.PcbDoc]
@@ -201,7 +201,7 @@ Source: the LCSC product page JSON embedded in `raw/lcsc_C29779896.html`. Prices
 
 ## 9. Documents that could NOT be obtained (and why)
 
-- **RK3562 Hardware Design Guide / 硬件设计指南**: not on any public Rockchip channel. `rock-chips.com/a/en/download/BriefDatasheet/` lists only RK3576/RK3588/RK3568 brief datasheets; `/TechnicalReferenceManual/`, `/HardwareDesignGuide/`, `/ApplicationNote/`, `/UserManual/`, `/Software/` all 404. `rockchip.fr` carries only datasheets + the two TRM volumes (no design guide, no schematic). Forlinx references their own "OK3562J-UP4 Design Guide" but that page 404s and the doc is customer-portal only. 21ic/csdn copies are credit- or login-walled. [failure modes recorded]
+- **RK3562 Hardware Design Guide / **: not on any public Rockchip channel. `rock-chips.com/a/en/download/BriefDatasheet/` lists only RK3576/RK3588/RK3568 brief datasheets; `/TechnicalReferenceManual/`, `/HardwareDesignGuide/`, `/ApplicationNote/`, `/UserManual/`, `/Software/` all 404. `rockchip.fr` carries only datasheets + the two TRM volumes (no design guide, no schematic). Forlinx references their own "OK3562J-UP4 Design Guide" but that page 404s and the doc is customer-portal only. 21ic/csdn copies are credit- or login-walled. [failure modes recorded]
 - **RK3562 EVB / reference schematic PDF**: not published. 21ic download pages are paywalled behind credits/login; Tronlong's product page has no direct file links (registration-gated). What I obtained instead: the full **Altium source** of the Tronlong TL3562-EVM-A1.1 (github.com/ccagoni/RK3562), i.e. the real schematic sheets, plus all 20 decoded sheet previews and the embedded power-tree and power-sequence bitmaps. That is arguably better than a PDF.
 - **Official Rockchip DDR routing/length numbers and land pattern**: see §1 and §7 — they do not exist in any document I could reach.
 - **Complete per-bank VCCIO→GPIO map**: see §3. Not published.

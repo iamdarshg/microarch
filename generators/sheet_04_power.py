@@ -5,10 +5,14 @@ WHY THIS SHEET EXISTS AND WHY IT IS ORDERED THIS WAY
 Sheet 03 (RK809) needs an input rail called `VCC3V3_SYS`. Something has to make
 it, because the RK809 cannot make its own input. The chain is:
 
-    USB-C VBUS (5 V, HUSB238 negotiates 2 A)
+    USB-C VBUS (5 V, TUSB320L negotiates the role, 2 A sink path)
         -> BQ25895 NVDC charger  ->  VSYS  3.0..4.35 V (battery-tracking)
         -> TPS63070 buck-boost   ->  VCC3V3_SYS 3.3 V
         -> RK809 (sheet 03)
+
+Host direction (the same connector, the other role):
+
+    VBAT 3.0..4.35 V -> BQ25895 boost -> PMID -> TPS2561 -> VBUS_HOST -> USB-C
 
 The charger is in NVDC mode, so VSYS follows the battery (plus ~200 mV of
 headroom while charging) rather than sitting at 5 V. That is why a BUCK-BOOST
@@ -19,12 +23,33 @@ TPS63070's 2.5..9 V output range covers it with margin at both ends.
 
 USB-C ARCHITECTURE (the choice, and what it cost)
 
-16-pin receptacle C165948 + HUSB238 (PD sink, I2C) + TS3USB221 mux steered by
-the charger's own DSEL pin. The 16-pin part already carries DP1/DN1 AND
-DP2/DN2, so USB2 works in either plug orientation with no data mux; the mux is
-there because BQ25895 wants D+/D- for BC1.2 detection while the SoC wants them
-for USB, and DSEL tells us which. FUSB302B was rejected: it is 77 rupees and
-needs an I2C address we would have to share, for a 5 V-only sink.
+16-pin receptacle C165948 + TUSB320L (DRP controller, GPIO mode) + TS3USB221
+mux steered by the charger's own DSEL pin. The 16-pin part already carries
+DP1/DN1 AND DP2/DN2, so USB2 works in either plug orientation with no data
+mux; the mux is there because BQ25895 wants D+/D- for BC1.2 detection while the
+SoC wants them for USB, and DSEL tells us which.
+
+WHY HUSB238 WAS REMOVED
+
+HUSB238 is a USB-PD SINK. A sink advertises Rd on both CC pins permanently, so
+a host can never see this board as a host -- the port can only ever be a
+device. The product requirement is the opposite: one USB-C port that also
+supports hubs and peripherals when nothing is plugged in to charge. TUSB320L
+is a DRP (dual-role-port) controller: `PORT` is a tri-level input, and leaving
+it OPEN selects DRP, so the same connector can source or sink depending on how
+it is enumerated. `ADDR` is also tri-level and is left OPEN, which selects
+GPIO mode and keeps the part off the PMIC I2C bus (0x20 charger, 0x62 gauge);
+only the open-drain `ID` output is used, and it drives the SoC's
+`USB30_OTG0_ID` ball on sheet 08.
+
+HOST VBUS -- THE SECOND HALF OF "THE PORT CAN BE A HOST"
+
+Supporting a hub is not only a CC-role question: a host port has to supply 5 V.
+This board has no 5 V rail at all -- BQ25895 `PMID` (U402 pin 23) only ever fed
+four decoupling capacitors, and its `OTG` pin was left unconnected, so boost
+mode could not be turned on. Both halves are fixed on this page: `PMID` ->
+TPS2561 current-limited switch -> `VBUS_HOST` -> the receptacle, and the
+charger's `OTG` pin gets a real net (`CHG_OTG_EN`) that the SoC can drive.
 
 Cell is a 1S LiPo, 800 mAh class (XDS102535 per the user). ICHG is programmed
 for 0.5C = 400 mA, which is deliberately conservative: the pack's datasheet is
@@ -45,10 +70,15 @@ SHEET = "04_power.kicad_sch"
 
 USBC = "TYPE-C-31-M-12:TYPE-C-31-M-12"
 USBC_FP = "TYPE-C-31-M-12:TYPE-C-31-M-12"
-HUSB = "HUSB238:HUSB238_002DD"
-HUSB_FP = "HUSB238:DFN-10_L3.0-W3.0-P0.50-BL-EP"
+# TUSB320L replaces HUSB238. See the docstring: HUSB238 is a sink and therefore
+# presents Rd permanently, which makes the port permanently a device.
+CC = "tusb320:TUSB320LAIRWBR"
+CC_FP = "tusb320:X2QFN-12_L1.6-W1.6-P0.40-TL"
 CHG = "BQ25895:BQ25895RTWR"
 CHG_FP = "BQ25895:QFN-24_L4.0-W4.0-P0.50-BL-EP"
+# Current-limited high-side switch that turns CHG_PMID into a real host VBUS.
+PWR_SW = "tps2561:TPS2561DRCR"
+PWR_SW_FP = "tps2561:VSON-10_L3.0-W3.0-P0.50-TL-EP_TPS62410DRCR"
 MUX = "TS3USB221:TS3USB221RSER"
 MUX_FP = "TS3USB221:UQFN-10_L2.0-W1.5-P0.40-BL"
 BB = "tps63070:TPS63070RNMR"
@@ -71,9 +101,15 @@ def build(sch):
     # a human draws here: a wire between the two rows would run across the
     # stubs of the pins in between and short DP to DN (measured:
     # "USB_DP touches USB_DN near (83.82, 68.58)" when I tried it).
+    #
+    # VBUS is `VBUS_HOST`, not `VBUS_C`: the connector's VBUS pin is the same
+    # copper in both roles, and it now has two possible drivers -- the cable
+    # (through the 0R link R421 into `VBUS_C`) or this board's host switch
+    # (U406). `VBUS_C` is what the charger and the two VBUSDET dividers see, so
+    # both names exist and are tied at exactly one point, R421.
     usb.wire({
         "A1B12": "GND", "B1A12": "GND",
-        "A4B9": "VBUS_C", "B4A9": "VBUS_C",
+        "A4B9": "VBUS_HOST", "B4A9": "VBUS_HOST",
         "A5": "USB_CC1", "B5": "USB_CC2",
         "A6": "USB_DP", "B6": "USB_DP",
         "A7": "USB_DN", "B7": "USB_DN",
@@ -84,30 +120,61 @@ def build(sch):
         nc=("A8", "B8"))
     S.text("DP1/DN1 and DP2/DN2 are tied by net name (one pair, two orientations).",
            40.0, 108.0, size=1.016, italic=True)
-    S.text("CC1/CC2 go to the HUSB238 PD sink; SBU1/SBU2 unused and left open",
+    S.text("CC1/CC2 go to the TUSB320L; SBU1/SBU2 unused and left open",
            40.0, 112.0, size=1.016, italic=True)
 
-    # ------------------------------------------------------------ HUSB238
-    S.section("HUSB238 PD sink  (5 V @ 2 A contract, I2C 0x08)", 40.0, 122.0)
-    pd = Part(S, HUSB, "U401", "HUSB238", 96.0, 158.0, footprint=HUSB_FP,
-              description="USB PD sink controller, I2C, 5V/2A")
-    pd.wire({
-        "1": "VBUS_C", "2": "USB_DP", "3": "USB_DN",
-        "4": "USB_CC1", "5": "USB_CC2",
-        "6": "PMIC_SDA", "7": "PMIC_SCL",
-        "8": "PD_VSET", "9": "PD_ISET", "10": "PD_GATE", "11": "GND",
-    })
-    # VSET 0R to GND selects 5 V (datasheet table); ISET 10.5k selects 2.0 A.
-    r = Res(S, "R", "R401", "0R", 130.0, 140.0)
-    r.both("PD_VSET", "GND")
-    r = Res(S, "R", "R402", "10.5k 1%", 130.0, 152.0)
-    r.both("PD_ISET", "GND")
-    r = Res(S, "R", "R403", "10k", 130.0, 164.0)
-    r.both("PD_GATE", "GND")
-    S.text("VSET=0R -> 5V ; ISET=10.5k -> 2.0A. GATE pulled low: the charger's",
-           40.0, 176.0, size=1.016, italic=True)
-    S.text("own VBUS switch is used, not an external P-FET.", 40.0, 180.0,
-           size=1.016, italic=True)
+    # -------------------------------------------------------- TUSB320L (DRP)
+    S.section("TUSB320L DRP controller  (PORT/ADDR open = dual role, GPIO mode)",
+              40.0, 122.0)
+    cc = Part(S, CC, "U401", "TUSB320LAIRWBR", 96.0, 158.0, footprint=CC_FP,
+              description="USB Type-C DRP port controller, GPIO mode")
+    cc.global_nets.update({"USB_OTG_ID"})
+    # PIN BY PIN, and three of them are decisions rather than connections:
+    #   1 CC1 / 2 CC2  -> the two receptacle CC pins, one each.
+    #   3 PORT   OPEN  -> tri-level input: HIGH=DFP(host), OPEN=DRP, LOW=UFP.
+    #                     OPEN is the whole point of the change: the port must
+    #                     be able to act as a host so a hub can be plugged in.
+    #   4 VBUS_DET     -> through R422 900k to VBUS. The datasheet requires the
+    #                     900k in series; it is not a pull-up and it is not
+    #                     optional.
+    #   5 ADDR   OPEN  -> tri-level: HIGH=0x67, OPEN=GPIO mode, LOW=0x47.
+    #                     GPIO mode keeps this part off the PMIC I2C bus, which
+    #                     already carries the charger at 0x20 and the gauge at
+    #                     0x62. Only the ID output is used.
+    #   6 INT_N/OUT3, 7 SDA/OUT1, 8 SCL/OUT2 -> unused in GPIO mode. They are
+    #                     non-failsafe pins, so they are left open rather than
+    #                     pulled to VDD for no reason.
+    #   9 ID           -> open-drain, asserted low when this port is a SOURCE.
+    #                     This is the signal the SoC's USB30_OTG0_ID ball needs,
+    #                     so it is a global label now instead of the old 0R-to-
+    #                     GND strap on sheet 08.
+    #  10 GND          -> ground.
+    #  11 EN_N         -> active low, internally pulled to VDD; tied to GND so
+    #                     the part is enabled.
+    #  12 VDD          -> 2.7..5 V, run from VCC_3V3.
+    cc.wire({
+        "1": "USB_CC1", "2": "USB_CC2",
+        "4": "CC_VBUS_DET",
+        "9": "USB_OTG_ID",
+        "10": "GND", "11": "GND", "12": "VCC_3V3",
+    }, nc=("3", "5", "6", "7", "8"))
+    # 900k from VBUS_HOST to VBUS_DET: the datasheet value, in series, one part.
+    r = Res(S, "R", "R422", "900k 1%", 56.0, 168.0)
+    r.both("VBUS_HOST", "CC_VBUS_DET")
+    # ID is an open-drain output. Without a pull-up it can only ever read low,
+    # so the SoC would never see "this port is a source". 100k is heavy enough
+    # to lose against the output when it pulls down and light enough to be
+    # irrelevant when it releases.
+    r = Res(S, "R", "R426", "100k", 140.0, 168.0)
+    r.both("USB_OTG_ID", "VCC_3V3")
+    c = Res(S, "C", "C423", "100nF", 168.0, 168.0)
+    c.both("VCC_3V3", "GND")
+    S.text("PORT and ADDR are both left OPEN: PORT open = DRP (host or device),",
+           40.0, 178.0, size=1.016, italic=True)
+    S.text("ADDR open = GPIO mode, so no 0x67/0x47 address on the PMIC I2C bus.",
+           40.0, 181.5, size=1.016, italic=True)
+    S.text("VBUS_DET needs the 900k in series (datasheet, mandatory). EN_N tied low.",
+           40.0, 185.0, size=1.016, italic=True)
 
     # ------------------------------------------------------------- charger
     S.section("BQ25895 NVDC charger  (1S Li-ion, 400 mA, I2C 0x6A)", 40.0,
@@ -124,12 +191,14 @@ def build(sch):
         "17": "GND", "18": "GND", "19": "SW_CHG", "20": "SW_CHG",
         "21": "CHG_BTST", "22": "CHG_REGN", "23": "CHG_PMID",
         "24": "CHG_DSEL", "25": "GND",
+        # OTG (pin 8) is no longer a no-connect: it gets the net the SoC drives
+        # to ask for host 5 V. See the host-switch section below.
+        "8": "CHG_OTG_EN",
     },
-        # OTG boost is unused (no 5 V output on this board) and QON duplicates
-        # the PWRON path. Passed as nc= so the pins get a no-connect marker
-        # instead of a label -- nc() after wire() leaves the label behind and
-        # the net shows up as a one-node orphan.
-        nc=("8", "12"))
+        # QON duplicates the PWRON path. Passed as nc= so the pin gets a
+        # no-connect marker instead of a label -- nc() after wire() leaves the
+        # label behind and the net shows up as a one-node orphan.
+        nc=("12",))
     # STAT/INT are open-drain outputs. Without a pull-up they can only ever
     # read low, so the charge-status interrupt would never be usable. 2.2k is
     # the datasheet value for the STAT LED; 10k suits INT.
@@ -142,6 +211,16 @@ def build(sch):
     # select floats and the USB path is undefined.
     r = Res(S, "R", "R417", "10k", 228.0, 274.0)
     r.both("CHG_DSEL", "VCC_3V3")
+    # OTG (pin 8) is a digital INPUT and it is the second of the three
+    # conditions for boost mode: the OTG_CONFIG register bit (set by software
+    # over I2C), this pin HIGH, and no input source present on VBUS. With the
+    # pin floating the charger's behaviour is undefined, so it gets a 100k
+    # PULL-DOWN: host 5 V then stays off unless software deliberately drives
+    # CHG_OTG_EN high, which is the safe default for a port that is normally a
+    # device. The net is a global label so a SoC GPIO can drive it.
+    chg.global_nets.update({"CHG_OTG_EN"})
+    r = Res(S, "R", "R425", "100k", 242.0, 274.0)
+    r.both("CHG_OTG_EN", "GND")
     # Charge current: Ichg = code * 64 mA; 400 mA -> code 6.
     # Termination is disabled for a 0.5C design: at 400 mA the taper point is
     # 40 mA, which is below the charger's 64 mA LSB, so we stop on a timer
@@ -190,6 +269,78 @@ def build(sch):
            40.0, 292.0, size=1.016, italic=True)
     S.text("TS divider matches the datasheet BIOS network for a 10k NTC cell",
            40.0, 296.0, size=1.016, italic=True)
+
+    # ------------------------------------------------------- host VBUS switch
+    # Placed as a full-width band along the bottom-right of the page: the left
+    # column below y=306 is the battery block and the right column ends at
+    # y=334 with the mux notes, so this strip (y 346..400, x 250..540) is the
+    # only area left that does not overlap another block's field text.
+    S.section("Host VBUS  CHG_PMID -> TPS2561 -> VBUS_HOST  (2 A, host role)",
+              250.0, 346.0, w=290.0)
+    swp = Part(S, PWR_SW, "U406", "TPS2561DRCR", 300.0, 378.0,
+               footprint=PWR_SW_FP,
+               description="dual current-limited high-side switch, 2.8 A")
+    swp.global_nets.update({"VBUS_HOST", "CHG_PMID", "HOST_PWR_FLT",
+                            "CHG_OTG_EN"})
+    # CHANNEL 1 ONLY, and why. TPS2561 is two independent switches in one
+    # package. The datasheet's own headline application (USB host port) uses
+    # one channel per downstream port; paralleling the two would double the
+    # current limit but it also doubles the effective Rds(on) matching risk and
+    # buys nothing here, because 2 A is what a USB 3.0 host port has to supply
+    # and one channel at R_ILIM=25.5k already guarantees >=2.38 A minimum.
+    # So: EN1 enabled, EN2 GROUNDED so the unused half can never turn on and
+    # fight OUT1 through the shared node, and OUT2/FAULT2 left open.
+    #
+    #  2 IN, 3 IN   -> CHG_PMID (both input pins are the same die node; the
+    #                  package requires both to be connected)
+    #  4 EN1        -> CHG_OTG_EN. This is the SAME net as the charger's OTG
+    #                  pin, deliberately: one signal from the SoC turns on BOTH
+    #                  the boost and the switch. Driving only the charger would
+    #                  raise PMID with nowhere to go; driving only the switch
+    #                  would put the pack on VBUS with no 5 V behind it.
+    #  5 EN2        -> GND (unused channel held off)
+    #  7 ILIM       -> R423 25.5k 1% to GND. I_OS(min)=63400/25.5=2486 mA,
+    #                  I_OS(max)=52850/25.5=2072 mA, inside the 20k..187k
+    #                  window the datasheet gives. The datasheet's own worked
+    #                  example for a 2 A port is this exact value.
+    #  9 OUT1       -> VBUS_HOST
+    # 10 ~FAULT1    -> HOST_PWR_FLT, open drain, needs the 100k pull-up
+    #  1 GND, 11 EP -> GND
+    swp.wire({
+        "1": "GND", "2": "CHG_PMID", "3": "CHG_PMID",
+        "4": "CHG_OTG_EN", "5": "GND",
+        "7": "HOST_ILIM", "9": "VBUS_HOST",
+        "10": "HOST_PWR_FLT", "11": "GND",
+    }, nc=("6", "8"))
+    r = Res(S, "R", "R423", "25.5k 1%", 350.0, 378.0)
+    r.both("HOST_ILIM", "GND")
+    # FAULT1 is open drain: with no pull-up it can only ever read low, so a
+    # real over-current would look like a permanent fault.
+    r = Res(S, "R", "R424", "100k", 372.0, 378.0)
+    r.both("HOST_PWR_FLT", "VCC_3V3")
+    for ref, val, ax in (("C426", "1uF 10V", 394.0), ("C427", "10uF 10V", 416.0)):
+        c = Res(S, "C", ref, val, ax, 378.0)
+        c.both("VBUS_HOST", "GND")
+    # The 0R that ties the two names of the same copper together. With this
+    # fitted the receptacle's VBUS is both "the cable's 5 V" (VBUS_C, what the
+    # charger and the dividers read) and "this board's host 5 V" (VBUS_HOST).
+    # It is one resistor on purpose: it is the single point where the two
+    # power sources meet, so it is the one part to remove if the sources must
+    # ever be isolated, and it is a place to measure the host current.
+    r = Res(S, "R", "R421", "0R", 438.0, 378.0)
+    r.both("VBUS_HOST", "VBUS_C")
+    S.text("ONE channel of the dual switch is used: EN1 enabled, EN2 grounded so the "
+           "spare half can never conduct into OUT1.", 251.0, 391.0, size=1.016,
+           italic=True)
+    S.text("OUT2/FAULT2 are no-connect. R_ILIM 25.5k 1% -> I_OS = 2.07..2.49 A "
+           "(the datasheet worked example for a 2 A port).", 251.0, 394.5,
+           size=1.016, italic=True)
+    S.text("R421 0R ties VBUS_HOST to VBUS_C at exactly one point. BQ25895 OTG and "
+           "TPS2561 EN1 share CHG_OTG_EN, so one GPIO turns", 251.0, 398.0,
+           size=1.016, italic=True)
+    S.text("on the boost and the switch together -- and the OTG pin has a 100k "
+           "pull-down, so host 5 V is off until something drives it.",
+           251.0, 401.5 - 3.5, size=1.016, italic=True)
 
     # --------------------------------------------------------- 3.3V stage
     S.section("TPS63070 buck-boost -> VCC3V3_SYS  (the PMIC's input rail)",

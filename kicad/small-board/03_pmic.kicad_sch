@@ -7645,15 +7645,26 @@
 		)
 		(uuid "77689b37-a828-54f0-bd79-d47964b629ec")
 	)
-	(label "PMIC_SCL"
+	(global_label "PMIC_SCL"
+		(shape input)
 		(at 406.4 156.21 180)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right)
 		)
-		(uuid "20aad4d8-2b05-52f3-ba8c-e8a8956bbc98")
+		(uuid "0d1c3c7f-d6ba-5877-a3a4-9fc2aad4f9c4")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 406.4 156.21 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 	)
 	(wire
 		(pts
@@ -7665,15 +7676,26 @@
 		)
 		(uuid "8e228636-6b08-5605-81c3-f501db86bc59")
 	)
-	(label "PMIC_SDA"
+	(global_label "PMIC_SDA"
+		(shape input)
 		(at 406.4 158.75 180)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right)
 		)
-		(uuid "6e0160f5-68f0-5195-8d47-ff3e7416bbf3")
+		(uuid "97e46e89-bc29-5eb7-96a7-e95b77121e2d")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 406.4 158.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 	)
 	(wire
 		(pts
@@ -7705,15 +7727,26 @@
 		)
 		(uuid "9a2c77d8-3e1e-53bb-8149-56bb8f93a739")
 	)
-	(label "PMIC_PWRON"
+	(global_label "PMIC_PWRON"
+		(shape input)
 		(at 454.66 196.85 0)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left)
 		)
-		(uuid "30913b9e-7bad-5e45-94c1-0b6739d12544")
+		(uuid "464a5d1f-a8e9-5b06-9ee4-009a49cbb656")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 454.66 196.85 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 	)
 	(wire
 		(pts
@@ -7745,15 +7778,26 @@
 		)
 		(uuid "3d275a18-b3a2-5faf-a76b-a1a41e8d0ac9")
 	)
-	(label "SYS_RESET_N"
+	(global_label "SYS_RESET_N"
+		(shape input)
 		(at 454.66 158.75 0)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left)
 		)
-		(uuid "c0453c71-9958-5baf-8fd2-63dd6a4e706b")
+		(uuid "1fbece87-7f00-5dbe-b111-01d0d21d4462")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 454.66 158.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 	)
 	(wire
 		(pts
@@ -7765,15 +7809,26 @@
 		)
 		(uuid "be739515-7891-5b10-9a4d-8e404528af60")
 	)
-	(label "PMIC_CLK32K"
+	(global_label "PMIC_CLK32K"
+		(shape input)
 		(at 454.66 156.21 0)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left)
 		)
-		(uuid "8afc93bc-c9b6-5575-9fad-3ebffc9016cd")
+		(uuid "8beefc62-0629-5fbb-bdc3-664552aef87a")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 454.66 156.21 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 	)
 	(wire
 		(pts
@@ -10241,15 +10296,26 @@
 		)
 		(uuid "c61cee96-7752-55b3-bd00-a98f77035d80")
 	)
-	(label "BAT_PACK"
+	(global_label "BAT_PACK"
+		(shape input)
 		(at 454.66 171.45 0)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left)
 		)
-		(uuid "bb7b2b2a-4b5a-51fe-9e73-9bb7c70a6e35")
+		(uuid "c261a64c-ae24-56f1-8202-30bf2c277462")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 454.66 171.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 	)
 	(wire
 		(pts

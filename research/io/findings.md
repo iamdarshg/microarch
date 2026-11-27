@@ -23,24 +23,24 @@ matches neither exactly, so treat it as a planning figure rather than a quote.
 ## 0. Headline corrections to the brief
 
 1. **C499918 is NOT Longsys/FORESEE, Biwin or Kingston. It is Samsung `KLM8G1GETF-B041`.**
-   [VERIFIED: C499918_SAMSUNG_KLM8G1GETF-B041.pdf, p1] The brief's manufacturer guess was wrong on
-   all three candidates. The *specification* in the brief (8 GB, 8-bit, eMMC 5.1, FBGA-153 11.5×13)
-   is correct and the part is in stock — so this is a naming correction, not a sourcing problem.
+ [VERIFIED: C499918_SAMSUNG_KLM8G1GETF-B041.pdf, p1] The brief's manufacturer guess was wrong on
+ all three candidates. The *specification* in the brief (8 GB, 8-bit, eMMC 5.1, FBGA-153 11.5×13)
+ is correct and the part is in stock — so this is a naming correction, not a sourcing problem.
 2. **C499918 stock is thin and its price is high for 8 GB.** Stock 546 pcs at USD 21.10 (INR 1,961),
-   minPacket 112 Tray. For ~the same money, **C499919 `KLMAG1JETD-B041` is the 16 GB sibling in the
-   same package and same ballout** — double the capacity for the same price. If capacity is not
-   contractually fixed at 8 GB, take C499919 and delete the "16 GB upgrade" future SKU.
+ minPacket 112 Tray. For ~the same money, **C499919 `KLMAG1JETD-B041` is the 16 GB sibling in the
+ same package and same ballout** — double the capacity for the same price. If capacity is not
+ contractually fixed at 8 GB, take C499919 and delete the "16 GB upgrade" future SKU.
 3. **Neither FORESEE nor Kingston is a viable alternate.** Every FORESEE eMMC on LCSC
-   (C520991 / C719922 / C719923) is stock 0; Kingston `EMMC08G-*` variants are stock 0 except
-   single-digit remnants. Micron `MTFC8GAKAJCN-*` and SK hynix `H26M41204HPR` are stock 0.
-   The only real in-stock 8 GB alternates are C2987689 (MK, ~2× the price) and C577445
-   (SanDisk industrial, ~3.3× the price).
+ (C520991 / C719922 / C719923) is stock 0; Kingston `EMMC08G-*` variants are stock 0 except
+ single-digit remnants. Micron `MTFC8GAKAJCN-*` and SK hynix `H26M41204HPR` are stock 0.
+ The only real in-stock 8 GB alternates are C2987689 (MK, ~2× the price) and C577445
+ (SanDisk industrial, ~3.3× the price).
 4. **CH224K (C970725) is stock 0 at LCSC** — do not design it in despite the attractive price.
-   HUSB238 is the in-stock equivalent for the same job.
+ HUSB238 is the in-stock equivalent for the same job.
 5. **The RK3562 public datasheet contains no Maskrom / recovery strap pin.** grep for
-   `MASKROM|MaskROM|maskrom|RECOVERY` over the whole 3,410-line text dump returns **0 hits**
-   [VERIFIED: ../../rk3562/RK3562_datasheet_LCSC.txt]. Any "Maskrom button per Rockchip reference
-   design" claim would be invented. §5 gives a defensible strap instead.
+ `MASKROM|MaskROM|maskrom|RECOVERY` over the whole 3,410-line text dump returns **0 hits**
+ [VERIFIED: ../../rk3562/RK3562_datasheet_LCSC.txt]. Any "Maskrom button per Rockchip reference
+ design" claim would be invented. §5 gives a defensible strap instead.
 
 ---
 
@@ -66,14 +66,14 @@ Family (same datasheet, different densities): `KLM8G1GETF-B041` 8 GB, `KLMAG1JET
 ### 1.2 Supplies — confirmed
 
 - **VCCQ (memory controller / I/O) = 1.70–1.95 V** → the 1.8 V rail. [VERIFIED: …p4]
-  Exact text: *"Power : Interface power → VCCQ(1.70V ~ 1.95V) , Memory power → VCC (2.7V ~ 3.6V)"*.
+ Exact text: *"Power : Interface power → VCCQ(1.70V ~ 1.95V) , Memory power → VCC (2.7V ~ 3.6V)"*.
 - **VCC / VDDF (NAND array) = 2.7–3.6 V** → the 3.3 V rail. [VERIFIED: …p4]
 - `VDDi` is *"Internal power node to stabilize regulator output to controller core logics"*
-  [VERIFIED: …p5]. **The datasheet does not state a VDDi bypass capacitor value** — grep for
-  `1uF|1 µF|0.1uF|capacitor` returns **0 hits** across the document. Use **1 µF X7R to GND at each
-  VDDI ball**, per JEDEC eMMC practice. [INFERRED — JEDEC/industry practice, not this datasheet]
+ [VERIFIED: …p5]. **The datasheet does not state a VDDi bypass capacitor value** — grep for
+ `1uF|1 µF|0.1uF|capacitor` returns **0 hits** across the document. Use **1 µF X7R to GND at each
+ VDDI ball**, per JEDEC eMMC practice. [INFERRED — JEDEC/industry practice, not this datasheet]
 - **Rails are 1.8 V Q + 3.3 V C, not "1.8 V for both".** The brief's "VCC 3.3 V, VCCQ 1.8 V" is
-  correct. Do **not** run VCCQ at 3.3 V: the part is a 1.8 V-signalling eMMC, and HS400 requires it.
+ correct. Do **not** run VCCQ at 3.3 V: the part is a 1.8 V-signalling eMMC, and HS400 requires it.
 - HS400 needs 8-bit **only** and 1.8 V signalling [VERIFIED: …p4 key features].
 
 ### 1.3 Bus, pull-ups and the data-strobe subtlety
@@ -81,12 +81,12 @@ Family (same datasheet, different densities): `KLM8G1GETF-B041` 8 GB, `KLMAG1JET
 Signal descriptions [VERIFIED: …p5]:
 - `CLK` — clock input, 0–200 MHz (boot 0–52 MHz).
 - `CMD` — *"bidirectional signal … Command operates in two modes, **open-drain for initialization**
-  and **push-pull for fast command transfer**."*
+ and **push-pull for fast command transfer**."*
 - `DAT0-7` — *"Bidirectional data channels. It operates in push-pull mode."*
 - `Data Strobe` — *"generated from **eMMC to host**. In HS400 mode, read data and CRC response are
-  synchronized with Data Strobe."*
+ synchronized with Data Strobe."*
 - `RST_n` — *"H/W reset signal pin"*; function selected by `RST_n_FUNCTION` = EXT_CSD[162],
-  default `0x00` (i.e. reset enabled) [VERIFIED: …p21].
+ default `0x00` (i.e. reset enabled) [VERIFIED: …p21].
 
 Bus load table [VERIFIED: …p28, Tables 36 & 37]:
 
@@ -220,15 +220,15 @@ and the BQ25895's own BC1.2 / DCD / MaxCharge state machine identifies SDP vs CD
 Its cost is essentially zero.
 But it has three defects here:
 - **No explicit current contract.** Without PD, draw is whatever the source's `Rp` implies, capped by
-  the BQ25895 `ILIM`/`IINLIM`. You cannot ask for exactly 2 A; you discover the limit after the fact.
-  Fine on a DCP, unreliable on a PC port or a multi-port charger that shares current.
+ the BQ25895 `ILIM`/`IINLIM`. You cannot ask for exactly 2 A; you discover the limit after the fact.
+ Fine on a DCP, unreliable on a PC port or a multi-port charger that shares current.
 - **`5.1 kΩ` is the wrong value for a *host*.** If the board is ever the source (BQ25895 boost mode
-  is present and `PMID` can source 4.5–5.5 V at 3.1 A [VERIFIED: C80200, §Boost Mode]), `Rd` on both
-  CC pins is a sink-only signature and must be replaced by an `Rp` — i.e. a real controller or an
-  explicit sink-only declaration. Declaring the port **sink-only in the product spec** is the cheap
-  way out; then Option A is defensible.
+ is present and `PMID` can source 4.5–5.5 V at 3.1 A [VERIFIED: C80200, §Boost Mode]), `Rd` on both
+ CC pins is a sink-only signature and must be replaced by an `Rp` — i.e. a real controller or an
+ explicit sink-only declaration. Declaring the port **sink-only in the product spec** is the cheap
+ way out; then Option A is defensible.
 - **The D+/D− conflict is not solved.** `D+`/`D−` must serve *both* the BC1.2 detector *and* the
-  RK3562 USB2 PHY. They cannot be hard-wired to both.
+ RK3562 USB2 PHY. They cannot be hard-wired to both.
 
 **Option B — FUSB302B (C132291, onsemi, WFQFN-14, stock 42,169, USD 0.82 / INR 76).**
 This is a full Type-C TCPC with PD BMC PHY, `CC1`/`CC2`, and a `VBUS` sense input rated to 28 V
@@ -246,14 +246,13 @@ both pins are driven by an internal 100 µA current source, so the resistor *set
 - `VSET` (pin 8) → **0 Ω to GND** ⇒ requests **5 V** (table entry `0 → 5 V`).
 - `ISET` (pin 9) → **10.5 kΩ to GND** ⇒ requests **2.0 A** (table entry `10.5 → 2.0`).
 - `VIN` (pin 1) → VBUS at the connector, with **1 µF X7R to GND placed at the pin** (datasheet
-  instruction: *"建议将此引脚连接到VBUS 的Type-C 连接器，并靠近此引脚近距离摆放1 μF 瓷片电容"*).
+ instruction: place a 1 µF ceramic capacitor from VBUS to this pin).
 - `CC1`/`CC2` (pins 4/5) → straight to the receptacle `CC1`/`CC2`. No external `Rd`.
 - `GATE` (pin 10, open-drain) → through a series resistor to the gate of an external **P-MOSFET**
-  used as the VBUS inrush/back-feed disconnect. Parts: `AO3401A` (C15127, stock 1,088,774, USD 0.08)
-  or the UMW equivalent C347476 (USD 0.03). Datasheet: *"如不使用，请保持此引脚浮空"* — leave floating
-  if unused.
+ used as the VBUS inrush/back-feed disconnect. Parts: `AO3401A` (C15127, stock 1,088,774, USD 0.08)
+ or the UMW equivalent C347476 (USD 0.03). Datasheet: if unused, leave this pin floating.
 - `SDA`/`SCL` (6/7) → optional to the SoC for reading the negotiated PDO; **not required** if the
-  strap resistors are fixed.
+ strap resistors are fixed.
 
 The HUSB238 RDO algorithm takes the **lower** of the VSET/ISET-derived request and its factory
 default (20 V / 3.25 A), then walks source PDOs from the highest voltage down and picks the first with
@@ -277,21 +276,21 @@ Result: BC1.2 detection and Maskrom both work, and they never fight.
 
 **VBUS / ID handling.**
 - `USB30_OTG0_ID` (M26) — this port is a **permanent B-device** (peripheral) on this board, so strap
-  `ID` to GND through **10 kΩ** and do not route it to the connector. A 16-pin Type-C has no ID pin
-  at all (CC replaces it), so there is nothing to route. [INFERRED from the verified "A device and B
-  device basing on ID" description + USB OTG convention]
+ `ID` to GND through **10 kΩ** and do not route it to the connector. A 16-pin Type-C has no ID pin
+ at all (CC replaces it), so there is nothing to route. [INFERRED from the verified "A device and B
+ device basing on ID" description + USB OTG convention]
 - `USB30_OTG0_VBUSDET` (M25) — needs a divider from the *connector* VBUS to a SoC-safe level. The
-  RK3562 public datasheet gives **no** `VBUSDET` threshold or divider ratio (Table 3-10/3-11 cover
-  only MIPI AC parameters) ⇒ **divider values [UNCONFIRMED]**. Start from 100 kΩ / 100 kΩ (÷2, giving
-  2.5 V at 5 V VBUS) and confirm against the RK3562 TRM, which is not reachable from this machine
-  (`opensource.rock-chips.com` → *"No such host is known"*).
+ RK3562 public datasheet gives **no** `VBUSDET` threshold or divider ratio (Table 3-10/3-11 cover
+ only MIPI AC parameters) ⇒ **divider values [UNCONFIRMED]**. Start from 100 kΩ / 100 kΩ (÷2, giving
+ 2.5 V at 5 V VBUS) and confirm against the RK3562 TRM, which is not reachable from this machine
+ (`opensource.rock-chips.com` → *"No such host is known"*).
 - `VBUS` isolation for battery operation: **the BQ25895 already provides it.** Its integrated
-  power path regulates `SYS` from whichever of VBUS / BAT is valid, so the board runs from battery
-  with no VBUS present and no extra ideal-diode or load switch. [VERIFIED: C80200, §Boost Mode /
-  power-path description] The only back-feed risk is the external P-MOSFET on the HUSB238 `GATE`, and
-  reverse-blocking it is the reason to fit that FET at all.
+ power path regulates `SYS` from whichever of VBUS / BAT is valid, so the board runs from battery
+ with no VBUS present and no extra ideal-diode or load switch. [VERIFIED: C80200, §Boost Mode /
+ power-path description] The only back-feed risk is the external P-MOSFET on the HUSB238 `GATE`, and
+ reverse-blocking it is the reason to fit that FET at all.
 - Add `USBLC6-2SC6` on `D+`/`D−` (and, if the SoC has no internal CC protection, on `CC1`/`CC2`).
-  Verified ratings: 12 V clamp, 6 A Ipp, `Vrwm` 5 V, 2 channels [VERIFIED: C2827654_TECHPUBLIC_USBLC6-2SC6.pdf].
+ Verified ratings: 12 V clamp, 6 A Ipp, `Vrwm` 5 V, 2 channels [VERIFIED: C2827654_TECHPUBLIC_USBLC6-2SC6.pdf].
 
 ### 2.5 Receptacle choice — 16-pin vs 24-pin
 
@@ -328,9 +327,9 @@ C165948 — lowest is qty 5 @ USD 0.19 — so single-unit pricing must come from
 | **DSI display** | **C262671** | `AFC01-S30FCA-00` | JUSHUO | 30 | **bottom** | flip-top | 30,895 | 0.12 | 11 | 500 mA / 50 V, −45…+85 °C |
 | alt display | C11095 | `AFC07-S30ECC-00` | JUSHUO | 30 | **top** | slide | 18,972 | 0.16 @9 | 15 | 400 mA / 50 V, −25…+85 °C |
 
-Datasheet wording for the recommended series [VERIFIED: C262668_… / C262671_…]: *"FPC连接器
-0.5mm间距翻盖下接H2.0"* — 0.5 mm pitch, flip-top lock, **bottom contact**, 2.0 mm mated height.
-`…FCA-00` is the **reel** variant; `…FCC-00` is the same part in tube (*"小批可用管装 / 批货推荐卷装"*).
+Datasheet wording for the recommended series [VERIFIED: C262668_… / C262671_…]: *"FPC
+0.5mmH2.0"* — 0.5 mm pitch, flip-top lock, **bottom contact**, 2.0 mm mated height.
+`…FCA-00` is the **reel** variant; `…FCC-00` is the same part in tube (*" / "*).
 H2.0 flip-lock is the low-profile choice for a 35×40 mm board.
 
 **⚠ Contact-side risk — read before layout.** The Raspberry Pi 22-pin standard is documented as
@@ -399,7 +398,7 @@ from a **separate 5 V input** (8.8 in: *"Input voltage 4.75 5.00 5.30 V"*, *"inp
 | role | LCSC | MPN | Mfr | Pkg | Stock | USD@1 | INR | evidence |
 |---|---|---|---|---|---|---|---|---|
 | LED boost, first choice | **C82173** | `SY7201ABC` | Silergy | SOT-23-6 | 10,730 | 0.32 | 30 | *"30V High Current Boost LED Driver"*, *"Input voltage range 2.5 to 30V"*, 1 MHz, up to 8 white LEDs in series, CC set by external R [VERIFIED: C82173_Silergy_SY7201ABC.pdf, p1] |
-| LED boost, alternate | C71045 | `TPS61169DCKR` | TI | SC-70-5 | 15,600 | 0.40 | 37 | *"38V 高电流升压WLED 驱动器"*, *"2.7V 至5.5V 输入电压"*, PWM dimming [VERIFIED: C71045_TI_TPS61169DCKR.pdf, p1] |
+| LED boost, alternate | C71045 | `TPS61169DCKR` | TI | SC-70-5 | 15,600 | 0.40 | 37 | *"38V WLED "*, *"2.7V 5.5V "*, PWM dimming [VERIFIED: C71045_TI_TPS61169DCKR.pdf, p1] |
 
 ### 3.4 Rails: camera side
 
@@ -411,9 +410,9 @@ an *output from the Pi board*]
 If a **bare sensor** is ever used instead of a module, the board must then generate:
 - **1.8 V I/O** — reuse the existing 1.8 V rail (eMMC VCCQ domain) if budget allows;
 - **2.8 V analog** — one LDO: **C183080 `TLV70228DBVR`** (TI, SOT-23-5, stock 3,250, USD 0.121,
-  **INR 11**), 300 mA low-IQ LDO; dropout 220 mV at 300 mA, 75 mV at 100 mA, 37 mV at 50 mA, all at
-  `VOUT = 2.8 V` [VERIFIED: C183080_TI_TLV70228DBVR.pdf, p1 features]. Datasheet downloaded,
-  1,357,620 B.
+ **INR 11**), 300 mA low-IQ LDO; dropout 220 mV at 300 mA, 75 mV at 100 mA, 37 mV at 50 mA, all at
+ `VOUT = 2.8 V` [VERIFIED: C183080_TI_TLV70228DBVR.pdf, p1 features]. Datasheet downloaded,
+ 1,357,620 B.
 
 RK3562 D-PHY rails (`MIPI_CSI_RX0/1_AVDD_0V9`, `_AVDD_1V8`, `MIPI_DSI_TX/LVDS_TX_AVDD_0V9`,
 `_AVDD_1V8`) are **SoC-internal PHY supplies and must be fed from the PMIC**, not from the FPC.
@@ -472,7 +471,7 @@ current limit 2.8 A typ; θ<sub>JC</sub> 7 °C/W. [VERIFIED: …p5 electrical ch
 |---|---|
 | GND via 100 kΩ ±5 % | 15 dB |
 | GND direct | 12 dB |
-| **unconnected** | **9 dB**  ← use this for a single default; no part needed |
+| **unconnected** | **9 dB** ← use this for a single default; no part needed |
 | VDD direct | 6 dB |
 | VDD via 100 kΩ ±5 % | 3 dB |
 
@@ -493,10 +492,10 @@ only. [VERIFIED: …pin configuration]
 **I2S format and clock caveats** [VERIFIED: …p.~Digital Interface]:
 - `MAX98357A` = standard I2S (1 BCLK delay after LRCLK); `MAX98357B` = left-justified.
 - LRCLK supports **only** 8 / 16 / 32 / 44.1 / 48 / 88.2 / 96 kHz —
-  *"LRCLK clocks at 11.025 kHz, 12 kHz, 22.05 kHz and 24 kHz are NOT supported."*
+ *"LRCLK clocks at 11.025 kHz, 12 kHz, 22.05 kHz and 24 kHz are NOT supported."*
 - Never stop LRCLK while BCLK is running (produces a large DC offset at the output).
 - DC blocker −3 dB at 3.7 Hz; digital filter −3 dB at 0.446×f<sub>LRCLK</sub> (<30 kHz),
-  0.47× (30–50 kHz), 0.31× (>50 kHz).
+ 0.47× (30–50 kHz), 0.31× (>50 kHz).
 
 **Layout** [VERIFIED: …Layout section]: use wide low-resistance traces (2 W into 4 Ω through 100 mΩ
 gives 1.904 W vs 1.951 W through 10 mΩ); parasitic capacitance on the outputs raises quiescent
@@ -533,14 +532,14 @@ battery charging — use a different series for battery. [INFERRED]
 | Acoustic | −32 dB sensitivity, 64 dB S/N, 126 dB SPL AOP (HP mode) / 120 dB (Std, LP) |
 
 - Interface: *"The pulse density modulated (PDM) interface allows two microphones to be time
-  multiplexed on a data line using a single clock."* [VERIFIED: …p1] — grep for `I2S` in the
-  datasheet returns 0 hits; it is PDM only.
+ multiplexed on a data line using a single clock."* [VERIFIED: …p1] — grep for `I2S` in the
+ datasheet returns 0 hits; it is PDM only.
 - Modes: High Performance, Low Power (AlwaysOn), Standard, Sleep [VERIFIED: …p1].
 - **Channel select** [VERIFIED: …p10]: *"DATA 1 (right): SELECT tied to GND; DATA 2 (left): SELECT
-  tied to VDD. In this setting, SELECT should be tied to the same voltage source as the VDD pin."*
-  ⇒ a stereo pair is two of these on one clock, two data lines, `SELECT` strapped GND / VDD.
+ tied to VDD. In this setting, SELECT should be tied to the same voltage source as the VDD pin."*
+ ⇒ a stereo pair is two of these on one clock, two data lines, `SELECT` strapped GND / VDD.
 - **Decoupling** [VERIFIED: …p10]: *"a 0.1 µF (100 nF) ceramic type X7R capacitor between Pin 5 (VDD)
-  and ground"*, close to the pin.
+ and ground"*, close to the pin.
 - Clock: 2.4 MHz typical for 50× decimation (also 4.8 MHz, 768 kHz documented).
 
 **Host side.** RK3562 has a PDM receiver with four data inputs, and the pins are shared with I2S0:
@@ -601,19 +600,19 @@ Rockchip TRM/EVB recovery circuit cannot be quoted.
 Two straps to provide:
 
 1. **`SARADC0_BOOT` (ball D26)** — a real, dedicated pin [VERIFIED: …line 1753]. The name says the
-   BootROM samples it at reset, which is exactly how Rockchip parts select boot mode on this family.
-   Provide a **2-pad strap**: pad A to `SARADC0_BOOT`, pad B to GND, and a resistor divider from the
-   rail to the pin so the ADC reads a defined level in both states.
-   **The divider ratio that selects "USB download" is [UNCONFIRMED]** — it is TRM data. Bring the
-   pin to a pad with a 100 kΩ to the 1.8 V `SARADC0_AVDD_1V8` and a 100 kΩ to GND as a starting
-   point, then sweep with a bench supply / decade box on the first prototype. [value INFERRED]
+ BootROM samples it at reset, which is exactly how Rockchip parts select boot mode on this family.
+ Provide a **2-pad strap**: pad A to `SARADC0_BOOT`, pad B to GND, and a resistor divider from the
+ rail to the pin so the ADC reads a defined level in both states.
+ **The divider ratio that selects "USB download" is [UNCONFIRMED]** — it is TRM data. Bring the
+ pin to a pad with a 100 kΩ to the 1.8 V `SARADC0_AVDD_1V8` and a 100 kΩ to GND as a starting
+ point, then sweep with a bench supply / decade box on the first prototype. [value INFERRED]
 
 2. **eMMC `RST_n` hold-low button (the reliable fallback)** — the safe, value-free way to force a
-   USB Maskrom download: a button that pulls `EMMC_RST_n` to GND through **1 kΩ** while held.
-   eMMC then never initialises, the eMMC boot attempt fails, and the BootROM falls through to
-   *"USB OTG interface (Device mode)"* — which is the documented last resort in the quote above.
-   `RST_n` is an **input** on the eMMC and is meant to be driven low, so nothing is damaged.
-   [INFERRED, but built only from verified inputs: the boot order, and `RST_n` being a H/W reset input]
+ USB Maskrom download: a button that pulls `EMMC_RST_n` to GND through **1 kΩ** while held.
+ eMMC then never initialises, the eMMC boot attempt fails, and the BootROM falls through to
+ *"USB OTG interface (Device mode)"* — which is the documented last resort in the quote above.
+ `RST_n` is an **input** on the eMMC and is meant to be driven low, so nothing is damaged.
+ [INFERRED, but built only from verified inputs: the boot order, and `RST_n` being a H/W reset input]
 
 Add a second identical button on `nPOR` (ball **L3** [VERIFIED]) for a plain reset.
 
@@ -708,12 +707,12 @@ direct stdout of PDF text dies on cp1252 with `UnicodeEncodeError` on characters
 2. **`SARADC0_BOOT` divider ratio for "USB download" mode.** TRM data; TRM unreachable. [UNCONFIRMED]
 3. **Maskrom baud / whether UART0_M0 prints during Maskrom.** Not stated anywhere fetched. [UNCONFIRMED]
 4. **Contact side of the Amphenol `F32Q-1A7H1-11022`** (and hence whether the JUSHUO bottom-contact
-   part mirrors an RPi flex). Must be settled with physical parts. [UNCONFIRMED]
+ part mirrors an RPi flex). Must be settled with physical parts. [UNCONFIRMED]
 5. **Whether HS400 actually closes on this stack-up.** Controller and part both support it; SI is
-   the open question. Release at HS200 if the eye closes. [INFERRED risk]
+ the open question. Release at HS200 if the eye closes. [INFERRED risk]
 6. **`TYPE-C-31-M-04` mounting style.** LCSC's `productIntroEn` says "24 Position Through Hole" while
-   the parametric field says "Surface Mount, Right Angle"; the **manufacturer drawing settles it as
-   SMD right-angle** (`tools/tc24_p1.png`) — quoting the intro string alone would be wrong.
+ the parametric field says "Surface Mount, Right Angle"; the **manufacturer drawing settles it as
+ SMD right-angle** (`tools/tc24_p1.png`) — quoting the intro string alone would be wrong.
 7. **VDDi bypass capacitor value** is JEDEC practice, not this datasheet. [INFERRED]
 
 **Environment limits hit.** `web_search` is non-functional in this session (DuckDuckGo provider
@@ -730,18 +729,18 @@ cross-checked against the CM4IO schematic's net names.
 
 ```
 research/io/
-├── findings.md                      this document
-├── lcsc_final.csv                   earlier price snapshot, 17 parts
-├── lcsc_verify.csv                  authoritative snapshot, 22 parts (this session)
-├── datasheets/                      32 PDFs (>20 KB each, 0 failures) + .txt dumps + .adoc/.html sources
+├── findings.md this document
+├── lcsc_final.csv earlier price snapshot, 17 parts
+├── lcsc_verify.csv authoritative snapshot, 22 parts (this session)
+├── datasheets/ 32 PDFs (>20 KB each, 0 failures) + .txt dumps + .adoc/.html sources
 ├── tools/
-│   ├── jlc.ps1                      JLCPCB / LCSC search + detail helpers
-│   ├── grab.ps1                     batch datasheet downloader (20 KB audit built in)
-│   ├── pdfdump.py                   PyMuPDF → UTF-8 text with page markers
-│   ├── render_tc.py                 render connector drawings to PNG
-│   ├── probe_fpc.py / probe_fpc2.py / probe_fpc3.py   CM4IO schematic net extraction
-│   ├── tc16_p1.png                  C165948 16-pin Type-C drawing (pin table legible)
-│   └── tc24_p1.png                  C129018 24-pin Type-C drawing
+│ ├── jlc.ps1 JLCPCB / LCSC search + detail helpers
+│ ├── grab.ps1 batch datasheet downloader (20 KB audit built in)
+│ ├── pdfdump.py PyMuPDF → UTF-8 text with page markers
+│ ├── render_tc.py render connector drawings to PNG
+│ ├── probe_fpc.py / probe_fpc2.py / probe_fpc3.py CM4IO schematic net extraction
+│ ├── tc16_p1.png C165948 16-pin Type-C drawing (pin table legible)
+│ └── tc24_p1.png C129018 24-pin Type-C drawing
 └── (cross-reference) ../../rk3562/RK3562_datasheet_LCSC.pdf|.txt
 ```
 
