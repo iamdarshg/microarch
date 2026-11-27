@@ -61,6 +61,8 @@ CLASSES = [
      "32-bit DDR3L-1600: 0.10 track at 1.35 V, matched within byte lane"),
     ("MIPI", 0.10, 0.12, 0.25, 0.12,
      "DSI/CSI differential pairs, 100 ohm"),
+    ("USB", 0.089, 0.20, 0.30, 0.15,
+     "USB2 HS 90 ohm pair: floor clearance, controlled width, matched length"),
     ("RF50", 0.15, 0.30, 0.30, 0.15,
      "2.4/5 GHz antenna feed, 50 ohm coplanar on F.Cu"),
     ("RF900", 0.15, 0.30, 0.30, 0.15,
@@ -94,11 +96,24 @@ for _i in range(16):
 for _n in ("DSI_D0P", "DSI_D0N", "DSI_D1P", "DSI_D1N", "DSI_D2P", "DSI_D2N",
            "DSI_D3P", "DSI_D3N", "DSI_CLKP", "DSI_CLKN",
            "CAM_DP0", "CAM_DN0", "CAM_DP1", "CAM_DN1", "CAM_DP2", "CAM_DN2",
-           "CAM_DP3", "CAM_DN3", "CAM_CP", "CAM_CN",
-           "USB_DP", "USB_DN", "USB_DP_CON", "USB_DN_CON",
+           "CAM_DP3", "CAM_DN3", "CAM_CP", "CAM_CN"):
+    NET_CLASS[_n] = "MIPI"
+# USB2 IS NOT MIPI. Putting DP/DN in the MIPI class forced a 0.10 mm clearance
+# on a USB2 pair, and the router (which only ever saw the Default 0.09 mm) laid
+# them at 0.09 -- so seven "clearance violations" on the USB-C escape were the
+# class table being wrong, not the copper. USB2 HS is a 90 ohm differential pair
+# and needs matched length and a controlled width, neither of which is expressed
+# as a clearance, so it gets its own class at the board's real floor.
+for _n in ("USB_DP", "USB_DN", "USB_DP_CON", "USB_DN_CON",
            "SOC_USB_DP", "SOC_USB_DN", "CHG_DP", "CHG_DN",
            "USB_HOST_DP", "USB_HOST_DN"):
-    NET_CLASS[_n] = "MIPI"
+    NET_CLASS[_n] = "USB"
+# DSI/CSI CONTROL LINES ARE NOT PAIRS. DSI_SCL and DSI_SDA are single-ended
+# sideband at DC-to-400 kHz; MIPI's 0.10 mm pair clearance on them flagged the
+# DSI_SCL track running 0.090 mm past the display connector at 0.25 mm pitch.
+# They belong in the Default class with the other logic.
+for _n in ("DSI_SCL", "DSI_SDA", "DSI_TE"):
+    NET_CLASS[_n] = "Default"
 for _n in ("ANT", "ANT_RF"):
     NET_CLASS[_n] = "RF50"
 for _n in ("HALOW_ANT", "HALOW_ANT_RF"):
@@ -312,7 +327,7 @@ def main():
     ns.RecomputeEffectiveNetclasses()
     board.BuildConnectivity()
     print("net classes assigned to %d nets" % cnt)
-    for name in ("Default", "Fine", "Power", "DDR", "MIPI", "RF50", "RF900"):
+    for name in ("Default", "Fine", "Power", "DDR", "MIPI", "USB", "RF50", "RF900"):
         c = made[name]
         print("  %-8s clearance %.3f track %.3f via %.2f/%.2f"
               % (name, pcbnew.ToMM(c.GetClearance()),

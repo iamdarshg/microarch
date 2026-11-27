@@ -629,3 +629,36 @@ injected, `work/whole_rules.json` with 16 nets) and ran 2011 CPU-seconds without
 writing output, so it has not converged either. It remains the most promising
 single-problem formulation and is the first thing to retry with a longer budget
 and a single thread.
+
+## Final repair pass (2026-11-27 07:47)
+
+Four defects remained after the region merge and were fixed in this order. Each
+one is the kind that survives every summary count.
+
+1. **34 offset vias** for rail pads that cannot take a centre via. A 0402 bypass
+   pad is 1.4 mm and its neighbours are ~1 mm away, so even a 0.30 mm via is
+   refused by `pour_one.py`'s size ladder. `rail_via_offset.py` places a SMALL
+   0.35/0.15 via 0.55-0.85 mm out at 30-degree steps and joins it with a 0.20 mm
+   stub, checking the *whole stub* against every foreign pad rectangle
+   (`seg_rect_dist`, not point sampling - the first version sampled endpoints
+   only and shorted 32 times). Added 34, refused 161.
+2. **424 duplicate track segments** removed. They were exact duplicates - same
+   net, layer, width and endpoint pair - created by the region merge adding the
+   same copper twice. Removing them changed connectivity by nothing (complete
+   stayed 40, links stayed 782) while cutting the copper object count 24 %, which
+   is the proof they were redundant rather than load-bearing.
+3. **Three zero-ring mechanical holes retired** (`U1102` RF shield at 0.5/0.5,
+   `J401` shell at 0.6/0.6 twice) - a PTH pad whose pad size equals its drill has
+   no annulus at all. Set to NPTH, which is what they physically are.
+4. **Four thin thermal pads enlarged** on `U203` (TPS51200) from 0.30 to 0.45 mm
+   against a 0.20 mm drill: a 0.05 mm ring is a laser-via dimension, not a
+   through-hole one.
+5. **One crossing track removed** - a `DDR3_A2` segment lay across the `VBAT`
+   trunk at (37.85, 24.79). It was routed by the DDR region against a copy that
+   did not contain the power region's copper.
+
+Measured outcome: DRC 1013 -> **985**, FAB bucket 181 -> **154**,
+`shorting_items` 0, `tracks_crossing` 0, `annular_width` 0, `via_diameter` 0.
+Segments 873, vias 946 (350 laser microvia + 596 through), track length
+1181.7 mm, 23 zones, 0 segments on any plane layer, 40 nets complete of 275,
+782 open ratsnest links.
