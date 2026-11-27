@@ -22582,8 +22582,7 @@
 		)
 		(uuid "80c5debd-476f-5623-8cce-689ee9ad0a6f")
 	)
-	(global_label "PMIC_SCL"
-		(shape input)
+	(label "PMIC_SCL"
 		(at 214.63 269.24 180)
 		(effects
 			(font
@@ -22603,8 +22602,7 @@
 		)
 		(uuid "60ed3345-a16a-5a70-b2f5-108394cd2c26")
 	)
-	(global_label "PMIC_SDA"
-		(shape input)
+	(label "PMIC_SDA"
 		(at 214.63 271.78 180)
 		(effects
 			(font
@@ -22632,8 +22630,7 @@
 		)
 		(uuid "55aedad6-0611-5117-8d76-c882548c1650")
 	)
-	(global_label "DSI_RESET_N"
-		(shape input)
+	(label "DSI_RESET_N"
 		(at 214.63 279.4 180)
 		(effects
 			(font
@@ -22653,8 +22650,7 @@
 		)
 		(uuid "b4b526fc-83bf-5c73-bc67-bc84f6c355ec")
 	)
-	(global_label "DSI_TE"
-		(shape input)
+	(label "DSI_TE"
 		(at 214.63 281.94 180)
 		(effects
 			(font
@@ -22674,8 +22670,7 @@
 		)
 		(uuid "b99ef026-7fe1-57cf-acb8-6ba7f83efcc9")
 	)
-	(global_label "DSI_SCL"
-		(shape input)
+	(label "DSI_SCL"
 		(at 214.63 284.48 180)
 		(effects
 			(font
@@ -22695,8 +22690,7 @@
 		)
 		(uuid "2c6f41c6-1cdc-5840-96cb-dedb066d0c73")
 	)
-	(global_label "DSI_SDA"
-		(shape input)
+	(label "DSI_SDA"
 		(at 214.63 287.02 180)
 		(effects
 			(font
@@ -22716,8 +22710,7 @@
 		)
 		(uuid "c6ead312-3c48-5d4e-a8df-da7298acfd4c")
 	)
-	(global_label "CAM_SCL"
-		(shape input)
+	(label "CAM_SCL"
 		(at 214.63 289.56 180)
 		(effects
 			(font
@@ -22737,8 +22730,7 @@
 		)
 		(uuid "2b769f8a-a353-57a4-b8d6-6e5be5b3286f")
 	)
-	(global_label "CAM_SDA"
-		(shape input)
+	(label "CAM_SDA"
 		(at 214.63 292.1 180)
 		(effects
 			(font
@@ -23084,8 +23076,7 @@
 		)
 		(uuid "e1f670d1-86e6-52ff-ad5f-ac97693fef09")
 	)
-	(global_label "UART0_RX_M0"
-		(shape input)
+	(label "UART0_RX_M0"
 		(at 265.43 294.64 0)
 		(effects
 			(font
@@ -23105,8 +23096,7 @@
 		)
 		(uuid "dca72279-a336-5f4e-a364-e8f1fa4703d7")
 	)
-	(global_label "UART0_TX_M0"
-		(shape input)
+	(label "UART0_TX_M0"
 		(at 265.43 297.18 0)
 		(effects
 			(font
@@ -23126,8 +23116,7 @@
 		)
 		(uuid "7cf650ba-5710-55f6-8989-6256a8225838")
 	)
-	(global_label "BT_UART_CTS"
-		(shape input)
+	(label "BT_UART_CTS"
 		(at 265.43 299.72 0)
 		(effects
 			(font
@@ -23147,8 +23136,7 @@
 		)
 		(uuid "f17aa574-bb36-519e-a4ca-aa388827ebff")
 	)
-	(global_label "BT_UART_RTS"
-		(shape input)
+	(label "BT_UART_RTS"
 		(at 265.43 302.26 0)
 		(effects
 			(font
@@ -23168,8 +23156,7 @@
 		)
 		(uuid "4b5b54f6-9277-5e1e-8750-5b8af46bb3df")
 	)
-	(global_label "BT_UART_RX"
-		(shape input)
+	(label "BT_UART_RX"
 		(at 265.43 304.8 0)
 		(effects
 			(font
@@ -23189,8 +23176,7 @@
 		)
 		(uuid "423ec541-449a-5dd9-ba88-b3930041deb4")
 	)
-	(global_label "BT_UART_TX"
-		(shape input)
+	(label "BT_UART_TX"
 		(at 265.43 307.34 0)
 		(effects
 			(font
@@ -23210,8 +23196,7 @@
 		)
 		(uuid "4ea40f08-e83b-52f5-9115-3ac2b9db7a12")
 	)
-	(global_label "HALOW_CSN"
-		(shape input)
+	(label "HALOW_CSN"
 		(at 265.43 309.88 0)
 		(effects
 			(font
@@ -23231,8 +23216,7 @@
 		)
 		(uuid "29d1311c-728a-56c9-88fd-a08793e6dccc")
 	)
-	(global_label "HALOW_SCK"
-		(shape input)
+	(label "HALOW_SCK"
 		(at 265.43 312.42 0)
 		(effects
 			(font
@@ -23252,8 +23236,7 @@
 		)
 		(uuid "4ff216f9-b7c7-5530-8651-a19ce68d84f2")
 	)
-	(global_label "HALOW_BUSY"
-		(shape input)
+	(label "HALOW_BUSY"
 		(at 265.43 314.96 0)
 		(effects
 			(font
@@ -23273,8 +23256,7 @@
 		)
 		(uuid "45ce1339-01d0-5649-b687-d8bd3c52e1a8")
 	)
-	(global_label "HALOW_IRQ"
-		(shape input)
+	(label "HALOW_IRQ"
 		(at 265.43 317.5 0)
 		(effects
 			(font
@@ -23294,8 +23276,7 @@
 		)
 		(uuid "4996d413-6820-5101-8f40-62b300415ccc")
 	)
-	(global_label "HALOW_MOSI"
-		(shape input)
+	(label "HALOW_MOSI"
 		(at 265.43 320.04 0)
 		(effects
 			(font
@@ -23315,8 +23296,7 @@
 		)
 		(uuid "09b827d2-801a-5161-baa1-860df06ab5e4")
 	)
-	(global_label "HALOW_MISO"
-		(shape input)
+	(label "HALOW_MISO"
 		(at 265.43 322.58 0)
 		(effects
 			(font
@@ -23336,8 +23316,7 @@
 		)
 		(uuid "47ed6b7a-a8c4-5231-b63f-c4e60d1a1169")
 	)
-	(global_label "HALOW_WAKE"
-		(shape input)
+	(label "HALOW_WAKE"
 		(at 265.43 325.12 0)
 		(effects
 			(font
@@ -23357,8 +23336,7 @@
 		)
 		(uuid "e28b7f19-cbe8-58b7-b717-e9631d233c1e")
 	)
-	(global_label "HALOW_RESET_N"
-		(shape input)
+	(label "HALOW_RESET_N"
 		(at 265.43 327.66 0)
 		(effects
 			(font
@@ -24044,8 +24022,7 @@
 		)
 		(uuid "8e02bd09-6672-5f22-9067-b89f382b32f6")
 	)
-	(global_label "PMIC_CLK32K"
-		(shape input)
+	(label "PMIC_CLK32K"
 		(at 406.4 127 270)
 		(effects
 			(font
@@ -24153,8 +24130,7 @@
 		)
 		(uuid "ab423d0e-38c8-54bf-b360-e714566e4c3c")
 	)
-	(global_label "SYS_RESET_N"
-		(shape input)
+	(label "SYS_RESET_N"
 		(at 459.74 127 270)
 		(effects
 			(font
@@ -24826,9 +24802,30 @@
 			)
 		)
 	)
-	(text "ground SARADC0_IN1 to force maskrom / USB download"
+	(global_label "RECOVERY_N"
+		(shape input)
+		(at 406.4 267.97 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "96da88bf-8657-5312-ad01-abacae5a992e")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 406.4 267.97 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(text "10k to GND = eMMC boot (default). SW1301 on sheet 12 pulls"
 		(exclude_from_sim no)
-		(at 392 270 0)
+		(at 392 274 0)
 		(effects
 			(font
 				(size 1.016 1.016)
@@ -24836,7 +24833,19 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "e34de25f-af5d-5f52-81ee-c6561d56c134")
+		(uuid "ae4c73bf-9efc-5cea-ac86-31ef159cdbf2")
+	)
+	(text "this to 3V3 at power-up = maskrom / USB download."
+		(exclude_from_sim no)
+		(at 392 278 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+				(italic yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "8a453772-7863-5877-8c1e-306a0f1a6451")
 	)
 	(rectangle
 		(start 392.43 281.94)
@@ -24848,7 +24857,7 @@
 		(fill
 			(type none)
 		)
-		(uuid "13f06854-b146-58a4-a936-1280c43b7429")
+		(uuid "553cc7db-1f16-5170-8021-2cbc139d6c7c")
 	)
 	(text "Debug UART0"
 		(exclude_from_sim no)
@@ -24860,7 +24869,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "8a453772-7863-5877-8c1e-306a0f1a6451")
+		(uuid "a4749455-cecc-58ac-967d-a3f3dafb8ec3")
 	)
 	(global_label "UART0_TX_M0"
 		(shape bidirectional)
@@ -24872,7 +24881,7 @@
 			)
 			(justify left)
 		)
-		(uuid "40bebab5-4ed5-5a61-b544-a1bb3b2f071b")
+		(uuid "114daff2-79be-520d-94be-80728892023b")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 406.4 295.91 0)
 			(effects
@@ -24893,7 +24902,7 @@
 			)
 			(justify left)
 		)
-		(uuid "d3e7e343-4844-54e0-8bd3-9ad30f6c5c19")
+		(uuid "84a6859c-9b5d-51ce-8aec-749427e5f098")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 406.4 303.53 0)
 			(effects
@@ -24904,7 +24913,7 @@
 			)
 		)
 	)
-	(text "1.5 Mbaud, 1V8 levels - test pads TP101/TP102 on sheet 12"
+	(text "1.5 Mbaud, 3V3 levels (GPIO0 = PMUIO0) - header J1301 on sheet 12"
 		(exclude_from_sim no)
 		(at 392 314 0)
 		(effects
@@ -24914,7 +24923,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "2676c947-a51f-5ac0-a4ac-a98a036e0355")
+		(uuid "fe49ea9d-15a6-5f18-a3bc-910f8b198ab7")
 	)
 	(rectangle
 		(start 392.43 326.39)
@@ -24926,7 +24935,7 @@
 		(fill
 			(type none)
 		)
-		(uuid "57bf69b7-9d2b-5295-9c10-342e50670782")
+		(uuid "bdb1f020-99d7-5177-bb8a-255650ba6c86")
 	)
 	(text "Notes"
 		(exclude_from_sim no)
@@ -24938,7 +24947,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "fe49ea9d-15a6-5f18-a3bc-910f8b198ab7")
+		(uuid "11001079-f21d-567d-a51d-2b8d03176cbd")
 	)
 	(text "Bypass is per-ball; bulk sits next to the converter on sheet 03."
 		(exclude_from_sim no)
@@ -24949,7 +24958,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "819284a8-928f-5f11-8880-71b749c14680")
+		(uuid "33443519-5678-57f7-bc56-2d29b86b95f1")
 	)
 	(text "All rails come from the RK809-5 on sheet 03 except VCC_3V3_SYS,"
 		(exclude_from_sim no)
@@ -24960,7 +24969,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "11001079-f21d-567d-a51d-2b8d03176cbd")
+		(uuid "97727ef3-54e2-5bac-8b38-3ad415ecdee7")
 	)
 	(text "which is the TPS63070 output on sheet 04 and feeds the PMIC."
 		(exclude_from_sim no)
@@ -24971,7 +24980,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "33443519-5678-57f7-bc56-2d29b86b95f1")
+		(uuid "6f1774b1-9158-58ca-8a49-ae5935c51813")
 	)
 	(text "DDR3L-1600 at 1.35V; BUCK3 divider 68.1k/100k on sheet 03."
 		(exclude_from_sim no)
@@ -24982,7 +24991,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "97727ef3-54e2-5bac-8b38-3ad415ecdee7")
+		(uuid "73e903af-e734-5dc5-9d38-1c57e5f8909e")
 	)
 	(text "Sequencing is the RK809 OTP default (Table 4-4 of the datasheet)."
 		(exclude_from_sim no)
@@ -24993,7 +25002,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "6f1774b1-9158-58ca-8a49-ae5935c51813")
+		(uuid "2c77642a-8d40-5f8b-a37b-17d4f9d092e7")
 	)
 	(embedded_fonts no)
 )

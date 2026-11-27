@@ -5,11 +5,11 @@
 	(uuid "3e2ef45c-3f46-5189-bf16-36b529b6a102")
 	(paper "A2")
 	(title_block
-		(title "GPIO - debug UART pads, backlight PWM, unused video")
+		(title "GPIO - expansion header nets, debug UART header, recovery button")
 		(rev "A")
 		(company "")
 		(comment 1 "small-board / RK3562 2GiB 8GB")
-		(comment 2 "Unit 12 placed so no ball is left unconnected")
+		(comment 2 "16 EXP_GPIO nets + DSI_PWM on unit 12; debug UART J1301; maskrom SW1301")
 	)
 	(lib_symbols
 		(symbol "Connector:TestPoint"
@@ -119,6 +119,264 @@
 				)
 				(embedded_fonts no)
 			)
+		(symbol "Device:R_Small"
+				(pin_numbers
+					(hide yes)
+				)
+				(pin_names
+					(offset 0.254)
+					(hide yes)
+				)
+				(exclude_from_sim no)
+				(in_bom yes)
+				(on_board yes)
+				(property "Reference" "R"
+					(at 0 0 90)
+					(effects
+						(font
+							(size 1.016 1.016)
+						)
+					)
+				)
+				(property "Value" "R_Small"
+					(at 1.778 0 90)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(property "Footprint" ""
+					(at 0 0 0)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+						(hide yes)
+					)
+				)
+				(property "Datasheet" "~"
+					(at 0 0 0)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+						(hide yes)
+					)
+				)
+				(property "Description" "Resistor, small symbol"
+					(at 0 0 0)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+						(hide yes)
+					)
+				)
+				(property "ki_keywords" "R resistor"
+					(at 0 0 0)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+						(hide yes)
+					)
+				)
+				(property "ki_fp_filters" "R_*"
+					(at 0 0 0)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+						(hide yes)
+					)
+				)
+				(symbol "R_Small_0_1"
+					(rectangle
+						(start -0.762 1.778)
+						(end 0.762 -1.778)
+						(stroke
+							(width 0.2032)
+							(type default)
+						)
+						(fill
+							(type none)
+						)
+					)
+				)
+				(symbol "R_Small_1_1"
+					(pin passive line
+						(at 0 2.54 270)
+						(length 0.762)
+						(name "~"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+						(number "1"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+					)
+					(pin passive line
+						(at 0 -2.54 90)
+						(length 0.762)
+						(name "~"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+						(number "2"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+					)
+				)
+				(embedded_fonts no)
+			)
+		(symbol "TS-1187A:TS-1187A-B-A-B"
+		    (in_bom yes)
+		    (on_board yes)
+		    (property
+		      "Reference"
+		      "SW"
+		      (id 0)
+		      (at 0 7.62 0)
+		      (effects (font (size 1.27 1.27) ) )
+		    )
+		    (property
+		      "Value"
+		      "TS-1187A-B-A-B"
+		      (id 1)
+		      (at 0 -10.16 0)
+		      (effects (font (size 1.27 1.27) ) )
+		    )
+		    (property
+		      "Footprint"
+		      "TS-1187A:SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5"
+		      (id 2)
+		      (at 0 -12.70 0)
+		      (effects (font (size 1.27 1.27) ) hide)
+		    )
+		    (property
+		      "Datasheet"
+		      "https://lcsc.com/product-detail/Tactile-Switches_XKB-Enterprise-TS-1187-B-A-A_C318884.html"
+		      (id 3)
+		      (at 0 -15.24 0)
+		      (effects (font (size 1.27 1.27) ) hide)
+		    )
+		    (property
+		      "Manufacturer"
+		      "XKB Connection(中国星坤)"
+		      (id 4)
+		      (at 0 -17.78 0)
+		      (effects (font (size 1.27 1.27) ) hide)
+		    )
+		    (property
+		      "MPN"
+		      "TS-1187A-B-A-B"
+		      (id 5)
+		      (at 0 -20.32 0)
+		      (effects (font (size 1.27 1.27) ) hide)
+		    )
+		    (property
+		      "LCSC Part"
+		      "C318884"
+		      (id 6)
+		      (at 0 -22.86 0)
+		      (effects (font (size 1.27 1.27) ) hide)
+		    )
+		    (property
+		      "ki_keywords"
+		      "Tactile Switches"
+		      (id 8)
+		      (at 0 -25.40 0)
+		      (effects (font (size 1.27 1.27) ) hide)
+		    )
+		    (symbol "TS-1187A-B-A-B_0_1"
+		      (circle
+		        (center 0.00 0.51)
+		        (radius 0.32)
+		        (stroke (width 0) (type default))
+		        (fill (type none))
+		      )
+		      (circle
+		        (center 0.00 -2.79)
+		        (radius 0.32)
+		        (stroke (width 0) (type default))
+		        (fill (type none))
+		      )
+		      (polyline
+		        (pts
+		          (xy -2.54 -5.08) (xy 2.54 -5.08)
+		        )
+		        (stroke (width 0) (type default))
+		        (fill (type none))
+		      )
+		      (polyline
+		        (pts
+		          (xy -2.54 2.54) (xy 2.54 2.54)
+		        )
+		        (stroke (width 0) (type default))
+		        (fill (type none))
+		      )
+		      (polyline
+		        (pts
+		          (xy 0.00 0.76) (xy 0.00 2.54)
+		        )
+		        (stroke (width 0) (type default))
+		        (fill (type none))
+		      )
+		      (polyline
+		        (pts
+		          (xy 0.00 -3.30) (xy 0.00 -5.08)
+		        )
+		        (stroke (width 0) (type default))
+		        (fill (type none))
+		      )
+		      (polyline
+		        (pts
+		          (xy -0.51 0.76) (xy -1.27 -2.54)
+		        )
+		        (stroke (width 0) (type default))
+		        (fill (type none))
+		      )
+		      (pin unspecified line
+		        (at 5.08 2.54 180)
+		        (length 2.54)
+		        (name "B" (effects (font (size 1.27 1.27))))
+		        (number "2" (effects (font (size 1.27 1.27))))
+		      )
+		      (pin unspecified line
+		        (at -5.08 2.54 0)
+		        (length 2.54)
+		        (name "A" (effects (font (size 1.27 1.27))))
+		        (number "1" (effects (font (size 1.27 1.27))))
+		      )
+		      (pin unspecified line
+		        (at 5.08 -5.08 180)
+		        (length 2.54)
+		        (name "D" (effects (font (size 1.27 1.27))))
+		        (number "4" (effects (font (size 1.27 1.27))))
+		      )
+		      (pin unspecified line
+		        (at -5.08 -5.08 0)
+		        (length 2.54)
+		        (name "C" (effects (font (size 1.27 1.27))))
+		        (number "3" (effects (font (size 1.27 1.27))))
+		      )
+		    )
+		  )
 		(symbol "power:GND"
 				(power)
 				(pin_numbers
@@ -220,6 +478,104 @@
 				)
 				(embedded_fonts no)
 			)
+		(symbol "pz127_1x04:PZ127-1-04-Z"
+		    (in_bom yes)
+		    (on_board yes)
+		    (property
+		      "Reference"
+		      "U"
+		      (id 0)
+		      (at 0 8.89 0)
+		      (effects (font (size 1.27 1.27) ) )
+		    )
+		    (property
+		      "Value"
+		      "PZ127-1-04-Z"
+		      (id 1)
+		      (at 0 -8.89 0)
+		      (effects (font (size 1.27 1.27) ) )
+		    )
+		    (property
+		      "Footprint"
+		      "pz127_1x04:HDR-TH_4P-P1.27-V-M"
+		      (id 2)
+		      (at 0 -11.43 0)
+		      (effects (font (size 1.27 1.27) ) hide)
+		    )
+		    (property
+		      "Datasheet"
+		      "https://www.lcsc.com/datasheet/C5372827.pdf"
+		      (id 3)
+		      (at 0 -13.97 0)
+		      (effects (font (size 1.27 1.27) ) hide)
+		    )
+		    (property
+		      "Manufacturer"
+		      "HCTL(华灿天禄)"
+		      (id 4)
+		      (at 0 -16.51 0)
+		      (effects (font (size 1.27 1.27) ) hide)
+		    )
+		    (property
+		      "MPN"
+		      "PZ127-1-04-Z"
+		      (id 5)
+		      (at 0 -19.05 0)
+		      (effects (font (size 1.27 1.27) ) hide)
+		    )
+		    (property
+		      "LCSC Part"
+		      "C5372827"
+		      (id 6)
+		      (at 0 -21.59 0)
+		      (effects (font (size 1.27 1.27) ) hide)
+		    )
+		    (property
+		      "ki_keywords"
+		      "Pin Headers"
+		      (id 8)
+		      (at 0 -24.13 0)
+		      (effects (font (size 1.27 1.27) ) hide)
+		    )
+		    (symbol "PZ127-1-04-Z_0_1"
+		      (rectangle
+		        (start -1.27 6.35)
+		        (end 3.81 -6.35)
+		        (stroke (width 0) (type default))
+		        (fill (type background))
+		      )
+		      (circle
+		        (center 0.00 5.08)
+		        (radius 0.38)
+		        (stroke (width 0) (type default))
+		        (fill (type none))
+		      )
+		      (pin unspecified line
+		        (at -3.81 3.81 0)
+		        (length 2.54)
+		        (name "1" (effects (font (size 1.27 1.27))))
+		        (number "1" (effects (font (size 1.27 1.27))))
+		      )
+		      (pin unspecified line
+		        (at -3.81 1.27 0)
+		        (length 2.54)
+		        (name "2" (effects (font (size 1.27 1.27))))
+		        (number "2" (effects (font (size 1.27 1.27))))
+		      )
+		      (pin unspecified line
+		        (at -3.81 -1.27 0)
+		        (length 2.54)
+		        (name "3" (effects (font (size 1.27 1.27))))
+		        (number "3" (effects (font (size 1.27 1.27))))
+		      )
+		      (pin unspecified line
+		        (at -3.81 -3.81 0)
+		        (length 2.54)
+		        (name "4" (effects (font (size 1.27 1.27))))
+		        (number "4" (effects (font (size 1.27 1.27))))
+		      )
+		    )
+		  )
 		(symbol "small-board:RK3562"
 				(pin_names
 					(offset 0.254)
@@ -9154,7 +9510,7 @@
 	)
 	(rectangle
 		(start 39.37 52.07)
-		(end 238.76 54.61)
+		(end 269.24 54.61)
 		(stroke
 			(width 0.1524)
 			(type default)
@@ -9164,7 +9520,7 @@
 		)
 		(uuid "ba309a11-a1f6-5468-9430-0419eec130f5")
 	)
-	(text "RK3562 VO_LCDC parallel RGB bus  (unused - display is DSI)"
+	(text "RK3562 VO_LCDC parallel RGB bus  -  16 of 28 balls become EXP_GPIO"
 		(exclude_from_sim no)
 		(at 40.64 50.8 0)
 		(effects
@@ -9178,7 +9534,7 @@
 	)
 	(symbol
 		(lib_id "small-board:RK3562")
-		(at 129.54 118.11 0)
+		(at 139.7 118.11 0)
 		(unit 12)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -9186,7 +9542,7 @@
 		(dnp no)
 		(uuid "bccaa1e8-cc1b-51eb-bd29-2e905bba7adf")
 		(property "Reference" "U1"
-			(at 104.14 91.44 0)
+			(at 114.3 91.44 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9195,7 +9551,7 @@
 			)
 		)
 		(property "Value" "RK3562"
-			(at 104.14 93.98 0)
+			(at 114.3 93.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9204,7 +9560,7 @@
 			)
 		)
 		(property "Footprint" "RK3562:BGA-478_L13.9-W13.9_RK3562"
-			(at 129.54 118.11 0)
+			(at 139.7 118.11 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9213,7 +9569,7 @@
 			)
 		)
 		(property "Datasheet" "None"
-			(at 129.54 118.11 0)
+			(at 139.7 118.11 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9221,8 +9577,8 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "RK3562 parallel LCD / video unit"
-			(at 129.54 118.11 0)
+		(property "Description" "RK3562 parallel LCD bus, repurposed as the GPIO expansion"
+			(at 139.7 118.11 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10675,7 +11031,7 @@
 	)
 	(wire
 		(pts
-			(xy 106.68 114.3) (xy 104.14 114.3)
+			(xy 162.56 106.68) (xy 165.1 106.68)
 		)
 		(stroke
 			(width 0)
@@ -10683,9 +11039,195 @@
 		)
 		(uuid "10cca94d-f2a4-549f-8421-5890724323a6")
 	)
-	(global_label "DSI_PWM"
+	(global_label "EXP_GPIO_A0"
 		(shape input)
-		(at 104.14 114.3 180)
+		(at 165.1 106.68 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "0ae2d598-7150-5467-89c5-2982735034a3")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 165.1 106.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 162.56 116.84) (xy 165.1 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7ce5c7b9-cb8d-5608-95a5-53335f1464e3")
+	)
+	(global_label "EXP_GPIO_A1"
+		(shape input)
+		(at 165.1 116.84 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "5084c05b-15a3-5b79-8dc0-48054455308c")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 165.1 116.84 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 162.56 124.46) (xy 165.1 124.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e8316c85-40b3-57ac-90e9-c4b3809491f5")
+	)
+	(global_label "EXP_GPIO_A2"
+		(shape input)
+		(at 165.1 124.46 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "6a9a301f-889d-55ff-9312-82e918c24f87")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 165.1 124.46 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 162.56 127) (xy 165.1 127)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c0d4c100-70df-5311-b3bd-0a665e128a66")
+	)
+	(global_label "EXP_GPIO_A3"
+		(shape input)
+		(at 165.1 127 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "8b6a9603-3acf-5a86-9ea7-8124781e024c")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 165.1 127 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 162.56 129.54) (xy 165.1 129.54)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1ae4dd7b-8586-5622-bcc5-278f02948d46")
+	)
+	(global_label "EXP_GPIO_A4"
+		(shape input)
+		(at 165.1 129.54 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "80236c03-f9cf-5d1f-95cd-e0d5d7b81e02")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 165.1 129.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 162.56 134.62) (xy 165.1 134.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6633bb4e-213d-52e9-8e6b-7af28e974e43")
+	)
+	(global_label "EXP_GPIO_A5"
+		(shape input)
+		(at 165.1 134.62 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "e7d96ed6-0b0a-5b26-8779-f8813de25a6d")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 165.1 134.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 116.84 134.62) (xy 114.3 134.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c8c9d30a-6fac-53b1-b4a9-b760124d8854")
+	)
+	(global_label "EXP_GPIO_A6"
+		(shape input)
+		(at 114.3 134.62 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -10693,9 +11235,319 @@
 			)
 			(justify right)
 		)
-		(uuid "0ae2d598-7150-5467-89c5-2982735034a3")
+		(uuid "e9083d74-d5c2-5b52-80f1-0c1ed1de8b4a")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 104.14 114.3 0)
+			(at 114.3 134.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 116.84 132.08) (xy 114.3 132.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2016313e-6344-57d2-a878-d0362ce54473")
+	)
+	(global_label "EXP_GPIO_A7"
+		(shape input)
+		(at 114.3 132.08 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "6fb57195-7b80-55de-99c7-3e34322cee66")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 114.3 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 116.84 106.68) (xy 114.3 106.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fb4ef3a8-066e-5bf7-a065-39c3967af0f2")
+	)
+	(global_label "EXP_GPIO_B0"
+		(shape input)
+		(at 114.3 106.68 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "4717bfec-b5ab-5ff3-86be-7cd2966cf62a")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 114.3 106.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 116.84 124.46) (xy 114.3 124.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "39f1be1c-7c18-5030-b3f0-b98fd64d3fd4")
+	)
+	(global_label "EXP_GPIO_B1"
+		(shape input)
+		(at 114.3 124.46 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "a1628d2c-71d7-5c6d-bc29-9d409ac48ab0")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 114.3 124.46 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 162.56 109.22) (xy 165.1 109.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3ffc6fb4-17f6-538a-a7c3-698d436c1cbc")
+	)
+	(global_label "EXP_GPIO_B2"
+		(shape input)
+		(at 165.1 109.22 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "2ae6b7f7-f1d7-53cb-b84d-c19eeaba88ef")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 165.1 109.22 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 116.84 127) (xy 114.3 127)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "97270120-d46b-5144-8a65-bcd282b737ad")
+	)
+	(global_label "EXP_GPIO_B3"
+		(shape input)
+		(at 114.3 127 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "98c071f4-4c3a-5438-8696-d7c53356843d")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 114.3 127 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 116.84 109.22) (xy 114.3 109.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ec085fbf-b2bb-5082-9e77-eb596ea01885")
+	)
+	(global_label "EXP_GPIO_B4"
+		(shape input)
+		(at 114.3 109.22 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "e51e9275-a912-5d3b-8e10-6115c8d6d61f")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 114.3 109.22 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 162.56 114.3) (xy 165.1 114.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cbb6a1e9-9b32-58bc-9a3c-5c8fe117b3b4")
+	)
+	(global_label "EXP_GPIO_B5"
+		(shape input)
+		(at 165.1 114.3 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "b04aa0b9-6d4a-51cb-b378-4b601661efa9")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 165.1 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 116.84 104.14) (xy 114.3 104.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d7c2fa88-cf71-517a-80c4-a93f3ec9802f")
+	)
+	(global_label "EXP_GPIO_B6"
+		(shape input)
+		(at 114.3 104.14 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "d2284c0c-5ff7-5789-9817-fd50a9142671")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 114.3 104.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 162.56 121.92) (xy 165.1 121.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "85f936a7-971c-5511-96e5-2fa5f8002926")
+	)
+	(global_label "EXP_GPIO_B7"
+		(shape input)
+		(at 165.1 121.92 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "940f05f1-302d-53f3-a8fe-18e104be4b43")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 165.1 121.92 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 116.84 114.3) (xy 114.3 114.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "47c65983-ee1e-5809-88cd-ba782c0672d0")
+	)
+	(global_label "DSI_PWM"
+		(shape input)
+		(at 114.3 114.3 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "d4989107-ed76-5e0f-8105-128d3d2ff027")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 114.3 114.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10705,116 +11557,52 @@
 		)
 	)
 	(no_connect
-		(at 106.68 101.6)
-		(uuid "14f38883-a14c-5f20-9d32-d6992912abe1")
+		(at 116.84 101.6)
+		(uuid "bf4141b7-f3c5-5870-9849-0feeb201cacb")
 	)
 	(no_connect
-		(at 106.68 104.14)
-		(uuid "cd6df7ca-9502-5e72-a440-7352de8ea16c")
+		(at 116.84 111.76)
+		(uuid "bee3c170-6e4b-5f8b-b9bc-237bdd7f3081")
 	)
 	(no_connect
-		(at 106.68 106.68)
-		(uuid "d41a9951-209b-51ca-9d82-af4764db9e0c")
+		(at 116.84 119.38)
+		(uuid "4144d48f-3767-50a0-9d2f-b4649d18f9f9")
 	)
 	(no_connect
-		(at 106.68 109.22)
-		(uuid "612d7e2a-03f7-5140-959c-648a8853fc3d")
+		(at 116.84 129.54)
+		(uuid "43a5cefb-b441-586c-86fd-7104e1677dd7")
 	)
 	(no_connect
-		(at 106.68 111.76)
-		(uuid "3271205a-cc00-5f65-b234-15ea2c05a7e7")
+		(at 162.56 101.6)
+		(uuid "1d864e8b-d0b4-57df-b3dd-ff4aa485d5d2")
 	)
 	(no_connect
-		(at 106.68 116.84)
-		(uuid "315d2c1b-627d-5d95-9d80-da094dc97bb6")
+		(at 162.56 104.14)
+		(uuid "8319b252-61f7-54ff-9d6a-b8dc86456764")
 	)
 	(no_connect
-		(at 106.68 119.38)
-		(uuid "56a0b86c-84eb-548f-a30c-5143b5dc7480")
+		(at 162.56 111.76)
+		(uuid "f5d5d09b-12a0-5ff6-964f-d7580459a940")
 	)
 	(no_connect
-		(at 106.68 121.92)
-		(uuid "9945c4bc-a2dc-586d-bf94-b34589b0c5ea")
+		(at 162.56 119.38)
+		(uuid "500da85c-b1f4-5de2-99cc-1951f7446a8f")
 	)
 	(no_connect
-		(at 106.68 124.46)
-		(uuid "422d713a-1aab-5133-9207-3cb9ba27f0de")
+		(at 162.56 132.08)
+		(uuid "d608b3a2-07d4-5454-984e-7e008306f55f")
 	)
 	(no_connect
-		(at 106.68 127)
-		(uuid "78ec4a28-da11-509a-a783-9ff987a5a6b2")
+		(at 116.84 116.84)
+		(uuid "2c60917d-05b6-5ead-9a61-477c5a91a1aa")
 	)
 	(no_connect
-		(at 106.68 129.54)
-		(uuid "398bfa90-9b30-5607-8568-04ea2d5ef470")
+		(at 116.84 121.92)
+		(uuid "49709927-dc8b-5b89-93bd-18dcb90c5c21")
 	)
-	(no_connect
-		(at 106.68 132.08)
-		(uuid "18fec8c1-cc4d-518d-bcf6-7e247e4ec2ad")
-	)
-	(no_connect
-		(at 106.68 134.62)
-		(uuid "57b86e44-5604-59b6-89ec-2c6844c4cbe2")
-	)
-	(no_connect
-		(at 152.4 101.6)
-		(uuid "aa474793-74ff-5073-8035-fafc640de9d1")
-	)
-	(no_connect
-		(at 152.4 104.14)
-		(uuid "99833aee-b68d-5d29-bfb4-0f0e402f8a92")
-	)
-	(no_connect
-		(at 152.4 106.68)
-		(uuid "04c35876-071b-5ec0-a33a-15981398e0d1")
-	)
-	(no_connect
-		(at 152.4 109.22)
-		(uuid "c8ae3f7e-46a1-51e3-8382-21e42bdf9c17")
-	)
-	(no_connect
-		(at 152.4 111.76)
-		(uuid "ef242e9e-2661-5916-9cf2-a5dc8e4c62f2")
-	)
-	(no_connect
-		(at 152.4 114.3)
-		(uuid "e4894e77-ea13-5dc2-a15d-c73311085eef")
-	)
-	(no_connect
-		(at 152.4 116.84)
-		(uuid "6d52f4ba-a347-5fd9-9597-109d9959313e")
-	)
-	(no_connect
-		(at 152.4 119.38)
-		(uuid "876f7e1a-7456-5fdc-98da-18392a887a80")
-	)
-	(no_connect
-		(at 152.4 121.92)
-		(uuid "6734e8dd-a8dc-5223-8974-584c14b7f25c")
-	)
-	(no_connect
-		(at 152.4 124.46)
-		(uuid "0aa378c6-989d-5050-b786-81ec63f77e8f")
-	)
-	(no_connect
-		(at 152.4 127)
-		(uuid "28a62be7-b070-5baf-ab07-d9231e6900fb")
-	)
-	(no_connect
-		(at 152.4 129.54)
-		(uuid "bedcee6f-ae8b-5791-8e23-43f65dede18c")
-	)
-	(no_connect
-		(at 152.4 132.08)
-		(uuid "b5ed0acf-ce3f-5ebd-ac7f-d944b1f0e7ec")
-	)
-	(no_connect
-		(at 152.4 134.62)
-		(uuid "751e01c7-891b-5c6f-8907-230b7cdda132")
-	)
-	(text "27 of 28 balls are no-connect. The display is MIPI DSI (sheet 09), and DSI shares no"
+	(text "The display is MIPI DSI (sheet 09) and shares no balls with this bus, so the bus itself has no"
 		(exclude_from_sim no)
-		(at 40 164 0)
+		(at 42 146 0)
 		(effects
 			(font
 				(size 1.016 1.016)
@@ -10822,11 +11610,11 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "626e1cbc-06fa-5284-a6d3-d199f84f4d9a")
+		(uuid "aa8c3078-b2d6-569e-8f52-d74ca51a5b01")
 	)
-	(text "balls with the parallel bus, so this unit has no second consumer. It is still placed"
+	(text "display to drive. 16 of its balls are ordinary 3.3 V GPIO with useful alternate functions, so they"
 		(exclude_from_sim no)
-		(at 40 168 0)
+		(at 42 149.5 0)
 		(effects
 			(font
 				(size 1.016 1.016)
@@ -10834,11 +11622,11 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "156c31d5-5771-568d-9646-5efb0285fc16")
+		(uuid "65a57896-6826-5f4c-b79c-666c0dd0afba")
 	)
-	(text "because an unplaced unit leaves its balls unconnected without anything failing."
+	(text "become the daughterboard's EXP_GPIO_A0..A7 / B0..B7 and leave on the 40-pin FPC J1201 (sheet 08)."
 		(exclude_from_sim no)
-		(at 40 172 0)
+		(at 42 153 0)
 		(effects
 			(font
 				(size 1.016 1.016)
@@ -10846,11 +11634,35 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "43ed6fe1-7329-5350-97fb-706ad50afb12")
+		(uuid "fe6baa76-f7b8-573a-8030-4c516aba9e12")
 	)
-	(text "SPECIAL CASE -- N2 (VO_LCDC_D4/PWM14_M0) is used as the panel backlight PWM."
+	(text "The header is on the DAUGHTER, not here: 'only gpio and pcie for daughter'. Each EXP net is bound to"
 		(exclude_from_sim no)
-		(at 40 182 0)
+		(at 42 158.5 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+				(italic yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "849e550d-2410-5dbf-af2f-3b71d682ca48")
+	)
+	(text "exactly one ball below, so the ribbon has no ambiguity to resolve."
+		(exclude_from_sim no)
+		(at 42 162 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+				(italic yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "4c2e92e5-926d-5ad9-9596-6a108e4e3fc3")
+	)
+	(text "SPECIAL CASE - N2 (VO_LCDC_D4 / PWM14_M0) carries DSI_PWM, the panel backlight dim input."
+		(exclude_from_sim no)
+		(at 42 168 0)
 		(effects
 			(font
 				(size 1.016 1.016)
@@ -10858,11 +11670,11 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "01d6eef1-a510-5f8b-9f9c-af147f8be708")
+		(uuid "fb542d73-7cb2-5cf8-a5e7-8f7305a3cfe6")
 	)
-	(text "Every PWM in unit 11 is already assigned (HaLow SPI, status LED, panel reset/TE, two I2C"
+	(text "Every PWM in unit 11 is already assigned (HaLow SPI, status LED, panel reset/TE, two I2C buses)."
 		(exclude_from_sim no)
-		(at 40 186 0)
+		(at 42 171.5 0)
 		(effects
 			(font
 				(size 1.016 1.016)
@@ -10870,11 +11682,11 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "4d9f272e-021d-5960-bd01-18072917a731")
+		(uuid "9f940dee-1b58-5ce9-bf5a-cb4e07547278")
 	)
-	(text "buses), and PWM14 is an alternate function of a ball this design otherwise ignores."
+	(text "The other 11 balls are no-connect on purpose: a ball left unlabelled and unmarked is the defect"
 		(exclude_from_sim no)
-		(at 40 190 0)
+		(at 42 176.5 0)
 		(effects
 			(font
 				(size 1.016 1.016)
@@ -10882,11 +11694,23 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "6f291052-0ad5-5c42-b769-8cf44ea2408a")
+		(uuid "1d82588e-f492-5d65-a688-c7c1ba66a5de")
+	)
+	(text "the assembled-netlist check reports."
+		(exclude_from_sim no)
+		(at 42 180 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+				(italic yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "a9dccf71-3428-58ac-97b3-e760c291f085")
 	)
 	(rectangle
-		(start 39.37 204.47)
-		(end 279.4 207.01)
+		(start 39.37 195.58)
+		(end 269.24 198.12)
 		(stroke
 			(width 0.1524)
 			(type default)
@@ -10894,11 +11718,11 @@
 		(fill
 			(type none)
 		)
-		(uuid "4aea7ab2-b4e6-52c8-9c9c-249d05e2cae7")
+		(uuid "f860aba1-3c09-5ad6-93be-754d3b08d591")
 	)
-	(text "Debug console  UART0_M0  (1.5 Mbaud, 1V8 logic)"
+	(text "Debug UART header J1301  -  PZ127-1-04-Z, 1x4 1.27 mm THT, 3V3"
 		(exclude_from_sim no)
-		(at 40.64 203.2 0)
+		(at 40.64 193.04 0)
 		(effects
 			(font
 				(size 2.032 2.032)
@@ -10906,35 +11730,35 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "78e7fe11-0fbb-5f9b-a155-6897bdb0a612")
+		(uuid "52b07c71-cb68-5aae-9c61-f43bdaf56433")
 	)
 	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 119.38 240.03 0)
+		(lib_id "pz127_1x04:PZ127-1-04-Z")
+		(at 90.17 229.87 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "d4c881a7-8f8c-5cb4-9006-7fe537edc3fa")
-		(property "Reference" "TP101"
-			(at 119.38 233.172 0)
+		(uuid "2ce52a81-1d6c-52c7-ada8-f3a8de94eebe")
+		(property "Reference" "J1301"
+			(at 90.17 220.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Value" "TX"
-			(at 119.38 234.95 0)
+		(property "Value" "DBG_UART"
+			(at 90.17 238.76 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_1.0x1.0mm"
-			(at 119.38 240.03 0)
+		(property "Footprint" "pz127_1x04:HDR-TH_4P-P1.27-V-M"
+			(at 90.17 229.87 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10943,7 +11767,7 @@
 			)
 		)
 		(property "Datasheet" "None"
-			(at 119.38 240.03 0)
+			(at 90.17 229.87 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10951,8 +11775,8 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "UART0 TX test pad"
-			(at 119.38 240.03 0)
+		(property "Description" "1x4 1.27mm THT debug UART header"
+			(at 90.17 229.87 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10961,12 +11785,21 @@
 			)
 		)
 		(pin "1"
-			(uuid "a042176b-4d2a-5326-80ff-94575c1c0cca")
+			(uuid "3bf9bf03-c3f6-5f64-8790-c7e16a4d0864")
+		)
+		(pin "2"
+			(uuid "d536e1fd-7fff-5504-98c6-3b1584ff340a")
+		)
+		(pin "3"
+			(uuid "9553bb38-41e1-5797-9b15-77ab6af723b5")
+		)
+		(pin "4"
+			(uuid "7488104e-28e8-50c2-94d4-f020df7265cc")
 		)
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/12_gpio.kicad_sch"
-					(reference "TP101")
+					(reference "J1301")
 					(unit 1)
 				)
 			)
@@ -10974,17 +11807,48 @@
 	)
 	(wire
 		(pts
-			(xy 119.38 240.03) (xy 119.38 242.57)
+			(xy 86.36 226.06) (xy 83.82 226.06)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "274f6b2f-b22b-5178-9b40-a0a80fd0a40b")
+		(uuid "1d9f45f5-4657-5bf0-8ee9-6e3ba37bc2c1")
+	)
+	(global_label "VCC_3V3"
+		(shape input)
+		(at 83.82 226.06 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "9be55000-92e1-5ca0-8369-dc3a4d83caf7")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 83.82 226.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 86.36 228.6) (xy 83.82 228.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9c53c49f-667a-549a-8444-7fbfdc081f93")
 	)
 	(global_label "UART0_TX_M0"
 		(shape input)
-		(at 119.38 242.57 180)
+		(at 83.82 228.6 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -10992,9 +11856,9 @@
 			)
 			(justify right)
 		)
-		(uuid "c71fcb44-3508-5b0f-9cd2-3cdd8b2c5187")
+		(uuid "6d1fb429-68ed-577f-a344-87e813cceb21")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 119.38 242.57 0)
+			(at 83.82 228.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11003,33 +11867,58 @@
 			)
 		)
 	)
+	(wire
+		(pts
+			(xy 86.36 231.14) (xy 83.82 231.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "05439a71-f02d-5875-a3b7-046404dfeea5")
+	)
+	(global_label "UART0_RX_M0"
+		(shape input)
+		(at 83.82 231.14 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "6a0d1a76-2141-513f-a29c-e379ac50c5f7")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 83.82 231.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 86.36 233.68) (xy 83.82 233.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "695a1d98-b1b1-5c7d-b340-a84b70d5b855")
+	)
 	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 149.86 240.03 0)
+		(lib_id "power:GND")
+		(at 83.82 233.68 0)
 		(unit 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "be307fd8-2cdf-5d3d-8600-05b1a32e3ab2")
-		(property "Reference" "TP102"
-			(at 149.86 233.172 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "RX"
-			(at 149.86 234.95 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_1.0x1.0mm"
-			(at 149.86 240.03 0)
+		(uuid "32b55330-28af-56df-92d1-aeb16dc213dc")
+		(property "Reference" "#PWR001"
+			(at 83.82 240.03 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11037,8 +11926,16 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "None"
-			(at 149.86 240.03 0)
+		(property "Value" "GND"
+			(at 83.82 237.49 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 83.82 233.68 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11046,8 +11943,17 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "UART0 RX test pad"
-			(at 149.86 240.03 0)
+		(property "Datasheet" "~"
+			(at 83.82 233.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 83.82 233.68 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11056,51 +11962,160 @@
 			)
 		)
 		(pin "1"
-			(uuid "a0f3f2b1-5019-586b-a481-d844dee37273")
+			(uuid "a0a67748-9cdd-554c-acef-c15b5e2510c6")
 		)
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/12_gpio.kicad_sch"
-					(reference "TP102")
+					(reference "#PWR001")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(wire
-		(pts
-			(xy 149.86 240.03) (xy 149.86 242.57)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7c9a0e32-6319-58de-aaf9-8e1cac11fc61")
-	)
-	(global_label "UART0_RX_M0"
-		(shape input)
-		(at 149.86 242.57 180)
-		(fields_autoplaced yes)
+	(text "pin 1 VCC_3V3"
+		(exclude_from_sim no)
+		(at 112 224 0)
 		(effects
 			(font
-				(size 1.27 1.27)
+				(size 1.016 1.016)
 			)
-			(justify right)
+			(justify left bottom)
 		)
-		(uuid "1cf5f22f-483c-58b7-8971-88b499e07d63")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 149.86 242.57 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
+		(uuid "bdf96bb6-4722-5da9-a94c-f45152ff8f7a")
+	)
+	(text "pin 2 UART0_TX_M0  <- SoC AE20 / GPIO0_D1"
+		(exclude_from_sim no)
+		(at 112 227.5 0)
+		(effects
+			(font
+				(size 1.016 1.016)
 			)
+			(justify left bottom)
 		)
+		(uuid "ae8fd10e-c775-5647-87e8-f376f183ac42")
+	)
+	(text "pin 3 UART0_RX_M0  -> SoC AF20 / GPIO0_D0"
+		(exclude_from_sim no)
+		(at 112 231 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify left bottom)
+		)
+		(uuid "19f26dc2-9d8d-526c-8744-01a19d2dcaf1")
+	)
+	(text "pin 4 GND"
+		(exclude_from_sim no)
+		(at 112 234.5 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify left bottom)
+		)
+		(uuid "44348452-e7d0-5a05-ab66-1e895f000fa5")
+	)
+	(text "UART0_M0 is the boot console at 1.5 Mbaud and, before Linux enumerates USB, the only way in."
+		(exclude_from_sim no)
+		(at 42 244 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+				(italic yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "499b6b94-c1ef-591f-a8e1-7aa83d9db6c4")
+	)
+	(text "It is 3.3 V, not 1.8 V: GPIO0 rides PMUIO0, which sheet 01 ties to VCC3V3_PMU (nets.py:111),"
+		(exclude_from_sim no)
+		(at 42 247.5 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+				(italic yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "74e10e31-cb46-5826-a330-b404fba7d98f")
+	)
+	(text "and VCCIO1/5/6 to VCC_3V3. So pin 1 carries VCC_3V3 and an ordinary 3.3 V USB-UART adapter"
+		(exclude_from_sim no)
+		(at 42 251 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+				(italic yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "047451f8-a2ab-50db-9844-665c6984bd64")
+	)
+	(text "(CP2102, CH340, FT232) plugs straight in - no level shifter, no 1.8 V adapter needed."
+		(exclude_from_sim no)
+		(at 42 254.5 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+				(italic yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "0e8b9584-b878-5b3b-bc4d-2380af14fb09")
+	)
+	(text "Through-hole 1.27 mm on purpose: the four pads still work as a pogo target and a wire can be"
+		(exclude_from_sim no)
+		(at 42 260 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+				(italic yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "95a71915-a3e2-53c0-b9da-ca3382f57cb1")
+	)
+	(text "soldered to the same holes if the header is left off. Vendor CAD calls the part HDR-TH_4P-P1.27-V-M;"
+		(exclude_from_sim no)
+		(at 42 263.5 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+				(italic yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "89ae68ae-9925-5672-a68f-472006abc688")
+	)
+	(text "the LCSC listing spells it ...-M-LI-1X4P and has no matching file in this library."
+		(exclude_from_sim no)
+		(at 42 267 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+				(italic yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "9cf691c9-70dd-5378-b4d0-0721d9d520a1")
+	)
+	(text "TP103 below is the ground probe pad, kept because a UART ground clip needs somewhere to land."
+		(exclude_from_sim no)
+		(at 42 272.5 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+				(italic yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "18238b02-8aab-5cbd-865f-668e72010b94")
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 180.34 240.03 0)
+		(at 59.69 280.67 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -11108,7 +12123,7 @@
 		(dnp no)
 		(uuid "d09d287b-0df8-5de4-bea1-202415e515ea")
 		(property "Reference" "TP103"
-			(at 180.34 233.172 0)
+			(at 59.69 273.812 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11116,7 +12131,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 180.34 234.95 0)
+			(at 59.69 275.59 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11124,7 +12139,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_1.0x1.0mm"
-			(at 180.34 240.03 0)
+			(at 59.69 280.67 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11133,7 +12148,7 @@
 			)
 		)
 		(property "Datasheet" "None"
-			(at 180.34 240.03 0)
+			(at 59.69 280.67 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11142,7 +12157,7 @@
 			)
 		)
 		(property "Description" "Ground reference pad"
-			(at 180.34 240.03 0)
+			(at 59.69 280.67 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11164,25 +12179,25 @@
 	)
 	(wire
 		(pts
-			(xy 180.34 240.03) (xy 180.34 242.57)
+			(xy 59.69 280.67) (xy 59.69 283.21)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "16ed9f1e-fe35-549e-889e-f6e4db97faf4")
+		(uuid "e18742a9-c388-5f24-906f-d5c3f6ddf50d")
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 180.34 242.57 0)
+		(at 59.69 283.21 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "32b55330-28af-56df-92d1-aeb16dc213dc")
-		(property "Reference" "#PWR001"
-			(at 180.34 248.92 0)
+		(uuid "c6d664e6-dab1-5fd9-a731-e426b3c8a56a")
+		(property "Reference" "#PWR002"
+			(at 59.69 289.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11191,7 +12206,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 180.34 246.38 0)
+			(at 59.69 287.02 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11199,7 +12214,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 180.34 242.57 0)
+			(at 59.69 283.21 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11208,7 +12223,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 180.34 242.57 0)
+			(at 59.69 283.21 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11217,7 +12232,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 180.34 242.57 0)
+			(at 59.69 283.21 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11226,20 +12241,20 @@
 			)
 		)
 		(pin "1"
-			(uuid "a0a67748-9cdd-554c-acef-c15b5e2510c6")
+			(uuid "f3c821aa-82e1-5f36-9bae-8533634e9f94")
 		)
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/12_gpio.kicad_sch"
-					(reference "#PWR001")
+					(reference "#PWR002")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(text "UART0_M0 is on balls AE20/AF20. The RK3562 datasheet has no separate maskrom pin:"
+	(text "TP101/TP102 (the old TX/RX pads) are gone - the header replaces them and no net depended on either."
 		(exclude_from_sim no)
-		(at 40 262 0)
+		(at 78 282 0)
 		(effects
 			(font
 				(size 1.016 1.016)
@@ -11247,47 +12262,11 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "894ae760-ab1f-514a-8514-39276f04dbbe")
-	)
-	(text "recovery is forced by grounding SARADC0_IN1 (RECOVERY_N, sheet 01) before power-up,"
-		(exclude_from_sim no)
-		(at 40 266 0)
-		(effects
-			(font
-				(size 1.016 1.016)
-				(italic yes)
-			)
-			(justify left bottom)
-		)
-		(uuid "2b7ec044-a873-5a79-a013-b7f4ed3ce219")
-	)
-	(text "after which the boot ROM enumerates the USB OTG port. TP103 is the probe ground so a"
-		(exclude_from_sim no)
-		(at 40 270 0)
-		(effects
-			(font
-				(size 1.016 1.016)
-				(italic yes)
-			)
-			(justify left bottom)
-		)
-		(uuid "47fc39c9-ed39-583b-9331-dcafc817ba96")
-	)
-	(text "clip lead has somewhere to go that is not a capacitor can."
-		(exclude_from_sim no)
-		(at 40 274 0)
-		(effects
-			(font
-				(size 1.016 1.016)
-				(italic yes)
-			)
-			(justify left bottom)
-		)
-		(uuid "aa8c3078-b2d6-569e-8f52-d74ca51a5b01")
+		(uuid "6c1079ca-ca5b-53ca-aca3-7ecc96ccd4d4")
 	)
 	(rectangle
-		(start 299.72 204.47)
-		(end 480.06 207.01)
+		(start 39.37 292.1)
+		(end 269.24 294.64)
 		(stroke
 			(width 0.1524)
 			(type default)
@@ -11295,11 +12274,1418 @@
 		(fill
 			(type none)
 		)
-		(uuid "e9c4c101-8838-5e9a-9997-4cf93dadd6a5")
+		(uuid "c697740a-e53d-5033-bbdc-f7ad274ca05c")
+	)
+	(text "Recovery / MaskROM button SW1301  -  this one pulls the strap HIGH"
+		(exclude_from_sim no)
+		(at 40.64 290.83 0)
+		(effects
+			(font
+				(size 2.032 2.032)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "02195937-1f25-54a2-b206-c8d126483e27")
+	)
+	(text "The RK3562 has no MaskROM pin. Recovery is the SARADC0_IN1 boot strap (ball F26, net RECOVERY_N,"
+		(exclude_from_sim no)
+		(at 42 306 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+				(italic yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "8ce07863-819d-5802-a1f8-50322007f26b")
+	)
+	(text "sheet 01): R116 10k to GND is the NORMAL eMMC-boot default, and the boot ROM samples the pin"
+		(exclude_from_sim no)
+		(at 42 309.5 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+				(italic yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "c28d0245-fa56-5e93-9762-247d59652446")
+	)
+	(text "HIGH at power-up to come up in USB download mode. So the button pulls UP, not down."
+		(exclude_from_sim no)
+		(at 42 313 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+				(italic yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "73b573d4-fa37-59cd-80bc-3bac45aa84e3")
+	)
+	(symbol
+		(lib_id "Device:R_Small")
+		(at 80.01 350.52 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "e84da907-b074-586f-b90a-56d3904cc097")
+		(property "Reference" "R1301"
+			(at 76.708 350.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "1k"
+			(at 83.312 350.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 80.01 350.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 80.01 350.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 80.01 350.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "bc01f8d2-dc3c-5053-945e-635b9a281b8e")
+		)
+		(pin "2"
+			(uuid "ee3db7a7-9146-54d4-b973-3d5bc95b2ae3")
+		)
+		(instances
+			(project "small-board"
+				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/12_gpio.kicad_sch"
+					(reference "R1301")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 80.01 347.98) (xy 80.01 345.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5bb18415-b2b3-5cff-8a91-e6ca7cbfb9c7")
+	)
+	(global_label "VCC_1V8"
+		(shape input)
+		(at 80.01 345.44 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "856b1980-17d9-58a6-aeaa-9469fae638c0")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 80.01 345.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 80.01 353.06) (xy 80.01 355.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "06659436-462c-5b6e-938f-3fa5ed09db30")
+	)
+	(label "RECOVERY_PU"
+		(at 80.01 355.6 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "53a458ba-d41a-57df-9dc9-d318c26c391d")
+	)
+	(symbol
+		(lib_id "TS-1187A:TS-1187A-B-A-B")
+		(at 119.38 351.79 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "ae5218eb-b9bd-520a-8cb8-49421dade0ac")
+		(property "Reference" "SW1301"
+			(at 119.38 344.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "RECOVERY"
+			(at 119.38 361.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "TS-1187A:SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5"
+			(at 119.38 351.79 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "None"
+			(at 119.38 351.79 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "tact switch, maskrom recovery / USB download"
+			(at 119.38 351.79 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "033d5124-36fd-5728-874b-e27578cb458f")
+		)
+		(pin "2"
+			(uuid "0fd9c8c1-cc34-56ae-bace-595a1ed87870")
+		)
+		(pin "3"
+			(uuid "31dd8c91-9c24-55c3-a24f-c2b6d1479705")
+		)
+		(pin "4"
+			(uuid "bc3a7aed-7e00-5f7a-adac-156df1295327")
+		)
+		(instances
+			(project "small-board"
+				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/12_gpio.kicad_sch"
+					(reference "SW1301")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 114.3 349.25) (xy 111.76 349.25)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "917f7f75-3aa0-54ae-8a01-cadee306b06b")
+	)
+	(global_label "RECOVERY_N"
+		(shape input)
+		(at 111.76 349.25 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "86c5dd42-a9ec-5556-b0eb-5c6e64d187bb")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 111.76 349.25 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 124.46 349.25) (xy 127 349.25)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e12ac3c7-61ad-5e2b-8d37-92238913ee3c")
+	)
+	(label "RECOVERY_PU"
+		(at 127 349.25 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "c66ef9b6-c2b3-5e9e-a785-a92fc3416b07")
+	)
+	(wire
+		(pts
+			(xy 114.3 356.87) (xy 111.76 356.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "87ccd9a4-519a-5633-8ef1-4f0063ba2f3c")
+	)
+	(label "RECOVERY_PU"
+		(at 111.76 356.87 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "36257f1a-a61e-535a-9c77-d186b947c5cf")
+	)
+	(wire
+		(pts
+			(xy 124.46 356.87) (xy 127 356.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "48beac76-d55d-5926-b4bb-1c2c3ee3e3da")
+	)
+	(global_label "RECOVERY_N"
+		(shape input)
+		(at 127 356.87 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "0de207c5-7a53-5339-be84-45375eee0cf3")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 127 356.87 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(text "SW1301 = TS-1187A-B-A-B (C318884), the same part as the power button. Both contacts are wired in"
+		(exclude_from_sim no)
+		(at 42 324 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+				(italic yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "7cb1637d-e31c-5f5d-9d50-92e9be582fde")
+	)
+	(text "parallel (1+4 = RECOVERY_N, 2+3 = RECOVERY_PU) so either one closing releases the strap."
+		(exclude_from_sim no)
+		(at 42 327.5 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+				(italic yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "260f9929-daf5-5bbe-971a-3c9edec5dc23")
+	)
+	(text "R1301 1k is not optional: RECOVERY_N is also held low by R116, so a direct 1V8 connection would"
+		(exclude_from_sim no)
+		(at 42 333 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+				(italic yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "22022a69-daa9-5f65-8f65-58c07d22a9b3")
+	)
+	(text "short the rail to GND through the switch (~180 mA). 1k limits it to 1.8 mA while still beating"
+		(exclude_from_sim no)
+		(at 42 336.5 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+				(italic yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "5db9fd80-1a30-5233-897a-0f31b4060884")
+	)
+	(text "the 10k pull-down by 10:1."
+		(exclude_from_sim no)
+		(at 42 340 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+				(italic yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "6fcda635-537d-5eb3-964d-f54f92ed9af8")
+	)
+	(text "VCC_1V8 and not VCC_3V3: SARADC0_IN1 is an analog input in the 1.8 V domain, so 3.3 V would"
+		(exclude_from_sim no)
+		(at 42 368 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+				(italic yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "3caa8bed-a63c-5a8a-82d4-14bd97300f0f")
+	)
+	(text "over-drive the pad even though the digital level looks the same."
+		(exclude_from_sim no)
+		(at 42 371.5 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+				(italic yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "2638e909-ed1e-561c-899b-e6bc358fb969")
+	)
+	(text "PROCEDURE: hold SW1301, apply power, release. The boot ROM enumerates the USB OTG port (sheet 08)"
+		(exclude_from_sim no)
+		(at 42 377 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "288ffd9b-b2b5-52c0-8263-0707bcecd7c4")
+	)
+	(text "as the rockusb / MaskROM device. Releasing before power-up returns to normal eMMC boot."
+		(exclude_from_sim no)
+		(at 42 380.5 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "281740c7-ec97-5f8b-af05-b95604b4b50b")
+	)
+	(text "[OPEN] RECOVERY_N is a LOCAL label on sheet 01 today, so this global label does not reach it yet;"
+		(exclude_from_sim no)
+		(at 42 386 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+				(italic yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "c1ec871f-94dc-5f7f-ab50-0ddae6ddbf5c")
+	)
+	(text "sheet 01 must draw it global. Flagged to the sheet-01 owner and recorded in research/io/gpio-expansion-notes.md."
+		(exclude_from_sim no)
+		(at 42 389.5 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+				(italic yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "99ff81df-fc2e-521b-800f-d1de5959824f")
+	)
+	(rectangle
+		(start 309.88 52.07)
+		(end 560.07 54.61)
+		(stroke
+			(width 0.1524)
+			(type default)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "49b6db31-72e2-519e-a7d4-eae56e09106e")
+	)
+	(text "GPIO expansion pinout  -  every EXP net is one real SoC ball"
+		(exclude_from_sim no)
+		(at 311.15 50.8 0)
+		(effects
+			(font
+				(size 2.032 2.032)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "3b2b8d89-b900-58ce-a4f0-07664744299f")
+	)
+	(text "Net"
+		(exclude_from_sim no)
+		(at 312 66 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "25284061-d769-59f7-afef-b80d64d1b3ef")
+	)
+	(text "Ball"
+		(exclude_from_sim no)
+		(at 352 66 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "333cd3ab-84f0-58f3-9274-b75a1c96cdf8")
+	)
+	(text "GPIO"
+		(exclude_from_sim no)
+		(at 372 66 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "194e37d8-ae2d-540b-b8c0-3284f6245e21")
+	)
+	(text "Also on this ball (choose one function per ball at a time)"
+		(exclude_from_sim no)
+		(at 410 66 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "9a8a243d-5d97-5e59-b4f8-6d52b3581657")
+	)
+	(text "EXP_GPIO_A0"
+		(exclude_from_sim no)
+		(at 312 74 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify left bottom)
+		)
+		(uuid "80ea0294-50e7-540d-b036-b3139015ce32")
+	)
+	(text "Y2"
+		(exclude_from_sim no)
+		(at 352 74 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify left bottom)
+		)
+		(uuid "8ffa21a3-211c-552d-a471-3cd3dce7f106")
+	)
+	(text "GPIO3_D6"
+		(exclude_from_sim no)
+		(at 372 74 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify left bottom)
+		)
+		(uuid "9b280828-554e-52a0-bd71-457b9f2db984")
+	)
+	(text "SPI1_CLK_M0, I2S2_MCLK_M1, RGMII_TXCLK_M0"
+		(exclude_from_sim no)
+		(at 410 74 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify left bottom)
+		)
+		(uuid "2f7971e8-3966-5755-938b-c04508635fe4")
+	)
+	(text "EXP_GPIO_A1"
+		(exclude_from_sim no)
+		(at 312 80.35 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify left bottom)
+		)
+		(uuid "435d58ac-63cf-5bc2-bcd3-d17b8cadb9f5")
+	)
+	(text "W2"
+		(exclude_from_sim no)
+		(at 352 80.35 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify left bottom)
+		)
+		(uuid "f3f911af-0d82-5567-a5a8-5bad60593e3f")
+	)
+	(text "GPIO3_D7"
+		(exclude_from_sim no)
+		(at 372 80.35 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify left bottom)
+		)
+		(uuid "b81b7bae-1d24-5c3c-8ed3-8c8104ca6454")
+	)
+	(text "SPI1_CSN0_M0, UART8_CTSN_M1, RGMII_RXD2_M0"
+		(exclude_from_sim no)
+		(at 410 80.35 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify left bottom)
+		)
+		(uuid "751e4d6c-677e-578c-bf55-8c8db4c16f69")
+	)
+	(text "EXP_GPIO_A2"
+		(exclude_from_sim no)
+		(at 312 86.7 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify left bottom)
+		)
+		(uuid "07a49095-0bcf-51fd-8787-05f050bcb561")
+	)
+	(text "AA1"
+		(exclude_from_sim no)
+		(at 352 86.7 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify left bottom)
+		)
+		(uuid "e47486c1-a3ae-526c-947a-ef2b3add69a9")
+	)
+	(text "GPIO4_A2"
+		(exclude_from_sim no)
+		(at 372 86.7 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify left bottom)
+		)
+		(uuid "6be9a556-02fd-5882-83f3-0892739728ba")
+	)
+	(text "SPI1_MOSI_M0, UART6_CTSN_M1, RGMII_TXD0_M0"
+		(exclude_from_sim no)
+		(at 410 86.7 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify left bottom)
+		)
+		(uuid "d2f65586-62e4-5146-8aad-348e02cd07d0")
+	)
+	(text "EXP_GPIO_A3"
+		(exclude_from_sim no)
+		(at 312 93.05 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify left bottom)
+		)
+		(uuid "d6c34aba-f1ee-58f1-9e93-02dadec1bb81")
+	)
+	(text "AA2"
+		(exclude_from_sim no)
+		(at 352 93.05 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify left bottom)
+		)
+		(uuid "4670da97-9311-5928-8439-d033501f77de")
+	)
+	(text "GPIO4_A3"
+		(exclude_from_sim no)
+		(at 372 93.05 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify left bottom)
+		)
+		(uuid "69647565-4fb0-51c1-924f-644b00167883")
+	)
+	(text "SPI1_MISO_M0, UART6_RTSN_M1, RGMII_TXD1_M0"
+		(exclude_from_sim no)
+		(at 410 93.05 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify left bottom)
+		)
+		(uuid "ee2ae6a7-53f4-56fb-9920-a944e5f60244")
+	)
+	(text "EXP_GPIO_A4"
+		(exclude_from_sim no)
+		(at 312 99.4 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify left bottom)
+		)
+		(uuid "18fdcb7c-92d7-573e-a189-8add21ebd600")
+	)
+	(text "N3"
+		(exclude_from_sim no)
+		(at 352 99.4 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify left bottom)
+		)
+		(uuid "1829f55b-f358-5861-8ffc-f526d3415b44")
+	)
+	(text "GPIO4_B6"
+		(exclude_from_sim no)
+		(at 372 99.4 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify left bottom)
+		)
+		(uuid "65eac1d2-cb9e-5ec6-9fc7-6b06f973a779")
+	)
+	(text "SPI2_CLK_M0, UART3_CTSN_M0, I2S1_SDO3_M0"
+		(exclude_from_sim no)
+		(at 410 99.4 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify left bottom)
+		)
+		(uuid "f38d8c6d-38a0-546e-ab69-8729badd717b")
+	)
+	(text "EXP_GPIO_A5"
+		(exclude_from_sim no)
+		(at 312 105.75 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify left bottom)
+		)
+		(uuid "6669729f-dea1-5f59-ad88-17e582f63ed1")
+	)
+	(text "M3"
+		(exclude_from_sim no)
+		(at 352 105.75 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify left bottom)
+		)
+		(uuid "8ff98b6f-35f7-5537-a0f0-bd68e8eabc3e")
+	)
+	(text "GPIO4_B5"
+		(exclude_from_sim no)
+		(at 372 105.75 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify left bottom)
+		)
+		(uuid "15db02a2-e4ee-5bc8-bb76-bee95862852c")
+	)
+	(text "SPI2_CSN0_M0, I2C1_SDA_M1, UART9_RTSN_M0"
+		(exclude_from_sim no)
+		(at 410 105.75 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify left bottom)
+		)
+		(uuid "70e22460-8535-51d5-a3cd-09c82bb0bfd8")
+	)
+	(text "EXP_GPIO_A6"
+		(exclude_from_sim no)
+		(at 312 112.1 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify left bottom)
+		)
+		(uuid "d6c33740-a43c-57c7-a7ce-3ec2e2bb2277")
+	)
+	(text "T3"
+		(exclude_from_sim no)
+		(at 352 112.1 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify left bottom)
+		)
+		(uuid "ed712d93-3ef8-53da-86c4-1ce7734b25af")
+	)
+	(text "GPIO3_D3"
+		(exclude_from_sim no)
+		(at 372 112.1 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify left bottom)
+		)
+		(uuid "93af827d-f59c-5999-bb72-b53f803cf79a")
+	)
+	(text "SPI2_MOSI_M0, I2C2_SDA_M1, UART7_RTSN_M0"
+		(exclude_from_sim no)
+		(at 410 112.1 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify left bottom)
+		)
+		(uuid "0e8f4a7d-ba08-5530-88d8-795ff1173e24")
+	)
+	(text "EXP_GPIO_A7"
+		(exclude_from_sim no)
+		(at 312 118.45 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify left bottom)
+		)
+		(uuid "133625a6-d9d5-5af8-9949-c15da36a8f76")
+	)
+	(text "R2"
+		(exclude_from_sim no)
+		(at 352 118.45 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify left bottom)
+		)
+		(uuid "b6b7ed53-f8a1-52a8-9f41-31601fac5397")
+	)
+	(text "GPIO3_D2"
+		(exclude_from_sim no)
+		(at 372 118.45 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify left bottom)
+		)
+		(uuid "bf4bbd8e-3533-52fd-9edc-dba8576b4984")
+	)
+	(text "SPI2_MISO_M0, I2C2_SCL_M1, UART7_CTSN_M0"
+		(exclude_from_sim no)
+		(at 410 118.45 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify left bottom)
+		)
+		(uuid "4fa7e010-aa1c-5101-8e06-92b9490a41e9")
+	)
+	(text "EXP_GPIO_B0"
+		(exclude_from_sim no)
+		(at 312 124.8 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify left bottom)
+		)
+		(uuid "46e68e6e-fdb5-55df-be23-670cfe3a3b7d")
+	)
+	(text "W3"
+		(exclude_from_sim no)
+		(at 352 124.8 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify left bottom)
+		)
+		(uuid "1d7a4c62-3a96-5160-959a-95dca1de8944")
+	)
+	(text "GPIO4_A5"
+		(exclude_from_sim no)
+		(at 372 124.8 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify left bottom)
+		)
+		(uuid "899777bc-15f4-5005-83d4-14fb4f108277")
+	)
+	(text "UART1_TX_M1, I2C3_SCL_M1, PDM_SDI2_M1"
+		(exclude_from_sim no)
+		(at 410 124.8 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify left bottom)
+		)
+		(uuid "ae29674b-3076-54db-8023-fa9e5ab1b19f")
+	)
+	(text "EXP_GPIO_B1"
+		(exclude_from_sim no)
+		(at 312 131.15 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify left bottom)
+		)
+		(uuid "8b0e1dbd-36ce-5756-941c-68cf542aacf2")
+	)
+	(text "W1"
+		(exclude_from_sim no)
+		(at 352 131.15 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify left bottom)
+		)
+		(uuid "6af49f7f-5a43-550c-a26a-7698882fae7d")
+	)
+	(text "GPIO4_A6"
+		(exclude_from_sim no)
+		(at 372 131.15 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify left bottom)
+		)
+		(uuid "25dba136-d472-5d16-bd38-941e1efa235d")
+	)
+	(text "UART1_RX_M1, I2C3_SDA_M1, PDM_SDI3_M1"
+		(exclude_from_sim no)
+		(at 410 131.15 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify left bottom)
+		)
+		(uuid "f74f307f-3873-584b-aaed-97c0f158e110")
+	)
+	(text "EXP_GPIO_B2"
+		(exclude_from_sim no)
+		(at 312 137.5 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify left bottom)
+		)
+		(uuid "2f2e8793-341e-522c-910a-43a946b0943b")
+	)
+	(text "V3"
+		(exclude_from_sim no)
+		(at 352 137.5 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify left bottom)
+		)
+		(uuid "92ec3fe0-b0f5-50f1-b4c5-b5d07a505fbf")
+	)
+	(text "GPIO4_B0"
+		(exclude_from_sim no)
+		(at 372 137.5 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify left bottom)
+		)
+		(uuid "764355db-da2f-5e8b-afdd-3c1fda66b37a")
+	)
+	(text "UART1_CTSN_M1, UART6_RX_M1, PDM_SDI1_M1"
+		(exclude_from_sim no)
+		(at 410 137.5 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify left bottom)
+		)
+		(uuid "1c4558fd-ae81-5942-916f-ca0fce62eba6")
+	)
+	(text "EXP_GPIO_B3"
+		(exclude_from_sim no)
+		(at 312 143.85 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify left bottom)
+		)
+		(uuid "e9d56630-3f55-5df8-be7a-d90a743c5430")
+	)
+	(text "V2"
+		(exclude_from_sim no)
+		(at 352 143.85 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify left bottom)
+		)
+		(uuid "5c2db854-ccbc-54c4-84cf-904351375382")
+	)
+	(text "GPIO4_A7"
+		(exclude_from_sim no)
+		(at 372 143.85 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify left bottom)
+		)
+		(uuid "adbee31b-8798-50a5-9756-a2e4cd76e271")
+	)
+	(text "UART1_RTSN_M1, UART6_TX_M1, PDM_SDI0_M1"
+		(exclude_from_sim no)
+		(at 410 143.85 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify left bottom)
+		)
+		(uuid "6999d563-77ec-5814-b596-0ff6d5aece64")
+	)
+	(text "EXP_GPIO_B4"
+		(exclude_from_sim no)
+		(at 312 150.2 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify left bottom)
+		)
+		(uuid "2b3a1c78-7cad-5fea-8764-a7c5270334a7")
+	)
+	(text "AC1"
+		(exclude_from_sim no)
+		(at 352 150.2 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify left bottom)
+		)
+		(uuid "3787af0f-884f-584a-8c5f-41c4ef1dc8a9")
+	)
+	(text "GPIO4_B2"
+		(exclude_from_sim no)
+		(at 372 150.2 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify left bottom)
+		)
+		(uuid "376c3df0-4d77-543c-b9fe-0cbb1b9c72b1")
+	)
+	(text "UART9_TX_M0, RGMII_MDC_M0"
+		(exclude_from_sim no)
+		(at 410 150.2 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify left bottom)
+		)
+		(uuid "621b06dc-7cf0-5fa3-95a7-8e53f2d14a1c")
+	)
+	(text "EXP_GPIO_B5"
+		(exclude_from_sim no)
+		(at 312 156.55 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify left bottom)
+		)
+		(uuid "69ce5abe-c582-5e5e-93c6-68f0f05732f1")
+	)
+	(text "AC2"
+		(exclude_from_sim no)
+		(at 352 156.55 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify left bottom)
+		)
+		(uuid "cd1264de-7244-5f77-bfa6-cc61cceacd1f")
+	)
+	(text "GPIO4_B3"
+		(exclude_from_sim no)
+		(at 372 156.55 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify left bottom)
+		)
+		(uuid "ecaee9a9-778e-57ab-9a6c-6e43e838ef03")
+	)
+	(text "UART9_RX_M0, RGMII_MDIO_M0"
+		(exclude_from_sim no)
+		(at 410 156.55 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify left bottom)
+		)
+		(uuid "ea2f6baf-3017-56c3-968c-41548432fbb9")
+	)
+	(text "EXP_GPIO_B6"
+		(exclude_from_sim no)
+		(at 312 162.9 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify left bottom)
+		)
+		(uuid "526922ed-cc2b-5040-a6bd-4c69249055a0")
+	)
+	(text "AA3"
+		(exclude_from_sim no)
+		(at 352 162.9 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify left bottom)
+		)
+		(uuid "bea4ebec-dbd3-538f-9990-7cf2620ffca9")
+	)
+	(text "GPIO4_A4"
+		(exclude_from_sim no)
+		(at 372 162.9 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify left bottom)
+		)
+		(uuid "5d02a0b3-5771-5f43-877b-dac96ae6af05")
+	)
+	(text "PWM13_M0, RGMII_TXEN_M0"
+		(exclude_from_sim no)
+		(at 410 162.9 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify left bottom)
+		)
+		(uuid "a90997fb-53a5-5ea9-9e17-f60c6d856775")
+	)
+	(text "EXP_GPIO_B7"
+		(exclude_from_sim no)
+		(at 312 169.25 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify left bottom)
+		)
+		(uuid "82ebf6ba-a073-5b18-9a0f-1224294c64bc")
+	)
+	(text "U2"
+		(exclude_from_sim no)
+		(at 352 169.25 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify left bottom)
+		)
+		(uuid "acc49f20-aad9-556e-9e80-e2d2b591c462")
+	)
+	(text "GPIO4_A1"
+		(exclude_from_sim no)
+		(at 372 169.25 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify left bottom)
+		)
+		(uuid "51244af4-e32a-54e4-bd82-de8d19aa8ab3")
+	)
+	(text "PWM12_M0, I2S2_LRCK_M1, RGMII_RXCLK_M0"
+		(exclude_from_sim no)
+		(at 410 169.25 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify left bottom)
+		)
+		(uuid "48f5f66b-9a38-52f5-80cc-24a2223419b4")
+	)
+	(text "Two complete SPI buses, one complete 4-wire UART, one 2-wire UART and two PWMs, simultaneously -"
+		(exclude_from_sim no)
+		(at 312 182 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+				(italic yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "0476da6a-2b78-5a67-b0cb-12e8be82bd85")
+	)
+	(text "nothing in the list is shared between two nets."
+		(exclude_from_sim no)
+		(at 312 185.5 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+				(italic yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "4996f298-8217-59bc-8fe3-6241daeb9b33")
+	)
+	(text "There is no spare I2C pair: I2C2_M1 sits on A6/A7 and I2C3_M1 on B0/B1, so an I2C daughter"
+		(exclude_from_sim no)
+		(at 312 191 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+				(italic yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "c36aa608-737c-58df-b475-c3ecf9b4444d")
+	)
+	(text "trades away SPI2 or UART1. A second SPI2 chip select is available on unused ball M2, and a"
+		(exclude_from_sim no)
+		(at 312 194.5 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+				(italic yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "dc868f9a-740f-5910-9fdf-c6d6e45b19f8")
+	)
+	(text "second SPI1 select on Y3, if a rework ever needs them."
+		(exclude_from_sim no)
+		(at 312 198 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+				(italic yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "3a5122c1-69d0-50be-818b-54c436b8a5c2")
+	)
+	(text "ALL SIXTEEN ARE 3.3 V: sheet 01 sources VCCIO1/VCCIO5/VCCIO6 from VCC_3V3, and every ball"
+		(exclude_from_sim no)
+		(at 312 204 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+				(italic yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "d99d148a-14f7-56fa-b683-816bd75917a2")
+	)
+	(text "above is GPIO3_C/D or GPIO4_A/B. Which VCCIO n a given ball belongs to is NOT published by"
+		(exclude_from_sim no)
+		(at 312 207.5 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+				(italic yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "5e7a6ac4-a000-523e-b8ce-bc883b4cdc90")
+	)
+	(text "Rockchip as a table - the split used here is [INFERRED from TRM per-pin spellings], recorded on"
+		(exclude_from_sim no)
+		(at 312 211 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+				(italic yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "2184fab1-47ae-5d48-a09e-918dfa7bd03e")
+	)
+	(text "sheet 01 (VCCIO6 = GPIO3_C5..D6 plus GPIO4_A1/B6). Confirm with poc_vccio<n>_vd at bring-up."
+		(exclude_from_sim no)
+		(at 312 214.5 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+				(italic yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "b678664b-736d-5aa4-bcaf-f9274c936fd7")
+	)
+	(text "The '_d' suffix in the RK3562 ball map (GPIO4_B4_d and friends) means that ball has an INTERNAL"
+		(exclude_from_sim no)
+		(at 312 220 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+				(italic yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "30688d9a-cd5c-56f7-bd58-67cb8070a631")
+	)
+	(text "PULL-DOWN at reset. A daughterboard that needs a defined HIGH before its driver runs must add its"
+		(exclude_from_sim no)
+		(at 312 224 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+				(italic yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "da707f8b-b63f-578e-a061-3cd5e5435c6c")
+	)
+	(text "own pull-up; do not rely on the SoC."
+		(exclude_from_sim no)
+		(at 312 227.5 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+				(italic yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "82ba323c-241b-5ae5-890d-fc35cf4a2c56")
+	)
+	(rectangle
+		(start 309.88 237.49)
+		(end 560.07 240.03)
+		(stroke
+			(width 0.1524)
+			(type default)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "8391ca8d-1077-55ad-ae3a-395fca74560c")
 	)
 	(text "Panel backlight PWM  (net DSI_PWM, consumed on sheet 09)"
 		(exclude_from_sim no)
-		(at 300.99 203.2 0)
+		(at 311.15 236.22 0)
 		(effects
 			(font
 				(size 2.032 2.032)
@@ -11307,11 +13693,11 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "fe6baa76-f7b8-573a-8030-4c516aba9e12")
+		(uuid "07c6e223-6fed-5b43-aea0-95c6e98ba523")
 	)
-	(text "PWM14_M0 (ball N2) -> DSI_PWM -> J901 pin 26. 0-3V3 logic, so a simple RC filter"
+	(text "PWM14_M0 (ball N2) -> DSI_PWM -> J901 pin 26. 0-3V3 logic, so a simple RC filter gives an"
 		(exclude_from_sim no)
-		(at 300 232 0)
+		(at 312 256 0)
 		(effects
 			(font
 				(size 1.016 1.016)
@@ -11319,11 +13705,11 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "849e550d-2410-5dbf-af2f-3b71d682ca48")
+		(uuid "f4f7908d-ce1d-5b8a-8dbc-8bb276463ff9")
 	)
-	(text "gives an analog dim level if the panel does not accept a PWM directly; the filter"
+	(text "analog dim level if the panel does not accept a PWM directly; the filter is left off the board"
 		(exclude_from_sim no)
-		(at 300 236 0)
+		(at 312 259.5 0)
 		(effects
 			(font
 				(size 1.016 1.016)
@@ -11331,11 +13717,11 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "4c2e92e5-926d-5ad9-9596-6a108e4e3fc3")
+		(uuid "2f9c3698-2f21-5171-854b-f74f09de83c3")
 	)
-	(text "is left off the board because the panel's own boost decides which it wants."
+	(text "because the panel's own boost decides which it wants."
 		(exclude_from_sim no)
-		(at 300 240 0)
+		(at 312 263 0)
 		(effects
 			(font
 				(size 1.016 1.016)
@@ -11343,11 +13729,11 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "fb542d73-7cb2-5cf8-a5e7-8f7305a3cfe6")
+		(uuid "4603b517-75ea-59df-85ad-1b3169be3bfc")
 	)
 	(rectangle
-		(start 299.72 256.54)
-		(end 480.06 259.08)
+		(start 309.88 274.32)
+		(end 560.07 276.86)
 		(stroke
 			(width 0.1524)
 			(type default)
@@ -11355,11 +13741,11 @@
 		(fill
 			(type none)
 		)
-		(uuid "671f2ca4-1bad-510c-a9a6-507f241df645")
+		(uuid "99fd2ecd-1a1c-5833-9ec5-1466ad437834")
 	)
-	(text "Bring-up notes and reserved nets"
+	(text "Power button and reserved nets"
 		(exclude_from_sim no)
-		(at 300.99 254 0)
+		(at 311.15 271.78 0)
 		(effects
 			(font
 				(size 2.032 2.032)
@@ -11367,11 +13753,11 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "1d82588e-f492-5d65-a688-c7c1ba66a5de")
+		(uuid "2b0c9431-30ab-5f23-8a45-395c3e064144")
 	)
-	(text "Reserved for the first silicon: PWR_CTRL0/PWR_CTRL1 (AF23/AF22),"
+	(text "The power button is NOT on this page: SW401 on sheet 04 is a TS-1187A-B-A-B on PMIC_PWRON,"
 		(exclude_from_sim no)
-		(at 300 284 0)
+		(at 312 292 0)
 		(effects
 			(font
 				(size 1.016 1.016)
@@ -11379,11 +13765,11 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "a9dccf71-3428-58ac-97b3-e760c291f085")
+		(uuid "4008efd7-7f09-5330-990b-deffbc44c02d")
 	)
-	(text "TSADC_SHUT (1R13), SARADC0_BOOT (D26) and the SARADC1 channel"
+	(text "reachable through a side hole in the shell. It is not duplicated here."
 		(exclude_from_sim no)
-		(at 300 288 0)
+		(at 312 295.5 0)
 		(effects
 			(font
 				(size 1.016 1.016)
@@ -11391,11 +13777,11 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "d7186283-8c55-5a40-a203-22207c0baede")
+		(uuid "ce66f04c-5883-5289-b802-57e281cb6cdd")
 	)
-	(text "pads are no-connected on sheet 01 on purpose: they are die-level"
+	(text "Holding PWRON low starts the RK809 power-on sequence; the PMIC has no separate reset pin, so a"
 		(exclude_from_sim no)
-		(at 300 292 0)
+		(at 312 299 0)
 		(effects
 			(font
 				(size 1.016 1.016)
@@ -11403,11 +13789,11 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "52b07c71-cb68-5aae-9c61-f43bdaf56433")
+		(uuid "698078ac-2ae0-566d-9720-fb4ff79d3212")
 	)
-	(text "thermal/ADC inputs whose dividers depend on the final enclosure."
+	(text "long hold is the reset path. That is a POWER CYCLE, not maskrom - use SW1301 for recovery."
 		(exclude_from_sim no)
-		(at 300 296 0)
+		(at 312 302.5 0)
 		(effects
 			(font
 				(size 1.016 1.016)
@@ -11415,11 +13801,11 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "29b88b7d-913d-5085-b1bc-09f44ad46c86")
+		(uuid "e8a8e109-b76f-5174-b09c-b58fd97d34fa")
 	)
-	(text "VTT_EN (U203 pin 7) is tied to VCC_3V3 only if the DNP termination"
+	(text "Reserved for the first silicon: PWR_CTRL0/PWR_CTRL1 (AF23/AF22), TSADC_SHUT (1R13),"
 		(exclude_from_sim no)
-		(at 300 308 0)
+		(at 312 310 0)
 		(effects
 			(font
 				(size 1.016 1.016)
@@ -11427,11 +13813,11 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "5dbd543c-31b4-5cd7-a3ca-2420967121be")
+		(uuid "a5d0e32c-78bd-5150-9d15-70e0b7901304")
 	)
-	(text "bank is fitted; as shipped the TPS51200 is populated and enabled by"
+	(text "SARADC0_BOOT (D26) and the SARADC1 channel pads are no-connected on sheet 01 on purpose:"
 		(exclude_from_sim no)
-		(at 300 312 0)
+		(at 312 313.5 0)
 		(effects
 			(font
 				(size 1.016 1.016)
@@ -11439,11 +13825,11 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "f55e605e-bedc-550f-a066-adcd38c24ee6")
+		(uuid "1c80ba1d-60f6-5029-b83a-4cfba47508a9")
 	)
-	(text "R203/R204 straps on sheet 02, so VTT_EN is driven there."
+	(text "they are die-level thermal/ADC inputs whose dividers depend on the final enclosure."
 		(exclude_from_sim no)
-		(at 300 316 0)
+		(at 312 317 0)
 		(effects
 			(font
 				(size 1.016 1.016)
@@ -11451,7 +13837,31 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "28ebe17b-fd43-58d2-bf91-7b0565469321")
+		(uuid "40ca5857-5333-5946-9084-189ef1ff0b6c")
+	)
+	(text "VTT_EN (U203 pin 7) is driven by R203/R204 straps on sheet 02 because the"
+		(exclude_from_sim no)
+		(at 312 322.5 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+				(italic yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "ea3edd79-93dd-5580-ac1c-74374c968e31")
+	)
+	(text "TPS51200 termination bank is populated as shipped."
+		(exclude_from_sim no)
+		(at 312 326 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+				(italic yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "de0cc841-afc6-5b03-bb1c-5f7819e4d5cf")
 	)
 	(embedded_fonts no)
 )

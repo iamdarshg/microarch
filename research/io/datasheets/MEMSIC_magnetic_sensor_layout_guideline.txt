@@ -1,0 +1,636 @@
+
+===== PAGE 1 =====
+Magnetic Sensor Hardware 
+Design Layout Guideline
+MEMSIC Inc.
+Application Engineering Department
+===== PAGE 2 =====
+Doc ID Header Description
+AN-200-20-0001 Magnetic Sensor Hardware Design Layout Guideline
+January 5,2016 MEMSIC Property & Confidential Page 1 of 29
+MEMSIC Inc.  Address:No.2 Xinhuihuan Road,Wuxi New District,Wuxi, Jiangsu
+Tel: +86-510-66616668, Fax: +86-510-66616669  http://www.memsic.com
+Revision History
+Revision Date Author Comments
+1.0 2009-11-1 Liu Baipo Initial Draft
+1.1 2009-11-25 Liu Baipo Add the sch section
+1.2 2010-01-08 Liu Baipo Update the power line 
+measurement result
+1.3 2010-02-23 Liu Baipo Update the schematics to 
+support all MEMSIC magnetic 
+sensors
+2.0 2010-03-13 Liu Baipo Update the description for the
+guide
+2.1 2010-05-18 Liu Baipo Delete the appendix
+2.2 2010-05-18 Liu Baipo Add the real phone for 
+speaker mag field
+2.3 2010-08-18 Liu Baipo Add the keypad metal dome 
+analysis
+2.4 2010-10-12 Liu Baipo Change description of the 
+current safe distance 
+2.5 2011-01-18 Liu Baipo Add the shield can analysis 
+SUS304
+2.6 2011-01-24 Liu Baipo Add the shield can analysis 
+SUS301
+2.7 2011-5-14 Liu Baipo Add the battery safety 
+distance
+3.0 2013-12-23 Sun Xiang/Zha Mingang/Hu Yong Change the sensor to 
+3416&3516 and rewrite the 
+article
+3.0.1 2014-6-11 Sun Xiang/Zha Mingang Update the soft-iron materials 
+parts
+4.0 2014-07-22 Hu Yong Change the sensor to 3524 
+and rewrite the article
+4.0.1 2014-10-29 Xiang Sun Add Nc pin and Test pin 
+recommend circuit
+4.0.2 2015-11-4 Xiang Sun Update the NC,Test and vpp 
+pin configuration
+4.0.3 2015-11-13 Xiang Sun Add the compatible design for 
+YAS537 and MMC3530KJ
+5.0 2016-1-5 Xiang Sun Add the application of 
+MMC3630KJ
+===== PAGE 3 =====
+Doc ID Header Description
+AN-200-20-0001 Magnetic Sensor Hardware Design Layout Guideline
+January 5,2016 MEMSIC Property & Confidential Page 2 of 29
+MEMSIC Inc.  Address:No.2 Xinhuihuan Road,Wuxi New District,Wuxi, Jiangsu
+Tel: +86-510-66616668, Fax: +86-510-66616669  http://www.memsic.com
+Table of Contents
+MAGNETIC SENSOR HARDWARE DESIGN LAYOUT GUIDELINE ................................ ............. 1
+REVISION HISTORY ................................ ................................ ................................ ........................... 1
+TABLE OF CONTENTS................................ ................................ ................................ ........................ 2
+1 INTRODUCTION................................ ................................ ................................ ....................... 4
+2 MAGNETIC FIELD OF THE SMARTPHONE ................................ ................................ ............ 5
+2.1 HARD IRON INTERFERENCE ................................ ................................ ................................ ...... 5
+2.2 SOFT IRON INTERFERENCE ................................ ................................ ................................ ....... 5
+2.3 PCB CURRENTS INTERFERENCE................................ ................................ ................................ 6
+2.4 MATERIAL SELECTION................................ ................................ ................................ .............. 6
+2.4.1 MAGNETIC MEASUREMENTS OF MATERIAL................................ ................................ .............. 7
+2.4.2 MAGNETIC MEASUREMENTS OF SMARTPHONE................................ ................................ ........ 9
+3 PCB LAYOUT CONSIDERATIONS................................ ................................ ......................... 10
+4 SAFETY DISTANCE ................................ ................................ ................................ ............... 11
+5 SHIELD CAN ANALYSIS................................ ................................ ................................ ........ 12
+5.1 SUS304................................ ................................ ................................ ................................ .. 12
+5.2 SUS301................................ ................................ ................................ ................................ .. 14
+6 COMPATIBLE DESIGN................................ ................................ ................................ ........... 16
+6.1 MMC35240PJ................................ ................................ ................................ ..................... 16
+6.1.1 MMC35240PJ PIN DESCRIPTION: BGA PACKAGE................................ ................................ . 16
+6.1.2 MMC35240PJ BGA PACKAGE ................................ ................................ ............................. 16
+6.1.3 MMC35240PJ APPLICATION CIRCUIT................................ ................................ .................... 17
+===== PAGE 4 =====
+Doc ID Header Description
+AN-200-20-0001 Magnetic Sensor Hardware Design Layout Guideline
+January 5,2016 MEMSIC Property & Confidential Page 3 of 29
+MEMSIC Inc.  Address:No.2 Xinhuihuan Road,Wuxi New District,Wuxi, Jiangsu
+Tel: +86-510-66616668, Fax: +86-510-66616669  http://www.memsic.com
+6.1.4 COMPATIBLE DESIGN FORMMC35240PJ AND AK8963C/AK09912................................ ........ 18
+6.1.5 COMPATIBLE DESIGN FOR MMC35240PJ AND MMC3516XPJ ................................ ............... 19
+6.1.6 COMPATIBLE DESIGN FORMMC35240PJ AND MMC3416XPJ ................................ ............... 19
+6.2 MMC3530KJ................................ ................................ ................................ ....................... 21
+6.2.1 MMC3530KJ BGA PACKAGE................................ ................................ ............................... 21
+6.2.2 MMC3530KJ APPLICATION CIRCUIT................................ ................................ ...................... 22
+6.2.3 COMPATIBLE DESIGN FORAK09911AND MMC3530KJ................................ .......................... 23
+6.2.4 COMPATIBLE DESIGN FORYAS537AND MMC3530KJ ................................ ........................... 24
+6.3 MMC3316XMT................................ ................................ ................................ ................... 25
+6.3.1 MMC3316XMT LGA PACKAGE................................ ................................ ............................. 25
+6.3.2 MMC3316XMT APPLICATION CIRCUIT................................ ................................ ................... 26
+6.4 MMC3630KJ................................ ................................ ................................ ....................... 27
+6.4.1 MMC3630KJ BGA PACKAGE................................ ................................ ............................... 27
+6.4.2 MMC3630KJ APPLICATION CIRCUIT................................ ................................ ...................... 28
+6.4.3 COMPATIBLE DESIGN FORAK09911AND MMC3630KJ................................ .......................... 29
+===== PAGE 5 =====
+Doc ID Header Description
+AN-200-20-0001 Magnetic Sensor Hardware Design Layout Guideline
+January 5,2016 MEMSIC Property & Confidential Page 4 of 29
+MEMSIC Inc.  Address:No.2 Xinhuihuan Road,Wuxi New District,Wuxi, Jiangsu
+Tel: +86-510-66616668, Fax: +86-510-66616669  http://www.memsic.com
+1 Introduction
+The document introduced how to design an electronic compass into a smartphone. A smartphone 
+magnetometer measures the sum of the geomagnetic field plus magnetic interference generated by 
+ferromagnetic components on the smartphone PCB. This interference contains permanent hard iron and 
+induced soft iron components. These components may contain different materials from different
+suppliers. So the recommendations provided by the document are for reference only. Therefore, the 
+designs may vary in each actual project.
+===== PAGE 6 =====
+Doc ID Header Description
+AN-200-20-0001 Magnetic Sensor Hardware Design Layout Guideline
+January 5,2016 MEMSIC Property & Confidential Page 5 of 29
+MEMSIC Inc.  Address:No.2 Xinhuihuan Road,Wuxi New District,Wuxi, Jiangsu
+Tel: +86-510-66616668, Fax: +86-510-66616669  http://www.memsic.com
+2 Magnetic Field Of The Smartphone
+The magnetic field contains the geomagnetic field and magnetic interference generated by 
+ferromagnetic components on the smartphone PCB. The magnetometer is based on the geomagnetic 
+field test to determine the direction. Therefore, engineers should place the magnetometer away from 
+sources of magnetic interference on the smartphone PCB to minimize the interference of hard iron and 
+soft iron.
+2.1 Hard Iron Interference
+Hard iron magnetic fields are generated by permanently magnetized ferromagnetic components on the 
+PCB, such as bar magnet. Figure 2.11 shows magnetic measurements result with no interference. 
+Figure 2.12 shows magnetic measurements result with hard iron interference. We can found hard iron 
+interference only shift the center of the circle away from the origin and not distort the shape of the circle.
+          Figure 2.11: No Interference                      Figure 2.12: Hard Iron Interference
+2.2 Soft Iron Interference
+Figure 2.21 shows magnetic measurements result with both hard iron and soft iron interference. 
+Because hard iron interference only shift the center of the circle away fromthe origin and not distort the 
+shape of the circle, soft iron interference can warp the circle into an elliptical shape.
+===== PAGE 7 =====
+Doc ID Header Description
+AN-200-20-0001 Magnetic Sensor Hardware Design Layout Guideline
+January 5,2016 MEMSIC Property & Confidential Page 6 of 29
+MEMSIC Inc.  Address:No.2 Xinhuihuan Road,Wuxi New District,Wuxi, Jiangsu
+Tel: +86-510-66616668, Fax: +86-510-66616669  http://www.memsic.com
+Figure 2.21: Hard Iron And Soft Iron Interference
+2.3 PCB Currents Interference 
+Fixed currents will generate fixed magnetic field, therefore, fixed currents is equal to hard iron.
+Calibration program may attempt to remove these fields inference, but the best way is to minimize these 
+fields inference. We have the measured data on the current trace in the PCB.
+Battery Working 
+Current
+Magnetic Strength (Gauss) vs Current Line
+on the wire 0.5cm 1cm away
+0 0.46 0.46 0.46
+100 0.52 0.48 0.47
+200 0.59 0.51 0.49
+300 0.70 0.54 0.50
+400 0.79 0.57 0.51
+500 0.90 0.58 0.53
+600 1.0 0.61 0.54
+Table 2.31: Magnetic Field of the current trace
+But usually, the current is not constant in the phone, it is always changing. The changing current will 
+make a lot of noise. That means calibration will need more time and the heading error will be worse. We 
+will give the safety distance of a changing current in Chapter 4.
+2.4 Material Selection
+Materials using iron, cobalt, nickel and their alloys when unmagnetized belong to soft iron interference, 
+when magnetized belong to soft iron and hard iron interference.
+Materials that can be placed in the proximity of the magnetometer include brass, aluminum, copper, gold, 
+===== PAGE 8 =====
+Doc ID Header Description
+AN-200-20-0001 Magnetic Sensor Hardware Design Layout Guideline
+January 5,2016 MEMSIC Property & Confidential Page 7 of 29
+MEMSIC Inc.  Address:No.2 Xinhuihuan Road,Wuxi New District,Wuxi, Jiangsu
+Tel: +86-510-66616668, Fax: +86-510-66616669  http://www.memsic.com
+silver and titanium.
+2.4.1 Magnetic Measurements Of Material
+Figure 2.4.11: Magnetic Measurement of           Figure 2.4.12: Magnetic Measurement of the
+Loud Speaker     magnetized keypad metal dome
+Figure 2.4.13: Magnetic Measurement of Camera              Figure 2.4.14: Magnetic
+Measurement of Bar magnet
+10 mm5 mm
+7.2 Gauss
+16.2 Gauss
+350 Gauss
+5 mm 10 mm
+0.9 Gauss
+3.7 Gauss
+24.5 Gauss
+0.8 Gauss
+5 mm 10 mm
+7.8 Gauss
+31.2 Gauss
+235.5 Gauss
+===== PAGE 9 =====
+Doc ID Header Description
+AN-200-20-0001 Magnetic Sensor Hardware Design Layout Guideline
+January 5,2016 MEMSIC Property & Confidential Page 8 of 29
+MEMSIC Inc.  Address:No.2 Xinhuihuan Road,Wuxi New District,Wuxi, Jiangsu
+Tel: +86-510-66616668, Fax: +86-510-66616669  http://www.memsic.com
+  
+Figure 2.4.15: Magnetic Measurement of Figure 2.4.16: Magnetic Measurement of Mini USB  
+SIM card slot
+                          
+Figure 2.4.17: Magnetic Measurement of Screw   Figure 2.4.18: Magnetic Measurement of 
+Headphone Jack
+0.9 Gauss
+0.89 Gauss
+0.88Gauss
+1.48 Gauss
+0.8Gauss
+5 mm
+2.5 Gauss
+0.5 Gauss
+1 mm
+3 mm
+0.5 Gauss
+0.63 Gauss
+0.5 Gauss
+0.7 Gauss
+===== PAGE 10 =====
+Doc ID Header Description
+AN-200-20-0001 Magnetic Sensor Hardware Design Layout Guideline
+January 5,2016 MEMSIC Property & Confidential Page 9 of 29
+MEMSIC Inc.  Address:No.2 Xinhuihuan Road,Wuxi New District,Wuxi, Jiangsu
+Tel: +86-510-66616668, Fax: +86-510-66616669  http://www.memsic.com
+2.4.2 Magnetic Measurements Of Smartphone
+Figure 2.4.21: The magnetic measurements of smartphone
+  
+===== PAGE 11 =====
+Doc ID Header Description
+AN-200-20-0001 Magnetic Sensor Hardware Design Layout Guideline
+January 5,2016 MEMSIC Property & Confidential Page 10 of 29
+MEMSIC Inc.  Address:No.2 Xinhuihuan Road,Wuxi New District,Wuxi, Jiangsu
+Tel: +86-510-66616668, Fax: +86-510-66616669  http://www.memsic.com
+3 PCB Layout Considerations
+Rule 1 Get proper distance from the variable magnetic source.
+The magnetic sensor is designed to measure the static magnetic field strength, such as 
+geomagnetic field in e-compass application, which is consistent & static along the time. 
+In electronic device like cell phone, there are also some internal static magnetic field strength come 
+from some components that are nearby the magnetic sensor. Those static magnetic field strengths 
+will also attract the magnetic sensor as well as the geomagnetic field. In actual e-compass 
+application, those internal magnetic strength offsets could be eliminated as long as the e-compass 
+algorithm is running for calibration, which will make the e-compass accurate to detect the 
+geomagnetic orientation correctly. 
+Some components, such as speaker, vibrator, auto-focus camera module, will generate variant 
+magnetic field strength when they are working. Those magnetic strengths are not consistent, so the 
+e-compass calibration algorithm will not be able to calibrate them correctly. So when then those 
+components and e-compass are working together, the accuracy of e-compass will be affected. 
+Therefore, the magnetic sensor need keep a safety distance from those components that will 
+generate variant magnetic strength.
+Rule 2 The magnetic field should be in the sensor’s best linearity range.
+Generally, the magnetic field can not beyond the sensor’s measurement range.If the magnetic field 
+beyond the measurement range, the sensor’s reading will not accurate enough due to the linearity 
+error is out of control.
+Rule 3 Can not block the geomagnetic field from the sensor.
+If the geomagnetic field cannot completely reach the magnetic sensor, the accuracy of e-compass 
+will be affected.
+Generally the soft-iron materials can change the direction of the magnetic field. If we use the 
+soft-iron materials cover the magnetic sensor, the geomagnetic field will be changed direction by the 
+soft-iron component and cannot completely reach the magnetic sensor.
+The soft-iron can be magnetized by the other magnetic field, when the external magnetic field is 
+removed, the soft-iron’s magnetic field will disappearby time. For example the pure iron, Fe-Si alloy, 
+Fe-Al alloy, permalloy, ferrite bead and so on.Different materials have different magnetic field 
+disappear time, some materials can have a over 20 Gauss magnetic field for over 10 minutes. The 
+same material will have different magnetic fields in different area, the edge area and the bent area 
+will have bigger magnetic field than the middle area and the flat area.
+===== PAGE 12 =====
+Doc ID Header Description
+AN-200-20-0001 Magnetic Sensor Hardware Design Layout Guideline
+January 5,2016 MEMSIC Property & Confidential Page 11 of 29
+MEMSIC Inc.  Address:No.2 Xinhuihuan Road,Wuxi New District,Wuxi, Jiangsu
+Tel: +86-510-66616668, Fax: +86-510-66616669  http://www.memsic.com
+4 Safety Distance
+Magnetic Parts Safety Distance(mm) Level Reason
+Loud Speaker 15~20mm Prefer 1 Rule1&2
+Voice Receiver 18~23mm Prefer Rule1&2
+Vibrator 20~25mm Prefer Rule1&2
+Camera 15mm Prefer Rule2
+100mA current trace 12mm Prefer Rule1
+10mA current trace 8mm Prefer Rule1
+Shield Case3
+10mm (7mm for
+compromise4)
+Recommendation
+2 Rule2&3
+SIM Card Holder 8mm (6mm for compromise) Recommendation Rule2
+0603 Capacitor 8mm (6mm for compromise) Recommendation Rule2
+Keypad Metal Dome 10mm Prefer Rule2
+2032 cell battery 8mm Prefer Rule2&3
+AA battery 15mm Prefer Rule2&3
+Table 4.1: Safety Distance with Magnetic Parts
+Notes:
+1 Prefer means if the distance is less than the safety distance, the eCompass performance may 
+be reduced.
+2 Recommendation means those parts will not impact the eCompass performance. The closer 
+placement only increase the internal magnetic field strength, it can be calibrated to zero by the 
+algorithm. But we recommend to keep a bigger distance if the space is free.
+3 The material of the shield case is SUS304 as the reference here. We have a sample phone 
+using the SUS304 and covered the magnetic sensor. SUS304 is a low magnetic field stainless 
+steel. After the cold mechanical process, it will generate the magnetic field. So donot use the 
+cold mechanical process area to cover the magnetic sensor.But we are not always know the 
+material of the shield case, in case of the shield case contain the soft-iron, we do not
+recommend covering the magnetic sensor by the shield case.
+4 Compromise means if there is no more space to meet the recommended distance, we can use 
+this value. This only increased the internal magnetic field, it can be calibrated to zero by the 
+algorithm.
+5 Most of the materials above will both have hard iron and soft iron effect. The magnet has hard 
+iron effect only. If some materials have only hard iron effect, the effect should better less than 8 
+Gauss.
+6 We only tested 10mA and 100mA current trace. If the current is higher, the distance should be 
+bigger.
+7 Some materials, like the metal supporting LCD, can have an over 20 Gauss magnetic field after 
+magnetized in the edge area, so the magnetic sensor should better be away from these area.
+===== PAGE 13 =====
+Doc ID Header Description
+AN-200-20-0001 Magnetic Sensor Hardware Design Layout Guideline
+January 5,2016 MEMSIC Property & Confidential Page 12 of 29
+MEMSIC Inc.  Address:No.2 Xinhuihuan Road,Wuxi New District,Wuxi, Jiangsu
+Tel: +86-510-66616668, Fax: +86-510-66616669  http://www.memsic.com
+5 Shield Can Analysis
+Cover the magnetic sensor is not recommended.
+If there is no choice but to cover the magnetic sensor by shield can, following rules can be followed
+initially. But the test must be performed to evaluate the real shield can interference.
+5.1 SUS304
+    A flat piece of SUS304 stainless steel can not be magnetized.
+If the SUS304 was bent to a 90 degree or a wave shape, the bent area can be magnetized.
+The magnetic sensor should keep the safety distance with the bent area.
+Figure 5.1: Placement IN/OUT the Shield Can
+PCB
+Magnetic Sensor
+< 4 Gauss
+Magnetic Sensor
+< 4 Gauss
+>2mm >0mm
+Shield Can (SUS304)Not Safe
+(Max. 12Gauss)
+>2mm
+===== PAGE 14 =====
+Doc ID Header Description
+AN-200-20-0001 Magnetic Sensor Hardware Design Layout Guideline
+January 5,2016 MEMSIC Property & Confidential Page 13 of 29
+MEMSIC Inc.  Address:No.2 Xinhuihuan Road,Wuxi New District,Wuxi, Jiangsu
+Tel: +86-510-66616668, Fax: +86-510-66616669  http://www.memsic.com
+Figure 5.2: Placement in the Shield Can
+Figure 5.3: Magnetic Sensor do not Need the Protect of Shield Can
+PCB
+Magnetic Sensor
+< 4 Gauss
+Magnetic Sensor
+< 4 Gauss
+>2mm >0mm
+Shield Can (SUS304) Not Safe
+(Max. 12Gauss)
+>2mm
+>2mm >2mm
+PCB
+Magnetic Sensor
+< 4 Gauss
+Shield Can (SUS304)Not Safe
+(Max. 12Gauss)
+>2mm
+===== PAGE 15 =====
+Doc ID Header Description
+AN-200-20-0001 Magnetic Sensor Hardware Design Layout Guideline
+January 5,2016 MEMSIC Property & Confidential Page 14 of 29
+MEMSIC Inc.  Address:No.2 Xinhuihuan Road,Wuxi New District,Wuxi, Jiangsu
+Tel: +86-510-66616668, Fax: +86-510-66616669  http://www.memsic.com
+5.2 SUS301
+The whole SUS301 material can be magnetized.
+The magnetic sensor should keep safety distance with the whole SUS301 shield can.
+SUS301 is not recommended to be the shield can with magnetic sensor together.
+Figure 5.4: Placement IN/OUT the Shield Can
+Figure 5.5: Placement in the Shield Can
+PCB
+Magnetic Sensor
+< 4 Gauss
+>4mm
+Shield Can (SUS301) Not Safe
+(Max. 14Gauss)
+>2mm
+PCB
+Magnetic Sensor
+< 4 Gauss
+Magnetic Sensor
+< 4 Gauss
+>4mm
+>2mm
+Shield Can (SUS301)
+Not Safe
+(Max. 14Gauss)
+>4mm
+===== PAGE 16 =====
+Doc ID Header Description
+AN-200-20-0001 Magnetic Sensor Hardware Design Layout Guideline
+January 5,2016 MEMSIC Property & Confidential Page 15 of 29
+MEMSIC Inc.  Address:No.2 Xinhuihuan Road,Wuxi New District,Wuxi, Jiangsu
+Tel: +86-510-66616668, Fax: +86-510-66616669  http://www.memsic.com
+Figure 5.6: Placement beside the Shield Can
+PCB
+Magnetic Sensor
+< 4 Gauss
+Shield Can (SUS301)Not Safe
+(Max. 14Gauss)
+>2mm
+>4mm
+===== PAGE 17 =====
+Doc ID Header Description
+AN-200-20-0001 Magnetic Sensor Hardware Design Layout Guideline
+January 5,2016 MEMSIC Property & Confidential Page 16 of 29
+MEMSIC Inc.  Address:No.2 Xinhuihuan Road,Wuxi New District,Wuxi, Jiangsu
+Tel: +86-510-66616668, Fax: +86-510-66616669  http://www.memsic.com
+6 Compatible design
+6.1 MMC35240PJ
+6.1.1MMC35240PJ Pin Description: BGA Package
+6.1.2MMC35240PJ BGA package                      
+  [mm]
+Pin Name Description I/O
+A1 TEST Factory Use Only, Leave Open/Not connected NC
+A2 NC Not Connected NC
+A3 SCL Serial Clock Line for I2C bus I
+A4 SDA Serial Data Line for I2C bus I/O
+B1 VCAP Power Supply for SET/RESET Coil P
+B3 NC Not Connected NC
+B4 Vpp Factory Use Only, Leave Open NC
+C1 VSA Connect to Ground P
+C2 NC Not Connected NC
+C3 NC Not Connected NC
+C4 VDD Power Supply P
+D1 NC Not Connected NC
+D2 NC Not Connected NC
+D4 NC Not Connected NC
+===== PAGE 18 =====
+Doc ID Header Description
+AN-200-20-0001 Magnetic Sensor Hardware Design Layout Guideline
+January 5,2016 MEMSIC Property & Confidential Page 17 of 29
+MEMSIC Inc.  Address:No.2 Xinhuihuan Road,Wuxi New District,Wuxi, Jiangsu
+Tel: +86-510-66616668, Fax: +86-510-66616669  http://www.memsic.com
+Recommend land pattern [mm]
+6.1.3MMC35240PJ application circuit
+Dual supply                               Single supply
+For NC pins, they can be connected to VDD or Ground directly.
+For Test and Vpp pin, we suggest to keep these pin floating.
+If Test pin is connected to GPIO directly. Customer need to configure the GPIO into the input or high z 
+pin.
+See the following table for operating in different supply modes.
+Power Supply 
+Options Dual Supply Single Supply
+Power I 2.6 V – 3.6 V N/A
+Power II 1.62 V – 1.98 V 1.62 V – 1.98 V
+VCAP Connected to Power I Connected to Ground 
+through a 4.7 µ F Cap
+===== PAGE 19 =====
+Doc ID Header Description
+AN-200-20-0001 Magnetic Sensor Hardware Design Layout Guideline
+January 5,2016 MEMSIC Property & Confidential Page 18 of 29
+MEMSIC Inc.  Address:No.2 Xinhuihuan Road,Wuxi New District,Wuxi, Jiangsu
+Tel: +86-510-66616668, Fax: +86-510-66616669  http://www.memsic.com
+6.1.4Compatible design for MMC35240PJ and AK8963C/AK09912
+AK8963C/AK09912 MMC35240PJ
+I/O Description Name Pin Name Description I/O
+O Data Ready output pin DRDY A1 TEST
+Factory Use  Only, Leave open/not 
+connected
+NC
+I Chip select pin for 4-wire SPI CSB A2 NC Not Connected NC
+I Control data clock input pin SCL A3 SCL Serial Clock Line for I2C bus I
+I/O Control data input/output pin SDA A4 SDA Serial Data Line for I2C bus I/O
+_ Analog Power supply pin. VDD B1 Vcap Power Supply P
+O Reserved RSV B3
+O SPI Mode: serial data output pin SO B4 Vpp Factory Use Only, Leave Open NC
+_ Ground Pin VSS C1 VSA Connect to Ground P
+O
+Test Pin, No connected or 
+connect to VSS
+TST1 C2 NC Not Connected NC
+I External trigger pulse input TRG C3 NC Not Connected NC
+_
+Digital interface positive power 
+supply pin
+VID C4 VDD Power Supply for I2C bus P
+I Slave address input pin CAD0 D1 NC Not Connected NC
+I Slave address input pin CAD1 D2 NC Not Connected NC
+I
+Reset pin. Connect to VID when 
+not in use
+RSTN D4 NC Not Connected NC
+Note: If MMC35240PJ’sTest pin is connected to interrupt pin of MCU, the interrupt pin needs to be 
+configured to input or high z.
+===== PAGE 20 =====
+Doc ID Header Description
+AN-200-20-0001 Magnetic Sensor Hardware Design Layout Guideline
+January 5,2016 MEMSIC Property & Confidential Page 19 of 29
+MEMSIC Inc.  Address:No.2 Xinhuihuan Road,Wuxi New District,Wuxi, Jiangsu
+Tel: +86-510-66616668, Fax: +86-510-66616669  http://www.memsic.com
+6.1.5Compatible design for MMC35240PJ and MMC3516XPJ
+The range of power supply:
+Power Supply Options Dual Supply
+Power I 2.6 V – 3.6 V
+Power II 1.62 V – 1.98 V
+6.1.6Compatible design for MMC35240PJ and MMC3416XPJ
+4.7 uF
+Power IIPower I
+1.0uF4.7uF
+TEST NC SCL SDA
+Vpp
+VDD
+VDA
+VSA
+NC NC CAP NC
+===== PAGE 21 =====
+Doc ID Header Description
+AN-200-20-0001 Magnetic Sensor Hardware Design Layout Guideline
+January 5,2016 MEMSIC Property & Confidential Page 20 of 29
+MEMSIC Inc.  Address:No.2 Xinhuihuan Road,Wuxi New District,Wuxi, Jiangsu
+Tel: +86-510-66616668, Fax: +86-510-66616669  http://www.memsic.com
+The range of power supply:
+Power Supply Options Dual Supply
+Power I 2.6 V – 3.6 V
+Power II 1.62 V – 1.98 V
+===== PAGE 22 =====
+Doc ID Header Description
+AN-200-20-0001 Magnetic Sensor Hardware Design Layout Guideline
+January 5,2016 MEMSIC Property & Confidential Page 21 of 29
+MEMSIC Inc.  Address:No.2 Xinhuihuan Road,Wuxi New District,Wuxi, Jiangsu
+Tel: +86-510-66616668, Fax: +86-510-66616669  http://www.memsic.com
+6.2 MMC3530KJ
+6.2.1MMC3530KJ BGA package
+                                                                                    [mm]
+Recommend land pattern
+                                                                                   [mm]
+
+===== PAGE 23 =====
+Doc ID Header Description
+AN-200-20-0001 Magnetic Sensor Hardware Design Layout Guideline
+January 5,2016 MEMSIC Property & Confidential Page 22 of 29
+MEMSIC Inc.  Address:No.2 Xinhuihuan Road,Wuxi New District,Wuxi, Jiangsu
+Tel: +86-510-66616668, Fax: +86-510-66616669  http://www.memsic.com
+6.2.2MMC3530KJ application circuit
+For NC pins, leave them open
+For Test and Vpp pin, leave them open
+See table below for operation in different supply modes
+
+===== PAGE 24 =====
+Doc ID Header Description
+AN-200-20-0001 Magnetic Sensor Hardware Design Layout Guideline
+January 5,2016 MEMSIC Property & Confidential Page 23 of 29
+MEMSIC Inc.  Address:No.2 Xinhuihuan Road,Wuxi New District,Wuxi, Jiangsu
+Tel: +86-510-66616668, Fax: +86-510-66616669  http://www.memsic.com
+6.2.3Compatible design for AK09911 and MMC3530KJ
+AK09911 MMC3530KJ
+I/O Description Name Pin Name Description I/O
+P Positive power supply pin VDD A1 VCAP Power supply for set/reset coil P
+I Slave address input pin CAD A2 NC Not Connected NC
+I/O Test pin TST A3 TEST Factory use only NC
+P Ground pin VSS B1 VSA Connect to ground P
+I Control data clock input pin SCL B3 SCL Serial Clock Line for I2C bus I
+P Digital interface positive power supply pin VID C1 VDD Power supply P
+I Reset pin RSTN C2 VPP Factory use only NC
+I/O Control data input/output pin SDA C3 SDA Serial Data Line for I2C bus I/O
+Note: If MMC3530KJ’s VPP pin is connected to GPIO of MCU, the GPIO needs to be configured to input 
+or high z.
+===== PAGE 25 =====
+Doc ID Header Description
+AN-200-20-0001 Magnetic Sensor Hardware Design Layout Guideline
+January 5,2016 MEMSIC Property & Confidential Page 24 of 29
+MEMSIC Inc.  Address:No.2 Xinhuihuan Road,Wuxi New District,Wuxi, Jiangsu
+Tel: +86-510-66616668, Fax: +86-510-66616669  http://www.memsic.com
+6.2.4Compatible design for YAS537 and MMC3530KJ
+YAS537 MMC3530KJ
+I/O Description Name Pin Name Description I/O
+P power VDD 1A/A1 VCAP Power supply for set/reset coil P
+- N.C. NC 2A/A2 NC Not Connected NC
+O Interrupt signal output INT 3A/A3 TEST Factory use only NC
+P Ground pin VSS 1B/B1 VSA Connect to ground P
+I I2C serial clock SCL 3B/B3 SCL Serial Clock Line for I2C bus I
+P power VDD18 1C/C1 VDD Power supply P
+- N.C. NC 2C/C2 VPP Factory use only NC
+I/O I2C serial data SDA 3C/C3 SDA Serial Data Line for I2C bus I/O
+Note: If MMC3530KJ’sTest pin isconnected to interrupt pin of MCU, the interrupt pin needs to be 
+configured to input or high z.
+===== PAGE 26 =====
+Doc ID Header Description
+AN-200-20-0001 Magnetic Sensor Hardware Design Layout Guideline
+January 5,2016 MEMSIC Property & Confidential Page 25 of 29
+MEMSIC Inc.  Address:No.2 Xinhuihuan Road,Wuxi New District,Wuxi, Jiangsu
+Tel: +86-510-66616668, Fax: +86-510-66616669  http://www.memsic.com
+6.3 MMC3316xMT
+6.3.1MMC3316xMT LGA package
+                                                                                     [mm]
+Recommend land pattern
+                                                                                   [mm]
+
+===== PAGE 27 =====
+Doc ID Header Description
+AN-200-20-0001 Magnetic Sensor Hardware Design Layout Guideline
+January 5,2016 MEMSIC Property & Confidential Page 26 of 29
+MEMSIC Inc.  Address:No.2 Xinhuihuan Road,Wuxi New District,Wuxi, Jiangsu
+Tel: +86-510-66616668, Fax: +86-510-66616669  http://www.memsic.com
+6.3.2MMC3316xMT application circuit 
+The range of power supply
+
+===== PAGE 28 =====
+Doc ID Header Description
+AN-200-20-0001 Magnetic Sensor Hardware Design Layout Guideline
+January 5,2016 MEMSIC Property & Confidential Page 27 of 29
+MEMSIC Inc.  Address:No.2 Xinhuihuan Road,Wuxi New District,Wuxi, Jiangsu
+Tel: +86-510-66616668, Fax: +86-510-66616669  http://www.memsic.com
+6.4 MMC3630KJ
+6.4.1MMC3630KJ BGA Package
+Land pattern
+                                                                     
+
+===== PAGE 29 =====
+Doc ID Header Description
+AN-200-20-0001 Magnetic Sensor Hardware Design Layout Guideline
+January 5,2016 MEMSIC Property & Confidential Page 28 of 29
+MEMSIC Inc.  Address:No.2 Xinhuihuan Road,Wuxi New District,Wuxi, Jiangsu
+Tel: +86-510-66616668, Fax: +86-510-66616669  http://www.memsic.com
+6.4.2MMC3630KJ application circuit
+Dual supply connection                           Single supply connection
+
+===== PAGE 30 =====
+Doc ID Header Description
+AN-200-20-0001 Magnetic Sensor Hardware Design Layout Guideline
+January 5,2016 MEMSIC Property & Confidential Page 29 of 29
+MEMSIC Inc.  Address:No.2 Xinhuihuan Road,Wuxi New District,Wuxi, Jiangsu
+Tel: +86-510-66616668, Fax: +86-510-66616669  http://www.memsic.com
+6.4.3Compatible design for AK09911 and MMC3630KJ
+AK09911 MMC3630KJ
+I/O Description Name Pin Name Description I/O
+P Positive power supply pin VDD A1 VCAP Power supply for set/reset coil P
+I Slave address input pin CAD A2 NC Not Connected NC
+I/O Test pin TST A3 NC Not Connected NC
+P Ground pin VSS B1 VSA Connect to ground P
+I Control data clock input pin SCL B3 SCL Serial Clock Line for I2C bus I
+P Digital interface positive power supply pin VID C1 VDD Power supply P
+I Reset pin RSTN C2 INT Interrupt output O
+I/O Control data input/output pin SDA C3 SDA Serial Data Line for I2C bus I/O
+Note: If MMC3630KJ’s INT pin is connected to GPIO of MCU, the GPIO needs to be configured to input.

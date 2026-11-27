@@ -285,17 +285,34 @@ def build(sch):
            size=1.016, italic=True)
 
     # recovery strap
+    #
+    # Two defects were fixed here, both found by the agent that owns sheet 12:
+    #
+    # 1. RECOVERY_N was a LOCAL label on this sheet, so the recovery button on
+    #    sheet 12 could not see it. A local label on one sheet and a global
+    #    label on another do NOT merge -- they become two one-node nets -- which
+    #    was measured in three fresh projects (generators\test_local_across_sheets.py
+    #    plus research\io\test_label_mix.py). A local and a global label on the
+    #    SAME sheet do merge, so adding one global_label here is enough.
+    # 2. The old note said "ground SARADC0_IN1 to force maskrom", but this
+    #    resistor already grounds it: as written the board would enter maskrom
+    #    on every boot. The pull-down is the eMMC-boot default; driving the pin
+    #    HIGH is what selects maskrom, so the switch on sheet 12 pulls it up.
     S.section("Recovery", cx - 8.0, 242.0)
     S.series_res("RECOVERY_N", "GND", "10k", ref("R"), cx + 6.0, 260.0)
-    S.text("ground SARADC0_IN1 to force maskrom / USB download",
-           cx - 8.0, 270.0, size=1.016, italic=True)
+    S.global_label("RECOVERY_N", snap(cx + 6.0), snap(268.0),
+                   rot=0, shape="input", justify="left")
+    S.text("10k to GND = eMMC boot (default). SW1301 on sheet 12 pulls",
+           cx - 8.0, 274.0, size=1.016, italic=True)
+    S.text("this to 3V3 at power-up = maskrom / USB download.",
+           cx - 8.0, 278.0, size=1.016, italic=True)
 
     # debug console
     S.section("Debug UART0", cx - 8.0, 282.0)
     for i, net in enumerate(("UART0_TX_M0", "UART0_RX_M0")):
         S.global_label(net, snap(cx + 6.0), snap(296.0 + i * 7.62),
                        rot=0, shape="bidirectional", justify="left")
-    S.text("1.5 Mbaud, 1V8 levels - test pads TP101/TP102 on sheet 12",
+    S.text("1.5 Mbaud, 3V3 levels (GPIO0 = PMUIO0) - header J1301 on sheet 12",
            cx - 8.0, 314.0, size=1.016, italic=True)
 
     # notes block
