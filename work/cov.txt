@@ -1,0 +1,32 @@
+small-board.kicad_pcb: 294 footprints, 275 nets with 2+ pads, 275 netted nets
+complete 55, partial 166, untouched 54; ratsnest links open 906
+net                                             pads  join copper  state
+VDD_NPU                                            8     8     27  complete
+04 Power in - USB-C, charger, 3V3 stage/CHG_TS     4     4     34  complete
+/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A2          4     4     31  complete
+ PMIC - RK809-5 rails and sequencing/PMIC_XOUT     3     3      8  complete
+MIPI_DSI_AVDD_0V9                                  3     3     15  complete
+MIPI_DSI_AVDD_1V8                                  3     3     14  complete
+HALOW_MOSI                                         3     3     22  complete
+CAM_SDA                                            3     3     13  complete
+EMMC_STRB                                          3     3     15  complete
+PDM_CLK                                            2     2     14  complete
+04 Power in - USB-C, charger, 3V3 stage/CHG_DP     2     2      4  complete
+/01 SoC - power, clock, system/LED_STAT_A          2     2     22  complete
+/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQS0P       2     2     11  complete
+/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQS2P       2     2      9  complete
+/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQS0N       2     2     28  complete
+/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQS2N       2     2     10  complete
+/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR_RZQ          2     2      7  complete
+/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ11        2     2     16  complete
+/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ13        2     2      4  complete
+/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ25        2     2     26  complete
+/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ27        2     2     10  complete
+/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DM3         2     2     14  complete
+DSI_TE                                             2     2     22  complete
+CSI_D0P                                            2     2      7  complete
+DSI_D3N                                            2     2      5  complete
+DSI_D2P                                            2     2      6  complete
+DSI_D1P                                            2     2      9  complete
+CSI_D3N                                            2     2     15  complete
+... 247 more

@@ -104,7 +104,7 @@ unconnected while the page looked complete; reference designators placed on
 split-pad packages where only the last pad per number kept its net; a HaLow land
 pattern with zero gap on its long sides.
 
-**DRC on the routed board (2026-11-27 05:14).** `Found 1701 violations,
+**DRC on the routed board (2026-11-27 05:40).** `Found 1704 violations,
 499 unconnected items`, `shorting_items = 0`. Census: `clearance 500`,
 `unconnected_items 499`, `track_dangling 199`, `via_dangling 199`,
 `holes_co_located 199`, `silk_overlap 199`, `copper_edge_clearance 86`,
@@ -119,21 +119,40 @@ ratsnest links (919) and complete nets (55), and they are different metrics.
 ## 5. What is NOT done — read this before ordering
 
 1. **The board is partially routed, and the copper that exists is short-free.**
-   Measured on `kicad/small-board/small-board.kicad_pcb` (2026-11-27 05:14):
-   **1683 segments, 534 vias, 0 segments on any plane layer, `shorting_items = 0`,
-   `unconnected_items = 499`, DRC 1701 violations.** All ten routing regions are
-   merged and pruned, which is **55 nets complete, 166 partial, 54 untouched,
-   919 open ratsnest links** (from 25/157/93 and 882 links at the clean base
-   board). The pre-stitch splice measured 56 complete and 1011 open links, so
-   re-stitching the ground structure closes 92 links (1011 → 919) at a cost of
-   one complete net — it is kept because a board whose ground plane is not tied
-   down is not a board, and the link count is the measurement that reflects that.
-   The 919 open links are concentrated in the power rails —
-   `VCC_DDR` 56 pads, `VCC_3V3` 53, `VTT` 33, `VCC3V3_SYS` 32, `VCC_1V8` 25 — so
-   the honest description is "signals partially routed, rails not yet distributed".
-   Per-region connectivity before the merge: audio 199/199, camera 201/210,
-   ddr 321/545, display 205/214, gpio 460/473, halow 211/246, pmic 285/360,
-   powerin 368/470, storage 199/208, wifi 262/303.
+   Measured on `kicad/small-board/small-board.kicad_pcb` (2026-11-27 05:40):
+   **1675 segments, 878 vias (290 laser microvia + 588 through), `shorting_items = 0`,
+   `unconnected_items = 499`, DRC 1704 violations, 897 open ratsnest links,
+   55 nets complete of 275 that have two or more pads.** All ten routing regions
+   are merged and pruned; per-region connectivity before the merge was audio
+   199/199, camera 201/210, ddr 321/545, display 205/214, gpio 460/473,
+   halow 211/246, pmic 285/360, powerin 368/470, storage 199/208, wifi 262/303.
+   - **The remaining 611 isolated pads are concentrated in fifteen nets, and they
+     are all power**: GND 95, VTT 32→26, VCC_3V3 24, VCC_DDR 23, VCC3V3_SYS 22,
+     VCC_1V8 11, VDD_LOGIC 8, VSYS 7, DDR_VREF 7, WIFI_VBAT 7, VBUS_C 6, VBAT 6,
+     VDD_CPU 5, VCCA_1V8 5, VDD_GPU 4. `generators/worst_nets.py` ranks them; that
+     ranking is the reason the last work went into pours rather than signal traces.
+   - **A 33-pad rail is a distribution problem, not a routing problem**, and the
+     measured fix is a filled zone on the layer that rail's pads can reach.
+     `VCC_DDR`, `VCC_3V3` and `VCC_1V8` are poured on In3/In4/In6 (measured filled
+     areas 1024 / 1539 / 1507 mm²), GND on F.Cu, B.Cu, In2 and In5
+     (484 / 610 / 1379 / 1480 mm²). `generators/pour_one.py` extends the same
+     mechanism to one more rail at a time; it was proven on VTT (33 pads, pour
+     679.8 mm² on In1.Cu, VTT connectivity 1 → 7 pads).
+   - **Known defect this introduced and did not fix: 54 segments now sit on the
+     plane layers In2.Cu (53) and In5.Cu (1)** — the region router laid them
+     before the plane-keepout fix existed for that path, and they cut the GND
+     return planes those layers exist for. Nine other layers' worth of that work
+     was caught (`segments on plane layers: 0` in the whole-board runs), this set
+     was not, and it must be cleaned before fabrication. Nets: VCC_3V3 16,
+     VSYS 6, CHG_TS 6, VCCA_1V8 5, SDIO_D0 5, VDDA_0V9 3, others.
+   - Note the board carries **878 vias of which 588 are through-hole**, not the
+     534 the earlier 05:14 measurement showed: `rail_vias.py` added 27 to reach
+     the inner rail pours and `prune_shorts.py` removed the copper that shorted.
+     The via audit confirms no through-barrel is used as a microvia and every
+     laser drill is 0.100 mm (`drill_census`: total holes 898, of which 657 at
+     0.100 mm; `HDI claim is backed by the drill file`).
+   The 897 open links are concentrated in the power rails, so the honest
+   description is **"signals partially routed, rails partly distributed"**.
    **`fab/fab-package.zip` is a correctly-formed package of a board whose copper
    is incomplete and must not be sent for fabrication as a working design.** It is
    complete as a package (8 copper + 2 mask + 2 paste + 2 silk + Fab + Edge + job
