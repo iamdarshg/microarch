@@ -8,11 +8,11 @@ whether to send this to a fab.
 **Bottom line in one sentence:** the system design, schematic and BOM are
 complete and validated against vendor references where references exist; the
 board is placed, poured, carries its HDI microvias, has **zero shorts and zero
-clearance defects**, and **938 of 1,464 netted pads are connected (64.1 %)** — but
+clearance defects**, and **941 of 1,464 netted pads are connected (64.3 %)** — but
 40 of 275 nets are fully routed, so this is a design-complete hand-off with a
 real routable board under it, **not** a fab-ready one.
 
-**Measured state of `kicad/small-board/small-board.kicad_pcb`:** 868 segments and 707 vias (352 laser microvia + 355 through), 24 zones, 1146.7 mm of track, 0 segments on any plane layer, `shorting_items = 0`, `unconnected_items = 499`, **727 drill hits of which 509 are 0.100 mm laser** (`drill_census` reports `HDI claim is backed by the drill file`), and **40 of 275 nets complete, 165 partial, 70 untouched, 753 ratsnest links open**.
+**Measured state of `kicad/small-board/small-board.kicad_pcb`:** 846 segments and 707 vias (352 laser microvia + 355 through), 24 zones, 1126.9 mm of track, 0 segments on any plane layer, `shorting_items = 0`, `unconnected_items = 499`, **727 drill hits of which 509 are 0.100 mm laser** (`drill_census` reports `HDI claim is backed by the drill file`), and **40 of 275 nets complete, 164 partial, 71 untouched, 753 ratsnest links open**.
 
 
 **What changed since the first version of this report, in the order it mattered:**
@@ -44,7 +44,7 @@ real routable board under it, **not** a fab-ready one.
 | Stackup / impedance | `docs/stackup-and-impedance.md` | 8 layers, 1.60 mm, symmetric, 50/90/100 Ω table |
 | Fab notes | `docs/fab-notes.md` | HDI mandatory, via fill/cap, MSL3, assembly counts |
 | Routing plan | `docs/routing-plan.md` | net priorities, length targets **labelled ours** |
-| BOM | `bom/bom-priced.csv`, `bom/BOM.md` | 85 lines, 295 parts, **₹6,595**, 0 unpriced |
+| BOM | `bom/bom-priced.csv`, `bom/BOM.md` | 85 lines, 295 parts, **₹7,244**, 76 lines with a real LCSC code, 0 unpriced |
 | Gerbers + drill | `fab/gerbers/`, `fab/*.drl` | 19 gerbers + job file, PTH/NPTH + 2 microvia files + maps |
 | Centroid / CPL | `fab/centroid.csv` | 21 KB, mm units, drill origin |
 | Assembly drawings | `fab/assembly-{top,bottom}.svg` | both sides |
@@ -74,26 +74,45 @@ RK3562  FCCSP-478L, 0.50/0.65 mm mixed pitch, 478 balls, ₹1,006
 
 ---
 
-## 3. Cost — ₹6,595 against a ₹10,000 ceiling
+## 3. Cost — ₹7,244 against a ₹10,000 ceiling
+
+Every line below is a purchasable part except the HaLow module, which PCBWay
+confirmed in writing they cannot source (§5 item 8). No line is a catalogue estimate any
+more: `resolve_passives.ps1` resolved all 51 passive values to real, in-stock LCSC
+codes, and `make_bom.py` joins them by (value, package) so a resolved part only
+attaches to a board row whose pads it actually fits.
 
 | Group | USD | INR | Note |
 |---|---|---|---|
-| eMMC 8 GB | 21.10 | 1,772 | KLM8G1GETF-B041 |
+| eMMC 8 GB | 21.10 | 1,772 | KLM8G1GETF-B041, LCSC C499918 |
 | SoC | 11.98 | 1,006 | LCSC C29779896 |
 | DRAM 2× | 18.55 | 1,558 | the single largest deviation from the brief |
-| AP6256 | 8.36 | 702 | |
-| HaLow | 5.40 | 454 | contingency part, see §6 |
-| RK809-5 | 3.05 | 256 | |
-| BQ25895 | 2.49 | 209 | |
-| mic | 1.75 | 147 | |
-| MAX98357A | 1.26 | 106 | |
-| 53 passive/connector lines | 5.58 | 469 | catalogue estimates |
-| **total** | **78.52** | **6,595** | 6,595 / 10,000 = **66 % of ceiling** |
+| HaLow | 11.90 | 1,000 | HT-HC01 V2 at Heltec's own $11.90 — see §5 item 8 |
+| AP6256 | 8.36 | 702 | LCSC C5248079 |
+| RK809-5 | 3.05 | 256 | LCSC C2939628 |
+| mic | 1.75 | 147 | PDM, LCSC C3171752 |
+| BQ25895 | 1.74 | 146 | LCSC C80200 |
+| MAX98357A | 1.26 | 106 | LCSC C910544 |
+| 68 remaining lines | 6.56 | 551 | all real LCSC codes |
+| **total** | **86.24** | **7,244** | 7,244 / 10,000 = **72 % of ceiling** |
 
-53 of 85 lines are `[CAT]` catalogue estimates rather than live LCSC codes; every
-one is tagged, and `[MISS]` would have been counted rather than zeroed (there are
-none). The brief's own DRAM allowance was ₹3,800 and the real market price for
-2 GiB of x16 DDR3L is ₹1,558 **for the pair**, which is the opposite of what
+**76 of 85 lines carry a real LCSC code.** The other nine are: 5 test pads (`[PAD]`,
+bare copper, no part), 2 do-not-populate positions (two antenna matching elements
+and two RF tuning inductors), and U701. The previous version of this table priced
+the HaLow module at $5.40 and counted 53 estimate lines; both were wrong and are
+corrected here.
+
+**Six values change from the schematic value, each with its delta stated** (records
+in `work/passives_resolved.csv`, `buypart` column): 260R→261R on the charger's ILIM
+(0.4 % on an input limit whose datasheet tolerance is ±5 %); 250k→249k on the
+TPS63070 divider (3.271 V vs 3.282 V); 68.1k→68k on the RK809 BUCK3 divider
+(1.348 V vs 1.351 V); 33µF→22µF on the TPS63070 output (44 µF from the pair it
+already had, which only increases C_out against its C_out ≥ 10·L rule); and
+0.47 µH→470 nH in a 4.53 A 1008 body, because the 0.47 µH 0805 part in stock was
+2 206 units and it carries the switch current of all five bucks.
+
+The brief's own DRAM allowance was ₹3,800 and the real market price for 2 GiB of
+x16 DDR3L is ₹1,558 **for the pair**, which is the opposite of what
 `docs/decisions.md` D1 recorded earlier — the pair is cheaper than the earlier
 single-device quote implied, so the overrun described in D1 no longer applies and
 that decision entry is superseded on price, not on part choice.
@@ -272,9 +291,30 @@ connection; higher because one group can hold several), and nets complete 40 of
 7. **`SDIO_VSEL` on AP6256 is contradictory across two vendor documents**
    (pin table: "1 when VDDIO = 1.8 V"; app note: "NC when 1.8 V"). We follow the
    pin table and mark it UNCONFIRMED.
-8. **No PCBWay quote.** The BOM is LCSC catalogue pricing; PCBWay PCBA pricing was
-   cross-checked only for feasibility, not quoted. The user's emailed question
-   about TXW8301 supply was never read (see §6).
+8. **No PCBWay quote yet, and the HaLow module is not in their catalogue.**
+   PCBWay did reply, and the user pasted the reply in full: *"We have checked, but
+   both of components are out of stock, we can't source them."* That answers the
+   question I asked them — about the **Taixin TXW8301 bare IC and the
+   TX-AH-R900PNR-860M module** — and **neither part is on this board**. The board
+   carries the Heltec HT-HC01 V2 instead, which was already the authorised
+   contingency at +₹307. So the reply costs the design nothing and closes the
+   question rather than opening a risk.
+   What it did expose is a BOM defect: 53 of 85 lines were `[CAT]` catalogue
+   estimates with no purchasable part behind them, which an assembler cannot
+   quote. Those are now resolved — `generators/resolve_passives.ps1` finds a real
+   in-stock LCSC code for all 51 passive values (package-matched to the pads
+   already on the board, stock floor 1000, cheapest in-stock wins) and
+   `make_bom.py` joins by (value, package). **76 of 85 lines now carry a real LCSC
+   code; the nine that do not are 5 test pads, 2 DNP positions and U701.**
+   **U701 still cannot be bought through LCSC or PCBWay under any code** —
+   `HT-HC01`, `MM6108`, `NRC7394`, `NRC7292` and `802.11ah` were each searched and
+   every hit is stock 0. The documented purchase route is Heltec direct or
+   AliExpress: **HC01P V2 ₹895.54 / ₹864.64, HT-HC01 V2 ₹1,794.54** — and HC01P V2
+   is an mPCIe carrier (50.95 × 30 × 3.75 mm), so it cannot substitute for the
+   18.50 × 14.00 mm 38-pad land pattern. The BOM says `ORDER-DIRECT` in the code
+   column rather than carrying a number that cannot be ordered.
+   PCBWay PCBA pricing itself is still not quoted — the BOM is LCSC catalogue
+   pricing, and assembly/labour/NRE are not in it.
 9. **PCB DRC, final measured run: `Found 601 violations / 499 unconnected
    items`** (from the project directory, `kicad-cli pcb drc --severity-all
    --units mm`), with `shorting_items = 0` and **no copper closer than 0.09 mm
@@ -357,3 +397,5 @@ connection; higher because one group can hold several), and nets complete 40 of
    proof they were redundant. Also removed: **424 duplicate track segments**
    (identical net/layer/width/endpoints; complete stayed 40, links stayed 782)
    and **19 tracks inside the 0.30 mm board-edge band**.
+
+

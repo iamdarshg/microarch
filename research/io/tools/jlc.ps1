@@ -26,8 +26,17 @@ function Search-Jlc {
     $list = $j.data.componentPageInfo.list
     if (-not $list) { Write-Warning "no results for '$Keyword'"; return }
     foreach ($c in $list) {
-        $lcsc = ''
-        if ($c.lcscGoodsUrl -match '(C\d{4,9})') { $lcsc = $matches[1] }
+        # Use the API's own fields. `componentCode` IS the LCSC code ("C25744");
+        # `urlSuffix` ends with it ("26487-0402WGF1002TCE/C25744"). The original
+        # code scraped lcscGoodsUrl with a case-INSENSITIVE regex, which matched
+        # the lowercase package slug in that URL ("c0402", "c0603") and produced
+        # an LCSC column that looked populated while no part was behind it - 16
+        # BOM lines were "priced" that way. Regexes are a last resort here.
+        $lcsc = "$($c.componentCode)".Trim().ToUpper()
+        if ($lcsc -notmatch '^C\d{4,9}$' -and "$($c.urlSuffix)" -match '/(C\d{4,9})$') {
+            $lcsc = $matches[1]
+        }
+        if ($lcsc -notmatch '^C\d{4,9}$') { $lcsc = '' }
         # cheapest tier at qty 1, and tier at 100
         $p1 = ($c.componentPrices | Where-Object { $_.startNumber -le 1 -and ($_.endNumber -ge 1 -or $_.endNumber -eq -1) } | Select-Object -First 1).productPrice
         $p100 = ($c.componentPrices | Where-Object { $_.startNumber -le 100 -and ($_.endNumber -ge 100 -or $_.endNumber -eq -1) } | Select-Object -First 1).productPrice

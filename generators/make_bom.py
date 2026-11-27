@@ -24,6 +24,7 @@ ROOT = os.path.dirname(HERE)
 BOM = os.path.join(ROOT, "bom", "bom-kicad.csv")
 OUT_BOM = os.path.join(ROOT, "bom", "bom-priced.csv")
 OUT_MD = os.path.join(ROOT, "bom", "BOM.md")
+RESOLVED = os.path.join(ROOT, "work", "passives_resolved.csv")
 
 # ref prefix -> the IC identity we actually chose, with its LCSC code and price.
 # Kept as data rather than derived from the schematic because the schematic
@@ -40,7 +41,14 @@ ICS = {
     "U401": ("C7471904",  "HUSB238_002DD",        "USB-PD sink",          0.5500),
     "U501": ("C499918",   "KLM8G1GETF-B041",      "FBGA-153 8GB eMMC",   21.1000),
     "U601": ("C5248079",  "AP6256",               "QFN-44 Wi-Fi5+BT",     8.3583),
-    "U701": ("HT-HC01",   "HT-HC01-V2 (MM6108)",  "HaLow module",         5.4000),
+    # U701 is the ONE part with no LCSC code anywhere in the catalogue, verified by
+    # searching HT-HC01 / MM6108 / NRC7394 / NRC7292 / 802.11ah under every spelling:
+    # every hit is stock 0. PCBWay confirmed by email that neither the Taixin IC nor
+    # the TX-AH module can be sourced. It must be bought direct or from AliExpress
+    # (HC01P V2 Rs 895.54 / 864.64; HT-HC01 V2 Rs 1,794.54), so the code column says
+    # ORDER-DIRECT rather than carrying a number that cannot be ordered.
+    "U701": ("ORDER-DIRECT", "HT-HC01-V2 (MM6108)",
+             "HaLow module - not in LCSC, buy direct/AliExpress", 11.9000),
     "U801": ("C7519",     "USBLC6-2SC6",           "SOT-23-6 ESD",         0.1500),
     "U1101": ("C910544",  "MAX98357AETE+T",       "TQFN-16 amp",          1.2575),
     "U1102": ("C3171752", "MMICT390200012",       "LGA-5 PDM mic",        1.7450),
@@ -65,16 +73,45 @@ PASSIVE = {
 }
 
 
+def load_resolved(path=RESOLVED):
+    """(value, package) -> resolved LCSC line, produced by resolve_passives.ps1.
+
+    A catalogue-estimate line cannot be quoted by an assembler, so once a real
+    in-stock part has been resolved for a passive value it must SUPERSEDE the
+    estimate. Keyed on (value, package) because the same value exists in two
+    packages on this board (10uF is both 0603 and 0805) and they are different
+    parts. Missing file is not an error - the BOM still has to build - but the
+    summary then says how many lines fell back to an estimate.
+    """
+    out = {}
+    if not os.path.exists(path):
+        return out
+    for row in csv.DictReader(open(path, encoding="utf-8-sig")):
+        code = (row.get("lcsc") or "").strip()
+        if not re.match(r"^C\d{4,9}$", code):
+            continue
+        out[(row["value"].strip(), row["pkg"].strip())] = row
+    return out
+
+
 def passive_price(footprint):
     m = re.search(r"_(0402|0603|0805|1206)_", footprint)
     return PASSIVE.get(m.group(1) if m else "", None)
 
 
+def passive_pkg(footprint):
+    m = re.search(r"_(0402|0603|0805|1206)_", footprint)
+    return m.group(1) if m else None
+
+
 def main():
     rows = list(csv.DictReader(open(BOM, encoding="utf-8")))
+    resolved = load_resolved()
     out = []
     total = 0.0
     missing = 0
+    still_cat = 0
+    subs = 0
     for row in rows:
         refs = [r for r in row["Refs"].split(",") if r]
         qty = int(row["Qty"])
@@ -87,10 +124,36 @@ def main():
             if r in ICS:
                 code, mpn, desc, unit = ICS[r]
                 break
+
+        # A DNP line is a documented do-not-populate position: two antenna
+        # matching elements and two RF tuning inductors. It is not purchased, so
+        # it must not be resolved to a part or counted in the total - the first
+        # version left them tagged with the value "DNP", which reads as a part
+        # called DNP. The flag lives in the DNP column on most rows but the two
+        # DNP *values* carry it in the Value column, so both are checked.
+        if dnp or value.strip().upper() == "DNP":
+            out.append({
+                "Refs": ",".join(refs), "Qty": qty, "Value": value,
+                "MPN": "", "LCSC": "", "Desc": "do not populate", "DNP": "DNP",
+                "UnitUSD": "0.0000", "ExtUSD": "0.0000",
+            })
+            continue
+
         if unit is None:
-            unit = passive_price(fp)
-            if unit is not None:
-                code, mpn, desc = "[CAT]", value, "passive"
+            pkg = passive_pkg(fp)
+            r = resolved.get((value, pkg)) if pkg else None
+            if r:
+                code = r["lcsc"]
+                mpn = r["mpn"]
+                desc = "%s %s" % (pkg, "passive")
+                unit = float(r["usd"]) if r["usd"] else passive_price(fp)
+                if "substituted" in (r.get("note") or ""):
+                    subs += 1
+            else:
+                unit = passive_price(fp)
+                if unit is not None:
+                    code, mpn, desc = "[CAT]", value, "passive (estimate)"
+                    still_cat += 1
         if unit is None and "TestPoint" in fp:
             # A test pad is bare copper on the board, not a purchased part.
             code, mpn, desc, unit = "[PAD]", value, "test pad (no part)", 0.0
@@ -98,9 +161,8 @@ def main():
             missing += 1
             code, mpn, desc, unit = "[MISS]", value, fp, 0.0
 
-        ext = 0.0 if dnp else unit * qty
-        if not dnp:
-            total += ext
+        ext = unit * qty
+        total += ext
         out.append({
             "Refs": ",".join(refs), "Qty": qty, "Value": value,
             "MPN": mpn, "LCSC": code, "Desc": desc, "DNP": "DNP" if dnp else "",
@@ -117,6 +179,8 @@ def main():
     print("lines %d   parts %d   DNP lines %d   unpriced lines %d"
           % (len(out), sum(r["Qty"] for r in out),
              sum(1 for r in out if r["DNP"]), missing))
+    print("lines still on a catalogue ESTIMATE (no purchasable part): %d" % still_cat)
+    print("lines carrying a documented substitution: %d" % subs)
     print("components USD %.2f  = INR %.0f at %.0f"
           % (total, total * inr, inr))
 
