@@ -1,5 +1,5 @@
 ** Drc report for small-board.kicad_pcb **
-** Created on 2026-11-27T08:26:45+0530 **
+** Created on 2026-11-27T08:48:11+0530 **
 
 ** Found 603 DRC violations **
 [clearance]: Clearance violation (netclass 'Power' clearance 0.0890 mm; actual 0.0351 mm)
@@ -195,16 +195,10 @@
     @(34.2600 mm, 28.6300 mm): Track [VCC3V3_SYS] on F.Cu, length 0.8089 mm
 [track_dangling]: Track has unconnected end
     Local override; warning
-    @(35.3401 mm, 28.2900 mm): Track [VCC3V3_SYS] on F.Cu, length 1.1927 mm
-[track_dangling]: Track has unconnected end
-    Local override; warning
     @(38.7900 mm, 36.8100 mm): Track [VCC3V3_SYS] on F.Cu, length 1.0161 mm
 [track_dangling]: Track has unconnected end
     Local override; warning
     @(35.3000 mm, 14.9475 mm): Track [VCC3V3_SYS] on F.Cu, length 0.3000 mm
-[track_dangling]: Track has unconnected end
-    Local override; warning
-    @(35.7800 mm, 14.7800 mm): Track [VCC3V3_SYS] on F.Cu, length 0.5492 mm
 [track_dangling]: Track has unconnected end
     Local override; warning
     @(37.4400 mm, 22.7000 mm): Track [VCC3V3_SYS] on F.Cu, length 1.4589 mm
@@ -213,7 +207,13 @@
     @(40.0600 mm, 33.7300 mm): Track [VCC3V3_SYS] on F.Cu, length 0.7661 mm
 [track_dangling]: Track has unconnected end
     Local override; warning
+    @(36.3000 mm, 14.9275 mm): Track [VCC3V3_SYS] on F.Cu, length 0.0515 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
     @(40.7000 mm, 15.8900 mm): Track [VCC3V3_SYS] on In1.Cu, length 11.1181 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(36.0150 mm, 36.4400 mm): Track [VCCA1V8_PMU] on F.Cu, length 0.2897 mm
 [track_dangling]: Track has unconnected end
     Local override; warning
     @(36.1200 mm, 35.5700 mm): Track [VCCA1V8_PMU] on B.Cu, length 0.6000 mm
@@ -280,6 +280,9 @@
 [track_dangling]: Track has unconnected end
     Local override; warning
     @(34.0300 mm, 4.7800 mm): Track [VCC_1V8] on F.Cu, length 0.3750 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(11.6400 mm, 33.7800 mm): Track [VCC_1V8] on F.Cu, length 1.3533 mm
 [track_dangling]: Track has unconnected end
     Local override; warning
     @(34.5300 mm, 10.2800 mm): Track [VCC_1V8] on B.Cu, length 1.0000 mm
@@ -817,9 +820,6 @@
 [via_dangling]: Via is not connected or connected on only one layer
     Local override; warning
     @(8.9700 mm, 7.9700 mm): Via [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_CS0N] on F.Cu - B.Cu
-[track_dangling]: Track has unconnected end
-    Local override; warning
-    @(34.0000 mm, 36.2800 mm): Track [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_CS0N] on In1.Cu, length 0.3750 mm
 [via_dangling]: Via is not connected or connected on only one layer
     Local override; warning
     @(3.9700 mm, 7.9700 mm): Via [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DM0] on F.Cu - B.Cu
@@ -2063,23 +2063,23 @@
     @(6.1700 mm, 15.2700 mm): Pad 1K6 [GND] of U1 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(0.5000 mm, 1.5000 mm): Zone [GND] on F.Cu, priority 0
-    @(0.5000 mm, 1.5000 mm): Zone [GND] on B.Cu, priority 0
-[unconnected_items]: Missing connection between items
-    Local override; error
     @(0.5000 mm, 1.5000 mm): Zone [GND] on B.Cu, priority 0
     @(0.5000 mm, 1.5000 mm): Zone [GND] on F.Cu, priority 0
 [unconnected_items]: Missing connection between items
     Local override; error
     @(0.5000 mm, 1.5000 mm): Zone [GND] on F.Cu, priority 0
-    @(0.5000 mm, 1.5000 mm): Zone [GND] on F.Cu, priority 0
+    @(0.5000 mm, 1.5000 mm): Zone [GND] on In5.Cu, priority 0
 [unconnected_items]: Missing connection between items
     Local override; error
     @(0.5000 mm, 1.5000 mm): Zone [GND] on F.Cu, priority 0
     @(0.5000 mm, 1.5000 mm): Zone [GND] on F.Cu, priority 0
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(9.0300 mm, 28.2900 mm): Track [GND] on In1.Cu, length 0.6629 mm
+    @(0.5000 mm, 1.5000 mm): Zone [GND] on F.Cu, priority 0
+    @(0.5000 mm, 1.5000 mm): Zone [GND] on F.Cu, priority 0
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(9.0300 mm, 28.2900 mm): Track [GND] on In1.Cu, length 2.6000 mm
     @(10.0700 mm, 27.3800 mm): Track [GND] on F.Cu, length 1.3819 mm
 [unconnected_items]: Missing connection between items
     Local override; error
@@ -2111,7 +2111,7 @@
     @(13.4700 mm, 13.9700 mm): Pad P26 [GND] of U1 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(0.5000 mm, 1.5000 mm): Zone [GND] on B.Cu, priority 0
+    @(0.5000 mm, 1.5000 mm): Zone [GND] on In5.Cu, priority 0
     @(0.5000 mm, 1.5000 mm): Zone [GND] on F.Cu, priority 0
 [unconnected_items]: Missing connection between items
     Local override; error
@@ -2135,7 +2135,7 @@
     @(0.5000 mm, 1.5000 mm): Zone [GND] on F.Cu, priority 0
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(0.5000 mm, 1.5000 mm): Zone [GND] on B.Cu, priority 0
+    @(0.5000 mm, 1.5000 mm): Zone [GND] on In5.Cu, priority 0
     @(0.5000 mm, 1.5000 mm): Zone [GND] on F.Cu, priority 0
 [unconnected_items]: Missing connection between items
     Local override; error
@@ -2143,12 +2143,20 @@
     @(0.5000 mm, 1.5000 mm): Zone [GND] on B.Cu, priority 0
 [unconnected_items]: Missing connection between items
     Local override; error
+    @(0.5000 mm, 1.5000 mm): Zone [GND] on In5.Cu, priority 0
     @(0.5000 mm, 1.5000 mm): Zone [GND] on F.Cu, priority 0
+[unconnected_items]: Missing connection between items
+    Local override; error
     @(0.5000 mm, 1.5000 mm): Zone [GND] on B.Cu, priority 0
+    @(0.5000 mm, 1.5000 mm): Zone [GND] on F.Cu, priority 0
 [unconnected_items]: Missing connection between items
     Local override; error
     @(0.5000 mm, 1.5000 mm): Zone [GND] on F.Cu, priority 0
     @(0.5000 mm, 1.5000 mm): Zone [GND] on In5.Cu, priority 0
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(0.5000 mm, 1.5000 mm): Zone [GND] on F.Cu, priority 0
+    @(0.5000 mm, 1.5000 mm): Zone [GND] on B.Cu, priority 0
 [unconnected_items]: Missing connection between items
     Local override; error
     @(34.0300 mm, 3.7800 mm): Pad A6 [GND] of U501 on B.Cu
@@ -2161,14 +2169,6 @@
     Local override; error
     @(0.5000 mm, 1.5000 mm): Zone [GND] on F.Cu, priority 0
     @(0.5000 mm, 1.5000 mm): Zone [GND] on B.Cu, priority 0
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(0.5000 mm, 1.5000 mm): Zone [GND] on B.Cu, priority 0
-    @(0.5000 mm, 1.5000 mm): Zone [GND] on F.Cu, priority 0
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(0.5000 mm, 1.5000 mm): Zone [GND] on B.Cu, priority 0
-    @(0.5000 mm, 1.5000 mm): Zone [GND] on F.Cu, priority 0
 [unconnected_items]: Missing connection between items
     Local override; error
     @(0.5000 mm, 1.5000 mm): Zone [GND] on F.Cu, priority 0
@@ -2187,7 +2187,7 @@
     @(24.2137 mm, 35.5450 mm): Via [VBAT] on F.Cu - B.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(24.6900 mm, 35.2700 mm): Track [VBAT] on F.Cu, length 0.5500 mm
+    @(24.6900 mm, 35.2700 mm): Pad 1 [VBAT] of C408 on F.Cu
     @(36.0150 mm, 38.3450 mm): Track [VBAT] on In1.Cu, length 8.5837 mm
 [unconnected_items]: Missing connection between items
     Local override; error
@@ -2199,8 +2199,8 @@
     @(36.7125 mm, 39.9000 mm): Track [VBAT] on F.Cu, length 0.7000 mm
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(36.7125 mm, 39.9000 mm): Track [VBAT] on F.Cu, length 0.7000 mm
-    @(40.3100 mm, 38.7000 mm): Track [VBAT] on In1.Cu, length 0.3750 mm
+    @(0.7200 mm, 0.2700 mm): Zone [VBAT] on In1.Cu, priority 2
+    @(0.7200 mm, 0.2700 mm): Zone [VBAT] on In1.Cu, priority 2
 [unconnected_items]: Missing connection between items
     Local override; error
     @(38.3800 mm, 26.7725 mm): Track [VBAT] on F.Cu, length 0.4243 mm
@@ -2256,7 +2256,7 @@
 [unconnected_items]: Missing connection between items
     Local override; error
     @(16.0550 mm, 38.8600 mm): Pad 1 [VCC2V8_DVP] of C316 on B.Cu
-    @(24.6050 mm, 8.3100 mm): Track [VCC2V8_DVP] on B.Cu, length 0.3970 mm
+    @(24.5800 mm, 7.6900 mm): Track [VCC2V8_DVP] on B.Cu, length 1.0098 mm
 [unconnected_items]: Missing connection between items
     Local override; error
     @(9.4200 mm, 15.9200 mm): Pad 1L11 [VCC3V3_PMU] of U1 on F.Cu
@@ -2267,7 +2267,7 @@
     @(12.5350 mm, 39.0200 mm): Pad 1 [VCC3V3_PMU] of C321 on B.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(21.9700 mm, 9.0400 mm): Track [VCC3V3_PMU] on B.Cu, length 7.9333 mm
+    @(21.7800 mm, 7.6900 mm): Track [VCC3V3_PMU] on B.Cu, length 1.3633 mm
     @(10.0700 mm, 15.9200 mm): Pad 1L12 [VCC3V3_PMU] of U1 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
@@ -2287,8 +2287,8 @@
     @(4.6600 mm, 0.2700 mm): Zone [VCC3V3_SYS] on In1.Cu, priority 2
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(21.5500 mm, 38.1800 mm): Track [VCC3V3_SYS] on F.Cu, length 1.8517 mm
     @(12.9500 mm, 36.5900 mm): Via [VCC3V3_SYS] on F.Cu - B.Cu
+    @(21.5500 mm, 38.1800 mm): Track [VCC3V3_SYS] on F.Cu, length 1.8517 mm
 [unconnected_items]: Missing connection between items
     Local override; error
     @(21.4300 mm, 0.8700 mm): Pad 54 [VCC3V3_SYS] of U301 on B.Cu
@@ -2300,11 +2300,15 @@
 [unconnected_items]: Missing connection between items
     Local override; error
     @(23.5300 mm, 7.6900 mm): Track [VCC3V3_SYS] on B.Cu, length 1.0000 mm
-    @(24.2300 mm, 7.6900 mm): Via [VCC3V3_SYS] on F.Cu - B.Cu
+    @(22.1300 mm, 7.6900 mm): Pad 30 [VCC3V3_SYS] of U301 on B.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
+    @(24.2300 mm, 7.6900 mm): Via [VCC3V3_SYS] on F.Cu - B.Cu
     @(23.5300 mm, 7.6900 mm): Track [VCC3V3_SYS] on B.Cu, length 1.0000 mm
-    @(22.1300 mm, 7.6900 mm): Pad 30 [VCC3V3_SYS] of U301 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(4.6600 mm, 0.2700 mm): Zone [VCC3V3_SYS] on In1.Cu, priority 2
+    @(4.6600 mm, 0.2700 mm): Zone [VCC3V3_SYS] on In1.Cu, priority 2
 [unconnected_items]: Missing connection between items
     Local override; error
     @(4.6600 mm, 0.2700 mm): Zone [VCC3V3_SYS] on In1.Cu, priority 2
@@ -2312,15 +2316,11 @@
 [unconnected_items]: Missing connection between items
     Local override; error
     @(25.2400 mm, 37.4500 mm): Pad 1 [VCC3V3_SYS] of C416 on F.Cu
-    @(21.9400 mm, 37.7100 mm): Track [VCC3V3_SYS] on F.Cu, length 0.5000 mm
+    @(22.4400 mm, 37.7100 mm): Via [VCC3V3_SYS] on F.Cu - B.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(4.6600 mm, 0.2700 mm): Zone [VCC3V3_SYS] on In1.Cu, priority 2
-    @(4.6600 mm, 0.2700 mm): Zone [VCC3V3_SYS] on In1.Cu, priority 2
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(26.9400 mm, 2.5300 mm): Pad 4 [VCC3V3_SYS] of U301 on B.Cu
     @(25.6300 mm, 0.8700 mm): Via [VCC3V3_SYS] on F.Cu - B.Cu
+    @(26.9400 mm, 2.5300 mm): Pad 4 [VCC3V3_SYS] of U301 on B.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
     @(26.9400 mm, 4.6300 mm): Via [VCC3V3_SYS] on F.Cu - B.Cu
@@ -2328,43 +2328,47 @@
 [unconnected_items]: Missing connection between items
     Local override; error
     @(27.4800 mm, 36.5500 mm): Pad 1 [VCC3V3_SYS] of C304 on B.Cu
-    @(28.0300 mm, 38.7400 mm): Pad 1 [VCC3V3_SYS] of C313 on B.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(27.4800 mm, 36.5500 mm): Pad 1 [VCC3V3_SYS] of C304 on B.Cu
     @(25.2400 mm, 37.4500 mm): Pad 1 [VCC3V3_SYS] of C416 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
     @(28.0300 mm, 38.7400 mm): Pad 1 [VCC3V3_SYS] of C313 on B.Cu
+    @(27.4800 mm, 36.5500 mm): Pad 1 [VCC3V3_SYS] of C304 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
     @(33.2400 mm, 39.3200 mm): Via [VCC3V3_SYS] on F.Cu - B.Cu
+    @(28.0300 mm, 38.7400 mm): Pad 1 [VCC3V3_SYS] of C313 on B.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
     @(35.0700 mm, 38.0000 mm): Pad 2 [VCC3V3_SYS] of R304 on F.Cu
     @(33.2400 mm, 39.3200 mm): Via [VCC3V3_SYS] on F.Cu - B.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(36.3050 mm, 38.1800 mm): Pad 1 [VCC3V3_SYS] of C327 on B.Cu
-    @(35.0700 mm, 38.0000 mm): Pad 2 [VCC3V3_SYS] of R304 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(35.7800 mm, 14.7800 mm): Track [VCC3V3_SYS] on F.Cu, length 0.5492 mm
+    @(36.3000 mm, 14.9275 mm): Track [VCC3V3_SYS] on F.Cu, length 0.0515 mm
     @(36.3000 mm, 14.9275 mm): Pad 7 [VCC3V3_SYS] of U403 on B.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(35.3500 mm, 28.9200 mm): Track [VCC3V3_SYS] on In1.Cu, length 0.9713 mm
-    @(40.0600 mm, 33.7300 mm): Track [VCC3V3_SYS] on F.Cu, length 0.7661 mm
+    @(36.3050 mm, 38.1800 mm): Pad 1 [VCC3V3_SYS] of C327 on B.Cu
+    @(35.0700 mm, 38.0000 mm): Pad 2 [VCC3V3_SYS] of R304 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(37.6800 mm, 36.6400 mm): Pad 2 [VCC3V3_SYS] of R312 on F.Cu
     @(33.1200 mm, 34.5700 mm): Track [VCC3V3_SYS] on In1.Cu, length 3.2000 mm
+    @(37.6800 mm, 36.6400 mm): Pad 2 [VCC3V3_SYS] of R312 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
     @(38.7900 mm, 36.8100 mm): Track [VCC3V3_SYS] on F.Cu, length 1.0161 mm
     @(36.3050 mm, 38.1800 mm): Pad 1 [VCC3V3_SYS] of C327 on B.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(40.0600 mm, 33.7300 mm): Track [VCC3V3_SYS] on F.Cu, length 0.5500 mm
+    @(37.4400 mm, 22.7000 mm): Track [VCC3V3_SYS] on F.Cu, length 1.4589 mm
+    @(40.3100 mm, 21.9300 mm): Pad 2 [VCC3V3_SYS] of R303 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(39.5837 mm, 34.0050 mm): Via [VCC3V3_SYS] on F.Cu - B.Cu
     @(38.7900 mm, 36.8100 mm): Track [VCC3V3_SYS] on F.Cu, length 1.0161 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(40.0600 mm, 33.7300 mm): Track [VCC3V3_SYS] on F.Cu, length 0.7661 mm
+    @(35.3500 mm, 28.9200 mm): Track [VCC3V3_SYS] on In1.Cu, length 0.9713 mm
 [unconnected_items]: Missing connection between items
     Local override; error
     @(40.7000 mm, 15.8900 mm): Track [VCC3V3_SYS] on In1.Cu, length 11.1181 mm
@@ -2373,10 +2377,6 @@
     Local override; error
     @(40.7000 mm, 15.8900 mm): Track [VCC3V3_SYS] on In1.Cu, length 11.1181 mm
     @(4.6600 mm, 0.2700 mm): Zone [VCC3V3_SYS] on In1.Cu, priority 2
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(40.3100 mm, 21.9300 mm): Pad 2 [VCC3V3_SYS] of R303 on F.Cu
-    @(37.4400 mm, 22.7000 mm): Track [VCC3V3_SYS] on F.Cu, length 1.4589 mm
 [unconnected_items]: Missing connection between items
     Local override; error
     @(40.7000 mm, 15.8900 mm): Track [VCC3V3_SYS] on In1.Cu, length 11.1181 mm
@@ -2385,6 +2385,10 @@
     Local override; error
     @(4.6600 mm, 0.2700 mm): Zone [VCC3V3_SYS] on In1.Cu, priority 2
     @(40.7000 mm, 15.8900 mm): Track [VCC3V3_SYS] on In1.Cu, length 11.1181 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(36.0150 mm, 36.4400 mm): Pad 1 [VCCA1V8_PMU] of C323 on B.Cu
+    @(36.0150 mm, 36.4400 mm): Track [VCCA1V8_PMU] on F.Cu, length 0.2897 mm
 [unconnected_items]: Missing connection between items
     Local override; error
     @(36.1200 mm, 35.5700 mm): Track [VCCA1V8_PMU] on B.Cu, length 0.6000 mm
@@ -2431,7 +2435,7 @@
     @(11.6250 mm, 14.3650 mm): Track [VCCA_1V8] on F.Cu, length 2.4600 mm
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(12.0200 mm, 12.0200 mm): Track [VCCA_1V8] on F.Cu, length 0.6500 mm
+    @(11.3700 mm, 12.0200 mm): Via [VCCA_1V8] on F.Cu - B.Cu
     @(11.0450 mm, 12.9700 mm): Track [VCCA_1V8] on F.Cu, length 1.0000 mm
 [unconnected_items]: Missing connection between items
     Local override; error
@@ -2516,11 +2520,11 @@
 [unconnected_items]: Missing connection between items
     Local override; error
     @(32.0050 mm, 38.4700 mm): Pad 1 [VCCIO_SD] of C320 on B.Cu
-    @(22.4800 mm, 8.6900 mm): Track [VCCIO_SD] on B.Cu, length 0.1600 mm
+    @(22.4800 mm, 7.6900 mm): Track [VCCIO_SD] on B.Cu, length 1.0000 mm
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(1.9700 mm, 38.2500 mm): Track [VCC_1V8] on B.Cu, length 0.3750 mm
     @(1.9700 mm, 37.8750 mm): Track [VCC_1V8] on In3.Cu, length 0.3750 mm
+    @(1.9700 mm, 37.0000 mm): Track [VCC_1V8] on B.Cu, length 0.8750 mm
 [unconnected_items]: Missing connection between items
     Local override; error
     @(2.4900 mm, 34.4200 mm): Pad 1 [VCC_1V8] of C605 on B.Cu
@@ -2531,32 +2535,32 @@
     @(2.4900 mm, 34.4200 mm): Pad 1 [VCC_1V8] of C605 on B.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(11.6400 mm, 33.7800 mm): Pad 22 [VCC_1V8] of U601 on F.Cu
-    @(12.8600 mm, 33.2800 mm): Via [VCC_1V8] on F.Cu - B.Cu
+    @(11.6400 mm, 33.7800 mm): Track [VCC_1V8] on F.Cu, length 1.3533 mm
+    @(12.9700 mm, 34.0300 mm): Track [VCC_1V8] on In1.Cu, length 1.5719 mm
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(12.9700 mm, 34.0300 mm): Track [VCC_1V8] on In1.Cu, length 1.5719 mm
     @(12.9700 mm, 34.5000 mm): Track [VCC_1V8] on B.Cu, length 1.2249 mm
+    @(12.9700 mm, 34.0300 mm): Track [VCC_1V8] on In1.Cu, length 1.5719 mm
 [unconnected_items]: Missing connection between items
     Local override; error
     @(13.9200 mm, 40.5900 mm): Pad 1 [VCC_1V8] of C506 on B.Cu
     @(16.4500 mm, 40.6200 mm): Via [VCC_1V8] on F.Cu - B.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(15.2800 mm, 20.6200 mm): Pad 1 [VCC_1V8] of C606 on F.Cu
     @(35.4400 mm, 5.7825 mm): Track [VCC_1V8] on In3.Cu, length 22.3988 mm
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(20.2600 mm, 40.4300 mm): Pad 1 [VCC_1V8] of C315 on B.Cu
-    @(24.0100 mm, 40.3900 mm): Pad 1 [VCC_1V8] of C314 on B.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(23.2100 mm, 36.2500 mm): Pad 1 [VCC_1V8] of R609 on B.Cu
-    @(24.0100 mm, 40.3900 mm): Pad 1 [VCC_1V8] of C314 on B.Cu
+    @(15.2800 mm, 20.6200 mm): Pad 1 [VCC_1V8] of C606 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
     @(23.2100 mm, 36.2500 mm): Pad 1 [VCC_1V8] of R609 on B.Cu
     @(21.7800 mm, 30.4900 mm): Track [VCC_1V8] on F.Cu, length 0.3750 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(24.0100 mm, 40.3900 mm): Pad 1 [VCC_1V8] of C314 on B.Cu
+    @(20.2600 mm, 40.4300 mm): Pad 1 [VCC_1V8] of C315 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(24.0100 mm, 40.3900 mm): Pad 1 [VCC_1V8] of C314 on B.Cu
+    @(23.2100 mm, 36.2500 mm): Pad 1 [VCC_1V8] of R609 on B.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
     @(32.0300 mm, 31.7200 mm): Track [VCC_1V8] on F.Cu, length 1.0000 mm
@@ -2568,7 +2572,7 @@
 [unconnected_items]: Missing connection between items
     Local override; error
     @(35.0300 mm, 9.7800 mm): Pad N4 [VCC_1V8] of U501 on B.Cu
-    @(35.5300 mm, 10.2800 mm): Via [VCC_1V8] on F.Cu - B.Cu
+    @(34.5300 mm, 10.2800 mm): Via [VCC_1V8] on F.Cu - B.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
     @(37.4500 mm, 35.6500 mm): Track [VCC_1V8] on In1.Cu, length 0.3750 mm
@@ -2580,7 +2584,7 @@
 [unconnected_items]: Missing connection between items
     Local override; error
     @(40.0500 mm, 36.2300 mm): Track [VCC_1V8] on F.Cu, length 0.3750 mm
-    @(37.4500 mm, 35.6500 mm): Track [VCC_1V8] on In3.Cu, length 0.3750 mm
+    @(37.4500 mm, 35.6500 mm): Track [VCC_1V8] on In1.Cu, length 0.3750 mm
 [unconnected_items]: Missing connection between items
     Local override; error
     @(2.2950 mm, 20.9763 mm): Via [VCC_3V3] on F.Cu - B.Cu
@@ -2615,7 +2619,7 @@
     @(17.7900 mm, 38.6500 mm): Pad 2 [VCC_3V3] of R416 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(21.7800 mm, 0.8700 mm): Via [VCC_3V3] on F.Cu - B.Cu
+    @(21.7800 mm, 0.8700 mm): Pad 55 [VCC_3V3] of U301 on B.Cu
     @(18.7000 mm, 1.0175 mm): Track [VCC_3V3] on F.Cu, length 2.7000 mm
 [unconnected_items]: Missing connection between items
     Local override; error
@@ -2688,19 +2692,15 @@
 [unconnected_items]: Missing connection between items
     Local override; error
     @(4.8700 mm, 29.9800 mm): Track [VCC_DDR] on In1.Cu, length 5.5515 mm
+    @(9.4800 mm, 36.7200 mm): Via [VCC_DDR] on F.Cu - B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
     @(9.4200 mm, 30.6300 mm): Via [VCC_DDR] on F.Cu - B.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
     @(4.8700 mm, 29.9800 mm): Track [VCC_DDR] on In1.Cu, length 5.5515 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
     @(9.4800 mm, 36.7200 mm): Via [VCC_DDR] on F.Cu - B.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(9.4200 mm, 11.3700 mm): Pad 1D11 [VCC_DDR] of U1 on F.Cu
-    @(8.7700 mm, 12.0200 mm): Via [VCC_DDR] on F.Cu - B.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
     @(13.6200 mm, 36.4000 mm): Pad 1 [VCC_DDR] of R206 on F.Cu
-    @(9.4800 mm, 36.7200 mm): Via [VCC_DDR] on F.Cu - B.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
     @(23.1700 mm, 30.6000 mm): Pad 1 [VCC_DDR] of C113 on B.Cu
@@ -2711,6 +2711,10 @@
     @(26.3200 mm, 13.4300 mm): Via [VCC_DDR] on F.Cu - B.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
+    @(25.5200 mm, 21.1200 mm): Via [VCC_DDR] on F.Cu - B.Cu
+    @(27.1200 mm, 20.3200 mm): Pad C9 [VCC_DDR] of U202 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
     @(27.1200 mm, 7.8300 mm): Pad C9 [VCC_DDR] of U201 on F.Cu
     @(27.9200 mm, 7.8300 mm): Via [VCC_DDR] on F.Cu - B.Cu
 [unconnected_items]: Missing connection between items
@@ -2719,80 +2723,76 @@
     @(25.5200 mm, 8.6300 mm): Pad A8 [VCC_DDR] of U201 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(27.1200 mm, 20.3200 mm): Pad C9 [VCC_DDR] of U202 on F.Cu
-    @(25.5200 mm, 21.1200 mm): Via [VCC_DDR] on F.Cu - B.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
     @(27.9200 mm, 13.4300 mm): Pad D2 [VCC_DDR] of U201 on F.Cu
     @(27.1200 mm, 14.2300 mm): Via [VCC_DDR] on F.Cu - B.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(29.5200 mm, 14.2300 mm): Pad F1 [VCC_DDR] of U201 on F.Cu
     @(27.9200 mm, 13.4300 mm): Pad D2 [VCC_DDR] of U201 on F.Cu
+    @(29.5200 mm, 14.2300 mm): Pad F1 [VCC_DDR] of U201 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(30.3200 mm, 9.4300 mm): Pad G7 [VCC_DDR] of U201 on F.Cu
-    @(31.1200 mm, 7.8300 mm): Pad H9 [VCC_DDR] of U201 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(30.3200 mm, 9.4300 mm): Pad G7 [VCC_DDR] of U201 on F.Cu
     @(28.7200 mm, 7.8300 mm): Via [VCC_DDR] on F.Cu - B.Cu
+    @(30.3200 mm, 9.4300 mm): Pad G7 [VCC_DDR] of U201 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(30.3200 mm, 21.9200 mm): Track [VCC_DDR] on F.Cu, length 0.7000 mm
+    @(31.1200 mm, 20.3200 mm): Pad H9 [VCC_DDR] of U202 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(31.1200 mm, 7.8300 mm): Pad H9 [VCC_DDR] of U201 on F.Cu
+    @(30.3200 mm, 9.4300 mm): Pad G7 [VCC_DDR] of U201 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
     @(31.1200 mm, 7.8300 mm): Pad H9 [VCC_DDR] of U201 on F.Cu
     @(32.7200 mm, 8.6300 mm): Pad K8 [VCC_DDR] of U201 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(31.1200 mm, 20.3200 mm): Pad H9 [VCC_DDR] of U202 on F.Cu
-    @(32.7200 mm, 21.1200 mm): Pad K8 [VCC_DDR] of U202 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(31.1200 mm, 25.9200 mm): Pad H2 [VCC_DDR] of U202 on F.Cu
     @(32.7200 mm, 25.9200 mm): Via [VCC_DDR] on F.Cu - B.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(32.7200 mm, 8.6300 mm): Pad K8 [VCC_DDR] of U201 on F.Cu
-    @(35.1200 mm, 7.8300 mm): Pad N9 [VCC_DDR] of U201 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(32.7200 mm, 13.4300 mm): Via [VCC_DDR] on F.Cu - B.Cu
-    @(35.1200 mm, 14.2300 mm): Pad N1 [VCC_DDR] of U201 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(32.7200 mm, 21.1200 mm): Pad K8 [VCC_DDR] of U202 on F.Cu
-    @(33.1200 mm, 19.6800 mm): Track [VCC_DDR] on In1.Cu, length 3.2000 mm
+    @(31.1200 mm, 25.9200 mm): Pad H2 [VCC_DDR] of U202 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
     @(32.9575 mm, 18.3800 mm): Pad 2 [VCC_DDR] of L303 on B.Cu
     @(33.5300 mm, 19.2900 mm): Track [VCC_DDR] on F.Cu, length 0.4687 mm
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(33.0750 mm, 17.5400 mm): Track [VCC_DDR] on B.Cu, length 0.5100 mm
-    @(34.5001 mm, 16.8500 mm): Pad 2 [VCC_DDR] of U203 on B.Cu
+    @(33.1200 mm, 19.6800 mm): Track [VCC_DDR] on In1.Cu, length 3.2000 mm
+    @(32.7200 mm, 21.1200 mm): Pad K8 [VCC_DDR] of U202 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(33.2700 mm, 19.6800 mm): Track [VCC_DDR] on In1.Cu, length 3.0500 mm
     @(33.5300 mm, 19.2900 mm): Track [VCC_DDR] on F.Cu, length 0.4687 mm
+    @(33.2700 mm, 19.6800 mm): Track [VCC_DDR] on In1.Cu, length 3.0500 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(34.5001 mm, 16.8500 mm): Pad 2 [VCC_DDR] of U203 on B.Cu
+    @(33.0750 mm, 17.5400 mm): Track [VCC_DDR] on B.Cu, length 0.5100 mm
 [unconnected_items]: Missing connection between items
     Local override; error
     @(35.1200 mm, 7.8300 mm): Pad N9 [VCC_DDR] of U201 on F.Cu
-    @(36.7200 mm, 7.8300 mm): Track [VCC_DDR] on F.Cu, length 2.2627 mm
+    @(32.7200 mm, 8.6300 mm): Pad K8 [VCC_DDR] of U201 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
     @(35.1200 mm, 14.2300 mm): Pad N1 [VCC_DDR] of U201 on F.Cu
+    @(32.7200 mm, 13.4300 mm): Via [VCC_DDR] on F.Cu - B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(36.7200 mm, 7.8300 mm): Track [VCC_DDR] on F.Cu, length 2.2627 mm
+    @(35.1200 mm, 7.8300 mm): Pad N9 [VCC_DDR] of U201 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
     @(36.7200 mm, 14.2300 mm): Pad R1 [VCC_DDR] of U201 on F.Cu
+    @(35.1200 mm, 14.2300 mm): Pad N1 [VCC_DDR] of U201 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(35.1200 mm, 26.7200 mm): Pad N1 [VCC_DDR] of U202 on F.Cu
-    @(36.7200 mm, 26.7200 mm): Via [VCC_DDR] on F.Cu - B.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(33.1200 mm, 19.6800 mm): Track [VCC_DDR] on In1.Cu, length 3.2000 mm
     @(36.7200 mm, 20.3200 mm): Pad R9 [VCC_DDR] of U202 on F.Cu
+    @(33.1200 mm, 19.6800 mm): Track [VCC_DDR] on In1.Cu, length 3.2000 mm
 [unconnected_items]: Missing connection between items
     Local override; error
     @(36.7200 mm, 26.7200 mm): Via [VCC_DDR] on F.Cu - B.Cu
+    @(35.1200 mm, 26.7200 mm): Pad N1 [VCC_DDR] of U202 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
     @(39.5600 mm, 24.7400 mm): Pad 1 [VCC_DDR] of C308 on B.Cu
+    @(36.7200 mm, 26.7200 mm): Via [VCC_DDR] on F.Cu - B.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
     @(25.6300 mm, 7.6900 mm): Pad 20 [VDDA0V9_PMU] of U301 on B.Cu
@@ -2804,7 +2804,7 @@
 [unconnected_items]: Missing connection between items
     Local override; error
     @(8.7700 mm, 16.5700 mm): Pad 1M10 [VDDA_0V9] of U1 on F.Cu
-    @(9.0250 mm, 15.6650 mm): Track [VDDA_0V9] on In1.Cu, length 0.5100 mm
+    @(9.0250 mm, 16.1750 mm): Track [VDDA_0V9] on In1.Cu, length 0.5586 mm
 [unconnected_items]: Missing connection between items
     Local override; error
     @(9.4200 mm, 16.5700 mm): Track [VDDA_0V9] on In1.Cu, length 4.9007 mm
@@ -2820,7 +2820,7 @@
 [unconnected_items]: Missing connection between items
     Local override; error
     @(9.1650 mm, 35.8700 mm): Track [VDDA_0V9] on B.Cu, length 1.9593 mm
-    @(10.8400 mm, 35.2200 mm): Pad 1 [VDDA_0V9] of R103 on F.Cu
+    @(10.8400 mm, 35.2200 mm): Via [VDDA_0V9] on F.Cu - B.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
     @(9.1650 mm, 35.8700 mm): Track [VDDA_0V9] on B.Cu, length 1.9593 mm
@@ -2843,52 +2843,56 @@
     @(18.6100 mm, 32.1600 mm): Via [VDDA_0V9] on F.Cu - B.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(32.0000 mm, 26.7800 mm): Track [VDDA_0V9] on B.Cu, length 3.7422 mm
+    @(32.0000 mm, 26.7800 mm): Pad 1 [VDDA_0V9] of C121 on B.Cu
     @(32.2750 mm, 27.2563 mm): Via [VDDA_0V9] on F.Cu - B.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(6.1700 mm, 13.9700 mm): Track [VDD_CPU] on F.Cu, length 0.8500 mm
-    @(6.8200 mm, 13.9700 mm): Pad 1H7 [VDD_CPU] of U1 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
     @(6.1700 mm, 17.2200 mm): Track [VDD_CPU] on In1.Cu, length 0.3750 mm
     @(7.8350 mm, 15.2550 mm): Track [VDD_CPU] on In3.Cu, length 0.3750 mm
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(6.1700 mm, 17.2200 mm): Track [VDD_CPU] on In1.Cu, length 0.3750 mm
+    @(6.8200 mm, 13.9700 mm): Pad 1H7 [VDD_CPU] of U1 on F.Cu
+    @(6.8200 mm, 14.6200 mm): Track [VDD_CPU] on F.Cu, length 0.6801 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(6.8200 mm, 13.9700 mm): Pad 1H7 [VDD_CPU] of U1 on F.Cu
+    @(7.4700 mm, 13.9700 mm): Pad 1H8 [VDD_CPU] of U1 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(6.8200 mm, 14.6200 mm): Track [VDD_CPU] on F.Cu, length 0.6801 mm
+    @(7.8350 mm, 15.2550 mm): Track [VDD_CPU] on In3.Cu, length 0.3750 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
     @(7.0000 mm, 21.4700 mm): Track [VDD_CPU] on In1.Cu, length 0.3750 mm
+    @(6.1700 mm, 17.2200 mm): Track [VDD_CPU] on In1.Cu, length 0.3750 mm
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(6.8200 mm, 13.9700 mm): Pad 1H7 [VDD_CPU] of U1 on F.Cu
     @(7.4700 mm, 13.9700 mm): Pad 1H8 [VDD_CPU] of U1 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(6.8200 mm, 14.6200 mm): Pad 1J7 [VDD_CPU] of U1 on F.Cu
-    @(6.1700 mm, 14.6200 mm): Pad 1J6 [VDD_CPU] of U1 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(6.8200 mm, 14.6200 mm): Pad 1J7 [VDD_CPU] of U1 on F.Cu
-    @(7.8350 mm, 15.2550 mm): Track [VDD_CPU] on In3.Cu, length 0.3750 mm
-[unconnected_items]: Missing connection between items
-    Local override; error
     @(7.4700 mm, 13.3200 mm): Track [VDD_CPU] on F.Cu, length 0.7000 mm
-    @(7.4700 mm, 13.9700 mm): Pad 1H8 [VDD_CPU] of U1 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
     @(7.8350 mm, 15.2550 mm): Track [VDD_CPU] on In3.Cu, length 0.3750 mm
     @(16.0800 mm, 16.7700 mm): Track [VDD_CPU] on F.Cu, length 1.8253 mm
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(16.0100 mm, 15.2900 mm): Track [VDD_CPU] on In3.Cu, length 0.3750 mm
-    @(15.9000 mm, 12.2000 mm): Pad 1 [VDD_CPU] of C102 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(16.0800 mm, 16.7700 mm): Via [VDD_CPU] on F.Cu - B.Cu
+    @(15.9000 mm, 12.2000 mm): Via [VDD_CPU] on F.Cu - B.Cu
     @(16.0100 mm, 15.2900 mm): Track [VDD_CPU] on In3.Cu, length 0.3750 mm
 [unconnected_items]: Missing connection between items
     Local override; error
     @(16.0100 mm, 15.2900 mm): Track [VDD_CPU] on In3.Cu, length 0.3750 mm
+    @(16.0800 mm, 16.7700 mm): Track [VDD_CPU] on F.Cu, length 1.8253 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
     @(19.8700 mm, 16.3100 mm): Via [VDD_CPU] on F.Cu - B.Cu
+    @(16.0100 mm, 15.2900 mm): Track [VDD_CPU] on In3.Cu, length 0.3750 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(19.8700 mm, 16.3100 mm): Via [VDD_CPU] on F.Cu - B.Cu
+    @(26.0600 mm, 23.5650 mm): Track [VDD_CPU] on F.Cu, length 0.3750 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(23.4500 mm, 38.1800 mm): Track [VDD_CPU] on B.Cu, length 2.9438 mm
+    @(33.8900 mm, 31.8250 mm): Track [VDD_CPU] on B.Cu, length 1.9000 mm
 [unconnected_items]: Missing connection between items
     Local override; error
     @(26.0600 mm, 23.5650 mm): Track [VDD_CPU] on F.Cu, length 0.3750 mm
@@ -2896,22 +2900,14 @@
 [unconnected_items]: Missing connection between items
     Local override; error
     @(26.0600 mm, 23.5650 mm): Track [VDD_CPU] on F.Cu, length 0.3750 mm
-    @(19.8700 mm, 16.3100 mm): Via [VDD_CPU] on F.Cu - B.Cu
+    @(33.8900 mm, 31.8250 mm): Track [VDD_CPU] on B.Cu, length 1.9000 mm
 [unconnected_items]: Missing connection between items
     Local override; error
     @(27.6000 mm, 4.7400 mm): Track [VDD_CPU] on B.Cu, length 0.6800 mm
     @(29.2075 mm, 18.3800 mm): Pad 2 [VDD_CPU] of L302 on B.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(33.8900 mm, 31.8250 mm): Track [VDD_CPU] on B.Cu, length 1.9000 mm
-    @(23.4500 mm, 38.1800 mm): Track [VDD_CPU] on B.Cu, length 2.9438 mm
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(33.8900 mm, 31.8250 mm): Track [VDD_CPU] on B.Cu, length 1.9000 mm
-    @(26.0600 mm, 23.5650 mm): Track [VDD_CPU] on F.Cu, length 0.3750 mm
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(36.5000 mm, 30.2700 mm): Track [VDD_CPU] on B.Cu, length 0.3750 mm
+    @(36.5000 mm, 30.2700 mm): Via [VDD_CPU] on F.Cu - B.Cu
     @(35.8300 mm, 30.8800 mm): Track [VDD_CPU] on F.Cu, length 0.5798 mm
 [unconnected_items]: Missing connection between items
     Local override; error
@@ -2952,7 +2948,7 @@
 [unconnected_items]: Missing connection between items
     Local override; error
     @(35.3450 mm, 33.7300 mm): Track [VDD_GPU] on B.Cu, length 1.8293 mm
-    @(30.1250 mm, 40.2250 mm): Track [VDD_GPU] on F.Cu, length 0.3536 mm
+    @(30.1250 mm, 40.2250 mm): Track [VDD_GPU] on B.Cu, length 0.3536 mm
 [unconnected_items]: Missing connection between items
     Local override; error
     @(37.4100 mm, 33.9600 mm): Track [VDD_GPU] on B.Cu, length 3.3950 mm
@@ -2987,7 +2983,7 @@
     @(28.7700 mm, 39.7050 mm): Track [VDD_LOGIC] on B.Cu, length 3.3800 mm
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(20.9500 mm, 25.1450 mm): Via [VDD_LOGIC] on F.Cu - B.Cu
+    @(20.5750 mm, 25.1450 mm): Track [VDD_LOGIC] on B.Cu, length 0.3750 mm
     @(26.8000 mm, 24.5300 mm): Pad 1 [VDD_LOGIC] of C108 on B.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
@@ -3019,20 +3015,20 @@
     @(29.2100 mm, 8.7000 mm): Track [VDD_LOGIC] on B.Cu, length 0.3750 mm
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(19.4200 mm, 19.5100 mm): Via [VDD_NPU] on F.Cu - B.Cu
+    @(19.9700 mm, 19.5100 mm): Track [VDD_NPU] on F.Cu, length 0.5500 mm
     @(4.8700 mm, 13.9700 mm): Track [VDD_NPU] on F.Cu, length 0.9192 mm
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(22.9000 mm, 17.7700 mm): Track [VDD_NPU] on F.Cu, length 0.7000 mm
+    @(22.2000 mm, 17.7700 mm): Via [VDD_NPU] on F.Cu - B.Cu
     @(19.9700 mm, 19.5100 mm): Track [VDD_NPU] on F.Cu, length 0.5500 mm
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(30.6100 mm, 40.7600 mm): Pad 2 [VDD_NPU] of R308 on F.Cu
+    @(30.6100 mm, 40.7600 mm): Via [VDD_NPU] on F.Cu - B.Cu
     @(19.9700 mm, 19.5100 mm): Track [VDD_NPU] on F.Cu, length 0.5500 mm
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(1.3200 mm, 17.4800 mm): Track [VSYS] on In1.Cu, length 0.3750 mm
     @(1.3200 mm, 17.4800 mm): Track [VSYS] on B.Cu, length 0.3750 mm
+    @(1.3200 mm, 17.4800 mm): Track [VSYS] on In1.Cu, length 0.3750 mm
 [unconnected_items]: Missing connection between items
     Local override; error
     @(1.0200 mm, 40.4000 mm): Track [VSYS] on In1.Cu, length 0.3750 mm
@@ -3044,14 +3040,14 @@
 [unconnected_items]: Missing connection between items
     Local override; error
     @(5.3300 mm, 39.3400 mm): Via [VSYS] on F.Cu - B.Cu
-    @(14.8400 mm, 40.9000 mm): Track [VSYS] on In1.Cu, length 5.2186 mm
+    @(14.8400 mm, 40.9000 mm): Track [VSYS] on In1.Cu, length 0.3750 mm
 [unconnected_items]: Missing connection between items
     Local override; error
     @(17.5825 mm, 14.6300 mm): Track [VSYS] on F.Cu, length 0.5500 mm
     @(1.3200 mm, 17.4800 mm): Track [VSYS] on In1.Cu, length 0.3750 mm
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(17.5825 mm, 14.6300 mm): Track [VSYS] on F.Cu, length 0.5500 mm
+    @(17.8575 mm, 15.1063 mm): Via [VSYS] on F.Cu - B.Cu
     @(21.8450 mm, 15.8300 mm): Via [VSYS] on F.Cu - B.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
@@ -3071,8 +3067,8 @@
     @(21.8450 mm, 16.2050 mm): Track [VSYS] on In3.Cu, length 0.3750 mm
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(39.6450 mm, 15.3825 mm): Track [VSYS] on In6.Cu, length 0.3750 mm
     @(39.6450 mm, 15.3825 mm): Track [VSYS] on B.Cu, length 0.3750 mm
+    @(39.6450 mm, 15.3825 mm): Track [VSYS] on In6.Cu, length 0.3750 mm
 [unconnected_items]: Missing connection between items
     Local override; error
     @(40.2900 mm, 26.4200 mm): Track [VSYS] on In6.Cu, length 11.0563 mm
@@ -3080,57 +3076,53 @@
 [unconnected_items]: Missing connection between items
     Local override; error
     @(2.4700 mm, 37.3300 mm): Pad 2 [VTT] of R218 on F.Cu
-    @(2.7750 mm, 38.2037 mm): Via [VTT] on F.Cu - B.Cu
+    @(3.0500 mm, 38.6800 mm): Track [VTT] on F.Cu, length 0.5500 mm
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(2.7750 mm, 38.2037 mm): Via [VTT] on F.Cu - B.Cu
-    @(4.5400 mm, 37.1200 mm): Pad 2 [VTT] of R210 on F.Cu
+    @(3.0500 mm, 38.6800 mm): Track [VTT] on F.Cu, length 0.5500 mm
+    @(4.5400 mm, 37.1200 mm): Via [VTT] on F.Cu - B.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(4.5400 mm, 37.1200 mm): Pad 2 [VTT] of R210 on F.Cu
+    @(4.5400 mm, 37.1200 mm): Via [VTT] on F.Cu - B.Cu
     @(5.1300 mm, 38.4000 mm): Pad 2 [VTT] of R221 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
+    @(5.1300 mm, 38.4000 mm): Pad 2 [VTT] of R221 on F.Cu
     @(5.7250 mm, 39.6950 mm): Track [VTT] on F.Cu, length 0.9700 mm
-    @(5.1300 mm, 38.4000 mm): Pad 2 [VTT] of R221 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(7.2300 mm, 37.9600 mm): Pad 2 [VTT] of R217 on F.Cu
     @(7.2300 mm, 39.1600 mm): Track [VTT] on F.Cu, length 0.5500 mm
+    @(7.2300 mm, 37.9600 mm): Track [VTT] on F.Cu, length 0.5500 mm
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(9.6300 mm, 37.9100 mm): Pad 2 [VTT] of R216 on F.Cu
-    @(9.6300 mm, 39.1200 mm): Pad 2 [VTT] of R227 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(9.6300 mm, 39.1200 mm): Pad 2 [VTT] of R227 on F.Cu
+    @(9.6300 mm, 39.1200 mm): Track [VTT] on F.Cu, length 1.2100 mm
     @(9.0950 mm, 39.6550 mm): Track [VTT] on F.Cu, length 5.1770 mm
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(12.0300 mm, 38.8400 mm): Pad 2 [VTT] of R226 on F.Cu
     @(12.0200 mm, 37.6300 mm): Via [VTT] on F.Cu - B.Cu
+    @(12.0300 mm, 38.8400 mm): Pad 2 [VTT] of R226 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
     @(12.0300 mm, 38.8400 mm): Pad 2 [VTT] of R226 on F.Cu
     @(14.2650 mm, 39.3850 mm): Track [VTT] on F.Cu, length 2.8332 mm
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(14.6600 mm, 37.6500 mm): Pad 2 [VTT] of R220 on F.Cu
+    @(14.6600 mm, 37.6500 mm): Via [VTT] on F.Cu - B.Cu
     @(14.8000 mm, 38.8500 mm): Track [VTT] on F.Cu, length 0.5500 mm
 [unconnected_items]: Missing connection between items
     Local override; error
     @(17.2000 mm, 36.1300 mm): Pad 2 [VTT] of R214 on F.Cu
-    @(17.2400 mm, 37.4100 mm): Pad 2 [VTT] of R225 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(19.9700 mm, 36.1400 mm): Pad 2 [VTT] of R224 on F.Cu
-    @(21.2200 mm, 34.7000 mm): Via [VTT] on F.Cu - B.Cu
+    @(16.7050 mm, 37.9450 mm): Track [VTT] on F.Cu, length 0.7566 mm
 [unconnected_items]: Missing connection between items
     Local override; error
     @(19.9700 mm, 36.1400 mm): Pad 2 [VTT] of R224 on F.Cu
     @(17.2000 mm, 36.1300 mm): Pad 2 [VTT] of R214 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
+    @(21.2200 mm, 34.7000 mm): Via [VTT] on F.Cu - B.Cu
+    @(19.9700 mm, 36.1400 mm): Pad 2 [VTT] of R224 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
     @(21.9200 mm, 33.5100 mm): Pad 2 [VTT] of R213 on F.Cu
     @(21.2200 mm, 34.7000 mm): Via [VTT] on F.Cu - B.Cu
 [unconnected_items]: Missing connection between items
@@ -3139,32 +3131,32 @@
     @(23.8000 mm, 32.0200 mm): Pad 2 [VTT] of R212 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(23.8000 mm, 32.0200 mm): Pad 2 [VTT] of R212 on F.Cu
     @(24.5800 mm, 33.2200 mm): Track [VTT] on F.Cu, length 0.1500 mm
+    @(23.8000 mm, 32.0200 mm): Pad 2 [VTT] of R212 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(24.7900 mm, 33.5400 mm): Pad 2 [VTT] of R231 on F.Cu
+    @(25.9300 mm, 29.9000 mm): Pad 2 [VTT] of R211 on F.Cu
+    @(26.1700 mm, 31.4100 mm): Track [VTT] on F.Cu, length 0.5500 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
     @(26.4437 mm, 34.0750 mm): Via [VTT] on F.Cu - B.Cu
+    @(24.7900 mm, 33.5400 mm): Pad 2 [VTT] of R231 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
     @(26.1700 mm, 31.4100 mm): Track [VTT] on F.Cu, length 0.5500 mm
-    @(25.9300 mm, 29.9000 mm): Pad 2 [VTT] of R211 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(1.8700 mm, 16.2500 mm): Zone [VTT] on In1.Cu, priority 2
-    @(1.8700 mm, 16.2500 mm): Zone [VTT] on In1.Cu, priority 2
+    @(26.7200 mm, 33.7700 mm): Via [VTT] on F.Cu - B.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
     @(28.1200 mm, 30.0900 mm): Pad 2 [VTT] of R230 on F.Cu
+    @(25.9300 mm, 29.9000 mm): Pad 2 [VTT] of R211 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(28.1200 mm, 30.0900 mm): Pad 2 [VTT] of R230 on F.Cu
+    @(32.0300 mm, 32.7200 mm): Track [VTT] on In1.Cu, length 2.0000 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
     @(28.4700 mm, 28.6400 mm): Via [VTT] on F.Cu - B.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
     @(28.1200 mm, 30.0900 mm): Pad 2 [VTT] of R230 on F.Cu
-    @(25.9300 mm, 29.9000 mm): Pad 2 [VTT] of R211 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(31.0300 mm, 38.2200 mm): Track [VTT] on F.Cu, length 1.0000 mm
-    @(34.2200 mm, 36.7600 mm): Track [VTT] on F.Cu, length 0.5500 mm
 [unconnected_items]: Missing connection between items
     Local override; error
     @(31.0300 mm, 38.2200 mm): Track [VTT] on F.Cu, length 1.0000 mm
@@ -3172,7 +3164,7 @@
 [unconnected_items]: Missing connection between items
     Local override; error
     @(32.0300 mm, 32.7200 mm): Track [VTT] on In1.Cu, length 2.0000 mm
-    @(28.1200 mm, 30.0900 mm): Pad 2 [VTT] of R230 on F.Cu
+    @(35.4400 mm, 27.5600 mm): Pad 1 [VTT] of C206 on B.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
     @(32.0300 mm, 32.7200 mm): Track [VTT] on In1.Cu, length 2.0000 mm
@@ -3183,8 +3175,8 @@
     @(1.8700 mm, 16.2500 mm): Zone [VTT] on In1.Cu, priority 2
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(33.4500 mm, 18.0500 mm): Track [VTT] on In1.Cu, length 0.3750 mm
-    @(35.4400 mm, 27.5600 mm): Pad 1 [VTT] of C206 on B.Cu
+    @(34.2200 mm, 36.7600 mm): Track [VTT] on F.Cu, length 0.5500 mm
+    @(31.0300 mm, 38.2200 mm): Track [VTT] on F.Cu, length 1.0000 mm
 [unconnected_items]: Missing connection between items
     Local override; error
     @(34.2200 mm, 36.7600 mm): Track [VTT] on F.Cu, length 0.5500 mm
@@ -3192,11 +3184,11 @@
 [unconnected_items]: Missing connection between items
     Local override; error
     @(35.4400 mm, 27.5600 mm): Pad 1 [VTT] of C206 on B.Cu
-    @(32.0300 mm, 32.7200 mm): Track [VTT] on In1.Cu, length 2.0000 mm
+    @(33.4500 mm, 18.0500 mm): Track [VTT] on In1.Cu, length 0.3750 mm
 [unconnected_items]: Missing connection between items
     Local override; error
     @(37.7900 mm, 35.4200 mm): Pad 2 [VTT] of R237 on F.Cu
-    @(37.8100 mm, 34.2400 mm): Pad 2 [VTT] of R235 on F.Cu
+    @(37.8100 mm, 34.2400 mm): Via [VTT] on F.Cu - B.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
     @(37.7900 mm, 35.4200 mm): Pad 2 [VTT] of R237 on F.Cu
@@ -3299,7 +3291,7 @@
     @(35.9200 mm, 9.4300 mm): Pad P7 [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A1] of U201 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(36.3880 mm, 9.7620 mm): Track [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A1] on F.Cu, length 1.4640 mm
+    @(37.8520 mm, 9.7620 mm): Track [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A1] on F.Cu, length 1.3107 mm
     @(36.3880 mm, 21.5880 mm): Track [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A1] on F.Cu, length 1.4640 mm
 [unconnected_items]: Missing connection between items
     Local override; error
@@ -3319,7 +3311,7 @@
     @(32.3880 mm, 20.6520 mm): Track [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A10] on F.Cu, length 1.5370 mm
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(7.4700 mm, 9.4200 mm): Pad 1A8 [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A11] of U1 on F.Cu
+    @(7.4700 mm, 9.4200 mm): Via [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A11] on F.Cu - B.Cu
     @(34.2600 mm, 12.0700 mm): Track [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A11] on F.Cu, length 1.2376 mm
 [unconnected_items]: Missing connection between items
     Local override; error
@@ -3340,7 +3332,7 @@
 [unconnected_items]: Missing connection between items
     Local override; error
     @(35.1200 mm, 9.4300 mm): Pad N7 [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A12] of U201 on F.Cu
-    @(8.1200 mm, 9.4200 mm): Pad 1A9 [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A12] of U1 on F.Cu
+    @(8.1200 mm, 9.4200 mm): Via [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A12] on F.Cu - B.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
     @(35.1200 mm, 21.9200 mm): Track [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A12] on F.Cu, length 0.5738 mm
@@ -3383,7 +3375,7 @@
     @(37.5200 mm, 9.4300 mm): Pad T7 [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A14] of U201 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(7.4700 mm, 10.0700 mm): Pad 1B8 [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A15] of U1 on F.Cu
+    @(7.4700 mm, 10.0700 mm): Via [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A15] on F.Cu - B.Cu
     @(6.2100 mm, 37.9600 mm): Pad 1 [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A15] of R217 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
@@ -3392,10 +3384,10 @@
 [unconnected_items]: Missing connection between items
     Local override; error
     @(34.3200 mm, 9.4300 mm): Pad M7 [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A15] of U201 on F.Cu
-    @(7.4700 mm, 10.0700 mm): Pad 1B8 [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A15] of U1 on F.Cu
+    @(7.4700 mm, 10.0700 mm): Via [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A15] on F.Cu - B.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(6.1700 mm, 10.0700 mm): Pad 1B6 [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A2] of U1 on F.Cu
+    @(6.1700 mm, 10.0700 mm): Track [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A2] on In1.Cu, length 0.4769 mm
     @(1.4500 mm, 37.3300 mm): Pad 1 [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A2] of R218 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
@@ -3404,23 +3396,23 @@
 [unconnected_items]: Missing connection between items
     Local override; error
     @(35.9200 mm, 12.6300 mm): Track [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A2] on F.Cu, length 0.5738 mm
-    @(35.9200 mm, 25.1200 mm): Track [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A2] on F.Cu, length 0.5738 mm
+    @(36.3880 mm, 24.7880 mm): Track [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A2] on F.Cu, length 1.4640 mm
 [unconnected_items]: Missing connection between items
     Local override; error
     @(37.8520 mm, 12.2980 mm): Track [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A2] on F.Cu, length 1.3107 mm
     @(35.9200 mm, 12.6300 mm): Track [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A2] on F.Cu, length 0.5738 mm
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(20.5200 mm, 34.6700 mm): Track [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A3] on F.Cu, length 1.0937 mm
-    @(35.1200 mm, 25.9200 mm): Pad N2 [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A3] of U202 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(35.1200 mm, 13.4300 mm): Track [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A3] on F.Cu, length 0.5738 mm
     @(6.4700 mm, 7.9700 mm): Track [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A3] on F.Cu, length 2.1213 mm
+    @(35.1200 mm, 13.4300 mm): Track [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A3] on F.Cu, length 0.5738 mm
 [unconnected_items]: Missing connection between items
     Local override; error
     @(35.1200 mm, 25.9200 mm): Pad N2 [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A3] of U202 on F.Cu
     @(36.2520 mm, 13.0980 mm): Track [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A3] on F.Cu, length 0.6778 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(35.1200 mm, 25.9200 mm): Pad N2 [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A3] of U202 on F.Cu
+    @(20.2000 mm, 34.7000 mm): Track [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A3] on F.Cu, length 0.3214 mm
 [unconnected_items]: Missing connection between items
     Local override; error
     @(13.6400 mm, 37.6500 mm): Pad 1 [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A4] of R220 on F.Cu
@@ -3448,7 +3440,7 @@
 [unconnected_items]: Missing connection between items
     Local override; error
     @(27.4500 mm, 28.6400 mm): Pad 1 [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A6] of R222 on F.Cu
-    @(36.7200 mm, 21.1200 mm): Track [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A6] on In1.Cu, length 2.4000 mm
+    @(36.7200 mm, 21.1200 mm): Via [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A6] on F.Cu - B.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
     @(33.9200 mm, 13.2800 mm): Track [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A6] on In1.Cu, length 2.4000 mm
@@ -3459,11 +3451,11 @@
     @(36.7200 mm, 8.6300 mm): Pad R8 [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A6] of U201 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(36.7200 mm, 21.1200 mm): Track [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A6] on In1.Cu, length 2.4000 mm
+    @(36.7200 mm, 21.1200 mm): Via [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A6] on F.Cu - B.Cu
     @(33.9200 mm, 13.2800 mm): Track [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A6] on In1.Cu, length 2.4000 mm
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(4.9700 mm, 7.9700 mm): Track [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A7] on F.Cu, length 0.7938 mm
+    @(4.9700 mm, 7.9700 mm): Via [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A7] on F.Cu - B.Cu
     @(29.1200 mm, 13.2800 mm): Track [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A7] on In1.Cu, length 2.4000 mm
 [unconnected_items]: Missing connection between items
     Local override; error
@@ -3484,7 +3476,7 @@
 [unconnected_items]: Missing connection between items
     Local override; error
     @(33.9200 mm, 12.4800 mm): Track [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A8] on F.Cu, length 2.2627 mm
-    @(9.9700 mm, 7.9700 mm): Track [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A8] on F.Cu, length 0.7938 mm
+    @(10.2150 mm, 7.2150 mm): Track [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A8] on F.Cu, length 0.9273 mm
 [unconnected_items]: Missing connection between items
     Local override; error
     @(33.9200 mm, 12.4800 mm): Track [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A8] on F.Cu, length 2.2627 mm
@@ -3495,7 +3487,7 @@
     @(33.9200 mm, 12.4800 mm): Track [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A8] on F.Cu, length 2.2627 mm
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(16.2900 mm, 37.4500 mm): Track [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A9] on F.Cu, length 0.8500 mm
+    @(15.8650 mm, 36.7139 mm): Via [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A9] on F.Cu - B.Cu
     @(36.7200 mm, 25.1200 mm): Pad R3 [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A9] of U202 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
@@ -3531,12 +3523,12 @@
     @(35.1200 mm, 8.6300 mm): Track [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_BA1] on F.Cu, length 0.5685 mm
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(6.8200 mm, 10.0700 mm): Pad 1B7 [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_BA2] of U1 on F.Cu
+    @(6.8200 mm, 10.0700 mm): Via [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_BA2] on F.Cu - B.Cu
     @(6.2100 mm, 39.1600 mm): Pad 1 [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_BA2] of R228 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
     @(34.3200 mm, 12.6300 mm): Pad M3 [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_BA2] of U201 on F.Cu
-    @(6.8200 mm, 10.0700 mm): Pad 1B7 [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_BA2] of U1 on F.Cu
+    @(6.8200 mm, 10.0700 mm): Via [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_BA2] on F.Cu - B.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
     @(34.3200 mm, 25.1200 mm): Pad M3 [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_BA2] of U202 on F.Cu
@@ -3587,8 +3579,8 @@
     @(32.7200 mm, 21.9200 mm): Pad K7 [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_CLKN] of U202 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(33.1200 mm, 29.7700 mm): Track [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_CLKN] on In1.Cu, length 3.2000 mm
     @(32.7200 mm, 21.9200 mm): Track [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_CLKN] on In1.Cu, length 2.3100 mm
+    @(33.1200 mm, 29.7700 mm): Track [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_CLKN] on In1.Cu, length 3.2000 mm
 [unconnected_items]: Missing connection between items
     Local override; error
     @(6.9700 mm, 7.4700 mm): Track [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_CLKP] on F.Cu, length 1.0000 mm
@@ -3615,8 +3607,8 @@
     @(8.9700 mm, 7.9700 mm): Via [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_CS0N] on F.Cu - B.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
+    @(33.2000 mm, 36.7600 mm): Track [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_CS0N] on F.Cu, length 0.6411 mm
     @(34.0000 mm, 36.2800 mm): Track [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_CS0N] on In1.Cu, length 0.3750 mm
-    @(33.2000 mm, 36.7600 mm): Pad 1 [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_CS0N] of R233 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
     @(34.0000 mm, 36.2800 mm): Track [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_CS0N] on In1.Cu, length 0.3750 mm
@@ -3632,14 +3624,14 @@
 [unconnected_items]: Missing connection between items
     Local override; error
     @(1.4700 mm, 7.4700 mm): Pad A2 [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DM1] of U1 on F.Cu
-    @(26.6520 mm, 13.7620 mm): Track [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DM1] on F.Cu, length 0.6778 mm
+    @(25.9880 mm, 13.8980 mm): Track [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DM1] on F.Cu, length 0.6640 mm
 [unconnected_items]: Missing connection between items
     Local override; error
     @(10.9700 mm, 7.9700 mm): Via [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DM2] on F.Cu - B.Cu
     @(28.7200 mm, 21.9200 mm): Track [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DM2] on F.Cu, length 0.5738 mm
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(13.4700 mm, 7.4700 mm): Track [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DM3] on F.Cu, length 1.0000 mm
+    @(13.4700 mm, 7.4700 mm): Via [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DM3] on F.Cu - B.Cu
     @(27.9200 mm, 24.3200 mm): Track [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DM3] on F.Cu, length 4.0000 mm
 [unconnected_items]: Missing connection between items
     Local override; error
@@ -3747,7 +3739,7 @@
     @(28.3880 mm, 22.2520 mm): Track [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ26] on F.Cu, length 3.2000 mm
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(12.9700 mm, 7.4700 mm): Via [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ27] on F.Cu - B.Cu
+    @(12.9700 mm, 7.4700 mm): Track [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ27] on F.Cu, length 1.0000 mm
     @(27.1200 mm, 25.9200 mm): Track [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ27] on F.Cu, length 0.5738 mm
 [unconnected_items]: Missing connection between items
     Local override; error
@@ -3820,7 +3812,7 @@
 [unconnected_items]: Missing connection between items
     Local override; error
     @(29.5200 mm, 12.6300 mm): Track [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQS0P] on F.Cu, length 0.5738 mm
-    @(4.2200 mm, 9.4200 mm): Pad 1A3 [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQS0P] of U1 on F.Cu
+    @(4.2200 mm, 9.4200 mm): Via [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQS0P] on F.Cu - B.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
     @(2.9200 mm, 10.0700 mm): Pad 1B1 [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQS1N] of U1 on F.Cu
@@ -3832,10 +3824,10 @@
 [unconnected_items]: Missing connection between items
     Local override; error
     @(26.6520 mm, 9.0980 mm): Track [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQS1P] on F.Cu, length 1.4640 mm
-    @(3.2350 mm, 8.2050 mm): Track [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQS1P] on In1.Cu, length 0.9902 mm
+    @(2.9200 mm, 9.4200 mm): Track [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQS1P] on In1.Cu, length 1.2552 mm
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(10.7200 mm, 10.0700 mm): Pad 1B13 [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQS2N] of U1 on F.Cu
+    @(10.7200 mm, 10.0700 mm): Via [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQS2N] on F.Cu - B.Cu
     @(29.9200 mm, 19.6800 mm): Track [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQS2N] on In1.Cu, length 3.2000 mm
 [unconnected_items]: Missing connection between items
     Local override; error
@@ -3844,10 +3836,10 @@
 [unconnected_items]: Missing connection between items
     Local override; error
     @(29.5200 mm, 25.1200 mm): Track [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQS2P] on F.Cu, length 0.5738 mm
-    @(10.7200 mm, 9.4200 mm): Pad 1A13 [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQS2P] of U1 on F.Cu
+    @(10.7200 mm, 9.4200 mm): Via [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQS2P] on F.Cu - B.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(12.0200 mm, 10.0700 mm): Pad 1B15 [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQS3N] of U1 on F.Cu
+    @(12.0200 mm, 10.0700 mm): Via [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQS3N] on F.Cu - B.Cu
     @(26.3200 mm, 21.9200 mm): Pad B7 [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQS3N] of U202 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
@@ -3880,7 +3872,7 @@
 [unconnected_items]: Missing connection between items
     Local override; error
     @(31.9200 mm, 12.6300 mm): Via [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_RASN] on F.Cu - B.Cu
-    @(6.8200 mm, 9.4200 mm): Pad 1A7 [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_RASN] of U1 on F.Cu
+    @(6.8200 mm, 9.4200 mm): Via [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_RASN] on F.Cu - B.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
     @(31.9200 mm, 12.6300 mm): Track [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_RASN] on In1.Cu, length 3.2000 mm
@@ -3916,10 +3908,10 @@
 [unconnected_items]: Missing connection between items
     Local override; error
     @(33.5200 mm, 12.6300 mm): Track [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_WEN] on F.Cu, length 0.6619 mm
-    @(8.7700 mm, 10.0700 mm): Pad 1B10 [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_WEN] of U1 on F.Cu
+    @(8.7700 mm, 10.0700 mm): Via [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_WEN] on F.Cu - B.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(4.8700 mm, 11.3700 mm): Pad 1D4 [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR_RZQ] of U1 on F.Cu
+    @(4.8700 mm, 11.3700 mm): Via [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR_RZQ] on F.Cu - B.Cu
     @(17.5200 mm, 34.8500 mm): Via [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR_RZQ] on F.Cu - B.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
@@ -3932,7 +3924,7 @@
 [unconnected_items]: Missing connection between items
     Local override; error
     @(23.1800 mm, 7.6900 mm): Track [/03 PMIC - RK809-5 rails and sequencing/FB3_DIV] on B.Cu, length 1.0018 mm
-    @(38.1450 mm, 19.0300 mm): Track [/03 PMIC - RK809-5 rails and sequencing/FB3_DIV] on In1.Cu, length 2.2273 mm
+    @(35.9700 mm, 18.5500 mm): Pad 2 [/03 PMIC - RK809-5 rails and sequencing/FB3_DIV] of R301 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
     @(35.9700 mm, 18.5500 mm): Pad 2 [/03 PMIC - RK809-5 rails and sequencing/FB3_DIV] of R301 on F.Cu
@@ -3960,7 +3952,7 @@
 [unconnected_items]: Missing connection between items
     Local override; error
     @(36.6600 mm, 36.6400 mm): Pad 1 [/03 PMIC - RK809-5 rails and sequencing/PMIC_SLEEP] of R312 on F.Cu
-    @(20.1200 mm, 2.1800 mm): Track [/03 PMIC - RK809-5 rails and sequencing/PMIC_SLEEP] on B.Cu, length 1.0060 mm
+    @(20.1200 mm, 2.1800 mm): Pad 49 [/03 PMIC - RK809-5 rails and sequencing/PMIC_SLEEP] of U301 on B.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
     @(33.7000 mm, 28.2000 mm): Pad 2 [/03 PMIC - RK809-5 rails and sequencing/PMIC_VDC] of R309 on F.Cu
@@ -3988,15 +3980,15 @@
 [unconnected_items]: Missing connection between items
     Local override; error
     @(20.1200 mm, 1.8300 mm): Track [/03 PMIC - RK809-5 rails and sequencing/PMIC_XIN] on B.Cu, length 1.0018 mm
-    @(15.2700 mm, 16.4300 mm): Track [/03 PMIC - RK809-5 rails and sequencing/PMIC_XIN] on B.Cu, length 3.5750 mm
+    @(15.2700 mm, 16.4300 mm): Pad 1 [/03 PMIC - RK809-5 rails and sequencing/PMIC_XIN] of Y301 on B.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
     @(20.1200 mm, 1.4800 mm): Track [/03 PMIC - RK809-5 rails and sequencing/PMIC_XOUT] on B.Cu, length 1.0000 mm
-    @(17.7700 mm, 16.4300 mm): Track [/03 PMIC - RK809-5 rails and sequencing/PMIC_XOUT] on B.Cu, length 1.8069 mm
+    @(17.7700 mm, 16.4300 mm): Pad 2 [/03 PMIC - RK809-5 rails and sequencing/PMIC_XOUT] of Y301 on B.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
     @(17.7700 mm, 16.4300 mm): Track [/03 PMIC - RK809-5 rails and sequencing/PMIC_XOUT] on B.Cu, length 1.8069 mm
-    @(35.5600 mm, 17.2200 mm): Pad 1 [/03 PMIC - RK809-5 rails and sequencing/PMIC_XOUT] of C331 on F.Cu
+    @(35.5600 mm, 17.2200 mm): Via [/03 PMIC - RK809-5 rails and sequencing/PMIC_XOUT] on F.Cu - B.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
     @(20.1200 mm, 36.6700 mm): Track [/03 PMIC - RK809-5 rails and sequencing/SW1_VDD_LOGIC] on F.Cu, length 1.0900 mm
@@ -4031,8 +4023,8 @@
     @(25.2800 mm, 0.8700 mm): Pad 65 [/03 PMIC - RK809-5 rails and sequencing/SW4_VDD_GPU] of U301 on B.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(36.3000 mm, 15.9275 mm): Pad 5 [/04 Power in - USB-C, charger, 3V3 stage/BB_FB] of U403 on B.Cu
     @(36.3000 mm, 15.9275 mm): Track [/04 Power in - USB-C, charger, 3V3 stage/BB_FB] on In3.Cu, length 1.1253 mm
+    @(36.3000 mm, 15.9275 mm): Pad 5 [/04 Power in - USB-C, charger, 3V3 stage/BB_FB] of U403 on B.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
     @(19.2075 mm, 14.6300 mm): Pad 1 [/04 Power in - USB-C, charger, 3V3 stage/BB_L1] of L402 on F.Cu
@@ -4045,6 +4037,14 @@
     Local override; error
     @(37.2000 mm, 14.4275 mm): Track [/04 Power in - USB-C, charger, 3V3 stage/BB_L2] on B.Cu, length 1.1064 mm
     @(38.2000 mm, 27.5725 mm): Track [/04 Power in - USB-C, charger, 3V3 stage/BB_L2] on F.Cu, length 1.1064 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(2.9800 mm, 15.8200 mm): Pad 21 [/04 Power in - USB-C, charger, 3V3 stage/CHG_BTST] of U402 on B.Cu
+    @(2.6700 mm, 19.3300 mm): Track [/04 Power in - USB-C, charger, 3V3 stage/CHG_BTST] on In3.Cu, length 5.8038 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(1.5200 mm, 39.9000 mm): Pad 1 [/04 Power in - USB-C, charger, 3V3 stage/CHG_CE] of R405 on F.Cu
+    @(3.4800 mm, 19.6400 mm): Pad 9 [/04 Power in - USB-C, charger, 3V3 stage/CHG_CE] of U402 on B.Cu
 
 ** Found 0 Footprint errors **
 

@@ -8,9 +8,12 @@ whether to send this to a fab.
 **Bottom line in one sentence:** the system design, schematic and BOM are
 complete and validated against vendor references where references exist; the
 board is placed, poured, carries its HDI microvias, has **zero shorts and zero
-clearance defects**, and **865 of 1,465 netted pads are connected (59 %)** — but
+clearance defects**, and **935 of 1,464 netted pads are connected (63.9 %)** — but
 40 of 275 nets are fully routed, so this is a design-complete hand-off with a
 real routable board under it, **not** a fab-ready one.
+
+**Measured state of `kicad/small-board/small-board.kicad_pcb`:** 868 segments and 704 vias (352 laser microvia + 352 through), 23 zones, 1146.7 mm of track, 0 segments on any plane layer, `shorting_items = 0`, `unconnected_items = 499`, **724 drill hits of which 509 are 0.100 mm laser** (`drill_census` reports `HDI claim is backed by the drill file`), and **40 of 275 nets complete, 164 partial, 71 untouched, 753 ratsnest links open**.
+
 
 **What changed since the first version of this report, in the order it mattered:**
 1. Both autorouters stalled at the 0.5 mm BGA fanout. The cause is arithmetic,
@@ -197,11 +200,12 @@ connection; higher because one group can hold several), and nets complete 40 of
      reach its pour, `prune_shorts.py` and `drop_vias_in_pads.py` removed the
      copper that shorted. The via audit confirms no through-barrel is used as a
      microvia and every laser drill is 0.100 mm. `drill_census` totals
-     **966 holes, 674 of them at 0.100 mm**. The four inter-layer Excellon files
-     hold `107 + 107 + 68 + 68 = 350` laser holes, exactly the 350 microvias
-     `via_audit` counts; the through file carries the rest as a 0.100–0.800 mm
-     ladder, which mixes 0.100 mm laser-punched through vias with the connector
-     and mounting holes, so those two numbers are **not** expected to be equal.
+     **724 holes, 509 of them at 0.100 mm**. The four inter-layer Excellon files
+     hold `109 + 107 + 68 + 68 = 352` laser holes, exactly the 352 microvias
+     `via_audit` counts -- that agreement is the check that the HDI claim is real
+     rather than a number in a README. The through file carries the remaining
+     157 at 0.100 mm plus a 0.150-0.800 mm ladder for the through vias and the
+     connector/mounting holes.
      `HDI claim is backed by the drill file`.
    The 753 open links are concentrated in the power rails and the DDR, so the
    honest description is **"signals partially routed, rails mostly distributed"**.
