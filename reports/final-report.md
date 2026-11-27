@@ -8,11 +8,11 @@ whether to send this to a fab.
 **Bottom line in one sentence:** the system design, schematic and BOM are
 complete and validated against vendor references where references exist; the
 board is placed, poured, carries its HDI microvias, has **zero shorts and zero
-clearance defects**, and **938 of 1,464 netted pads are connected (64.1 %)** — but
+clearance defects**, and **939 of 1,464 netted pads are connected (64.1 %)** — but
 40 of 275 nets are fully routed, so this is a design-complete hand-off with a
 real routable board under it, **not** a fab-ready one.
 
-**Measured state of `kicad/small-board/small-board.kicad_pcb`:** 868 segments and 707 vias (352 laser microvia + 355 through), 24 zones, 1146.7 mm of track, 0 segments on any plane layer, `shorting_items = 0`, `unconnected_items = 499`, **727 drill hits of which 509 are 0.100 mm laser** (`drill_census` reports `HDI claim is backed by the drill file`), and **40 of 275 nets complete, 165 partial, 70 untouched, 753 ratsnest links open**.
+**Measured state of `kicad/small-board/small-board.kicad_pcb`:** 870 segments and 707 vias (352 laser microvia + 355 through), 24 zones, 1149.2 mm of track, 0 segments on any plane layer, `shorting_items = 0`, `unconnected_items = 499`, **727 drill hits of which 509 are 0.100 mm laser** (`drill_census` reports `HDI claim is backed by the drill file`), and **40 of 275 nets complete, 165 partial, 70 untouched, 752 ratsnest links open**.
 
 
 **What changed since the first version of this report, in the order it mattered:**
@@ -146,7 +146,7 @@ was written with width 0). ROUTING detail: `unconnected_items 499`,
 `track_dangling 199`, `via_dangling 128`.
 
 **The three counters that matter, and why they differ:** DRC unconnected GROUPS
-499 (one per disconnected island), ratsnest LINKS open 753 (one per missing
+499 (one per disconnected island), ratsnest LINKS open 752 (one per missing
 connection; higher because one group can hold several), and nets complete 40 of
 275. Quoting any one of them alone as "how routed is it" is wrong.
 
@@ -156,9 +156,9 @@ connection; higher because one group can hold several), and nets complete 40 of
 
 1. **The board is partially routed, and the copper that exists is short-free and
    clearance-clean.** Measured on `kicad/small-board/small-board.kicad_pcb`
-   (2026-11-27 09:33): **868 segments, 707 vias (352 laser microvia + 355
+   (2026-11-27 09:33): **870 segments, 707 vias (352 laser microvia + 355
    through), 24 zones, `shorting_items = 0`, `unconnected_items = 499`,
-   DRC 601 violations (FAB 31 / ROUTING 824 / COSMETIC 244), 753 open ratsnest
+   DRC 601 violations (FAB 31 / ROUTING 824 / COSMETIC 244), 752 open ratsnest
    links, 40 nets complete of 275 that have two or more pads, 0 segments on any
    plane layer, no copper closer than 0.089 mm to another net.**
    All ten routing regions are merged and pruned; per-region connectivity before
@@ -207,7 +207,7 @@ connection; higher because one group can hold several), and nets complete 40 of
      157 at 0.100 mm plus a 0.150-0.800 mm ladder for the through vias and the
      connector/mounting holes.
      `HDI claim is backed by the drill file`.
-   The 753 open links are concentrated in the power rails and the DDR, so the
+   The 752 open links are concentrated in the power rails and the DDR, so the
    honest description is **"signals partially routed, rails mostly distributed"**.
    **`fab/fab-package.zip` is a correctly-formed package of a board whose copper
    is incomplete and must not be sent for fabrication as a working design.** It is
@@ -304,7 +304,7 @@ connection; higher because one group can hold several), and nets complete 40 of
 
    **Three counts of "unconnected" appear in this project and all three are
    correct — they measure different things.** DRC `unconnected_items` = 499
-   (one per disconnected group); `GetConnectivity().GetUnconnectedCount()` = 753
+   (one per disconnected group); `GetConnectivity().GetUnconnectedCount()` = 752
    (one per missing ratsnest link; higher because a group can hold several);
    `route_coverage.py` = 40 nets complete of 275 (one per net, which is the only
    one that answers "how much of the design is routed"). Never quote one as
