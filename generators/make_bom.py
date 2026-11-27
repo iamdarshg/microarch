@@ -38,7 +38,16 @@ ICS = {
     "U403": ("C109322",   "TPS63070RNMR",         "VQFN-15 buck-boost",   0.7700),
     "U404": ("C881838",   "CW2015CHBD",           "TDFN-8 fuel gauge",    0.8045),
     "U405": ("C130085",   "TS3USB221RSER",        "UQFN-10 USB mux",      0.2800),
-    "U401": ("C7471904",  "HUSB238_002DD",        "USB-PD sink",          0.5500),
+    # U401 WAS HUSB238 (C7471904) and had to go: it is a USB-PD SINK, so it
+    # presents Rd permanently and the port can never act as a host -- which
+    # contradicts the requirement that this one USB-C port support hubs.
+    # TUSB320LAI is a DRP controller: PORT left open = dual role, and its ID
+    # output (open drain) drives the SoC's USB30_OTG0_ID ball.
+    "U401": ("C132554",   "TUSB320LAIRWBR",       "X2QFN-12 Type-C DRP",  1.3100),
+    # Host VBUS had no source at all: BQ25895 CHG_PMID reached only capacitors
+    # and its OTG pin was unconnected. TPS2561 makes 5 V host power real.
+    "U1202": ("C140303",  "TPS2561DRCR",          "VSON-10 dual switch",  1.1000),
+    "U1201": ("C138714",  "TPD4E05U06DQAR",       "USON-10 SS ESD",       0.0800),
     "U501": ("C499918",   "KLM8G1GETF-B041",      "FBGA-153 8GB eMMC",   21.1000),
     "U601": ("C5248079",  "AP6256",               "QFN-44 Wi-Fi5+BT",     8.3583),
     # U701 is the ONE part with no LCSC code anywhere in the catalogue, verified by
@@ -60,6 +69,19 @@ ICS = {
     "J1101": ("C160352",  "B2B-PH-SM4-TB",        "JST-PH 2P",            0.2800),
     "J601": ("C88374",    "U.FL-R-SMT-1(80)",     "U.FL",                 0.1039),
     "J701": ("C88374",    "U.FL-R-SMT-1(80)",     "U.FL",                 0.1039),
+    # PCIe + 16 GPIO leave the main board on a 40-pin 0.5mm FPC to the
+    # daughterboard (user m11544/m11558: "pcie and gpio maybe connected using
+    # a ribbon cable ... only gpio and pcie for daughter"). 40 pins because the
+    # fixed pinout needs 4 SuperSpeed lanes + PERST#/CLKREQ#/WAKE# + refclk
+    # pair + 4 power/ground pairs + 16 EXP_GPIO.
+    "J1201": ("C262674",  "AFC01-S40FCA-00",      "40P FPC PCIe+GPIO",    0.2200),
+    # Debug UART as a real header rather than test pads (user m11496: "Debug
+    # UART header Bootloader and kernel debugging Essential"). 4x THT 1.27mm.
+    "J1301": ("C5372827", "PZ127-1-04-Z",         "1x4 1.27mm header",    0.0523),
+    # SW401 is the power button; maskrom recovery is a SECOND switch with the
+    # opposite pull (RECOVERY_N is already 10k down, so this button pulls it up
+    # through 1k) -- user m11496 "Recovery/MaskROM button ... Essential".
+    "SW1301": ("C318884", "TS-1187A-B-A-B",       "recovery button",      0.0198),
     "Y101": ("C20623606", "SX20Y024000BI1T001",   "24MHz crystal",        0.1000),
     "Y301": ("C32346",    "X32252768MSB4SI",      "32.768kHz",            0.0700),
     "Y601": ("C20623606", "SX20Y037400BI1T001",   "37.4MHz crystal",      0.0761),

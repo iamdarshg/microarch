@@ -75,7 +75,7 @@ Prices are LCSC/JLCPCB catalogue, quantity-100 column, exclusive of PCBA fees an
 | 2 | MT41K512M16VRP-107 IT:P | MT41K512M16VRP-107IT | C2831669 | FBGA-96 x16 DDR3L |  | 9.2750 | 18.5500 |
 | 1 | TPS51200DRCR | TPS51200DRCR | C34771 | VSON-10 VTT |  | 0.4759 | 0.4759 |
 | 1 | RK809-5 | RK809-5 | C2939628 | QFN-68 PMIC |  | 3.0500 | 3.0500 |
-| 1 | HUSB238 | HUSB238_002DD | C7471904 | USB-PD sink |  | 0.5500 | 0.5500 |
+| 1 | HUSB238 | TUSB320LAIRWBR | C132554 | X2QFN-12 Type-C DRP |  | 1.3100 | 1.3100 |
 | 1 | BQ25895RTWR | BQ25895RTWR | C80200 | QFN-24 charger |  | 1.7376 | 1.7376 |
 | 1 | TPS63070RNMR | TPS63070RNMR | C109322 | VQFN-15 buck-boost |  | 0.7700 | 0.7700 |
 | 1 | CW2015CHBD | CW2015CHBD | C881838 | TDFN-8 fuel gauge |  | 0.8045 | 0.8045 |
@@ -90,4 +90,4 @@ Prices are LCSC/JLCPCB catalogue, quantity-100 column, exclusive of PCBA fees an
 | 1 | 32.768kHz | X32252768MSB4SI | C32346 | 32.768kHz |  | 0.0700 | 0.0700 |
 | 1 | 37.4MHz | SX20Y037400BI1T001 | C20623606 | 37.4MHz crystal |  | 0.0761 | 0.0761 |
 
-**Components USD 86.24 / INR 7244** (0 unpriced lines)
+**Components USD 87.00 / INR 7308** (0 unpriced lines)

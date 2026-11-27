@@ -13,6 +13,7 @@ import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import kicad_sch as K
+import libs  # noqa: F401  registers every project-local library
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PARTS = os.path.join(ROOT, "kicad", "parts")
@@ -90,7 +91,18 @@ def main():
     if os.path.exists(net):
         t = open(net, encoding="utf-8").read()
         print("netlist bytes =", len(t))
-        print("nodes:", t.count("(node "))
+        # `(node ...)` counts CONNECTED pins, and these units are placed with no
+        # wires, so it is legitimately 0 and proves nothing. The real evidence
+        # that the symbol survived into a loaded schematic is the libpart: KiCad
+        # writes the pins it actually parsed, so counting them validates the
+        # generated library end to end.
+        pins = len(re.findall(r'\(pin \(num "', t))
+        print("libpart pin count:", pins)
+        assert pins == 478, "expected 478 pins in the netlist libpart, got %d" % pins
+        assert len(re.findall(r'\(comp \(ref ', t)) == 1, "expected one component"
+        print("PASS: 478-pin RK3562 symbol loads, plots, ERCs and netlists")
+    else:
+        raise AssertionError("netlist was not written")
 
 
 if __name__ == "__main__":

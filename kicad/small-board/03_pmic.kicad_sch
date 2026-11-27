@@ -7645,8 +7645,7 @@
 		)
 		(uuid "77689b37-a828-54f0-bd79-d47964b629ec")
 	)
-	(global_label "PMIC_SCL"
-		(shape input)
+	(label "PMIC_SCL"
 		(at 406.4 156.21 180)
 		(effects
 			(font
@@ -7666,8 +7665,7 @@
 		)
 		(uuid "8e228636-6b08-5605-81c3-f501db86bc59")
 	)
-	(global_label "PMIC_SDA"
-		(shape input)
+	(label "PMIC_SDA"
 		(at 406.4 158.75 180)
 		(effects
 			(font
@@ -7707,8 +7705,7 @@
 		)
 		(uuid "9a2c77d8-3e1e-53bb-8149-56bb8f93a739")
 	)
-	(global_label "PMIC_PWRON"
-		(shape input)
+	(label "PMIC_PWRON"
 		(at 454.66 196.85 0)
 		(effects
 			(font
@@ -7748,8 +7745,7 @@
 		)
 		(uuid "3d275a18-b3a2-5faf-a76b-a1a41e8d0ac9")
 	)
-	(global_label "SYS_RESET_N"
-		(shape input)
+	(label "SYS_RESET_N"
 		(at 454.66 158.75 0)
 		(effects
 			(font
@@ -7769,8 +7765,7 @@
 		)
 		(uuid "be739515-7891-5b10-9a4d-8e404528af60")
 	)
-	(global_label "PMIC_CLK32K"
-		(shape input)
+	(label "PMIC_CLK32K"
 		(at 454.66 156.21 0)
 		(effects
 			(font
@@ -8139,8 +8134,7 @@
 		)
 		(uuid "2831418a-6fdb-51ba-aefa-dbf9ceff97b4")
 	)
-	(global_label "PMIC_PWRON"
-		(shape input)
+	(label "PMIC_PWRON"
 		(at 44.45 359.41 180)
 		(effects
 			(font
@@ -8260,8 +8254,7 @@
 		)
 		(uuid "e8796b8f-8ee7-5f8b-95e4-b37b028b40ac")
 	)
-	(global_label "PMIC_SCL"
-		(shape input)
+	(label "PMIC_SCL"
 		(at 59.69 359.41 180)
 		(effects
 			(font
@@ -8381,8 +8374,7 @@
 		)
 		(uuid "254b8e2b-596d-502d-830a-c8b0bcda76b8")
 	)
-	(global_label "PMIC_SDA"
-		(shape input)
+	(label "PMIC_SDA"
 		(at 76.2 359.41 180)
 		(effects
 			(font
@@ -9657,8 +9649,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "f022b5a0-064f-5375-bee4-faed0f9f6bd0")
-		(property "Reference" "C331"
+		(uuid "2c86fb11-5dc9-5f55-8d78-74feed9ea9db")
+		(property "Reference" "C332"
 			(at 340.614 87.122 0)
 			(effects
 				(font
@@ -9704,15 +9696,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "fb2e4a09-f93f-54a0-82ae-7f3a014a1709")
+			(uuid "c6bd0c4f-5eef-511a-ab14-d366ddb3361e")
 		)
 		(pin "2"
-			(uuid "6515c13b-9591-5f41-84f7-b2f0b0212ff5")
+			(uuid "adb28493-2f95-5ec1-bf8e-87ff79011786")
 		)
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/03_pmic.kicad_sch"
-					(reference "C331")
+					(reference "C332")
 					(unit 1)
 				)
 			)
@@ -9807,8 +9799,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "2c86fb11-5dc9-5f55-8d78-74feed9ea9db")
-		(property "Reference" "C332"
+		(uuid "171a6faf-8f89-5333-aa31-56ea9eb9e204")
+		(property "Reference" "C333"
 			(at 352.044 87.122 0)
 			(effects
 				(font
@@ -9854,15 +9846,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "c6bd0c4f-5eef-511a-ab14-d366ddb3361e")
+			(uuid "04352667-9353-5a10-b888-5afaaa7e815b")
 		)
 		(pin "2"
-			(uuid "adb28493-2f95-5ec1-bf8e-87ff79011786")
+			(uuid "a79f0edd-5675-5a4c-bc14-569fc48adef9")
 		)
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/03_pmic.kicad_sch"
-					(reference "C332")
+					(reference "C333")
 					(unit 1)
 				)
 			)
@@ -10249,8 +10241,7 @@
 		)
 		(uuid "c61cee96-7752-55b3-bd00-a98f77035d80")
 	)
-	(global_label "BAT_PACK"
-		(shape input)
+	(label "BAT_PACK"
 		(at 454.66 171.45 0)
 		(effects
 			(font

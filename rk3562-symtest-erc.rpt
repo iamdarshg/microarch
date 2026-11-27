@@ -1,0 +1,1430 @@
+ERC report (2026-11-27T18:09:46+0530, Encoding UTF8)
+
+***** Sheet /
+[pin_not_connected]: Pin not connected
+    ; error
+    @(39.37 mm, 73.66 mm): Symbol U1 Pin 1E3 [DDRPHY_VDDQ_1, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(39.37 mm, 76.20 mm): Symbol U1 Pin 1E5 [DDRPHY_VDDQ_2, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(39.37 mm, 78.74 mm): Symbol U1 Pin 1D6 [DDRPHY_VDDQ_3, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(39.37 mm, 81.28 mm): Symbol U1 Pin 1E7 [DDRPHY_VDDQ_4, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(39.37 mm, 83.82 mm): Symbol U1 Pin 1E9 [DDRPHY_VDDQ_5, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(39.37 mm, 86.36 mm): Symbol U1 Pin 1D11 [DDRPHY_VDDQ_6, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(39.37 mm, 88.90 mm): Symbol U1 Pin 1E4 [DDRPHY_VDDQL_1, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(39.37 mm, 91.44 mm): Symbol U1 Pin 1E6 [DDRPHY_VDDQL_2, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(39.37 mm, 93.98 mm): Symbol U1 Pin 1E8 [DDRPHY_VDDQL_3, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(39.37 mm, 96.52 mm): Symbol U1 Pin 1E10 [DDRPHY_VDDQL_4, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(39.37 mm, 99.06 mm): Symbol U1 Pin 1L8 [MIPI_CSI_RX0_AVDD_0V9, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(39.37 mm, 101.60 mm): Symbol U1 Pin 1M8 [MIPI_CSI_RX0_AVDD_1V8, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(39.37 mm, 104.14 mm): Symbol U1 Pin 1L6 [MIPI_CSI_RX1_AVDD_0V9, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(39.37 mm, 106.68 mm): Symbol U1 Pin 1M7 [MIPI_CSI_RX1_AVDD_1V8, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(39.37 mm, 109.22 mm): Symbol U1 Pin 1K14 [MULTI_PHY_AVDD_0V9, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(39.37 mm, 111.76 mm): Symbol U1 Pin 1K15 [MULTI_PHY_AVDD_1V8, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(39.37 mm, 114.30 mm): Symbol U1 Pin 1E15 [OTP_VCC_1V8, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(39.37 mm, 116.84 mm): Symbol U1 Pin 1L12 [PMUIO0, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(100.33 mm, 73.66 mm): Symbol U1 Pin 1F14 [VCCIO2, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(39.37 mm, 119.38 mm): Symbol U1 Pin 1L11 [PMUIO1, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(100.33 mm, 76.20 mm): Symbol U1 Pin 1G15 [VCCIO3, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(100.33 mm, 78.74 mm): Symbol U1 Pin 1H14 [VCCIO4, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(39.37 mm, 121.92 mm): Symbol U1 Pin 1M13 [PMUPLL_AVDD_0V9, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(100.33 mm, 81.28 mm): Symbol U1 Pin 1K3 [VCCIO5, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(39.37 mm, 124.46 mm): Symbol U1 Pin 1L13 [PMUPLL_AVDD_1V8, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(100.33 mm, 83.82 mm): Symbol U1 Pin 1M4 [VCCIO6_1, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(100.33 mm, 86.36 mm): Symbol U1 Pin 1L5 [VCCIO6_2, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(39.37 mm, 127.00 mm): Symbol U1 Pin 1M11 [PMU_VDD_LOGIC_0V9, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(100.33 mm, 88.90 mm): Symbol U1 Pin 1G8 [VDD_CPU_1, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(39.37 mm, 129.54 mm): Symbol U1 Pin 1E14 [SARADC0_AVDD_1V8, Input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(100.33 mm, 91.44 mm): Symbol U1 Pin 1H6 [VDD_CPU_2, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(100.33 mm, 93.98 mm): Symbol U1 Pin 1H7 [VDD_CPU_3, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(39.37 mm, 132.08 mm): Symbol U1 Pin 1K2 [SARADC1_AVDD_1V8, Input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(100.33 mm, 96.52 mm): Symbol U1 Pin 1H8 [VDD_CPU_4, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(39.37 mm, 134.62 mm): Symbol U1 Pin 1M10 [SYSPLL_AVDD_0V9, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(100.33 mm, 99.06 mm): Symbol U1 Pin 1J6 [VDD_CPU_5, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(39.37 mm, 137.16 mm): Symbol U1 Pin 1G1 [SYSPLL_AVDD_1V8, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(100.33 mm, 101.60 mm): Symbol U1 Pin 1J7 [VDD_CPU_6, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(100.33 mm, 104.14 mm): Symbol U1 Pin 1E12 [VDD_GPU_1, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(39.37 mm, 139.70 mm): Symbol U1 Pin 1L14 [USB_AVDD_0V9, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(100.33 mm, 106.68 mm): Symbol U1 Pin 1F11 [VDD_GPU_2, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(39.37 mm, 142.24 mm): Symbol U1 Pin 1M15 [USB_AVDD_1V8, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(100.33 mm, 109.22 mm): Symbol U1 Pin 1F12 [VDD_GPU_3, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(39.37 mm, 144.78 mm): Symbol U1 Pin 1M14 [USB_AVDD_3V3, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(100.33 mm, 111.76 mm): Symbol U1 Pin 1F13 [VDD_GPU_4, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(100.33 mm, 114.30 mm): Symbol U1 Pin 1G11 [VDD_GPU_5, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(39.37 mm, 147.32 mm): Symbol U1 Pin 1L3 [VCCIO1, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(100.33 mm, 116.84 mm): Symbol U1 Pin 1G12 [VDD_GPU_6, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(100.33 mm, 119.38 mm): Symbol U1 Pin 1G10 [VDD_LOGIC_1, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(100.33 mm, 121.92 mm): Symbol U1 Pin 1H10 [VDD_LOGIC_2, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(100.33 mm, 124.46 mm): Symbol U1 Pin 1J10 [VDD_LOGIC_3, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(100.33 mm, 127.00 mm): Symbol U1 Pin 1J11 [VDD_LOGIC_4, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(100.33 mm, 129.54 mm): Symbol U1 Pin 1J12 [VDD_LOGIC_5, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(100.33 mm, 132.08 mm): Symbol U1 Pin 1K10 [VDD_LOGIC_6, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(100.33 mm, 134.62 mm): Symbol U1 Pin 1H11 [VDD_LOGIC_MEM, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(100.33 mm, 137.16 mm): Symbol U1 Pin 1G3 [VDD_NPU_1, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(100.33 mm, 139.70 mm): Symbol U1 Pin 1G4 [VDD_NPU_2, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(100.33 mm, 142.24 mm): Symbol U1 Pin 1G5 [VDD_NPU_3, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(100.33 mm, 144.78 mm): Symbol U1 Pin 1H3 [VDD_NPU_4, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(100.33 mm, 147.32 mm): Symbol U1 Pin 1H4 [VDD_NPU_5, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(196.85 mm, 74.93 mm): Symbol U1 Pin A1 [VSS_A1, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(196.85 mm, 77.47 mm): Symbol U1 Pin A12 [VSS_A12, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(196.85 mm, 80.01 mm): Symbol U1 Pin A16 [VSS_A16, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(196.85 mm, 82.55 mm): Symbol U1 Pin A27 [VSS_A27, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(196.85 mm, 85.09 mm): Symbol U1 Pin B14 [VSS_B14, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(196.85 mm, 87.63 mm): Symbol U1 Pin C3 [VSS_C3, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(196.85 mm, 90.17 mm): Symbol U1 Pin C4 [VSS_C4, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(196.85 mm, 92.71 mm): Symbol U1 Pin C7 [VSS_C7, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(196.85 mm, 95.25 mm): Symbol U1 Pin C9 [VSS_C9, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(196.85 mm, 97.79 mm): Symbol U1 Pin C13 [VSS_C13, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(196.85 mm, 100.33 mm): Symbol U1 Pin C14 [VSS_C14, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(196.85 mm, 102.87 mm): Symbol U1 Pin C15 [VSS_C15, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(196.85 mm, 105.41 mm): Symbol U1 Pin C19 [VSS_C19, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(196.85 mm, 107.95 mm): Symbol U1 Pin C21 [VSS_C21, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(196.85 mm, 110.49 mm): Symbol U1 Pin C24 [VSS_C24, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(196.85 mm, 113.03 mm): Symbol U1 Pin C25 [VSS_C25, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(196.85 mm, 115.57 mm): Symbol U1 Pin D2 [VSS_D2, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(196.85 mm, 118.11 mm): Symbol U1 Pin 1A2 [VSS_1A2, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(196.85 mm, 120.65 mm): Symbol U1 Pin 1A4 [VSS_1A4, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(196.85 mm, 123.19 mm): Symbol U1 Pin 1A5 [VSS_1A5, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(196.85 mm, 125.73 mm): Symbol U1 Pin 1A11 [VSS_1A11, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(196.85 mm, 128.27 mm): Symbol U1 Pin 1A12 [VSS_1A12, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(196.85 mm, 130.81 mm): Symbol U1 Pin 1A14 [VSS_1A14, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(196.85 mm, 133.35 mm): Symbol U1 Pin E3 [VSS_E3, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(196.85 mm, 135.89 mm): Symbol U1 Pin F3 [VSS_F3, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(196.85 mm, 138.43 mm): Symbol U1 Pin 1B2 [VSS_1B2, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(196.85 mm, 140.97 mm): Symbol U1 Pin 1B4 [VSS_1B4, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(196.85 mm, 143.51 mm): Symbol U1 Pin 1B5 [VSS_1B5, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(242.57 mm, 74.93 mm): Symbol U1 Pin 1B9 [VSS_1B9, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(242.57 mm, 77.47 mm): Symbol U1 Pin 1B12 [VSS_1B12, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(242.57 mm, 80.01 mm): Symbol U1 Pin 1B14 [VSS_1B14, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(242.57 mm, 82.55 mm): Symbol U1 Pin G25 [VSS_G25, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(242.57 mm, 85.09 mm): Symbol U1 Pin G27 [VSS_G27, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(242.57 mm, 87.63 mm): Symbol U1 Pin 1C1 [VSS_1C1, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(242.57 mm, 90.17 mm): Symbol U1 Pin 1C2 [VSS_1C2, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(242.57 mm, 92.71 mm): Symbol U1 Pin 1C3 [VSS_1C3, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(242.57 mm, 95.25 mm): Symbol U1 Pin 1C4 [VSS_1C4, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(242.57 mm, 97.79 mm): Symbol U1 Pin 1C5 [VSS_1C5, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(242.57 mm, 100.33 mm): Symbol U1 Pin 1C6 [VSS_1C6, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(242.57 mm, 102.87 mm): Symbol U1 Pin 1C7 [VSS_1C7, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(242.57 mm, 105.41 mm): Symbol U1 Pin 1C10 [VSS_1C10, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(242.57 mm, 107.95 mm): Symbol U1 Pin 1C11 [VSS_1C11, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(242.57 mm, 110.49 mm): Symbol U1 Pin 1C12 [VSS_1C12, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(46.99 mm, 262.89 mm): Symbol U1 Pin M25 [EMMC_CLK, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(242.57 mm, 113.03 mm): Symbol U1 Pin 1C13 [VSS_1C13, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(242.57 mm, 115.57 mm): Symbol U1 Pin 1C14 [VSS_1C14, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(46.99 mm, 265.43 mm): Symbol U1 Pin M26 [EMMC_CMD, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(242.57 mm, 118.11 mm): Symbol U1 Pin 1C15 [VSS_1C15, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(242.57 mm, 120.65 mm): Symbol U1 Pin 1D1 [VSS_1D1, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(242.57 mm, 123.19 mm): Symbol U1 Pin 1D2 [VSS_1D2, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(242.57 mm, 125.73 mm): Symbol U1 Pin 1D3 [VSS_1D3, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(242.57 mm, 128.27 mm): Symbol U1 Pin 1D7 [VSS_1D7, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(46.99 mm, 270.51 mm): Symbol U1 Pin J26 [EMMC_D1, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(242.57 mm, 130.81 mm): Symbol U1 Pin 1D8 [VSS_1D8, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(242.57 mm, 133.35 mm): Symbol U1 Pin 1D9 [VSS_1D9, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(46.99 mm, 273.05 mm): Symbol U1 Pin H25 [EMMC_D2, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(242.57 mm, 135.89 mm): Symbol U1 Pin 1D10 [VSS_1D10, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(92.71 mm, 262.89 mm): Symbol U1 Pin R26 [SDMMC0_D1, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(242.57 mm, 138.43 mm): Symbol U1 Pin 1D12 [VSS_1D12, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(46.99 mm, 275.59 mm): Symbol U1 Pin K27 [EMMC_D3, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(242.57 mm, 140.97 mm): Symbol U1 Pin 1D13 [VSS_1D13, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(92.71 mm, 265.43 mm): Symbol U1 Pin N25 [SDMMC0_D2, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(46.99 mm, 278.13 mm): Symbol U1 Pin K26 [EMMC_D4, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(92.71 mm, 267.97 mm): Symbol U1 Pin N26 [SDMMC0_D3, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(46.99 mm, 280.67 mm): Symbol U1 Pin K25 [EMMC_D5, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(92.71 mm, 270.51 mm): Symbol U1 Pin 1R15 [SDMMC0_DETN, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(46.99 mm, 283.21 mm): Symbol U1 Pin H26 [EMMC_D6, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(92.71 mm, 273.05 mm): Symbol U1 Pin AE22 [SDMMC0_PWREN, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(46.99 mm, 285.75 mm): Symbol U1 Pin H27 [EMMC_D7, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(92.71 mm, 275.59 mm): Symbol U1 Pin U25 [SDMMC1_CLK, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(46.99 mm, 288.29 mm): Symbol U1 Pin L26 [EMMC_STRB, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(92.71 mm, 278.13 mm): Symbol U1 Pin T27 [SDMMC1_CMD, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(46.99 mm, 290.83 mm): Symbol U1 Pin P27 [SDMMC0_CLK, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(92.71 mm, 280.67 mm): Symbol U1 Pin U26 [SDMMC1_D0, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(46.99 mm, 293.37 mm): Symbol U1 Pin P25 [SDMMC0_CMD, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(92.71 mm, 283.21 mm): Symbol U1 Pin V25 [SDMMC1_D1, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(46.99 mm, 295.91 mm): Symbol U1 Pin R25 [SDMMC0_D0, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(92.71 mm, 285.75 mm): Symbol U1 Pin T25 [SDMMC1_D2, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(92.71 mm, 288.29 mm): Symbol U1 Pin T26 [SDMMC1_D3, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(92.71 mm, 290.83 mm): Symbol U1 Pin V26 [SDMMC1_DETN, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(92.71 mm, 293.37 mm): Symbol U1 Pin 1J14 [SDMMC1_PWREN, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(193.04 mm, 271.78 mm): Symbol U1 Pin AG24 [PCIE20_CLKREQN_M0, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(193.04 mm, 274.32 mm): Symbol U1 Pin AC27 [PCIE20_REFCLKN, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(193.04 mm, 276.86 mm): Symbol U1 Pin AC26 [PCIE20_REFCLKP, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(193.04 mm, 279.40 mm): Symbol U1 Pin AE26 [USB20_HOST1_DM, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(193.04 mm, 281.94 mm): Symbol U1 Pin AE27 [USB20_HOST1_DP, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(193.04 mm, 284.48 mm): Symbol U1 Pin AF26 [USB30_OTG0_DM, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(193.04 mm, 287.02 mm): Symbol U1 Pin AF27 [USB30_OTG0_DP, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(346.71 mm, 74.93 mm): Symbol U1 Pin 1D14 [VSS_1D14, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(346.71 mm, 77.47 mm): Symbol U1 Pin 1D15 [VSS_1D15, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(346.71 mm, 80.01 mm): Symbol U1 Pin J3 [VSS_J3, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(346.71 mm, 82.55 mm): Symbol U1 Pin 1E2 [VSS_1E2, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(346.71 mm, 85.09 mm): Symbol U1 Pin 1E11 [VSS_1E11, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(346.71 mm, 87.63 mm): Symbol U1 Pin 1E13 [VSS_1E13, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(346.71 mm, 90.17 mm): Symbol U1 Pin L25 [VSS_L25, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(346.71 mm, 92.71 mm): Symbol U1 Pin 1F3 [VSS_1F3, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(346.71 mm, 95.25 mm): Symbol U1 Pin 1F4 [VSS_1F4, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(346.71 mm, 97.79 mm): Symbol U1 Pin 1F5 [VSS_1F5, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(346.71 mm, 100.33 mm): Symbol U1 Pin 1F7 [VSS_1F7, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(346.71 mm, 102.87 mm): Symbol U1 Pin 1F9 [VSS_1F9, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(346.71 mm, 105.41 mm): Symbol U1 Pin 1F10 [VSS_1F10, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(346.71 mm, 107.95 mm): Symbol U1 Pin 1F15 [VSS_1F15, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(346.71 mm, 110.49 mm): Symbol U1 Pin M27 [VSS_M27, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(346.71 mm, 113.03 mm): Symbol U1 Pin 1G2 [VSS_1G2, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(346.71 mm, 115.57 mm): Symbol U1 Pin 1G6 [VSS_1G6, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(346.71 mm, 118.11 mm): Symbol U1 Pin 1G7 [VSS_1G7, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(246.38 mm, 271.78 mm): Symbol U1 Pin 1P15 [USB30_OTG0_ID, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(346.71 mm, 120.65 mm): Symbol U1 Pin 1G9 [VSS_1G9, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(346.71 mm, 123.19 mm): Symbol U1 Pin 1G13 [VSS_1G13, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(246.38 mm, 274.32 mm): Symbol U1 Pin AB27 [USB30_OTG0_SSRXN, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(346.71 mm, 125.73 mm): Symbol U1 Pin 1G14 [VSS_1G14, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(346.71 mm, 128.27 mm): Symbol U1 Pin 1H2 [VSS_1H2, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(346.71 mm, 130.81 mm): Symbol U1 Pin 1H5 [VSS_1H5, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(246.38 mm, 276.86 mm): Symbol U1 Pin AB26 [USB30_OTG0_SSRXP, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(346.71 mm, 133.35 mm): Symbol U1 Pin 1H9 [VSS_1H9, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(346.71 mm, 135.89 mm): Symbol U1 Pin 1H12 [VSS_1H12, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(246.38 mm, 279.40 mm): Symbol U1 Pin AD27 [USB30_OTG0_SSTXN, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(346.71 mm, 138.43 mm): Symbol U1 Pin 1H13 [VSS_1H13, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(346.71 mm, 140.97 mm): Symbol U1 Pin P26 [VSS_P26, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(246.38 mm, 281.94 mm): Symbol U1 Pin AD26 [USB30_OTG0_SSTXP, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(346.71 mm, 143.51 mm): Symbol U1 Pin 1J3 [VSS_1J3, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(246.38 mm, 284.48 mm): Symbol U1 Pin 1P14 [USB30_OTG0_VBUSDET, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(392.43 mm, 74.93 mm): Symbol U1 Pin 1J4 [VSS_1J4, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(392.43 mm, 77.47 mm): Symbol U1 Pin 1J5 [VSS_1J5, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(392.43 mm, 80.01 mm): Symbol U1 Pin 1J8 [VSS_1J8, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(392.43 mm, 82.55 mm): Symbol U1 Pin 1J9 [VSS_1J9, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(392.43 mm, 85.09 mm): Symbol U1 Pin 1J13 [VSS_1J13, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(392.43 mm, 87.63 mm): Symbol U1 Pin 1K4 [VSS_1K4, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(392.43 mm, 90.17 mm): Symbol U1 Pin 1K5 [VSS_1K5, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(392.43 mm, 92.71 mm): Symbol U1 Pin 1K6 [VSS_1K6, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(392.43 mm, 95.25 mm): Symbol U1 Pin 1K7 [VSS_1K7, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(392.43 mm, 97.79 mm): Symbol U1 Pin 1K8 [VSS_1K8, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(392.43 mm, 100.33 mm): Symbol U1 Pin 1K9 [VSS_1K9, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(392.43 mm, 102.87 mm): Symbol U1 Pin 1K11 [VSS_1K11, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(392.43 mm, 105.41 mm): Symbol U1 Pin 1K12 [VSS_1K12, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(392.43 mm, 107.95 mm): Symbol U1 Pin 1K13 [VSS_1K13, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(392.43 mm, 110.49 mm): Symbol U1 Pin U3 [VSS_U3, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(392.43 mm, 113.03 mm): Symbol U1 Pin 1L4 [VSS_1L4, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(392.43 mm, 115.57 mm): Symbol U1 Pin 1L7 [AVSS1_1L7, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(392.43 mm, 118.11 mm): Symbol U1 Pin 1L9 [AVSS1_1L9, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(392.43 mm, 120.65 mm): Symbol U1 Pin 1L10 [VSS_1L10, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(392.43 mm, 123.19 mm): Symbol U1 Pin 1L15 [AVSS2_1L15, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(392.43 mm, 125.73 mm): Symbol U1 Pin 1M3 [VSS_1M3, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(392.43 mm, 128.27 mm): Symbol U1 Pin 1M5 [VSS_1M5, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(392.43 mm, 130.81 mm): Symbol U1 Pin 1M6 [AVSS1_1M6, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(392.43 mm, 133.35 mm): Symbol U1 Pin 1N1 [VSS_1N1, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(392.43 mm, 135.89 mm): Symbol U1 Pin 1N2 [VSS_1N2, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(392.43 mm, 138.43 mm): Symbol U1 Pin 1N3 [VSS_1N3, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(392.43 mm, 140.97 mm): Symbol U1 Pin 1N4 [VSS_1N4, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(46.99 mm, 416.56 mm): Symbol U1 Pin AF21 [CLK_32K_IN, Input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(46.99 mm, 419.10 mm): Symbol U1 Pin AG23 [I2C0_SCL, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(46.99 mm, 421.64 mm): Symbol U1 Pin AE23 [I2C0_SDA, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(92.71 mm, 416.56 mm): Symbol U1 Pin 1F1 [SARADC1_IN0, Input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(46.99 mm, 424.18 mm): Symbol U1 Pin AE17 [I2C1_SCL_M0, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(92.71 mm, 419.10 mm): Symbol U1 Pin 1J1 [SARADC1_IN1, Input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(46.99 mm, 426.72 mm): Symbol U1 Pin AF18 [I2C1_SDA_M0, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(92.71 mm, 421.64 mm): Symbol U1 Pin 1F2 [SARADC1_IN2, Input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(46.99 mm, 429.26 mm): Symbol U1 Pin AF16 [I2C2_SCL_M0, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(92.71 mm, 424.18 mm): Symbol U1 Pin 1J2 [SARADC1_IN3, Input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(46.99 mm, 431.80 mm): Symbol U1 Pin AE15 [I2C2_SDA_M0, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(92.71 mm, 426.72 mm): Symbol U1 Pin 1H1 [SARADC1_IN4, Input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(46.99 mm, 434.34 mm): Symbol U1 Pin 1M1 [I2C3_SCL_M0, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(92.71 mm, 429.26 mm): Symbol U1 Pin 1L2 [SARADC1_IN5, Input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(344.17 mm, 273.05 mm): Symbol U1 Pin 1M9 [LVDS_TX_AVDD_0V9, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(46.99 mm, 436.88 mm): Symbol U1 Pin 1L1 [I2C3_SDA_M0, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(344.17 mm, 275.59 mm): Symbol U1 Pin 1N9 [LVDS_TX_AVDD_1V8, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(92.71 mm, 431.80 mm): Symbol U1 Pin 1K1 [SARADC1_IN6, Input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(46.99 mm, 439.42 mm): Symbol U1 Pin E1 [I2C5_SCL_M0, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(344.17 mm, 278.13 mm): Symbol U1 Pin AF12 [MIPI_DSI_TX_CLKN, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(344.17 mm, 280.67 mm): Symbol U1 Pin AG12 [MIPI_DSI_TX_CLKP, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(92.71 mm, 434.34 mm): Symbol U1 Pin 1E1 [SARADC1_IN7, Input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(46.99 mm, 441.96 mm): Symbol U1 Pin D3 [I2C5_SDA_M0, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(344.17 mm, 283.21 mm): Symbol U1 Pin AF14 [MIPI_DSI_TX_D0N, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(92.71 mm, 436.88 mm): Symbol U1 Pin AF15 [SPI0_CSN1_M0, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(46.99 mm, 444.50 mm): Symbol U1 Pin AG25 [OSC_SOC_XIN, Input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(344.17 mm, 285.75 mm): Symbol U1 Pin AG14 [MIPI_DSI_TX_D0P, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(92.71 mm, 439.42 mm): Symbol U1 Pin 1R13 [TSADC_SHUT_M0, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(46.99 mm, 447.04 mm): Symbol U1 Pin AF25 [OSC_SOC_XOUT, Input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(92.71 mm, 441.96 mm): Symbol U1 Pin 1N13 [TVSS, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(46.99 mm, 449.58 mm): Symbol U1 Pin 1M12 [PMUPLL_AVSS, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(92.71 mm, 444.50 mm): Symbol U1 Pin AF20 [UART0_RX_M0, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(46.99 mm, 452.12 mm): Symbol U1 Pin AG21 [PWM3_M0, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(92.71 mm, 447.04 mm): Symbol U1 Pin AE20 [UART0_TX_M0, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(46.99 mm, 454.66 mm): Symbol U1 Pin AF23 [PWR_CTRL0, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(92.71 mm, 449.58 mm): Symbol U1 Pin Y27 [UART1_CTSN_M0, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(46.99 mm, 457.20 mm): Symbol U1 Pin AF22 [PWR_CTRL1, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(92.71 mm, 452.12 mm): Symbol U1 Pin AA25 [UART1_RTSN_M0, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(46.99 mm, 459.74 mm): Symbol U1 Pin AE24 [REF_CLK_OUT, Input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(92.71 mm, 454.66 mm): Symbol U1 Pin Y25 [UART1_RX_M0, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(46.99 mm, 462.28 mm): Symbol U1 Pin D26 [SARADC0_BOOT, Input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(92.71 mm, 457.20 mm): Symbol U1 Pin Y26 [UART1_TX_M0, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(46.99 mm, 464.82 mm): Symbol U1 Pin F26 [SARADC0_IN1, Input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(92.71 mm, 459.74 mm): Symbol U1 Pin AG17 [UART2_CTSN_M0, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(46.99 mm, 467.36 mm): Symbol U1 Pin E25 [SARADC0_IN2, Input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(92.71 mm, 462.28 mm): Symbol U1 Pin AE16 [UART2_RTSN_M0, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(46.99 mm, 469.90 mm): Symbol U1 Pin G26 [SARADC0_IN3, Input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(92.71 mm, 464.82 mm): Symbol U1 Pin 1R11 [UART2_RX_M0, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(46.99 mm, 472.44 mm): Symbol U1 Pin D25 [SARADC0_IN4, Input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(196.85 mm, 433.07 mm): Symbol U1 Pin U1 [VO_LCDC_CLK, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(92.71 mm, 467.36 mm): Symbol U1 Pin AF17 [UART2_TX_M0, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(46.99 mm, 474.98 mm): Symbol U1 Pin E26 [SARADC0_IN5, Input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(196.85 mm, 435.61 mm): Symbol U1 Pin AA3 [VO_LCDC_D0, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(92.71 mm, 469.90 mm): Symbol U1 Pin AG19 [UART6_CTSN_M0, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(46.99 mm, 477.52 mm): Symbol U1 Pin E27 [SARADC0_IN6, Input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(394.97 mm, 273.05 mm): Symbol U1 Pin AG13 [MIPI_DSI_TX_D1N, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(196.85 mm, 438.15 mm): Symbol U1 Pin W3 [VO_LCDC_D1, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(92.71 mm, 472.44 mm): Symbol U1 Pin AE18 [UART6_RTSN_M0, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(394.97 mm, 275.59 mm): Symbol U1 Pin AF13 [MIPI_DSI_TX_D1P, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(46.99 mm, 480.06 mm): Symbol U1 Pin F25 [SARADC0_IN7, Input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(196.85 mm, 440.69 mm): Symbol U1 Pin AC1 [VO_LCDC_D2, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(394.97 mm, 278.13 mm): Symbol U1 Pin AG11 [MIPI_DSI_TX_D2N, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(92.71 mm, 474.98 mm): Symbol U1 Pin AE19 [UART6_RX_M0, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(394.97 mm, 280.67 mm): Symbol U1 Pin AF11 [MIPI_DSI_TX_D2P, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(196.85 mm, 443.23 mm): Symbol U1 Pin N1 [VO_LCDC_D3, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(394.97 mm, 283.21 mm): Symbol U1 Pin AF10 [MIPI_DSI_TX_D3N, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(92.71 mm, 477.52 mm): Symbol U1 Pin AF19 [UART6_TX_M0, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(196.85 mm, 445.77 mm): Symbol U1 Pin N2 [VO_LCDC_D4, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(394.97 mm, 285.75 mm): Symbol U1 Pin AG10 [MIPI_DSI_TX_D3P, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(92.71 mm, 480.06 mm): Symbol U1 Pin 1P12 [nPOR, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(196.85 mm, 448.31 mm): Symbol U1 Pin P3 [VO_LCDC_D5, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(196.85 mm, 450.85 mm): Symbol U1 Pin P2 [VO_LCDC_D6, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(196.85 mm, 453.39 mm): Symbol U1 Pin R3 [VO_LCDC_D7, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(242.57 mm, 433.07 mm): Symbol U1 Pin AB3 [VO_LCDC_D13, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(196.85 mm, 455.93 mm): Symbol U1 Pin W1 [VO_LCDC_D8, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(242.57 mm, 435.61 mm): Symbol U1 Pin AB2 [VO_LCDC_D14, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(196.85 mm, 458.47 mm): Symbol U1 Pin V2 [VO_LCDC_D9, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(242.57 mm, 438.15 mm): Symbol U1 Pin Y2 [VO_LCDC_D15, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(196.85 mm, 461.01 mm): Symbol U1 Pin R1 [VO_LCDC_D10, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(496.57 mm, 74.93 mm): Symbol U1 Pin 1N5 [AVSS1_1N5, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(496.57 mm, 77.47 mm): Symbol U1 Pin 1N6 [AVSS1_1N6, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(496.57 mm, 80.01 mm): Symbol U1 Pin 1N7 [AVSS1_1N7, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(242.57 mm, 440.69 mm): Symbol U1 Pin V3 [VO_LCDC_D16, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(496.57 mm, 82.55 mm): Symbol U1 Pin 1N8 [AVSS1_1N8, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(196.85 mm, 463.55 mm): Symbol U1 Pin R2 [VO_LCDC_D11, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(496.57 mm, 85.09 mm): Symbol U1 Pin 1N10 [AVSS1_1N10, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(496.57 mm, 87.63 mm): Symbol U1 Pin 1N11 [VSS_1N11, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(496.57 mm, 90.17 mm): Symbol U1 Pin 1N12 [VSS_1N12, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(496.57 mm, 92.71 mm): Symbol U1 Pin 1N14 [AVSS2_1N14, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(242.57 mm, 443.23 mm): Symbol U1 Pin T2 [VO_LCDC_D17, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(496.57 mm, 95.25 mm): Symbol U1 Pin 1N15 [AVSS2_1N15, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(196.85 mm, 466.09 mm): Symbol U1 Pin T3 [VO_LCDC_D12, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(496.57 mm, 97.79 mm): Symbol U1 Pin AA26 [AVSS2_AA26, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(496.57 mm, 100.33 mm): Symbol U1 Pin AA27 [VSS_AA27, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(496.57 mm, 102.87 mm): Symbol U1 Pin 1P1 [AVSS1_1P1, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(242.57 mm, 445.77 mm): Symbol U1 Pin AC2 [VO_LCDC_D18, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(496.57 mm, 105.41 mm): Symbol U1 Pin 1P2 [AVSS1_1P2, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(496.57 mm, 107.95 mm): Symbol U1 Pin 1P4 [AVSS1_1P4, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(496.57 mm, 110.49 mm): Symbol U1 Pin 1P5 [AVSS1_1P5, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(496.57 mm, 113.03 mm): Symbol U1 Pin 1P6 [AVSS1_1P6, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(242.57 mm, 448.31 mm): Symbol U1 Pin W2 [VO_LCDC_D19, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(496.57 mm, 115.57 mm): Symbol U1 Pin 1P8 [AVSS1_1P8, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(496.57 mm, 118.11 mm): Symbol U1 Pin 1P9 [AVSS1_1P9, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(496.57 mm, 120.65 mm): Symbol U1 Pin 1P10 [AVSS1_1P10, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(496.57 mm, 123.19 mm): Symbol U1 Pin 1P11 [VSS_1P11, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(242.57 mm, 450.85 mm): Symbol U1 Pin Y3 [VO_LCDC_D20, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(496.57 mm, 125.73 mm): Symbol U1 Pin 1P13 [VSS_1P13, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(496.57 mm, 128.27 mm): Symbol U1 Pin AB25 [AVSS2_AB25, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(496.57 mm, 130.81 mm): Symbol U1 Pin AC3 [AVSS1_AC3, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(496.57 mm, 133.35 mm): Symbol U1 Pin 1R1 [AVSS1_1R1, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(242.57 mm, 453.39 mm): Symbol U1 Pin U2 [VO_LCDC_D21, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(496.57 mm, 135.89 mm): Symbol U1 Pin 1R2 [AVSS1_1R2, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(496.57 mm, 138.43 mm): Symbol U1 Pin 1R4 [AVSS1_1R4, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(496.57 mm, 140.97 mm): Symbol U1 Pin 1R5 [AVSS1_1R5, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(242.57 mm, 455.93 mm): Symbol U1 Pin AA1 [VO_LCDC_D22, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(496.57 mm, 143.51 mm): Symbol U1 Pin 1R6 [AVSS1_1R6, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(242.57 mm, 458.47 mm): Symbol U1 Pin AA2 [VO_LCDC_D23, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(242.57 mm, 461.01 mm): Symbol U1 Pin N3 [VO_LCDC_DEN, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(242.57 mm, 463.55 mm): Symbol U1 Pin M2 [VO_LCDC_HSYNC, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(242.57 mm, 466.09 mm): Symbol U1 Pin M3 [VO_LCDC_VSYNC, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(542.29 mm, 74.93 mm): Symbol U1 Pin 1R8 [AVSS1_1R8, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(542.29 mm, 77.47 mm): Symbol U1 Pin 1R9 [AVSS1_1R9, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(542.29 mm, 80.01 mm): Symbol U1 Pin 1R10 [AVSS1_1R10, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(542.29 mm, 82.55 mm): Symbol U1 Pin 1R12 [VSS_1R12, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(542.29 mm, 85.09 mm): Symbol U1 Pin 1R14 [VSS_1R14, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(542.29 mm, 87.63 mm): Symbol U1 Pin AD3 [AVSS1_AD3, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(542.29 mm, 90.17 mm): Symbol U1 Pin AD25 [AVSS2_AD25, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(542.29 mm, 92.71 mm): Symbol U1 Pin AE2 [AVSS1_AE2, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(542.29 mm, 95.25 mm): Symbol U1 Pin AE3 [AVSS1_AE3, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(542.29 mm, 97.79 mm): Symbol U1 Pin AE4 [AVSS1_AE4, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(542.29 mm, 100.33 mm): Symbol U1 Pin AE5 [AVSS1_AE5, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(542.29 mm, 102.87 mm): Symbol U1 Pin AE6 [AVSS1_AE6, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(542.29 mm, 105.41 mm): Symbol U1 Pin AE7 [AVSS1_AE7, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(542.29 mm, 107.95 mm): Symbol U1 Pin AE8 [AVSS1_AE8, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(542.29 mm, 110.49 mm): Symbol U1 Pin AE9 [AVSS1_AE9, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(542.29 mm, 113.03 mm): Symbol U1 Pin AE10 [AVSS1_AE10, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(542.29 mm, 115.57 mm): Symbol U1 Pin AE11 [AVSS1_AE11, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(542.29 mm, 118.11 mm): Symbol U1 Pin AE12 [AVSS1_AE12, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(542.29 mm, 120.65 mm): Symbol U1 Pin AE13 [AVSS1_AE13, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(542.29 mm, 123.19 mm): Symbol U1 Pin AE14 [AVSS1_AE14, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(542.29 mm, 125.73 mm): Symbol U1 Pin AE21 [VSS_AE21, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(542.29 mm, 128.27 mm): Symbol U1 Pin AE25 [VSS_AE25, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(542.29 mm, 130.81 mm): Symbol U1 Pin AF24 [VSS_AF24, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(542.29 mm, 133.35 mm): Symbol U1 Pin AG1 [AVSS1_AG1, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(542.29 mm, 135.89 mm): Symbol U1 Pin AG15 [VSS_AG15, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(542.29 mm, 138.43 mm): Symbol U1 Pin AG26 [VSS_AG26, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(492.76 mm, 265.43 mm): Symbol U1 Pin AG7 [MIPI_CSI_RX0_CLK0N, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(542.29 mm, 140.97 mm): Symbol U1 Pin AG27 [AVSS2_AG27, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(492.76 mm, 267.97 mm): Symbol U1 Pin AF7 [MIPI_CSI_RX0_CLK0P, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(492.76 mm, 270.51 mm): Symbol U1 Pin 1R7 [MIPI_CSI_RX0_CLK1N, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(492.76 mm, 273.05 mm): Symbol U1 Pin 1P7 [MIPI_CSI_RX0_CLK1P, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(492.76 mm, 275.59 mm): Symbol U1 Pin AG9 [MIPI_CSI_RX0_D0N, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(492.76 mm, 278.13 mm): Symbol U1 Pin AF9 [MIPI_CSI_RX0_D0P, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(492.76 mm, 280.67 mm): Symbol U1 Pin AG8 [MIPI_CSI_RX0_D1N, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(492.76 mm, 283.21 mm): Symbol U1 Pin AF8 [MIPI_CSI_RX0_D1P, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(492.76 mm, 285.75 mm): Symbol U1 Pin AG6 [MIPI_CSI_RX0_D2N, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(492.76 mm, 288.29 mm): Symbol U1 Pin AF6 [MIPI_CSI_RX0_D2P, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(492.76 mm, 290.83 mm): Symbol U1 Pin AG5 [MIPI_CSI_RX0_D3N, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(492.76 mm, 293.37 mm): Symbol U1 Pin AF5 [MIPI_CSI_RX0_D3P, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(546.10 mm, 265.43 mm): Symbol U1 Pin AG2 [MIPI_CSI_RX1_CLK0N, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(546.10 mm, 267.97 mm): Symbol U1 Pin AF2 [MIPI_CSI_RX1_CLK0P, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(546.10 mm, 270.51 mm): Symbol U1 Pin 1R3 [MIPI_CSI_RX1_CLK1N, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(546.10 mm, 273.05 mm): Symbol U1 Pin 1P3 [MIPI_CSI_RX1_CLK1P, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(546.10 mm, 275.59 mm): Symbol U1 Pin AG4 [MIPI_CSI_RX1_D0N, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(546.10 mm, 278.13 mm): Symbol U1 Pin AF4 [MIPI_CSI_RX1_D0P, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(546.10 mm, 280.67 mm): Symbol U1 Pin AG3 [MIPI_CSI_RX1_D1N, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(546.10 mm, 283.21 mm): Symbol U1 Pin AF3 [MIPI_CSI_RX1_D1P, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(546.10 mm, 285.75 mm): Symbol U1 Pin AF1 [MIPI_CSI_RX1_D2N, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(546.10 mm, 288.29 mm): Symbol U1 Pin AE1 [MIPI_CSI_RX1_D2P, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(546.10 mm, 290.83 mm): Symbol U1 Pin AD2 [MIPI_CSI_RX1_D3N, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(546.10 mm, 293.37 mm): Symbol U1 Pin AD1 [MIPI_CSI_RX1_D3P, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(647.70 mm, 63.50 mm): Symbol U1 Pin C10 [DDR3_A0, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(647.70 mm, 66.04 mm): Symbol U1 Pin C18 [DDR3_A1, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(647.70 mm, 68.58 mm): Symbol U1 Pin 1B6 [DDR3_A2, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(647.70 mm, 71.12 mm): Symbol U1 Pin B12 [DDR3_A3, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(647.70 mm, 73.66 mm): Symbol U1 Pin A10 [DDR3_A4, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(647.70 mm, 76.20 mm): Symbol U1 Pin B18 [DDR3_A5, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(647.70 mm, 78.74 mm): Symbol U1 Pin B10 [DDR3_A6, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(647.70 mm, 81.28 mm): Symbol U1 Pin B9 [DDR3_A7, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(647.70 mm, 83.82 mm): Symbol U1 Pin B19 [DDR3_A8, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(647.70 mm, 86.36 mm): Symbol U1 Pin A15 [DDR3_A9, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(647.70 mm, 88.90 mm): Symbol U1 Pin C16 [DDR3_A10, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(647.70 mm, 91.44 mm): Symbol U1 Pin 1A8 [DDR3_A11, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(647.70 mm, 93.98 mm): Symbol U1 Pin 1A9 [DDR3_A12, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(647.70 mm, 96.52 mm): Symbol U1 Pin B15 [DDR3_A13, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(647.70 mm, 99.06 mm): Symbol U1 Pin A18 [DDR3_A14, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(647.70 mm, 101.60 mm): Symbol U1 Pin 1B8 [DDR3_A15, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(647.70 mm, 104.14 mm): Symbol U1 Pin 1A6 [DDR3_BA0, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(647.70 mm, 106.68 mm): Symbol U1 Pin 1A10 [DDR3_BA1, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(647.70 mm, 109.22 mm): Symbol U1 Pin 1B7 [DDR3_BA2, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(647.70 mm, 111.76 mm): Symbol U1 Pin C12 [DDR3_CKE, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(647.70 mm, 114.30 mm): Symbol U1 Pin B17 [DDR3_CS0N, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(647.70 mm, 116.84 mm): Symbol U1 Pin C11 [DDR3_CS1N, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(647.70 mm, 119.38 mm): Symbol U1 Pin C17 [DDR3_ODT0, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(647.70 mm, 121.92 mm): Symbol U1 Pin B11 [DDR3_ODT1, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(647.70 mm, 124.46 mm): Symbol U1 Pin 1A7 [DDR3_RASN, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(647.70 mm, 127.00 mm): Symbol U1 Pin B16 [DDR3_CASN, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(647.70 mm, 129.54 mm): Symbol U1 Pin 1B10 [DDR3_WEN, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(647.70 mm, 132.08 mm): Symbol U1 Pin 1B11 [DDR3_RESETN, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(647.70 mm, 134.62 mm): Symbol U1 Pin A13 [DDR3_CLKP, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(647.70 mm, 137.16 mm): Symbol U1 Pin B13 [DDR3_CLKN, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(647.70 mm, 139.70 mm): Symbol U1 Pin B6 [DDR3_DQ0, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(647.70 mm, 142.24 mm): Symbol U1 Pin 1B3 [DDR3_DQS0N, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(647.70 mm, 144.78 mm): Symbol U1 Pin 1A3 [DDR3_DQS0P, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(647.70 mm, 147.32 mm): Symbol U1 Pin C5 [DDR3_DQ1, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(647.70 mm, 149.86 mm): Symbol U1 Pin 1B1 [DDR3_DQS1N, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(647.70 mm, 152.40 mm): Symbol U1 Pin 1A1 [DDR3_DQS1P, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(647.70 mm, 154.94 mm): Symbol U1 Pin A8 [DDR3_DQ2, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(647.70 mm, 157.48 mm): Symbol U1 Pin 1B13 [DDR3_DQS2N, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(693.42 mm, 63.50 mm): Symbol U1 Pin 1A13 [DDR3_DQS2P, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(693.42 mm, 66.04 mm): Symbol U1 Pin B5 [DDR3_DQ3, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(693.42 mm, 68.58 mm): Symbol U1 Pin 1B15 [DDR3_DQS3N, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(693.42 mm, 71.12 mm): Symbol U1 Pin 1A15 [DDR3_DQS3P, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(693.42 mm, 73.66 mm): Symbol U1 Pin B8 [DDR3_DQ4, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(693.42 mm, 76.20 mm): Symbol U1 Pin C6 [DDR3_DQ5, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(693.42 mm, 78.74 mm): Symbol U1 Pin C8 [DDR3_DQ6, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(693.42 mm, 81.28 mm): Symbol U1 Pin A6 [DDR3_DQ7, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(693.42 mm, 83.82 mm): Symbol U1 Pin B2 [DDR3_DQ8, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(693.42 mm, 86.36 mm): Symbol U1 Pin B3 [DDR3_DQ9, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(693.42 mm, 88.90 mm): Symbol U1 Pin C1 [DDR3_DQ10, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(693.42 mm, 91.44 mm): Symbol U1 Pin A3 [DDR3_DQ11, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(693.42 mm, 93.98 mm): Symbol U1 Pin B1 [DDR3_DQ12, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(693.42 mm, 96.52 mm): Symbol U1 Pin A4 [DDR3_DQ13, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(647.70 mm, 266.70 mm): Symbol U1 Pin L1 [I2S0_LRCK_M0, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(693.42 mm, 101.60 mm): Symbol U1 Pin B4 [DDR3_DQ15, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(693.42 mm, 104.14 mm): Symbol U1 Pin B22 [DDR3_DQ16, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(647.70 mm, 269.24 mm): Symbol U1 Pin K2 [I2S0_MCLK_M0, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(693.42 mm, 106.68 mm): Symbol U1 Pin A22 [DDR3_DQ17, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(693.42 mm, 109.22 mm): Symbol U1 Pin C20 [DDR3_DQ18, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(693.42 mm, 111.76 mm): Symbol U1 Pin C22 [DDR3_DQ19, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(647.70 mm, 271.78 mm): Symbol U1 Pin L3 [I2S0_SCLK_M0, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(693.42 mm, 114.30 mm): Symbol U1 Pin B20 [DDR3_DQ20, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(693.42 mm, 116.84 mm): Symbol U1 Pin C23 [DDR3_DQ21, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(647.70 mm, 274.32 mm): Symbol U1 Pin J2 [I2S0_SDI0_M0, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(693.42 mm, 119.38 mm): Symbol U1 Pin A20 [DDR3_DQ22, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(693.42 mm, 121.92 mm): Symbol U1 Pin B23 [DDR3_DQ23, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(647.70 mm, 276.86 mm): Symbol U1 Pin K3 [I2S0_SDO0_M0, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(693.42 mm, 124.46 mm): Symbol U1 Pin B26 [DDR3_DQ24, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(693.42 mm, 127.00 mm): Symbol U1 Pin A24 [DDR3_DQ25, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(647.70 mm, 279.40 mm): Symbol U1 Pin J1 [I2S0_SDO1_M0, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(693.42 mm, 129.54 mm): Symbol U1 Pin C26 [DDR3_DQ26, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(693.42 mm, 132.08 mm): Symbol U1 Pin A25 [DDR3_DQ27, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(693.42 mm, 134.62 mm): Symbol U1 Pin B27 [DDR3_DQ28, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(647.70 mm, 281.94 mm): Symbol U1 Pin L2 [I2S0_SDO2_M0, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(693.42 mm, 137.16 mm): Symbol U1 Pin B25 [DDR3_DQ29, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(693.42 mm, 139.70 mm): Symbol U1 Pin C27 [DDR3_DQ30, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(647.70 mm, 284.48 mm): Symbol U1 Pin 1M2 [I2S0_SDO3_M0, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(693.42 mm, 142.24 mm): Symbol U1 Pin B24 [DDR3_DQ31, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(693.42 mm, 144.78 mm): Symbol U1 Pin B7 [DDR3_DM0, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(647.70 mm, 287.02 mm): Symbol U1 Pin F2 [I2S1_LRCK_M1, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(693.42 mm, 147.32 mm): Symbol U1 Pin A2 [DDR3_DM1, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(693.42 mm, 149.86 mm): Symbol U1 Pin B21 [DDR3_DM2, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(647.70 mm, 289.56 mm): Symbol U1 Pin H3 [I2S1_MCLK_M1, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(693.42 mm, 152.40 mm): Symbol U1 Pin A26 [DDR3_DM3, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(647.70 mm, 292.10 mm): Symbol U1 Pin G1 [I2S1_SCLK_M1, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(693.42 mm, 157.48 mm): Symbol U1 Pin 1C9 [DDR_VREFOUT, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(693.42 mm, 266.70 mm): Symbol U1 Pin E2 [I2S1_SDI0_M1, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(693.42 mm, 269.24 mm): Symbol U1 Pin D1 [I2S1_SDO0_M1, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(693.42 mm, 271.78 mm): Symbol U1 Pin G3 [I2S1_SDO1_M1, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(693.42 mm, 274.32 mm): Symbol U1 Pin G2 [I2S1_SDO2_M1, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(693.42 mm, 276.86 mm): Symbol U1 Pin H2 [I2S1_SDO3_M1, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(693.42 mm, 279.40 mm): Symbol U1 Pin V27 [I2S2_LRCK_M0, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(693.42 mm, 281.94 mm): Symbol U1 Pin W25 [I2S2_MCLK_M0, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(693.42 mm, 284.48 mm): Symbol U1 Pin W26 [I2S2_SCLK_M0, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(693.42 mm, 287.02 mm): Symbol U1 Pin 1J15 [I2S2_SDI_M0, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(693.42 mm, 289.56 mm): Symbol U1 Pin 1H15 [I2S2_SDO_M0, Bidirectional, Line]
+
+ ** ERC messages: 475  Errors 475  Warnings 0

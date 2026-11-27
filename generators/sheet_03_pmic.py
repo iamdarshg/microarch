@@ -281,7 +281,13 @@ def build(sch):
            italic=True)
     S.text("from these very pins; joining them would make the part"
            " self-starting.", 340.0, 70.0, size=1.016, italic=True)
-    S.decouple("VCC3V3_SYS", 340.0, 80.0, ["10uF", "10uF"], ["C331", "C332"])
+    # C331 is NOT free: the 32.768 kHz crystal's load cap on PMIC_XOUT already
+    # uses it (see the 32k section above), so asking for it here gave two parts
+    # the same reference and the BOM then listed C331 twice -- once as 22pF and
+    # once as 10uF. Only C332 actually existed, so the "2 x 10uF bulk at
+    # VCC1/VCC9" claimed on this page was really 1 x 10uF. The second bulk cap
+    # is now C333, which the reference scan shows unused.
+    S.decouple("VCC3V3_SYS", 340.0, 80.0, ["10uF", "10uF"], ["C332", "C333"])
     S.decouple("VCC3V3_SYS", 440.0, 80.0, ["2.2uF"], ["C327"])
     S.text("2 x 10uF bulk at VCC1/VCC9. VCC_RTC (pin 45) must be the highest"
            " voltage in the RK809:", 340.0, 104.0, size=1.016, italic=True)
