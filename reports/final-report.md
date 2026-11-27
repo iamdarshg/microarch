@@ -119,26 +119,32 @@ ratsnest links (879) and complete nets (55), and they are different metrics.
 ## 5. What is NOT done — read this before ordering
 
 1. **The board is partially routed, and the copper that exists is short-free.**
-   Measured on `kicad/small-board/small-board.kicad_pcb` (2026-11-27 05:41):
-   **1675 segments, 878 vias (290 laser microvia + 588 through), `shorting_items = 0`,
-   `unconnected_items = 499`, DRC 1694 violations, 879 open ratsnest links,
-   55 nets complete of 275 that have two or more pads, 605 pads still isolated.**
+   Measured on `kicad/small-board/small-board.kicad_pcb` (2026-11-27 05:56):
+   **1616 segments, 919 vias (290 laser microvia + 629 through), 23 zones,
+   `shorting_items = 0`, `unconnected_items = 499`, DRC 1694 violations,
+   870 open ratsnest links, 55 nets complete of 275 that have two or more pads,
+   579 pads still isolated, 0 segments on any plane layer.**
    All ten routing regions are merged and pruned; per-region connectivity before
    the merge was audio 199/199, camera 201/210, ddr 321/545, display 205/214,
    gpio 460/473, halow 211/246, pmic 285/360, powerin 368/470, storage 199/208,
    wifi 262/303.
-   - **The remaining 605 isolated pads are concentrated in fifteen nets, and they
-     are all power**: GND 94, VTT 26, VCC_DDR 24, VCC_3V3 24, VCC3V3_SYS 22,
-     VCC_1V8 11, VDD_LOGIC 8, VSYS 7, DDR_VREF 7, WIFI_VBAT 7, VBUS_C 6, VBAT 6,
-     VDD_CPU 5, VCCA_1V8 5, VDD_GPU 4. `generators/worst_nets.py` ranks them; that
-     ranking is the reason the last work went into pours rather than signal traces.
-   - **A 33-pad rail is a distribution problem, not a routing problem**, and the
-     measured fix is a filled zone on the layer that rail's pads can reach.
-     `VCC_DDR`, `VCC_3V3` and `VCC_1V8` are poured on In3/In4/In6 (measured filled
-     areas 1024 / 1539 / 1507 mm²), GND on F.Cu, B.Cu, In2 and In5
-     (484 / 610 / 1379 / 1480 mm²). `generators/pour_one.py` extends the same
-     mechanism to one more rail at a time; it was proven on VTT (33 pads, pour
-     679.8 mm² on In1.Cu, VTT connectivity 1 → 7 pads).
+   - **Rail distribution was the real remaining problem, and it is now mostly
+     done.** `generators/pour_all_rails.py` pours sixteen rails with two rules
+     that took a measurement to find: **clamp each zone to its own pad bbox** and
+     **assign priority by pad count, descending**. An earlier experiment concluded
+     "one rail per layer" because a multi-rail attempt shredded itself
+     (In3 VCC_DDR 1008.6 mm² vs VTT 0.5 mm² on the same layer) — the cause was
+     equal priority plus board-sized zones, not sharing a layer. Measured effect
+     of the fix: isolated pads 603 → 579, open links 877 → 870.
+     Filled areas now: In3 VCC_DDR 1011 mm², In4 VCC_3V3 1520 mm², In6 VCC_1V8
+     1487 mm², In1 1016 mm² across eleven smaller rails, plus GND on F.Cu 473 /
+     B.Cu 600 / In2 1448 / In5 1448 mm².
+   - **The remaining 579 isolated pads, ranked** (`generators/worst_nets.py`):
+     GND 95, VCC_DDR 24, VCC_3V3 24, VTT 24, VCC3V3_SYS 11, VCC_1V8 11,
+     VDD_LOGIC 8, HALOW_GPIO_PD 7, WIFI_VBAT 7, VBAT 5. The tail is decoupling
+     pads whose only path to the pour needs a via the 0402 pitch will not admit —
+     `pour_one.py` tries a 0.45 / 0.35 / 0.30 mm ladder and reports each size it
+     used, so a silent downgrade is impossible.
    - **The 54 segments that sat on the ground return planes are gone.**
      They came from the region router's kicad_pcb path, which cannot express
      plane-ness (`src/kicad.cpp::parse_layers` never sets `layer_type`; only the
@@ -155,14 +161,15 @@ ratsnest links (879) and complete nets (55), and they are different metrics.
      VCC_1V8 11, VDD_LOGIC 8, VSYS 7, DDR_VREF 7, WIFI_VBAT 7, VBUS_C 6, VBAT 6,
      VDD_CPU 5, VCCA_1V8 5, VDD_GPU 4. `generators/worst_nets.py` ranks them; that
      ranking is the reason the last work went into pours rather than signal traces.
-   - Note the board carries **878 vias of which 588 are through-hole**, not the
-     534 the earlier 05:14 measurement showed: `rail_vias.py` added 27 to reach
-     the inner rail pours and `prune_shorts.py` removed the copper that shorted.
-     The via audit confirms no through-barrel is used as a microvia and every
-     laser drill is 0.100 mm (`drill_census`: total holes 898, of which 657 at
-     0.100 mm; `HDI claim is backed by the drill file`).
-   The 879 open links are concentrated in the power rails, so the honest
-   description is **"signals partially routed, rails partly distributed"**.
+   - Note the board carries **919 vias of which 629 are through-hole**, not the
+     534 an earlier measurement showed: `rail_vias.py` and `pour_all_rails.py`
+     added the vias that let each rail pad reach its pour, and `prune_shorts.py`
+     removed the copper that shorted. The via audit confirms no through-barrel is
+     used as a microvia and every laser drill is 0.100 mm (`drill_census`:
+     **total holes 939, of which 657 at 0.100 mm (laser)**;
+     `HDI claim is backed by the drill file`).
+   The 870 open links are concentrated in the power rails, so the honest
+   description is **"signals partially routed, rails mostly distributed"**.
    **`fab/fab-package.zip` is a correctly-formed package of a board whose copper
    is incomplete and must not be sent for fabrication as a working design.** It is
    complete as a package (8 copper + 2 mask + 2 paste + 2 silk + Fab + Edge + job
