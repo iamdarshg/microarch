@@ -156,11 +156,11 @@ connection; higher because one group can hold several), and nets complete 40 of
 
 1. **The board is partially routed, and the copper that exists is short-free and
    clearance-clean.** Measured on `kicad/small-board/small-board.kicad_pcb`
-   (2026-11-27 08:18): **851 segments, 704 vias (352 laser microvia + 352
-   through), 23 zones, `shorting_items = 0`, `unconnected_items = 499`,
-   DRC 603 violations, 753 open ratsnest links, 40 nets complete of 275 that have
-   two or more pads, 0 segments on any plane layer, no copper closer than
-   0.09 mm to another net.**
+   (2026-11-27 09:33): **868 segments, 707 vias (352 laser microvia + 355
+   through), 24 zones, `shorting_items = 0`, `unconnected_items = 499`,
+   DRC 601 violations (FAB 31 / ROUTING 824 / COSMETIC 244), 753 open ratsnest
+   links, 40 nets complete of 275 that have two or more pads, 0 segments on any
+   plane layer, no copper closer than 0.089 mm to another net.**
    All ten routing regions are merged and pruned; per-region connectivity before
    the merge was audio 199/199, camera 201/210, ddr 321/545, display 205/214,
    gpio 460/473, halow 211/246, pmic 285/360, powerin 368/470, storage 199/208,
