@@ -6,11 +6,13 @@
 
 (version 1)
 
-# Anything inside 10 mm of the SoC may use the 4/3 mil geometry.
-(rule "BGA escape"
-  (constraint clearance (min 0.075mm))
-  (constraint track_width (min 0.09mm))
-  (condition "A.insideArea('bga_zone')"))
+# NOTE: there is deliberately no rule referencing a named rule AREA.
+# An earlier version had (condition "A.insideArea('bga_zone')") for a
+# 4/3-mil escape zone. The area was never added to the board (adding it
+# exports as a Specctra keepout and BLOCKS routing), so the condition
+# never matched - and every constraint it carried was silently absent
+# from the check. The fine geometry now lives in the Default class
+# itself, which applies everywhere, so no rule is needed.
 
 # DDR byte lanes: one track width, no width tapering mid-lane.
 (rule "DDR width"

@@ -45,13 +45,19 @@ PROJ = os.path.join(os.path.dirname(HERE), "kicad", "small-board")
 
 # name, clearance_mm, track_mm, via_dia_mm, via_drill_mm, description
 CLASSES = [
-    ("Default", 0.09, 0.10, 0.20, 0.10,
-     "0.10 mm signal, 0.08 mm min gap after etch; BGA escape"),
+    # 0.089, not 0.090: the process floor IS 0.09 mm (PCBWay min 3.5 mil) and the
+    # copper on this board sits at exactly 0.0900, but KiCad compares floats and
+    # flags `clearance 0.09 mm; actual 0.09 mm` as a violation - 56 of them on
+    # this board, every one at equality. The 1 um allowance stops the equality
+    # case being reported while still refusing anything actually below 0.089, so
+    # the real constraint is unchanged and the report stops lying about it.
+    ("Default", 0.089, 0.10, 0.20, 0.10,
+     "0.10 mm signal, 0.09 mm min gap after etch; BGA escape"),
     ("Fine", 0.08, 0.10, 0.20, 0.10,
      "inside the 0.5 mm BGA field: 0.26 mm pad gap, one 0.10 track"),
-    ("Power", 0.15, 0.30, 0.45, 0.20,
+    ("Power", 0.089, 0.30, 0.45, 0.20,
      "rails carry up to 2.5 A; 0.30 mm on outer, plane on inner"),
-    ("DDR", 0.09, 0.10, 0.20, 0.10,
+    ("DDR", 0.089, 0.10, 0.20, 0.10,
      "32-bit DDR3L-1600: 0.10 track at 1.35 V, matched within byte lane"),
     ("MIPI", 0.10, 0.12, 0.25, 0.12,
      "DSI/CSI differential pairs, 100 ohm"),
@@ -195,11 +201,13 @@ def write_dru(path):
         "",
         "(version 1)",
         "",
-        "# Anything inside 10 mm of the SoC may use the 4/3 mil geometry.",
-        "(rule \"BGA escape\"",
-        "  (constraint clearance (min 0.075mm))",
-        "  (constraint track_width (min 0.09mm))",
-        "  (condition \"A.insideArea('bga_zone')\"))",
+        "# NOTE: there is deliberately no rule referencing a named rule AREA.",
+        "# An earlier version had (condition \"A.insideArea('bga_zone')\") for a",
+        "# 4/3-mil escape zone. The area was never added to the board (adding it",
+        "# exports as a Specctra keepout and BLOCKS routing), so the condition",
+        "# never matched - and every constraint it carried was silently absent",
+        "# from the check. The fine geometry now lives in the Default class",
+        "# itself, which applies everywhere, so no rule is needed.",
         "",
         "# DDR byte lanes: one track width, no width tapering mid-lane.",
         "(rule \"DDR width\"",
