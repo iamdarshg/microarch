@@ -733,3 +733,77 @@ VCC_3V3 on In4, VCC_1V8 on In6) their second and third centre vias with
 `pour_one.py` moved the board from 753 to **752 open links and 938 to 939
 connected pads** -- real but small, because a pour already joins every pad it
 physically reaches and the remaining pads are the ones it cannot.
+
+## MIPI lanes: four router attempts, and the measurement that reframes the task (2026-11-28)
+
+The user asked (m12189) for DSI fully connected at 1080p60 and one camera lane at its
+maximum rate. Bandwidth is settled and documented in `docs/dsi-csi-bandwidth.md`
+(4 x 1.2 Gbps = 4.80 Gbps gross against 2.986 Gbps of RGB888 1080p60 payload). Physical
+connectivity is not: **all 20 differential lane nets are fanout stubs**, measured by
+`generators/lane_conn.py` as a zero-gap union-find over pads/tracks/vias, which reports
+**0 of 20 electrically complete**, i.e. two islands per net, one at the SoC ball and one
+at the FPC finger.
+
+### Why the earlier number said otherwise
+`generators/lane_drc.py` labelled a pair "routed" when both polarities carried more than
+0.5 mm of track. A 1.0 mm fanout stub at each end sums to 2.0 mm and passed, while
+DSI_D1P had 18.992 mm of empty space between its two ends. **Track length cannot
+distinguish a route from a stub**; only an island test can. `lane_drc.py` is kept because
+its per-polarity length and width census is still useful, but its `state` column must not
+be quoted.
+
+### The four attempts, each a measured dead end
+1. `route_lanes.py` v1: blind multi-source Dijkstra with the goal heuristic multiplied by
+   zero (`math.hypot(ni-0, nj-0) * 0`) -- 421x421 x 3 layers, ran 10+ minutes, closed
+   0 of 20. Fixed to call `route_short.py`'s tested `astar()`.
+2. v2 required start and goal on the same layer (`if L != L2: continue`), which rejects
+   every real lane: the SoC side is on In1 after its fanout via, the finger is on F.Cu.
+   Measured on DSI_D0P: **In1 is 80.9 % free and both pads are inside the 143,406-cell
+   region reachable from that via**, so the route existed and the filter hid it.
+3. The exact verifier then caught a real defect in my own code: the path terminated at a
+   *grid cell* rather than the pad centre, i.e. up to 0.07 mm short -- visually routed,
+   electrically open.
+4. `route_lanes2.py` (single-layer In1 route + via-in-pad at the finger) failed on goals
+   three times, each fixed for a measured reason: a single centre cell is an island inside
+   the inflated blocked field (17 of 20 "no path" although In1 is 80.9 % free); the whole
+   pad rectangle is too permissive because a 0.20 mm via needs 0.189 mm to a neighbour
+   whose pad edge is 0.200 mm away, leaving 0.011 mm of X freedom (8 refusals); the
+   centre column with the full 1.300 mm of Y freedom is the only legal goal set.
+   With those fixes it routed **20 of 20 in a dry run**.
+
+### Why 20 of 20 was wrong, and what the corridor really is
+Applying that dry run added 952 segments and produced **118 shorts and 159 crossings**: the
+verifier only saw pre-existing copper, so lanes were free to cross each other. Registering
+each completed lane as an obstacle for the next dropped the result to **1 of 20** -- the
+first lane takes the shortest path, which is the middle of the corridor, and splits the
+free space into two strips narrower than the 0.32 mm one lane needs. A congestion
+surcharge in the A* cost did not change it (still 1 of 20).
+
+`generators/corridor.py` measures the corridor itself rather than trusting either number:
+**In1 has 26.9-42.2 mm of free width at every row between y=2 and y=27, i.e. room for
+84-131 lanes.** So the corridor is not the constraint. What limits the lanes is that
+**each net has exactly one start point** -- its own fanout via at the SoC ball -- and that
+via sits in the 0.5 mm-pitch fanout field, where one lane's clearance ring closes its
+neighbours' exits. The bottleneck is the escape from the ball field, not the run across
+the board.
+
+### The connector fixes the outer end too
+`generators/fpc_gap.py` measured the fingers: J901 (DSI 30P) and J1001 (CSI 22P) are both
+**0.500 mm pitch with 0.300 mm pads, leaving 0.200 mm of copper gap**. A 0.12 mm track
+needs 0.32 mm and a 0.20 mm via needs 0.40 mm, so **nothing can leave the finger field on
+an inner layer**; every lane must escape along F.Cu and can only descend once it is clear.
+That is why the existing stubs are 1.0-3.5 mm long.
+
+### State recorded, not claimed
+The board carries the original fanout stubs and **0 shorts** (`shorting_items = 0`,
+`hole_clearance = 0`, DRC 703 with 499 unconnected). Seven shorts that appeared from the
+lane experiment were real and were pruned by `prune_shorts.py` (each was a fanout via or a
+rail stub landing inside a routed track: WIFI_REG_ON vs DDR3_DQ13/DQ15, HALOW_MISO vs
+VDDA_0V9, DDR_RZQ vs DDR3_DQ2, SDIO_D0 vs SDIO_CLK, HALOW_BUSY vs VDDA_0V9, VCC_DDR vs
+DDR3_A9). The lane work is therefore a documented negative result, not shipped copper.
+
+### What would actually close it
+Route the 20 lanes as a **bundle**, not one at a time: assign each lane a monotonic X
+offset from its ball as it leaves, so the escape is a fan-out *pattern* rather than 20
+independent shortest paths. That is a different algorithm from A* per net and is the one
+honest next step; it has not been written.
