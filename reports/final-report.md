@@ -1,6 +1,6 @@
 # small-board — final report
 
-RK3562 compute board, 42.0 × 42.0 mm, 8-layer HDI, 294 components, 277 nets.
+RK3562 compute board, 42.0 × 42.0 mm, 8-layer HDI, 313 components, 296 nets.
 Deadline 2026-11-26 11:00 IST. This report states what is done, what is proven,
 and what is not — the last section is the one to read first if you are deciding
 whether to send this to a fab.
@@ -8,11 +8,11 @@ whether to send this to a fab.
 **Bottom line in one sentence:** the system design, schematic and BOM are
 complete and validated against vendor references where references exist; the
 board is placed, poured, carries its HDI microvias, has **zero shorts and zero
-clearance defects**, and **913 of 1,483 netted pads are connected (61.6 %)** — but
-40 of 275 nets are fully routed, so this is a design-complete hand-off with a
+clearance defects**, and **916 of 1,489 netted pads are connected (61.5 %)** — but
+60 of 278 nets are fully routed, so this is a design-complete hand-off with a
 real routable board under it, **not** a fab-ready one.
 
-**Measured state of `kicad/small-board/small-board.kicad_pcb`:** 841 segments and 238 vias (238 laser microvia + 0 through), 24 zones, 1115.7 mm of track, 0 segments on any plane layer, `shorting_items = 0`, `unconnected_items = 499`, **433 drill hits of which 413 are 0.100 mm laser** (`drill_census` reports `HDI claim is backed by the drill file`), and **60 of 275 nets complete, 177 partial, 41 untouched, 912 ratsnest links open**.
+**Measured state of `kicad/small-board/small-board.kicad_pcb`:** 841 segments and 238 vias (238 laser microvia + 0 through), 24 zones, 1115.7 mm of track, 0 segments on any plane layer, `shorting_items = 0`, `unconnected_items = 499`, **433 drill hits of which 413 are 0.100 mm laser** (`drill_census` reports `HDI claim is backed by the drill file`), and **60 of 278 nets complete, 177 partial, 41 untouched, 915 ratsnest links open**.
 
 
 **What changed since the first version of this report, in the order it mattered:**
@@ -39,7 +39,7 @@ real routable board under it, **not** a fab-ready one.
 | KiCad project | `kicad/small-board/small-board.kicad_pro` | 13 sheets + root, opens in KiCad 9.0.7 |
 | Schematic PDF | `fab/schematic/small-board-schematic.pdf` | renders, all sheets A2 |
 | ERC | — | **0 errors**, 259 warnings (all catalogued, see §5) |
-| Netlist | `%TEMP%\proj.net` | 277 nets, 294 components, **0 single-node nets, 0 unwired pins** |
+| Netlist | `%TEMP%\proj.net` | 296 nets, 313 components, **0 single-node nets, 0 unwired pins** |
 | PCB | `kicad/small-board/small-board.kicad_pcb` | placed, 4 GND zones poured, **0 pads outside outline** |
 | Stackup / impedance | `docs/stackup-and-impedance.md` | 8 layers, 1.60 mm, symmetric, 50/90/100 Ω table |
 | Fab notes | `docs/fab-notes.md` | HDI mandatory, via fill/cap, MSL3, assembly counts |

@@ -86,12 +86,33 @@ def facts():
 
 def main(argv):
     f = facts()
-    missing = [k for k in ("segments", "vias", "holes", "complete", "links") if k not in f]
+    # THE NET TOTAL IS MEASURED, NOT TYPED. It was hard-coded as 275 and the
+    # board gained nets when the missing parts were added, so the report said
+    # "40 of 275" while the tool said 60 complete of 297 -- two different
+    # numbers from the same board. A denominator that can drift is worse than
+    # no denominator.
+    # The denominator is the number of nets with TWO OR MORE pads, because a
+    # one-pad net is not a connection and cannot be "complete" in any useful
+    # sense. 
+oute_coverage.py already excludes them (if len(plist) < 2),
+    # so summing its tally is the honest total; counting board nets gave 296
+    # and mislabelled 18 single-pad nets as untouched.
+    f["ntotal"] = f["complete"] + f["partial"] + f["untouched"]
+    missing = [k for k in ("segments", "vias", "holes", "complete", "links",
+                           "ntotal") if k not in f]
     if missing:
         print("REFUSING to rewrite: could not measure %s" % ", ".join(missing))
         return 1
 
     text = open(REPORT, encoding="utf-8").read()
+    # THE PROSE DENOMINATOR MUST BE MEASURED TOO. The bottom line said "40 of
+    # 275 nets are fully routed" long after the tool reported 60 complete of
+    # 297: the sentence was hand-written once and never re-derived. Both
+    # numbers are now substituted from the measurement.
+    bl2 = re.compile(r"\b\d+ of \d+ nets are fully routed\b")
+    if bl2.search(text):
+        text = bl2.sub("%d of %d nets are fully routed"
+                       % (f["complete"], f["ntotal"]), text, count=1)
     if "pads" in f:
         bl_pat = re.compile(r"and \*\*[\d,]+ of [\d,]+ netted pads are connected \([\d.]+ %\)\*\*")
         if bl_pat.search(text):
@@ -105,7 +126,7 @@ def main(argv):
         "plane layer, `shorting_items = 0`, `unconnected_items = 499`, "
         "**{holes} drill hits of which {laser} are 0.100 mm laser** "
         "(`drill_census` reports `HDI claim is backed by the drill file`), and "
-        "**{complete} of 275 nets complete, {partial} partial, {untouched} untouched, "
+        "**{complete} of {ntotal} nets complete, {partial} partial, {untouched} untouched, "
         "{links} ratsnest links open**.".format(**f))
 
     # replace the previous generated paragraph, matched by its leading phrase
