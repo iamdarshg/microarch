@@ -8,7 +8,7 @@ fps = list(b.GetFootprints())
 tracks = list(b.GetTracks())
 seg = [t for t in tracks if t.Type() == pcbnew.PCB_TRACE_T]
 vias = [t for t in tracks if t.Type() == pcbnew.PCB_VIA_T]
-kinds = collections.Counter()
+kinds = collections.Counter({"micro": 0, "thru": 0})
 for v in vias:
     kinds["micro" if v.GetViaType() == pcbnew.VIATYPE_MICROVIA else "thru"] += 1
 spans = collections.Counter()
