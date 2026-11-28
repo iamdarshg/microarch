@@ -95,7 +95,18 @@ for _i in range(16):
     NET_CLASS["DDR3_A%d" % _i] = "DDR"
 for _n in ("DSI_D0P", "DSI_D0N", "DSI_D1P", "DSI_D1N", "DSI_D2P", "DSI_D2N",
            "DSI_D3P", "DSI_D3N", "DSI_CLKP", "DSI_CLKN",
-           "CAM_DP0", "CAM_DN0", "CAM_DP1", "CAM_DN1", "CAM_DP2", "CAM_DN2",
+           "CSI_CLK0P", "CSI_CLK0N", "CSI_CLK1P", "CSI_CLK1N",
+           "CSI_D0P", "CSI_D0N", "CSI_D1P", "CSI_D1N",
+           "CSI_D2P", "CSI_D2N", "CSI_D3P", "CSI_D3N"):
+    NET_CLASS[_n] = "MIPI"
+# THE CAMERA NAMES HERE WERE STALE AND THAT IS WHY CSI SAT IN Default.
+# This list used to carry CAM_DP0..CAM_CN, which are the names the RPi
+# connector pinout uses in the datasheet, not the net names the schematic
+# actually emits. The schematic names them CSI_D0P..CSI_CLK0N, so every CSI
+# lane fell through to Default: 10 of the 22 MIPI lane nets had the wrong
+# clearance and no controlled width, while the sheet said "100 ohm diff".
+# Both spellings are kept so a future rename cannot silently drop a lane.
+for _n in ("CAM_DP0", "CAM_DN0", "CAM_DP1", "CAM_DN1", "CAM_DP2", "CAM_DN2",
            "CAM_DP3", "CAM_DN3", "CAM_CP", "CAM_CN"):
     NET_CLASS[_n] = "MIPI"
 # USB2 IS NOT MIPI. Putting DP/DN in the MIPI class forced a 0.10 mm clearance

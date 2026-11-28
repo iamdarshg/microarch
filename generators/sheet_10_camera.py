@@ -12,10 +12,17 @@ entirely, because:
   * a second camera would need a second 22-pin connector, and the board is
     already at 42x42 mm in the stretch case.
 
-Both of RX0's clock lanes are wired to the connector's clock pair, because a
-panel/camera module may drive either; the second lane is left unconnected at the
-SoC end (`1P7`/`1R7` are no-connect) since a single-clock sensor only uses
-CLK0.
+Only RX0's CLK0 lane is wired. RX0's second clock lane (`1P7`/`1R7`) and the
+whole of RX1 (`AF4/AG4`, `AF3/AG3`, `AE1/AF1`, `AD1/AD2` for the data lanes,
+`AF2/AG2` for CLK0, `1P3/1R3` for CLK1) are no-connect, so 10 of the SoC's 24
+CSI balls are unused. That is a deliberate scope decision recorded with the
+user, not an oversight: the 22-pin RPi pinout carries exactly one receiver, so
+a second camera means a second connector, and the brief asks for one CSI FPC.
+
+An earlier revision of this docstring claimed "both of RX0's clock lanes are
+wired to the connector's clock pair" while the code below no-connected CLK1.
+The prose was wrong, the netlist was right, and a wrong comment is worse than
+no comment -- hence this correction rather than a silent edit.
 
 THE CONNECTOR IS GENUINELY STANDARD, UNLIKE THE DISPLAY ONE
 
@@ -98,8 +105,8 @@ def build(sch):
     S = Sheet(sch, PROJECT)
 
     # ------------------------------------------------------------ SoC unit 9
-    S.section("RK3562 MIPI CSI RX0  (4 lanes, 2.5 Gbps per lane)", 40.0, 52.0,
-              w=200.0)
+    S.section("RK3562 MIPI CSI RX0  (4 lanes + CLK0; RX1 and CLK1 unused)",
+              40.0, 52.0, w=200.0)
     soc = Part(S, SOC, "U1", "RK3562", 130.0, 120.0, unit=9,
                footprint=SOC_FP, description="RK3562 MIPI CSI unit")
     soc.global_nets.update(set(CSI0.values()))
