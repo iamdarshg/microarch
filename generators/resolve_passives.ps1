@@ -91,6 +91,20 @@ $JOBS = @(
        sub = "68k 1%"; subWhy = "RK809 BUCK3 divider 68k/100k = 1.348 V vs 68.1k/100k = 1.351 V (3 mV, inside the PMIC FB tolerance)" },
     @{ kind = "R"; value = "80.6k 1%";     pkg = "0402"; q = "80.6k 0402 1%";          minv = 0 },
     @{ kind = "R"; value = "140k 1%";      pkg = "0402"; q = "140k 0402 1%";           minv = 0 },
+    # TUSB320 VBUS_DET needs a 900k in series with the VBUS sense (datasheet,
+    # mandatory -- it is not a pull-up). No 900k exists in 0402 anywhere in the
+    # catalogue: a direct search returns only 0805/1206 bodies at stock 8 and 6.
+    # 909k is the E96 neighbour, 1.0 % high, which is inside the tolerance the
+    # divider function needs (VBUS_DET is a 5-28 V tolerant sense input, so the
+    # resistor sets a leakage current, not a threshold). Same treatment and same
+    # reasoning as the 260R -> 261R line above.
+    @{ kind = "R"; value = "900k 1%";      pkg = "0402"; q = "909k 0402 1%";           minv = 0
+       sub = "909k 1%"; subWhy = "TUSB320 VBUS_DET series resistor: no 900k 0402 exists (0805/1206 only, stock 8 and 6); 909k is the E96 neighbour at +1.0 %, and this part sets a sense leakage current rather than a threshold" },
+    # TPS2561 ILIM decides I_OS = 63400/R(kohm) max. 25.5k is the datasheet's
+    # worked example (2.07 A min / 2.49 A max), so the exact value is kept.
+    @{ kind = "R"; value = "25.5k 1%";     pkg = "0402"; q = "25.5k 0402 1%";          minv = 0 },
+    # 1uF on the TPS2561 input, 0603 pads on the board.
+    @{ kind = "C"; value = "1uF 10V";      pkg = "0603"; q = "1uF 0603 16V";            minv = 16 },
     @{ kind = "R"; value = "240R 1%";      pkg = "0402"; q = "240R 0402 1%";           minv = 0 },
     # 250k exists only as stock 7; 249k is the stocked E96 neighbour.
     @{ kind = "R"; value = "250k 1%";      pkg = "0402"; q = "249k 0402 1%";           minv = 0

@@ -11364,69 +11364,123 @@
 			)
 		)
 	)
+	(wire
+		(pts
+			(xy 106.68 123.19) (xy 104.14 123.19)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "634c8c1f-b03d-5512-a237-c0482bacb390")
+	)
+	(global_label "PCIE_PERST_N"
+		(shape input)
+		(at 104.14 123.19 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "a737388f-3f16-509f-a4e0-129759cc0fa3")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 104.14 123.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 106.68 120.65) (xy 104.14 120.65)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a7d2e7a7-21c3-53dc-9105-37330c3baf93")
+	)
+	(global_label "PCIE_WAKE_N"
+		(shape input)
+		(at 104.14 120.65 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "399e5636-104e-5725-b26f-4cec6843b288")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 104.14 120.65 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
 	(no_connect
 		(at 152.4 105.41)
-		(uuid "fcb4dffd-4c74-57a7-bfd6-6ac3287578e6")
-	)
-	(no_connect
-		(at 106.68 125.73)
-		(uuid "e753c316-dbfb-55c7-9660-6c8e2d7ce99d")
-	)
-	(no_connect
-		(at 106.68 130.81)
-		(uuid "b5645b45-922d-5d0e-88d9-3e48aa888bb8")
-	)
-	(no_connect
-		(at 152.4 113.03)
-		(uuid "5c56c723-617d-54f7-a47a-4341250d7102")
-	)
-	(no_connect
-		(at 152.4 110.49)
 		(uuid "c7884622-5790-5156-9a45-39ef432d00de")
 	)
 	(no_connect
-		(at 152.4 115.57)
+		(at 106.68 125.73)
 		(uuid "0e53cff8-2fe4-5842-a452-fd2917bb6af4")
 	)
 	(no_connect
-		(at 106.68 128.27)
+		(at 106.68 130.81)
 		(uuid "4177f91d-456b-5d48-977b-711f84457f02")
 	)
 	(no_connect
-		(at 152.4 107.95)
+		(at 152.4 113.03)
 		(uuid "f337520c-d21b-584e-a51f-398717a78c49")
 	)
 	(no_connect
-		(at 152.4 125.73)
+		(at 152.4 110.49)
 		(uuid "59ff7e44-aca1-5665-a02b-fb2967238275")
 	)
 	(no_connect
-		(at 152.4 128.27)
+		(at 152.4 115.57)
 		(uuid "90407916-3937-51b4-9de8-7d1aaf07f6e7")
 	)
 	(no_connect
-		(at 152.4 118.11)
+		(at 106.68 128.27)
 		(uuid "9af79536-f313-53c3-977f-e8352e5b3277")
 	)
 	(no_connect
-		(at 152.4 120.65)
+		(at 152.4 107.95)
 		(uuid "73943e92-19c1-548f-9fe9-d5d230883e22")
 	)
 	(no_connect
-		(at 152.4 123.19)
+		(at 152.4 125.73)
 		(uuid "131c0928-d41d-50f7-a64f-a22a1f8f922d")
 	)
 	(no_connect
-		(at 106.68 120.65)
+		(at 152.4 128.27)
 		(uuid "74635152-c9d8-5502-9baf-6899d6ff2cc3")
 	)
 	(no_connect
-		(at 106.68 123.19)
+		(at 152.4 118.11)
 		(uuid "5a220a45-624d-589f-add9-b1c5b7250508")
 	)
 	(no_connect
-		(at 106.68 107.95)
+		(at 152.4 120.65)
 		(uuid "6bc5e237-0faf-555d-89a2-3674271d054b")
+	)
+	(no_connect
+		(at 152.4 123.19)
+		(uuid "37d5f024-82aa-55cc-b859-9902ddf55f8d")
+	)
+	(no_connect
+		(at 106.68 107.95)
+		(uuid "38265400-2e02-5b08-a0aa-e88aa74769d5")
 	)
 	(text "J1/J2 carry both PDM_CLK0/PDM_SDI0 and I2S0_SDO1/SDI0; only the PDM function is used, so"
 		(exclude_from_sim no)
@@ -11438,7 +11492,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "495642ae-c1fd-5d7f-992c-26673c82b427")
+		(uuid "2f5aca3f-1e0c-5cc2-9b58-f3032438b72f")
 	)
 	(text "the microphone and the speaker amp share this bank with no mux. I2S1 (M1) and I2S2 are"
 		(exclude_from_sim no)
@@ -11450,7 +11504,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "ddc09c50-7ad1-5a46-8e6e-95566a06a094")
+		(uuid "d66cf932-743d-53aa-ba70-ba5e87b23dbc")
 	)
 	(text "no-connected."
 		(exclude_from_sim no)
@@ -11462,7 +11516,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "2f5aca3f-1e0c-5cc2-9b58-f3032438b72f")
+		(uuid "12f50b58-bde8-53ce-9a23-f656e3b533b1")
 	)
 	(rectangle
 		(start 39.37 181.61)
@@ -11474,7 +11528,7 @@
 		(fill
 			(type none)
 		)
-		(uuid "123af103-2115-5982-ad80-1d04a1d1b3dc")
+		(uuid "19a3cc6f-2e56-5ce0-8e31-1241b402f644")
 	)
 	(text "MAX98357A  (I2S class-D, 3.3 V, mono BTL)"
 		(exclude_from_sim no)
@@ -11486,7 +11540,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "12f50b58-bde8-53ce-9a23-f656e3b533b1")
+		(uuid "8b6fbd4f-6fc7-541a-aeda-0db38a7138ae")
 	)
 	(symbol
 		(lib_id "MAX98357A:MAX98357AETE+T")
@@ -11608,7 +11662,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "eb96382e-d26c-54f0-b2be-e47ed8bc5c0e")
+		(uuid "53cb6c78-ad24-5e63-a839-f195bccaf0e1")
 	)
 	(global_label "I2S0_SDO"
 		(shape input)
@@ -11620,7 +11674,7 @@
 			)
 			(justify right)
 		)
-		(uuid "05034fa5-0562-5974-89e2-12f4063df4d4")
+		(uuid "23cef928-df92-56a5-bc62-1675970bca16")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 110.49 229.87 0)
 			(effects
@@ -11639,7 +11693,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "53cb6c78-ad24-5e63-a839-f195bccaf0e1")
+		(uuid "b1c558b2-6efa-5861-916e-2f1a0af70d37")
 	)
 	(global_label "I2S0_LRCK"
 		(shape input)
@@ -11651,7 +11705,7 @@
 			)
 			(justify left)
 		)
-		(uuid "23cef928-df92-56a5-bc62-1675970bca16")
+		(uuid "12fe5788-8fcc-58d1-ab85-70fb2fc205d2")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 148.59 234.95 0)
 			(effects
@@ -11670,7 +11724,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b1c558b2-6efa-5861-916e-2f1a0af70d37")
+		(uuid "443ad63f-e557-5d4f-a004-f7b0976fd1c4")
 	)
 	(global_label "I2S0_SCLK"
 		(shape input)
@@ -11682,7 +11736,7 @@
 			)
 			(justify left)
 		)
-		(uuid "12fe5788-8fcc-58d1-ab85-70fb2fc205d2")
+		(uuid "d89afc4f-0bea-5910-ad9e-9f46813aa9c4")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 148.59 229.87 0)
 			(effects
@@ -11701,7 +11755,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "443ad63f-e557-5d4f-a004-f7b0976fd1c4")
+		(uuid "be6ef061-e5f5-537e-a98f-bb581c866a64")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -11712,7 +11766,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "66cf5bd9-2674-5459-8b4e-b936dd48e637")
-		(property "Reference" "#PWR247"
+		(property "Reference" "#PWR248"
 			(at 110.49 241.3 0)
 			(effects
 				(font
@@ -11762,7 +11816,7 @@
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/11_audio.kicad_sch"
-					(reference "#PWR247")
+					(reference "#PWR248")
 					(unit 1)
 				)
 			)
@@ -11776,7 +11830,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "5705bd76-26f8-5992-b21c-30c4137368ef")
+		(uuid "9cd2b999-1303-552c-86ec-d0aaa1a19bde")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -11787,7 +11841,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "3a4a27d7-2ee6-537c-8aa9-543c49165a5d")
-		(property "Reference" "#PWR248"
+		(property "Reference" "#PWR249"
 			(at 148.59 248.92 0)
 			(effects
 				(font
@@ -11837,7 +11891,7 @@
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/11_audio.kicad_sch"
-					(reference "#PWR248")
+					(reference "#PWR249")
 					(unit 1)
 				)
 			)
@@ -11851,7 +11905,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "be6ef061-e5f5-537e-a98f-bb581c866a64")
+		(uuid "b7c3090b-6e99-511a-a027-13a053af4156")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -11862,7 +11916,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "c94a75ea-9b39-542e-985a-3c60b00ef916")
-		(property "Reference" "#PWR249"
+		(property "Reference" "#PWR250"
 			(at 148.59 238.76 0)
 			(effects
 				(font
@@ -11912,7 +11966,7 @@
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/11_audio.kicad_sch"
-					(reference "#PWR249")
+					(reference "#PWR250")
 					(unit 1)
 				)
 			)
@@ -11926,7 +11980,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "9cd2b999-1303-552c-86ec-d0aaa1a19bde")
+		(uuid "1fbe0c21-4165-5b33-94e9-5b87a150ba07")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -11937,7 +11991,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "58cc9b2b-6930-52e3-9747-d1f88a9e4725")
-		(property "Reference" "#PWR250"
+		(property "Reference" "#PWR251"
 			(at 129.54 261.62 0)
 			(effects
 				(font
@@ -11987,7 +12041,7 @@
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/11_audio.kicad_sch"
-					(reference "#PWR250")
+					(reference "#PWR251")
 					(unit 1)
 				)
 			)
@@ -12001,7 +12055,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b7c3090b-6e99-511a-a027-13a053af4156")
+		(uuid "ac3d3175-b5b0-5448-be6c-22fdc81e17f3")
 	)
 	(global_label "VCC_3V3"
 		(shape input)
@@ -12013,7 +12067,7 @@
 			)
 			(justify right)
 		)
-		(uuid "86988837-3efb-50be-bcda-07c687e3566f")
+		(uuid "7c9e0060-531b-5e85-9cec-3aebba5ced0b")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 110.49 245.11 0)
 			(effects
@@ -12032,7 +12086,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "ac3d3175-b5b0-5448-be6c-22fdc81e17f3")
+		(uuid "8db6e782-73ee-5838-a4f9-157211409e72")
 	)
 	(global_label "VCC_3V3"
 		(shape input)
@@ -12044,7 +12098,7 @@
 			)
 			(justify right)
 		)
-		(uuid "7c9e0060-531b-5e85-9cec-3aebba5ced0b")
+		(uuid "3a265a69-fd95-5060-8f52-c8710766ae4a")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 110.49 247.65 0)
 			(effects
@@ -12063,7 +12117,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "8db6e782-73ee-5838-a4f9-157211409e72")
+		(uuid "d5c569a8-ed67-558e-bcd7-ecf24d66f043")
 	)
 	(global_label "SPK_P"
 		(shape input)
@@ -12075,7 +12129,7 @@
 			)
 			(justify left)
 		)
-		(uuid "3a265a69-fd95-5060-8f52-c8710766ae4a")
+		(uuid "fe355282-4f85-5f10-88af-84c716a44198")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 148.59 247.65 0)
 			(effects
@@ -12094,7 +12148,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d5c569a8-ed67-558e-bcd7-ecf24d66f043")
+		(uuid "61b5592b-00dc-5ad9-ba61-00c25699f39e")
 	)
 	(global_label "SPK_N"
 		(shape input)
@@ -12106,7 +12160,7 @@
 			)
 			(justify left)
 		)
-		(uuid "fe355282-4f85-5f10-88af-84c716a44198")
+		(uuid "15527d52-3318-5e06-9332-ad24c064c2e4")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 148.59 245.11 0)
 			(effects
@@ -12125,7 +12179,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "61b5592b-00dc-5ad9-ba61-00c25699f39e")
+		(uuid "f9be8cf2-137e-5926-b245-fbbd57c932ee")
 	)
 	(label "AMP_GAIN"
 		(at 110.49 232.41 180)
@@ -12135,7 +12189,7 @@
 			)
 			(justify right)
 		)
-		(uuid "06510e5a-593f-5e0f-880b-53ddb9ae725c")
+		(uuid "3b286af6-a858-56d4-bdd5-6cac183a5a50")
 	)
 	(wire
 		(pts
@@ -12145,7 +12199,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f9be8cf2-137e-5926-b245-fbbd57c932ee")
+		(uuid "05636aaa-52f9-5495-a9fa-6dac056b0ca2")
 	)
 	(label "AMP_SDMODE"
 		(at 110.49 237.49 180)
@@ -12155,23 +12209,23 @@
 			)
 			(justify right)
 		)
-		(uuid "3b286af6-a858-56d4-bdd5-6cac183a5a50")
+		(uuid "b9476a23-a998-5588-9cb7-3d165f44adbe")
 	)
 	(no_connect
 		(at 113.03 240.03)
-		(uuid "1b8c73b9-f236-56e5-baf4-c38d21d533d8")
-	)
-	(no_connect
-		(at 113.03 242.57)
-		(uuid "b7f70000-81e5-5aac-b9fd-1126a89e5612")
-	)
-	(no_connect
-		(at 146.05 240.03)
 		(uuid "32bf5e40-cdd6-5636-8503-1a147b90ff24")
 	)
 	(no_connect
-		(at 146.05 237.49)
+		(at 113.03 242.57)
 		(uuid "d6ec5665-3ea0-568e-bede-cb9b083cfac1")
+	)
+	(no_connect
+		(at 146.05 240.03)
+		(uuid "ea6755ef-b604-5f8d-9e41-ae75f741c22a")
+	)
+	(no_connect
+		(at 146.05 237.49)
+		(uuid "e54f87d8-0628-57e5-9b1f-0a145b829e3a")
 	)
 	(symbol
 		(lib_id "Device:R_Small")
@@ -12250,7 +12304,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e1850b16-2efd-5c91-b04a-5783b6cc05f1")
+		(uuid "472f160d-c91e-5546-941f-214ddad81221")
 	)
 	(label "AMP_GAIN"
 		(at 320.04 209.55 180)
@@ -12260,7 +12314,7 @@
 			)
 			(justify right)
 		)
-		(uuid "40e7760d-61a7-5a16-a05a-74f3a03180bf")
+		(uuid "c3f9e09c-a3e7-5c2f-bd75-7a515280bce6")
 	)
 	(wire
 		(pts
@@ -12270,7 +12324,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "472f160d-c91e-5546-941f-214ddad81221")
+		(uuid "1b55834b-482d-560e-8341-9132af4cbc76")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -12281,7 +12335,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "8427f203-c554-5f98-a1e6-767dd26742aa")
-		(property "Reference" "#PWR251"
+		(property "Reference" "#PWR252"
 			(at 320.04 226.06 0)
 			(effects
 				(font
@@ -12331,7 +12385,7 @@
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/11_audio.kicad_sch"
-					(reference "#PWR251")
+					(reference "#PWR252")
 					(unit 1)
 				)
 			)
@@ -12414,7 +12468,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "4cc2429b-b2e3-554e-9055-ac8d4208bed4")
+		(uuid "d96db626-404d-563f-8f32-c9c32699ae84")
 	)
 	(global_label "VCC_3V3"
 		(shape input)
@@ -12426,7 +12480,7 @@
 			)
 			(justify right)
 		)
-		(uuid "701d372e-6984-537d-8ae8-ea5e80ab3f7d")
+		(uuid "aba22320-29a2-53ca-a3ba-6a2bf2149e73")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 355.6 209.55 0)
 			(effects
@@ -12445,7 +12499,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d96db626-404d-563f-8f32-c9c32699ae84")
+		(uuid "15068b78-3779-5910-86c5-12f5689802b9")
 	)
 	(label "AMP_SDMODE"
 		(at 355.6 219.71 180)
@@ -12455,7 +12509,7 @@
 			)
 			(justify right)
 		)
-		(uuid "80f674be-63dc-5e29-aede-b0fa21acaf2d")
+		(uuid "3f791574-04e3-5940-81be-3c6c32447dcb")
 	)
 	(symbol
 		(lib_id "Device:C_Small")
@@ -12534,7 +12588,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "15068b78-3779-5910-86c5-12f5689802b9")
+		(uuid "37f8435a-1347-5125-a902-73d1ece31b38")
 	)
 	(global_label "VCC_3V3"
 		(shape input)
@@ -12546,7 +12600,7 @@
 			)
 			(justify right)
 		)
-		(uuid "deff5700-e859-575c-aada-0de04f61715d")
+		(uuid "3663ec72-2560-5fa3-8b0a-989a62af2012")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 396.24 209.55 0)
 			(effects
@@ -12565,7 +12619,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "37f8435a-1347-5125-a902-73d1ece31b38")
+		(uuid "3d4ad9d7-f6e5-5680-9ae3-65cc75637d64")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -12576,7 +12630,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "18196c94-aa38-5f36-859b-f6cfde2e02de")
-		(property "Reference" "#PWR252"
+		(property "Reference" "#PWR253"
 			(at 396.24 226.06 0)
 			(effects
 				(font
@@ -12626,7 +12680,7 @@
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/11_audio.kicad_sch"
-					(reference "#PWR252")
+					(reference "#PWR253")
 					(unit 1)
 				)
 			)
@@ -12709,7 +12763,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "4d45fed5-ae47-54b3-97a3-6b10420830b0")
+		(uuid "2284c461-e049-5910-8eb7-f89411839b85")
 	)
 	(global_label "VCC_3V3"
 		(shape input)
@@ -12721,7 +12775,7 @@
 			)
 			(justify right)
 		)
-		(uuid "18a878db-f804-54ea-9e84-796569dad34c")
+		(uuid "2852a2f7-a8db-5ff5-858a-e5cf562a29e4")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 424.18 209.55 0)
 			(effects
@@ -12740,7 +12794,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "2284c461-e049-5910-8eb7-f89411839b85")
+		(uuid "990ae3e5-252e-5d7c-b62a-bee529c42e31")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -12751,7 +12805,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "439c3c14-51e7-5764-a4c6-a4f1c5591059")
-		(property "Reference" "#PWR253"
+		(property "Reference" "#PWR254"
 			(at 424.18 226.06 0)
 			(effects
 				(font
@@ -12801,7 +12855,7 @@
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/11_audio.kicad_sch"
-					(reference "#PWR253")
+					(reference "#PWR254")
 					(unit 1)
 				)
 			)
@@ -12817,7 +12871,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "927d0501-93e6-54e8-811d-c5fe7ee19078")
+		(uuid "3b95dbad-f08e-5bec-bc04-11ac35d4ed5c")
 	)
 	(text "100k selects left/stereo mode; 0.16-0.77 V would put the amp in shutdown. Both are"
 		(exclude_from_sim no)
@@ -12829,7 +12883,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "eeb81d98-f9cd-591a-882e-ffc12b7b359f")
+		(uuid "cb5c0379-738f-51b2-af57-7100bd3f4a78")
 	)
 	(text "ANALOG-sensed pins, which is why they carry resistors and not net labels to a GPIO."
 		(exclude_from_sim no)
@@ -12841,7 +12895,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "3b95dbad-f08e-5bec-bc04-11ac35d4ed5c")
+		(uuid "0b0117c7-ec03-59bc-9910-af720704d17c")
 	)
 	(rectangle
 		(start 299.72 271.78)
@@ -12853,7 +12907,7 @@
 		(fill
 			(type none)
 		)
-		(uuid "1500318c-ca44-5652-bfa8-735d050d8b75")
+		(uuid "5c4bec15-a460-54d8-8c86-dc4506f1df91")
 	)
 	(text "Speaker  (JST PH 2-pin, BTL -- neither leg may be grounded)"
 		(exclude_from_sim no)
@@ -12865,7 +12919,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "0b0117c7-ec03-59bc-9910-af720704d17c")
+		(uuid "0e033679-e1fd-5fe5-9d12-b6b7a19c35ae")
 	)
 	(symbol
 		(lib_id "B2B-PH-SM4-TB:B2B-PH-SM4-TB")
@@ -12948,7 +13002,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "a12f9dcd-1448-5dd7-a405-c3766eab9caf")
+		(uuid "e0c0c550-df6c-5dd5-a4f9-0b8bc98b7c82")
 	)
 	(global_label "SPK_P"
 		(shape input)
@@ -12959,7 +13013,7 @@
 			)
 			(justify right)
 		)
-		(uuid "9f7b3b45-c1b4-5f5b-a872-afdf9eed491e")
+		(uuid "71d33490-f052-527c-8738-57fc73f3a4c2")
 	)
 	(wire
 		(pts
@@ -12969,7 +13023,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e0c0c550-df6c-5dd5-a4f9-0b8bc98b7c82")
+		(uuid "c28ee58e-03a7-546a-aa2f-cd16d05c8b06")
 	)
 	(global_label "SPK_N"
 		(shape input)
@@ -12980,7 +13034,7 @@
 			)
 			(justify right)
 		)
-		(uuid "71d33490-f052-527c-8738-57fc73f3a4c2")
+		(uuid "4ca4dd6f-b804-513c-9dbf-37fa7e97dec9")
 	)
 	(wire
 		(pts
@@ -12990,7 +13044,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "c28ee58e-03a7-546a-aa2f-cd16d05c8b06")
+		(uuid "9c13d556-9bdf-5471-b930-e1a27d98b094")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -13001,7 +13055,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "d6017938-53b7-549b-9440-6c59f42c811f")
-		(property "Reference" "#PWR254"
+		(property "Reference" "#PWR255"
 			(at 363.22 335.28 0)
 			(effects
 				(font
@@ -13051,7 +13105,7 @@
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/11_audio.kicad_sch"
-					(reference "#PWR254")
+					(reference "#PWR255")
 					(unit 1)
 				)
 			)
@@ -13065,7 +13119,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "4a8ac83d-b757-5b6d-ae60-0853a9ddb835")
+		(uuid "08d83021-23d8-5a55-9226-42180192c281")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -13076,7 +13130,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "a1d67068-6b21-50e4-bcd5-6f0e526d1348")
-		(property "Reference" "#PWR255"
+		(property "Reference" "#PWR256"
 			(at 363.22 317.5 0)
 			(effects
 				(font
@@ -13126,7 +13180,7 @@
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/11_audio.kicad_sch"
-					(reference "#PWR255")
+					(reference "#PWR256")
 					(unit 1)
 				)
 			)
@@ -13142,7 +13196,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "0b5c4510-3f08-5c59-a7d1-48528533ceb1")
+		(uuid "37202bfd-944f-57d5-9961-11a987283f6b")
 	)
 	(text "other, destroys the amplifier. The connector therefore floats and the"
 		(exclude_from_sim no)
@@ -13154,7 +13208,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "98d5c480-6264-5a0b-931d-10283f100e29")
+		(uuid "701891cc-f90d-5f0c-b383-0c2bf9721a4e")
 	)
 	(text "speaker return is NOT connected to board ground."
 		(exclude_from_sim no)
@@ -13166,7 +13220,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "37202bfd-944f-57d5-9961-11a987283f6b")
+		(uuid "5bace0b3-a332-5dc9-aea0-580e0ba8764a")
 	)
 	(rectangle
 		(start 39.37 292.1)
@@ -13178,7 +13232,7 @@
 		(fill
 			(type none)
 		)
-		(uuid "554b06c7-5c25-5030-8e36-09162809e057")
+		(uuid "37220ec4-320f-58fc-aad9-4f3faf71edd0")
 	)
 	(text "PDM microphone  (MMICT390200012, bottom-port MEMS)"
 		(exclude_from_sim no)
@@ -13190,7 +13244,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "5bace0b3-a332-5dc9-aea0-580e0ba8764a")
+		(uuid "125c91c5-2756-5e7d-b793-9fd69d880cfa")
 	)
 	(symbol
 		(lib_id "MMICT3902:MMICT390200012")
@@ -13276,7 +13330,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "cfb062ac-351f-5751-aa0a-533fb2691af2")
+		(uuid "b7f3c0f5-95ce-57bf-93c7-b114dc4b7d5e")
 	)
 	(global_label "PDM_DATA"
 		(shape input)
@@ -13288,7 +13342,7 @@
 			)
 			(justify right)
 		)
-		(uuid "6089e8aa-3021-5698-8a77-616aca8f9156")
+		(uuid "a54243b7-2bff-5d17-b11b-b7b9ef8ee837")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 115.57 339.09 0)
 			(effects
@@ -13307,7 +13361,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b7f3c0f5-95ce-57bf-93c7-b114dc4b7d5e")
+		(uuid "c46d459a-31c0-5c27-aa16-c5c26ea3d6b0")
 	)
 	(global_label "PDM_CLK"
 		(shape input)
@@ -13319,7 +13373,7 @@
 			)
 			(justify left)
 		)
-		(uuid "a54243b7-2bff-5d17-b11b-b7b9ef8ee837")
+		(uuid "37413dbf-1a8b-58a9-8d1b-3d635a7a3bfc")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 143.51 341.63 0)
 			(effects
@@ -13338,7 +13392,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "c46d459a-31c0-5c27-aa16-c5c26ea3d6b0")
+		(uuid "af71f78c-df30-58e1-83f2-7d50aa52acac")
 	)
 	(global_label "VCC_3V3"
 		(shape input)
@@ -13350,7 +13404,7 @@
 			)
 			(justify left)
 		)
-		(uuid "37413dbf-1a8b-58a9-8d1b-3d635a7a3bfc")
+		(uuid "b0b8b07d-ea65-5120-90bb-df2fb87af36e")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 143.51 339.09 0)
 			(effects
@@ -13369,7 +13423,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "af71f78c-df30-58e1-83f2-7d50aa52acac")
+		(uuid "bd5793a8-6126-58f5-a83e-c135e52a25a3")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -13380,7 +13434,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "d1098fd5-4143-5098-8e43-3f86c4059446")
-		(property "Reference" "#PWR256"
+		(property "Reference" "#PWR257"
 			(at 129.54 360.68 0)
 			(effects
 				(font
@@ -13430,7 +13484,7 @@
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/11_audio.kicad_sch"
-					(reference "#PWR256")
+					(reference "#PWR257")
 					(unit 1)
 				)
 			)
@@ -13444,7 +13498,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "36018b91-6d99-583f-af90-6c98ddfd91a7")
+		(uuid "64b5643f-a216-5e0e-bd3e-ba40902dc5f4")
 	)
 	(label "MIC_SELECT"
 		(at 115.57 341.63 180)
@@ -13454,7 +13508,7 @@
 			)
 			(justify right)
 		)
-		(uuid "c9797411-4b2a-5f4d-b1ab-7e3cf58c8a5d")
+		(uuid "1a8e3985-6ac2-5080-bf58-c70c8a7e75c1")
 	)
 	(symbol
 		(lib_id "Device:R_Small")
@@ -13533,7 +13587,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "64b5643f-a216-5e0e-bd3e-ba40902dc5f4")
+		(uuid "0617742e-9688-5781-bcb4-c06bf92ad4a9")
 	)
 	(label "MIC_SELECT"
 		(at 299.72 314.96 180)
@@ -13543,7 +13597,7 @@
 			)
 			(justify right)
 		)
-		(uuid "1a8e3985-6ac2-5080-bf58-c70c8a7e75c1")
+		(uuid "63d7e7cb-ad3c-5890-916c-191fde2e41df")
 	)
 	(wire
 		(pts
@@ -13553,7 +13607,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "0617742e-9688-5781-bcb4-c06bf92ad4a9")
+		(uuid "d1770049-6342-573d-9eec-9eb3d98316f5")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -13564,7 +13618,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "84d8439f-d3a6-5c40-9d69-430f8193fc06")
-		(property "Reference" "#PWR257"
+		(property "Reference" "#PWR258"
 			(at 299.72 331.47 0)
 			(effects
 				(font
@@ -13614,7 +13668,7 @@
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/11_audio.kicad_sch"
-					(reference "#PWR257")
+					(reference "#PWR258")
 					(unit 1)
 				)
 			)
@@ -13630,7 +13684,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "9e5ba370-2205-5b53-a6fc-a4c2831b4712")
+		(uuid "e4282832-3a1e-5485-b9bf-46f3e295638e")
 	)
 	(text "R1103 is fitted to GND, so this microphone is always the left channel."
 		(exclude_from_sim no)
@@ -13642,7 +13696,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "e4ce7285-dbb1-5c6f-be31-89ca50606e5f")
+		(uuid "1d2ec919-8125-536b-9dd0-d5d36dbe015a")
 	)
 	(embedded_fonts no)
 )

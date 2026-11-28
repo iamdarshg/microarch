@@ -8112,8 +8112,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "0a70180e-fff2-5b64-b82e-86ae16c0d2ed")
-		(property "Reference" "U406"
+		(uuid "649ca106-17e0-567f-8a15-3ab6856ad7f1")
+		(property "Reference" "U1202"
 			(at 299.72 367.03 0)
 			(effects
 				(font
@@ -8157,42 +8157,42 @@
 			)
 		)
 		(pin "1"
-			(uuid "d199e659-0194-51ad-9b7d-2d08d2b047e7")
+			(uuid "5cf7e92c-6e63-5010-afdd-3f2a1a4ec378")
 		)
 		(pin "2"
-			(uuid "8c9cf35e-d224-54e4-b357-7e45ea50bb52")
+			(uuid "3effdaae-4b1c-57bf-b5bf-0a244b8f1eb3")
 		)
 		(pin "3"
-			(uuid "46a807e9-c642-5ef5-8f2f-dd239408a3dc")
+			(uuid "d41ca2fd-224f-57d2-bf13-1ffc89c01781")
 		)
 		(pin "4"
-			(uuid "4244a02f-bc6b-51d4-a645-b5c8279c2c64")
+			(uuid "1ebd260f-2f48-5b02-a51e-c37386f2c1bf")
 		)
 		(pin "5"
-			(uuid "697cd89b-ee5d-55b7-9599-803923f74dcc")
+			(uuid "4097e309-3f70-5365-b1e3-bd40b6f575d7")
 		)
 		(pin "6"
-			(uuid "c69d8a76-4f6e-5d41-a5e4-94ac70fee55b")
+			(uuid "686902b7-0b55-5671-a289-939d353d8bda")
 		)
 		(pin "7"
-			(uuid "cdcd8a0f-2299-5c8c-828e-453a78c216db")
+			(uuid "fe958dcb-abfd-53a8-93bf-3c607008236b")
 		)
 		(pin "8"
-			(uuid "4f326688-509e-5ecd-8f9b-0e2d9d8eba82")
+			(uuid "3a42ce9f-fd13-5c00-a3da-3a25d073ed6e")
 		)
 		(pin "9"
-			(uuid "4d17fe3f-2b7d-5c9a-a142-86f0b3a5e831")
+			(uuid "b7886832-0839-5ec9-a3c9-e24a8eb0845a")
 		)
 		(pin "10"
-			(uuid "d1678249-5f78-55a1-9f94-f20c79798615")
+			(uuid "4e7a2af2-cbec-5bf9-9a89-0844af0bc4f6")
 		)
 		(pin "11"
-			(uuid "9dd33be8-80a4-588a-ac86-3688fc09a52d")
+			(uuid "fddbaaef-8d0d-50f9-92ba-d1978d918f9d")
 		)
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/04_power.kicad_sch"
-					(reference "U406")
+					(reference "U1202")
 					(unit 1)
 				)
 			)

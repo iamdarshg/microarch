@@ -70,13 +70,23 @@ C0603 = "Capacitor_SMD:C_0603_1608Metric"
 I2S0 = {"L3": "I2S0_SCLK", "L1": "I2S0_LRCK", "K3": "I2S0_SDO"}
 # PDM microphone: J1/J2 are shared with I2S0_SDO1/SDI0, which are not used.
 PDM = {"J1": "PDM_CLK", "J2": "PDM_DATA"}
-# Everything else in unit 10: I2S1 (M1) and I2S2, unused.
+# Everything else in unit 10: I2S1 (M1), I2S2, and the two M1-side PCIe
+# sidebands this unit happens to own.
 UNIT10_NC = ("E2", "F2", "G1", "G2", "G3", "H2", "H3", "D1",
              "1J15", "1H15", "V27", "W25", "W26",
-             "L2", "1M2",
              # K2 I2S0_MCLK: the MAX98357A has no MCLK input at all, so this
              # ball is unused rather than wired to a pin that does not exist.
              "K2")
+# The PCIe sidebands are NOT no-connects even though they ride in this unit.
+# `1M2` is PCIE20_PERSTN_M1 and `L2` is PCIE20_WAKEN_M1; sheet 08 needs both and
+# cannot place unit 10 itself (one unit per project -- placing it twice is the
+# duplicate reference that made the whole netlist report annotation errors).
+# So this page -- the one sheet that owns unit 10 -- binds them, and the names
+# join sheet 08's global labels.
+PCIE_SIDEBANDS = {
+    "1M2": "PCIE_PERST_N",   # PCIE20_PERSTN_M1 / I2S0_SDO3_M0 / GPIO3_B0
+    "L2": "PCIE_WAKE_N",     # PCIE20_WAKEN_M1  / I2S0_SDO2_M0 / GPIO3_A7
+}
 
 
 def vpass(S, kind, ref, value, net_top, net_bot, x, y, footprint=None):
@@ -94,8 +104,9 @@ def build(sch):
               w=190.0)
     soc = Part(S, SOC, "U1", "RK3562", 130.0, 118.0, unit=10,
                footprint=SOC_FP, description="RK3562 I2S / PDM unit")
-    soc.global_nets.update(set(I2S0.values()) | set(PDM.values()))
-    soc.wire(dict(I2S0, **PDM), nc=UNIT10_NC)
+    soc.global_nets.update(set(I2S0.values()) | set(PDM.values())
+                           | set(PCIE_SIDEBANDS.values()))
+    soc.wire(dict(I2S0, **PDM, **PCIE_SIDEBANDS), nc=UNIT10_NC)
     S.text("J1/J2 carry both PDM_CLK0/PDM_SDI0 and I2S0_SDO1/SDI0; only the PDM "
            "function is used, so", 40.0, 160.0, size=1.016, italic=True)
     S.text("the microphone and the speaker amp share this bank with no mux. "

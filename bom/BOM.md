@@ -4,20 +4,21 @@ Prices are LCSC/JLCPCB catalogue, quantity-100 column, exclusive of PCBA fees an
 
 | Qty | Value | MPN | LCSC | Package | DNP | Unit USD | Ext USD |
 |---|---|---|---|---|---|---|---|
-| 18 | 10uF | CL21A106KOQNNNE | C1713 | 0805 passive |  | 0.0209 | 0.3762 |
-| 31 | 100nF | TCC0402X7R104M160AT | C880604 | 0402 passive |  | 0.0015 | 0.0465 |
+| 18 | 10uF | CL21A106KOQNNNE | C1713 | 0805 passive |  | 0.0202 | 0.3636 |
+| 34 | 100nF | TCC0402X7R104M160AT | C880604 | 0402 passive |  | 0.0015 | 0.0510 |
 | 20 | 1uF | TCC0603X5R105K160CT | C696901 | 0603 passive |  | 0.0056 | 0.1120 |
 | 2 | 12pF | CC0402JRNPO9BN120 | C106201 | 0402 passive |  | 0.0012 | 0.0024 |
 | 2 | 1nF | 0402B102K500NT | C1523 | 0402 passive |  | 0.0016 | 0.0032 |
-| 6 | 33uF | CL21A226MPQNNNE | C29277 | 0805 passive |  | 0.0261 | 0.1566 |
-| 4 | 22uF | CL21A226MPQNNNE | C29277 | 0805 passive |  | 0.0261 | 0.1044 |
+| 6 | 33uF | CL21A226MPQNNNE | C29277 | 0805 passive |  | 0.0260 | 0.1560 |
+| 4 | 22uF | CL21A226MPQNNNE | C29277 | 0805 passive |  | 0.0260 | 0.1040 |
 | 1 | 2.2uF | CL10A225KP8NNNC | C1607 | 0603 passive |  | 0.0089 | 0.0089 |
 | 2 | 22pF | CC0402JRNPO9BN220 | C106203 | 0402 passive |  | 0.0016 | 0.0032 |
-| 2 | 1uF 25V | TCC0603X5R105K250CT | C696843 | 0603 passive |  | 0.0090 | 0.0180 |
-| 12 | 10uF 10V | CL21A106KOQNNNE | C1713 | 0805 passive |  | 0.0209 | 0.2508 |
+| 2 | 1uF 25V | TCC0603X7R105K250CT | C380328 | 0603 passive |  | 0.0090 | 0.0180 |
+| 13 | 10uF 10V | CL21A106KOQNNNE | C1713 | 0805 passive |  | 0.0202 | 0.2626 |
 | 1 | 47nF | TCC0402X7R473K250AT | C466239 | 0402 passive |  | 0.0014 | 0.0014 |
 | 1 | 4.7uF | CL10A475KP8NNNC | C1705 | 0603 passive |  | 0.0122 | 0.0122 |
-| 3 | 22uF 10V | CL21A226MPQNNNE | C29277 | 0805 passive |  | 0.0261 | 0.0783 |
+| 3 | 22uF 10V | CL21A226MPQNNNE | C29277 | 0805 passive |  | 0.0260 | 0.0780 |
+| 1 | 1uF 10V | TCC0603X5R105K160CT | C696901 | 0603 passive |  | 0.0056 | 0.0056 |
 | 2 | 22uF | TCC0603X5R226N100CT | C53514609 | 0603 passive |  | 0.0142 | 0.0284 |
 | 6 | 100nF | CGA0603X7R104K160JT | C6119883 | 0603 passive |  | 0.0041 | 0.0246 |
 | 1 | 1uF | TCC0402X5R105M160AT | C7393851 | 0402 passive |  | 0.0026 | 0.0026 |
@@ -26,30 +27,31 @@ Prices are LCSC/JLCPCB catalogue, quantity-100 column, exclusive of PCBA fees an
 | 2 | 100pF | CC0402JRNPO9BN101 | C106200 | 0402 passive |  | 0.0015 | 0.0030 |
 | 2 | DNP |  |  | do not populate | DNP | 0.0000 | 0.0000 |
 | 1 | RED | KT-0603R | C2286 | 0603 red LED |  | 0.0140 | 0.0140 |
-| 1 | 60R 4A | BLM21PG600SN1D | C18305 | 0805 passive |  | 0.0459 | 0.0459 |
-| 1 | 60R 3A | BLM21PG600SN1D | C18305 | 0805 passive |  | 0.0459 | 0.0459 |
+| 1 | 60R 4A | BLM21PG600SN1D | C18305 | 0805 passive |  | 0.0460 | 0.0460 |
+| 1 | 60R 3A | BLM21PG600SN1D | C18305 | 0805 passive |  | 0.0460 | 0.0460 |
 | 1 | TYPE-C-31-M-12 | TYPE-C-31-M-12 | C165948 | USB-C 16P |  | 0.2500 | 0.2500 |
 | 1 | BAT | B2B-PH-SM4-TB | C160352 | JST-PH 2P |  | 0.2800 | 0.2800 |
 | 2 | U.FL | U.FL-R-SMT-1(80) | C88374 | U.FL |  | 0.1039 | 0.2078 |
 | 1 | 30P 0.5mm DSI | AFC01-S30FCA-00 | C262671 | FPC-30 0.5mm |  | 0.1500 | 0.1500 |
 | 1 | 22P 0.5mm CSI | AFC01-S22FCA-00 | C262668 | FPC-22 0.5mm |  | 0.1600 | 0.1600 |
 | 1 | SPK 2P | B2B-PH-SM4-TB | C160352 | JST-PH 2P |  | 0.2800 | 0.2800 |
-| 3 | 0.47uH 4A | MHT201210SG-R47M H | C49435078 | 0805 passive |  | 0.0789 | 0.2367 |
-| 2 | 0.47uH 3A | MHT201210SG-R47M H | C49435078 | 0805 passive |  | 0.0789 | 0.1578 |
+| 1 | AFC01-S40FCA-00 | AFC01-S40FCA-00 | C262674 | 40P FPC PCIe+GPIO |  | 0.2200 | 0.2200 |
+| 1 | DBG_UART | PZ127-1-04-Z | C5372827 | 1x4 1.27mm header |  | 0.0523 | 0.0523 |
+| 3 | 0.47uH 4A | MHT201210SG-R47M H | C49435078 | 0805 passive |  | 0.0790 | 0.2370 |
+| 2 | 0.47uH 3A | MHT201210SG-R47M H | C49435078 | 0805 passive |  | 0.0790 | 0.1580 |
 | 1 | 2.2uH 3A | CMI201209U2R2KT | C1043 | 0805 passive |  | 0.0204 | 0.0204 |
 | 1 | 1.5uH 4A | CMI201209U1R5KT | C139220 | 0805 passive |  | 0.0210 | 0.0210 |
 | 2 | DNP |  |  | do not populate | DNP | 0.0000 | 0.0000 |
-| 25 | 0R | HRC0402F0000DNTO | C54920561 | 0402 passive |  | 0.0007 | 0.0175 |
-| 31 | 10k | 0402WGF1002TCE | C25744 | 0402 passive |  | 0.0009 | 0.0279 |
-| 1 | 1k | RCT021KFLF | C173697 | 0402 passive |  | 0.0009 | 0.0009 |
+| 26 | 0R | SCR0402F0R | C5140078 | 0402 passive |  | 0.0006 | 0.0156 |
+| 33 | 10k | 0402WGF1002TCE | C25744 | 0402 passive |  | 0.0009 | 0.0297 |
+| 2 | 1k | RCT021KFLF | C173697 | 0402 passive |  | 0.0009 | 0.0018 |
 | 3 | 240R 1% | HRC0402F2400DNTO | C54920649 | 0402 passive |  | 0.0007 | 0.0021 |
-| 9 | 100k | 0402WGF1003TCE | C25741 | 0402 passive |  | 0.0009 | 0.0081 |
+| 12 | 100k | 0402WGF1003TCE | C25741 | 0402 passive |  | 0.0009 | 0.0108 |
 | 28 | 40.2R 1pct | RCA0240R2FLF | C22369230 | 0402 passive |  | 0.0009 | 0.0252 |
 | 1 | 68.1k 1% | SC0402F6802F2ANRH | C5140738 | 0402 passive |  | 0.0005 | 0.0005 |
 | 2 | 100k 1% | 0402WGF1003TCE | C25741 | 0402 passive |  | 0.0009 | 0.0018 |
 | 1 | 140k 1% | GR0402F140KTAG00 | C49653188 | 0402 passive |  | 0.0008 | 0.0008 |
 | 1 | 20k 1% | SC0402F2002F2ANRH | C3152071 | 0402 passive |  | 0.0009 | 0.0009 |
-| 1 | 10.5k 1% | RCA0210K5FLF | C22356239 | 0402 passive |  | 0.0008 | 0.0008 |
 | 1 | 260R 1% | 0402WGF2610TCE | C25097 | 0402 passive |  | 0.0005 | 0.0005 |
 | 1 | 5.23k 1% | GR0402F5K23TAG00 | C49653303 | 0402 passive |  | 0.0008 | 0.0008 |
 | 1 | 30.1k 1% | RCA0230K1FLF | C22369241 | 0402 passive |  | 0.0008 | 0.0008 |
@@ -60,22 +62,22 @@ Prices are LCSC/JLCPCB catalogue, quantity-100 column, exclusive of PCBA fees an
 | 1 | 2.2k | SC0402F2201F2ANRH | C3152075 | 0402 passive |  | 0.0005 | 0.0005 |
 | 1 | 10m 1% | GR0805F0R01T5G00 | C49656841 | 0805 passive |  | 0.0083 | 0.0083 |
 | 1 | 10k NTC | RCT0210KJLF | C174175 | 0402 passive |  | 0.0008 | 0.0008 |
+| 1 | 900k 1% | RC-02W9093FT | C321645 | 0402 passive |  | 0.0006 | 0.0006 |
+| 1 | 25.5k 1% | CL0402FN25K5P | C52210032 | 0402 passive |  | 0.0007 | 0.0007 |
 | 1 | 47k | RCA0247KFLF | C22369471 | 0402 passive |  | 0.0008 | 0.0008 |
 | 5 | 30k | HRC0402F3002DNTO | C54920659 | 0402 passive |  | 0.0007 | 0.0035 |
 | 1 | 150k 1% | RCA02150KFLF | C22369540 | 0402 passive |  | 0.0008 | 0.0008 |
 | 4 | 4k7 | FRC0402F4701TS | C2906869 | 0402 passive |  | 0.0010 | 0.0040 |
 | 1 | PWR | TS-1187A-B-A-B | C318884 | tact switch |  | 0.0200 | 0.0200 |
-| 1 | TX | TX | [PAD] | test pad (no part) |  | 0.0000 | 0.0000 |
-| 1 | RX | RX | [PAD] | test pad (no part) |  | 0.0000 | 0.0000 |
+| 1 | RECOVERY | TS-1187A-B-A-B | C318884 | recovery button |  | 0.0198 | 0.0198 |
 | 2 | GND | GND | [PAD] | test pad (no part) |  | 0.0000 | 0.0000 |
 | 1 | USB_HOST_DP | USB_HOST_DP | [PAD] | test pad (no part) |  | 0.0000 | 0.0000 |
 | 1 | USB_HOST_DN | USB_HOST_DN | [PAD] | test pad (no part) |  | 0.0000 | 0.0000 |
-| 1 | VBUS_C | VBUS_C | [PAD] | test pad (no part) |  | 0.0000 | 0.0000 |
 | 1 | RK3562 | RK3562 | C29779896 | RK3562 FCCSP-478 |  | 11.9818 | 11.9818 |
 | 2 | MT41K512M16VRP-107 IT:P | MT41K512M16VRP-107IT | C2831669 | FBGA-96 x16 DDR3L |  | 9.2750 | 18.5500 |
 | 1 | TPS51200DRCR | TPS51200DRCR | C34771 | VSON-10 VTT |  | 0.4759 | 0.4759 |
 | 1 | RK809-5 | RK809-5 | C2939628 | QFN-68 PMIC |  | 3.0500 | 3.0500 |
-| 1 | HUSB238 | TUSB320LAIRWBR | C132554 | X2QFN-12 Type-C DRP |  | 1.3100 | 1.3100 |
+| 1 | TUSB320LAIRWBR | TUSB320LAIRWBR | C132554 | X2QFN-12 Type-C DRP |  | 1.3100 | 1.3100 |
 | 1 | BQ25895RTWR | BQ25895RTWR | C80200 | QFN-24 charger |  | 1.7376 | 1.7376 |
 | 1 | TPS63070RNMR | TPS63070RNMR | C109322 | VQFN-15 buck-boost |  | 0.7700 | 0.7700 |
 | 1 | CW2015CHBD | CW2015CHBD | C881838 | TDFN-8 fuel gauge |  | 0.8045 | 0.8045 |
@@ -86,8 +88,10 @@ Prices are LCSC/JLCPCB catalogue, quantity-100 column, exclusive of PCBA fees an
 | 1 | USBLC6-2SC6 | USBLC6-2SC6 | C7519 | SOT-23-6 ESD |  | 0.1500 | 0.1500 |
 | 1 | MAX98357A | MAX98357AETE+T | C910544 | TQFN-16 amp |  | 1.2575 | 1.2575 |
 | 1 | MMICT390200012 | MMICT390200012 | C3171752 | LGA-5 PDM mic |  | 1.7450 | 1.7450 |
+| 1 | TPD4E05U06DQAR | TPD4E05U06DQAR | C138714 | USON-10 SS ESD |  | 0.0800 | 0.0800 |
+| 1 | TPS2561DRCR | TPS2561DRCR | C140303 | VSON-10 dual switch |  | 1.1000 | 1.1000 |
 | 1 | 24MHz | SX20Y024000BI1T001 | C20623606 | 24MHz crystal |  | 0.1000 | 0.1000 |
 | 1 | 32.768kHz | X32252768MSB4SI | C32346 | 32.768kHz |  | 0.0700 | 0.0700 |
 | 1 | 37.4MHz | SX20Y037400BI1T001 | C20623606 | 37.4MHz crystal |  | 0.0761 | 0.0761 |
 
-**Components USD 87.00 / INR 7308** (0 unpriced lines)
+**Components USD 88.48 / INR 7433** (0 unpriced lines)

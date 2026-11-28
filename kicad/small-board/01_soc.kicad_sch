@@ -22582,7 +22582,8 @@
 		)
 		(uuid "80c5debd-476f-5623-8cce-689ee9ad0a6f")
 	)
-	(label "PMIC_SCL"
+	(global_label "PMIC_SCL"
+		(shape input)
 		(at 214.63 269.24 180)
 		(effects
 			(font
@@ -22602,7 +22603,8 @@
 		)
 		(uuid "60ed3345-a16a-5a70-b2f5-108394cd2c26")
 	)
-	(label "PMIC_SDA"
+	(global_label "PMIC_SDA"
+		(shape input)
 		(at 214.63 271.78 180)
 		(effects
 			(font
@@ -22630,7 +22632,8 @@
 		)
 		(uuid "55aedad6-0611-5117-8d76-c882548c1650")
 	)
-	(label "DSI_RESET_N"
+	(global_label "DSI_RESET_N"
+		(shape input)
 		(at 214.63 279.4 180)
 		(effects
 			(font
@@ -22650,7 +22653,8 @@
 		)
 		(uuid "b4b526fc-83bf-5c73-bc67-bc84f6c355ec")
 	)
-	(label "DSI_TE"
+	(global_label "DSI_TE"
+		(shape input)
 		(at 214.63 281.94 180)
 		(effects
 			(font
@@ -22670,7 +22674,8 @@
 		)
 		(uuid "b99ef026-7fe1-57cf-acb8-6ba7f83efcc9")
 	)
-	(label "DSI_SCL"
+	(global_label "DSI_SCL"
+		(shape input)
 		(at 214.63 284.48 180)
 		(effects
 			(font
@@ -22690,7 +22695,8 @@
 		)
 		(uuid "2c6f41c6-1cdc-5840-96cb-dedb066d0c73")
 	)
-	(label "DSI_SDA"
+	(global_label "DSI_SDA"
+		(shape input)
 		(at 214.63 287.02 180)
 		(effects
 			(font
@@ -22710,7 +22716,8 @@
 		)
 		(uuid "c6ead312-3c48-5d4e-a8df-da7298acfd4c")
 	)
-	(label "CAM_SCL"
+	(global_label "CAM_SCL"
+		(shape input)
 		(at 214.63 289.56 180)
 		(effects
 			(font
@@ -22730,7 +22737,8 @@
 		)
 		(uuid "2b769f8a-a353-57a4-b8d6-6e5be5b3286f")
 	)
-	(label "CAM_SDA"
+	(global_label "CAM_SDA"
+		(shape input)
 		(at 214.63 292.1 180)
 		(effects
 			(font
@@ -22917,7 +22925,8 @@
 		)
 		(uuid "836bec37-c82b-55f4-8d48-6c82a093f6f5")
 	)
-	(label "RECOVERY_N"
+	(global_label "RECOVERY_N"
+		(shape input)
 		(at 214.63 314.96 180)
 		(effects
 			(font
@@ -23076,7 +23085,8 @@
 		)
 		(uuid "e1f670d1-86e6-52ff-ad5f-ac97693fef09")
 	)
-	(label "UART0_RX_M0"
+	(global_label "UART0_RX_M0"
+		(shape input)
 		(at 265.43 294.64 0)
 		(effects
 			(font
@@ -23096,7 +23106,8 @@
 		)
 		(uuid "dca72279-a336-5f4e-a364-e8f1fa4703d7")
 	)
-	(label "UART0_TX_M0"
+	(global_label "UART0_TX_M0"
+		(shape input)
 		(at 265.43 297.18 0)
 		(effects
 			(font
@@ -23116,7 +23127,8 @@
 		)
 		(uuid "7cf650ba-5710-55f6-8989-6256a8225838")
 	)
-	(label "BT_UART_CTS"
+	(global_label "BT_UART_CTS"
+		(shape input)
 		(at 265.43 299.72 0)
 		(effects
 			(font
@@ -23136,7 +23148,8 @@
 		)
 		(uuid "f17aa574-bb36-519e-a4ca-aa388827ebff")
 	)
-	(label "BT_UART_RTS"
+	(global_label "BT_UART_RTS"
+		(shape input)
 		(at 265.43 302.26 0)
 		(effects
 			(font
@@ -23156,7 +23169,8 @@
 		)
 		(uuid "4b5b54f6-9277-5e1e-8750-5b8af46bb3df")
 	)
-	(label "BT_UART_RX"
+	(global_label "BT_UART_RX"
+		(shape input)
 		(at 265.43 304.8 0)
 		(effects
 			(font
@@ -23176,7 +23190,8 @@
 		)
 		(uuid "423ec541-449a-5dd9-ba88-b3930041deb4")
 	)
-	(label "BT_UART_TX"
+	(global_label "BT_UART_TX"
+		(shape input)
 		(at 265.43 307.34 0)
 		(effects
 			(font
@@ -23196,7 +23211,8 @@
 		)
 		(uuid "4ea40f08-e83b-52f5-9115-3ac2b9db7a12")
 	)
-	(label "HALOW_CSN"
+	(global_label "HALOW_CSN"
+		(shape input)
 		(at 265.43 309.88 0)
 		(effects
 			(font
@@ -23216,7 +23232,8 @@
 		)
 		(uuid "29d1311c-728a-56c9-88fd-a08793e6dccc")
 	)
-	(label "HALOW_SCK"
+	(global_label "HALOW_SCK"
+		(shape input)
 		(at 265.43 312.42 0)
 		(effects
 			(font
@@ -23236,7 +23253,8 @@
 		)
 		(uuid "4ff216f9-b7c7-5530-8651-a19ce68d84f2")
 	)
-	(label "HALOW_BUSY"
+	(global_label "HALOW_BUSY"
+		(shape input)
 		(at 265.43 314.96 0)
 		(effects
 			(font
@@ -23256,7 +23274,8 @@
 		)
 		(uuid "45ce1339-01d0-5649-b687-d8bd3c52e1a8")
 	)
-	(label "HALOW_IRQ"
+	(global_label "HALOW_IRQ"
+		(shape input)
 		(at 265.43 317.5 0)
 		(effects
 			(font
@@ -23276,7 +23295,8 @@
 		)
 		(uuid "4996d413-6820-5101-8f40-62b300415ccc")
 	)
-	(label "HALOW_MOSI"
+	(global_label "HALOW_MOSI"
+		(shape input)
 		(at 265.43 320.04 0)
 		(effects
 			(font
@@ -23296,7 +23316,8 @@
 		)
 		(uuid "09b827d2-801a-5161-baa1-860df06ab5e4")
 	)
-	(label "HALOW_MISO"
+	(global_label "HALOW_MISO"
+		(shape input)
 		(at 265.43 322.58 0)
 		(effects
 			(font
@@ -23316,7 +23337,8 @@
 		)
 		(uuid "47ed6b7a-a8c4-5231-b63f-c4e60d1a1169")
 	)
-	(label "HALOW_WAKE"
+	(global_label "HALOW_WAKE"
+		(shape input)
 		(at 265.43 325.12 0)
 		(effects
 			(font
@@ -23336,7 +23358,8 @@
 		)
 		(uuid "e28b7f19-cbe8-58b7-b717-e9631d233c1e")
 	)
-	(label "HALOW_RESET_N"
+	(global_label "HALOW_RESET_N"
+		(shape input)
 		(at 265.43 327.66 0)
 		(effects
 			(font
@@ -24022,7 +24045,8 @@
 		)
 		(uuid "8e02bd09-6672-5f22-9067-b89f382b32f6")
 	)
-	(label "PMIC_CLK32K"
+	(global_label "PMIC_CLK32K"
+		(shape input)
 		(at 406.4 127 270)
 		(effects
 			(font
@@ -24130,7 +24154,8 @@
 		)
 		(uuid "ab423d0e-38c8-54bf-b360-e714566e4c3c")
 	)
-	(label "SYS_RESET_N"
+	(global_label "SYS_RESET_N"
+		(shape input)
 		(at 459.74 127 270)
 		(effects
 			(font
@@ -24717,7 +24742,8 @@
 		)
 		(uuid "78d61c27-4c07-540a-a5d1-d4d5ea673cdb")
 	)
-	(label "RECOVERY_N"
+	(global_label "RECOVERY_N"
+		(shape input)
 		(at 406.4 255.27 90)
 		(effects
 			(font

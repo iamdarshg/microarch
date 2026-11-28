@@ -105,7 +105,7 @@ def build(sch):
     # VBUS is `VBUS_HOST`, not `VBUS_C`: the connector's VBUS pin is the same
     # copper in both roles, and it now has two possible drivers -- the cable
     # (through the 0R link R421 into `VBUS_C`) or this board's host switch
-    # (U406). `VBUS_C` is what the charger and the two VBUSDET dividers see, so
+    # (U1202). `VBUS_C` is what the charger and the two VBUSDET dividers see, so
     # both names exist and are tied at exactly one point, R421.
     usb.wire({
         "A1B12": "GND", "B1A12": "GND",
@@ -277,7 +277,7 @@ def build(sch):
     # only area left that does not overlap another block's field text.
     S.section("Host VBUS  CHG_PMID -> TPS2561 -> VBUS_HOST  (2 A, host role)",
               250.0, 346.0, w=290.0)
-    swp = Part(S, PWR_SW, "U406", "TPS2561DRCR", 300.0, 378.0,
+    swp = Part(S, PWR_SW, "U1202", "TPS2561DRCR", 300.0, 378.0,
                footprint=PWR_SW_FP,
                description="dual current-limited high-side switch, 2.8 A")
     swp.global_nets.update({"VBUS_HOST", "CHG_PMID", "HOST_PWR_FLT",

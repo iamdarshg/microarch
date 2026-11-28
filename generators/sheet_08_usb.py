@@ -37,8 +37,13 @@ two balls are the panel's reset and TE lines (sheet 09), and the touch panel is
 staying on the main board, so they are not available. The M1 sideband balls are
 `1M2` (`PCIE20_PERSTN_M1` / GPIO3_B0) and `L2` (`PCIE20_WAKEN_M1` / GPIO3_A7).
 
-`1M2` and `L2` are symbol **unit 10**, not unit 7, which is why unit 10 is also
-drawn on this page. See the note printed on the page itself.
+`1M2` and `L2` are symbol **unit 10**, not unit 7. A multi-unit symbol must have
+each unit placed exactly once in the project, and unit 10 belongs to sheet 11
+(it carries the I2S0/PDM pins there), so this page does NOT place unit 10. The
+two sidebands leave this page as GLOBAL labels `PCIE_PERST_N` / `PCIE_WAKE_N`
+and are bound to `1M2` / `L2` on the sheet that owns unit 10. `PCIE_CLKREQ_N` is
+the exception: its ball `AG24` is in unit 7, which this page does place, so it is
+driven here.
 """
 import os
 import sys
@@ -49,6 +54,7 @@ sys.path.insert(0, HERE)
 
 import libs                                            # noqa: E402,F401
 import kicad_sch as K                                  # noqa: E402
+import nets                                            # noqa: E402
 from ic_sheet import Part, Res, divider                # noqa: E402
 from sch_idioms import Sheet, snap                     # noqa: E402
 
@@ -132,7 +138,8 @@ def vpass(S, kind, ref, value, net_top, net_bot, x, y, footprint=None):
     return r
 
 
-def hpass(S, kind, ref, value, net_left, net_right, x, y, footprint=None):
+def hpass(S, kind, ref, value, net_left, net_right, x, y, footprint=None,
+          force_global=()):
     """A two-pin passive laid out HORIZONTALLY, with its fields clear of the body.
 
     Two reasons this exists instead of `series_res(..., rot=90)`:
@@ -148,8 +155,14 @@ def hpass(S, kind, ref, value, net_left, net_right, x, y, footprint=None):
     Horizontal placement plus fields above/below fixes both. The pins of
     R_Small/C_Small are at symbol (0, +-2.54), so at rot=90 they land at
     x-2.54 / x+2.54 -- pin 1 on the left, pin 2 on the right.
+
+    `force_global` names nets that must leave this page even though their name
+    does not look like a rail. `PCIE_PERST_N` / `PCIE_WAKE_N` are the case in
+    point: their SoC balls are unit 10, which this page does not place, so the
+    nets have to travel by name to the sheet that does.
     """
     import fp_defaults
+    from sch_idioms import snap as _snap
     lib = {"R": "Device:R_Small", "C": "Device:C_Small",
            "L": "Device:L_Small", "FB": "Device:FerriteBead_Small"}[kind]
     if footprint is None:
@@ -158,8 +171,22 @@ def hpass(S, kind, ref, value, net_left, net_right, x, y, footprint=None):
     S.comp(lib, ref, value, x, y, rot=90, footprint=footprint,
            field_pos={"Reference": (0.0, -3.81, 0, None),
                       "Value": (0.0, 3.81, 0, None)})
-    S.pin_label(lib, ref, x, y, 90, None, "1", net_left)
-    S.pin_label(lib, ref, x, y, 90, None, "2", net_right)
+    for number, net in (("1", net_left), ("2", net_right)):
+        px, py = S.pin(lib, _snap(x), _snap(y), 90, None, number)
+        # Text always runs AWAY from the body: pin 1 is the left pin of a
+        # horizontal part, so its label reads right-to-left; pin 2 the reverse.
+        left = px < _snap(x)
+        dx = -1.0 if left else 1.0
+        ex, ey = _snap(px + dx * 2.54), _snap(py)
+        S.wire(px, py, ex, ey)
+        rot_lbl, just = (180, "right") if left else (0, "left")
+        k = nets.net_kind(net)
+        if k == "gnd":
+            S.pwr("power:GND", ex, ey, rot=0)
+        elif k == "rail" or net in force_global:
+            S.global_label(net, ex, ey, rot=rot_lbl, shape="input", justify=just)
+        else:
+            S.label(net, ex, ey, rot=rot_lbl, justify=just)
     return ref
 
 
@@ -195,14 +222,41 @@ def build(sch):
            "build. The SS pairs are", 42.0, 122.0, size=NOTE, italic=True)
     S.text("wired to PCIe here: the same package pins are USB3 SuperSpeed or "
            "PCIe, not both.", 42.0, 125.5, size=NOTE, italic=True)
-    S.text("AE27/AE26 (USB20_HOST1) are an unused spare host pair: global labels "
-           "only, no pads,", 42.0, 130.5, size=NOTE, italic=True)
-    S.text("because the 40-pin header's pinout is full. They stay available for a "
-           "future break-out.", 42.0, 134.0, size=NOTE, italic=True)
+    S.text("AE27/AE26 (USB20_HOST1) is a second, independent USB2 host controller -- "
+           "not the OTG port -- so it works", 42.0, 130.5, size=NOTE, italic=True)
+    S.text("whatever the Multi-PHY does. The 40-pin header is full, so it is "
+           "broken out on two 1 mm test pads", 42.0, 134.0, size=NOTE, italic=True)
+    S.text("(TP805/TP806) instead of going to a connector: a dangling global "
+           "label would be a net with", 42.0, 137.5, size=NOTE, italic=True)
+    S.text("one node, which the project verifier correctly refuses. Solder a "
+           "pigtail here to test a USB2 device.", 42.0, 141.0, size=NOTE, italic=True)
     S.text("USB_OTG_ID now comes FROM the TUSB320L's ID pin on sheet 04 - the old "
-           "0R-to-GND strap", 42.0, 139.0, size=NOTE, italic=True)
+           "0R-to-GND strap", 42.0, 146.0, size=NOTE, italic=True)
     S.text("(R803) is gone, because a hard-wired B-device could never be a host.",
-           42.0, 142.5, size=NOTE, italic=True)
+           42.0, 149.5, size=NOTE, italic=True)
+
+    # The spare host pair terminates on test pads. Without a real endpoint the
+    # two global labels above would each be a ONE-NODE net: a name attached to a
+    # pin and to nothing else, which `verify_project.py` reports as a defect and
+    # which no fabricator can act on. A 1 mm pad costs nothing in the BOM
+    # (`[PAD]`) and is already the board's idiom for a debug breakout.
+    #   TP805 = USB_HOST_DP, TP806 = USB_HOST_DN, TP807 = GND reference beside
+    #   them, because a differential probe needs a local ground to mean anything.
+    # The symbol is `Connector:TestPoint` (one pin, number "1") with the 1 mm
+    # footprint -- the same pair sheet 12 uses for TP103.  `Part.wire()` is the
+    # only correct way in: it asserts the pin got a net, which is what turns a
+    # dangling global label into a real two-node net.
+    for i, (ref, net) in enumerate((("TP805", "USB_HOST_DP"),
+                                    ("TP806", "USB_HOST_DN"))):
+        tp = Part(S, "Connector:TestPoint", ref, net, 44.45 + i * 7.62, 156.21,
+                  footprint="TestPoint:TestPoint_Pad_1.0x1.0mm",
+                  description="USB2 host1 spare pair test pad")
+        tp.global_nets.add(net)
+        tp.wire({"1": net})
+    tp_gnd = Part(S, "Connector:TestPoint", "TP807", "GND", 59.69, 156.21,
+                  footprint="TestPoint:TestPoint_Pad_1.0x1.0mm",
+                  description="Ground reference pad")
+    tp_gnd.wire({"1": "GND"})
 
     # ====================================================== SoC unit 10 =====
     # NOT PLACED HERE. A multi-unit symbol must have each unit placed exactly
@@ -229,9 +283,13 @@ def build(sch):
         ("PCIE_PERST_N", "1M2", "PCIE20_PERSTN_M1 / GPIO3_B0"),
         ("PCIE_WAKE_N", "L2", "PCIE20_WAKEN_M1 / GPIO3_A7"),
     )):
-        gy = 176.0 + i * 10.16
-        S.global_label(net, 44.0, gy, rot=0, shape="input", justify="left")
-        S.wire(44.0, gy, 52.0, gy)
+        # 44.45 and 175.26 are 35 x 1.27 and 138 x 1.27. The first version used
+        # 44.0 / 176.0, which are 34.6 and 138.6 grid steps, so `wire()` refused
+        # with "wire endpoint off grid" -- labels and wires may only sit on the
+        # 1.27 mm grid, unlike text.
+        gy = 175.26 + i * 10.16
+        S.global_label(net, 44.45, gy, rot=0, shape="input", justify="left")
+        S.wire(44.45, gy, 52.07, gy)
         S.text("%s  <- U1 ball %s  (%s), bound on sheet 11" % (net, ball, note),
                55.0, gy + 0.635, size=NOTE, italic=True)
     S.text("Unit 10 is owned by sheet 11 (it carries I2S0/PDM there), so this page "

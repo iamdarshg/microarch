@@ -8189,7 +8189,8 @@
 		)
 		(uuid "2831418a-6fdb-51ba-aefa-dbf9ceff97b4")
 	)
-	(label "PMIC_PWRON"
+	(global_label "PMIC_PWRON"
+		(shape input)
 		(at 44.45 359.41 180)
 		(effects
 			(font
@@ -8309,7 +8310,8 @@
 		)
 		(uuid "e8796b8f-8ee7-5f8b-95e4-b37b028b40ac")
 	)
-	(label "PMIC_SCL"
+	(global_label "PMIC_SCL"
+		(shape input)
 		(at 59.69 359.41 180)
 		(effects
 			(font
@@ -8429,7 +8431,8 @@
 		)
 		(uuid "254b8e2b-596d-502d-830a-c8b0bcda76b8")
 	)
-	(label "PMIC_SDA"
+	(global_label "PMIC_SDA"
+		(shape input)
 		(at 76.2 359.41 180)
 		(effects
 			(font
