@@ -39,6 +39,15 @@ DSI-2 runs its high-speed payload 8b/10b encoded, so the usable payload is
 4.80 x 0.8 = **3.84 Gbps**. Against 2.986 Gbps of pixels that is **1.29x
 headroom**, before any blanking overhead is counted.
 
+**Correction on the encoding:** the datasheet says the PHY is "compatible with
+MIPI Alliance Interface specification v1.2", and DSI v1.2 over D-PHY does *not*
+8b/10b encode its payload - that arrived with DSI-2. So the 20 % figure above is
+a deliberately pessimistic assumption, not a spec requirement. Either way the
+conclusion is the same: the link carries 1080p60 with margin, and the datasheet
+states 2048x1080@60 as a supported mode, so this is not an inference from my
+arithmetic. Packet and blanking overhead reduce the payload; they do not reduce
+it to below 2.986 Gbps given a 4.8 Gbps gross link.
+
 **Conclusion: 1080p60 RGB888 is inside the part's capability with about 29 % of
 the DSI link spare, and the datasheet states 2048x1080@60 explicitly, so this is
 not an inference from the arithmetic - it is the documented mode.**
