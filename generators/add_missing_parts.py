@@ -1185,6 +1185,13 @@ def main(argv):
         hw, hh = (c[2] - c[0]) / 2.0, (c[3] - c[1]) / 2.0
         edge = 0.15 if ref[:1] in ("J", "S", "T") else EDGE
         slot = None
+        # THE COURTYARD GAP IS A PREFERENCE, NOT A RULE. DRC's
+        # courtyards_overlap tests zero gap; the 0.20 mm here is assembly
+        # clearance. Pass one insists on SIDE_GAP+GROW and rightly refuses,
+        # but measured afterwards, six of the eleven refusals fit at 0.20 and
+        # one at 0.10 -- so pass two escalates down a ladder instead of
+        # giving up on the stricter number. GROW is only needed where a raster
+        # cell could straddle a gap, i.e. at the top of the ladder.
         gp = SIDE_GAP + GROW
         own2 = {}
         for netname, nodes in nets.items():
@@ -1196,10 +1203,13 @@ def main(argv):
             ni = netobj.get(netname.replace('"', ""))
             if ni is not None:
                 allowed2.add(ni.GetNetCode())
-        for rot in (ROT.get(ref, 0), (ROT.get(ref, 0) + 90) % 360):
+        for gp in (SIDE_GAP + GROW, SIDE_GAP, SIDE_GAP / 2.0, 0.0):
             if slot:
                 break
-            fp.SetOrientationDegrees(rot)
+            for rot in (ROT.get(ref, 0), (ROT.get(ref, 0) + 90) % 360):
+                if slot:
+                    break
+                fp.SetOrientationDegrees(rot)
             c = court_rect(fp)
             hw, hh = (c[2] - c[0]) / 2.0, (c[3] - c[1]) / 2.0
             offs2 = pad_offsets(fp)
