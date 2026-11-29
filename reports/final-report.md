@@ -8,11 +8,11 @@ whether to send this to a fab.
 **Bottom line in one sentence:** the system design, schematic and BOM are
 complete and validated against vendor references where references exist; the
 board is placed, poured, carries its HDI microvias, has **zero shorts and zero
-clearance defects**, and **973 of 1,514 netted pads are connected (64.3 %)** — but
-73 of 281 nets are fully routed, so this is a design-complete hand-off with a
+clearance defects**, and **968 of 1,509 netted pads are connected (64.1 %)** — but
+71 of 278 nets are fully routed, so this is a design-complete hand-off with a
 real routable board under it, **not** a fab-ready one.
 
-**Measured state of `kicad/small-board/small-board.kicad_pcb`:** 1210 segments and 444 vias (390 laser microvia + 54 through), 24 zones, 1295.7 mm of track, 0 segments on any plane layer, `shorting_items = 0`, `unconnected_items = 499`, **461 drill hits of which 390 are 0.100 mm laser** (`drill_census` reports `HDI claim is backed by the drill file`), and **73 of 281 nets complete, 175 partial, 33 untouched, 787 ratsnest links open**.
+**Measured state of `kicad/small-board/small-board.kicad_pcb`:** 1140 segments and 440 vias (386 laser microvia + 54 through), 24 zones, 1228.4 mm of track, 0 segments on any plane layer, `shorting_items = 0`, `unconnected_items = 499`, **460 drill hits of which 386 are 0.100 mm laser** (`drill_census` reports `HDI claim is backed by the drill file`), and **71 of 278 nets complete, 174 partial, 33 untouched, 783 ratsnest links open**.
 
 
 **What changed since the first version of this report, in the order it mattered:**
