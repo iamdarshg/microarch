@@ -93,8 +93,7 @@ def main(argv):
     # no denominator.
     # The denominator is the number of nets with TWO OR MORE pads, because a
     # one-pad net is not a connection and cannot be "complete" in any useful
-    # sense. 
-oute_coverage.py already excludes them (if len(plist) < 2),
+    # sense. route_coverage.py already excludes them (if len(plist) < 2),
     # so summing its tally is the honest total; counting board nets gave 296
     # and mislabelled 18 single-pad nets as untouched.
     f["ntotal"] = f["complete"] + f["partial"] + f["untouched"]

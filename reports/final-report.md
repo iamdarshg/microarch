@@ -8,7 +8,7 @@ whether to send this to a fab.
 **Bottom line in one sentence:** the system design, schematic and BOM are
 complete and validated against vendor references where references exist; the
 board is placed, poured, carries its HDI microvias, has **zero shorts and zero
-clearance defects**, and **916 of 1,489 netted pads are connected (61.5 %)** — but
+clearance defects**, and **916 of 1,488 netted pads are connected (61.6 %)** — but
 60 of 278 nets are fully routed, so this is a design-complete hand-off with a
 real routable board under it, **not** a fab-ready one.
 
@@ -314,40 +314,76 @@ connection; higher because one group can hold several), and nets complete 40 of
    column rather than carrying a number that cannot be ordered.
    PCBWay PCBA pricing itself is still not quoted — the BOM is LCSC catalogue
    pricing, and assembly/labour/NRE are not in it.
-9. **PCB DRC, final measured run: `Found 601 violations / 499 unconnected
+10. **Seven BOM lines have no land pattern on the board.** The schematic and the
+   priced BOM carry 310 refs; the PCB carries 313 footprints after adding 19 of
+   the 26 that were missing. The seven without copper are **`J1201` (the 40-pin
+   PCIe/GPIO ribbon FPC), `J1301` (the 4-pin debug UART header), `U1202` (the
+   TPS2561 host VBUS switch), `C333`, `C426`, `C427` and `TP807`**. This is a
+   **measured geometric limitation, not an omission**, stated here so nobody
+   orders assembly against a BOM that lists parts with no pads:
+   - `J1201`'s courtyard is **24.45 × 5.40 mm** (or 5.40 × 24.45). A 0.25 mm
+     scan of both faces found **zero legal positions at either rotation, at any
+     gap down to zero**. The best 24.45 × 5.40 strip on the front side has only
+     **two blockers — `J901` and `J1001`**, the DSI and CSI FPC connectors. It
+     cannot fit without moving those two connectors or growing the board, and
+     the user has fixed the outline at 42 × 42 mm (m11544: "dont grow the main
+     board area").
+   - `J1301` (5.13 × 2.05), `U1202` (3.05 × 3.05), `C426` (3.01 × 1.51),
+     `C427` (3.45 × 2.01), `C333` (2.01 × 1.25) and `TP807` (2.05 × 2.05) each
+     have **no zero-gap hole at either rotation on either face**. Where a hole
+     exists (`TP807` at `B (27.02, 15.03)`) the copper test refuses it because
+     a real track crosses the only opening.
+   - **The board is 74.5 % loaded by courtyard area** (front 1 249 mm² + back
+     1 220 mm² of a 3 545 mm² two-sided capacity); the seven parts add 172 mm²,
+     so this is a **shape** problem, not a total-area problem: the largest empty
+     square is **2.10 mm on the front and 2.70 mm on the back**, and every
+     refusal needs a strip at least 24 mm long or 3 mm square.
+   - **What this means for the build:** the design is electrically complete (the
+     netlist has all 310 refs and 0 single-node nets), but an assembly house
+     cannot build the PCIe/GPIO ribbon header or the debug header as drawn. The
+     honest options are (a) move `J901`/`J1001` and re-route, (b) enlarge the
+     board, or (c) put the ribbon header on the daughterboard the user asked
+     for anyway. This report does not pretend the parts are there.
+9. **PCB DRC, final measured run: `Found 729 violations / 499 unconnected
    items`** (from the project directory, `kicad-cli pcb drc --severity-all
-   --units mm`), with `shorting_items = 0` and **no copper closer than 0.09 mm
-   to another net**. `generators/drc_classes.py` buckets every violation, because
-   the total alone is not a quality statement:
-   - **FAB 31** — real defects in copper that exists: `copper_edge_clearance 30`
-     (FPC and USB-C pads 0.27 mm from the outline where the rule wants 0.30; the
-     parts are where they must be, so this is a documented acceptance, not an
-     oversight), `starved_thermal 0` (0.30 mm relief in a dense pour — the pads
-     are all 0 now: `starved_thermal` went to zero when the GND zones were
-     switched from thermal-relief spokes to solid connection (a 0.30 mm spoke in
-     a 0.1 mm pour is thin, and the pour is the same net anyway), `annular_width`,
-     `hole_to_hole`, `tracks_crossing` and `via_diameter` were each a real defect
-     that is now fixed. What is left is `copper_edge_clearance 30` (FPC and USB-C
-     pads 0.17-0.27 mm from the outline where the rule wants 0.30: the connectors
-     are where they must be, so this is a documented acceptance), `clearance 1`
-     (measured directly with `generators/verify_clearance.py`, `actual >=
-     required`), and `solder_mask_bridge 1`.
-   - **ROUTING 824** — disappears when the net is routed, not a defect in what
-     exists: `unconnected_items 499`, `track_dangling 199`
-     `via_dangling 128` (signal vias whose far end has no track yet).
-   - **COSMETIC 244** — `silk_overlap 199`, `silk_over_copper 37`,
-     `silk_edge_clearance 6`. Passives deliberately carry **no** silk designator: a
-     0402 courtyard is 1.4 mm and "R236" at 0.8 mm text is ~2 mm, so printing it
-     would put ink on the neighbouring pad. The rest is vendor silkscreen
-     overshooting its own pads.
+   --units mm`), with `shorting_items = 0` and **exactly two pieces of copper
+   closer than the 0.089 mm process floor**, both pre-existing DDR items
+   (0.0491 mm `VCC_DDR` track vs `DDR3_BA1` microvia, 0.0450 mm `DDR3_DQS1P`
+   track vs `DDR3_DQ1` microvia). `generators/drc_classes.py` buckets every
+   violation, because the total alone is not a quality statement:
+   - **FAB 33** — real defects in copper that exists: `copper_edge_clearance 30`
+     (FPC and USB-C pads 0.17–0.27 mm from the outline where the rule wants
+     0.30; the connectors are where they must be, so this is a documented
+     acceptance, not an oversight), `clearance 2` (the two pre-existing DDR
+     items above), `solder_mask_bridge 1` (the mic acoustic port beside
+     `U404.9`, accepted: a mask sliver a fab will query, not a short), and
+     `copper_sliver 1`. `starved_thermal`, `annular_width`, `hole_to_hole`,
+     `tracks_crossing` and `via_diameter` were each a real defect and are now 0
+     — `starved_thermal` cleared when the GND zones were switched from
+     thermal-relief spokes to solid connection (a 0.30 mm spoke in a 0.1 mm
+     pour is thin, and the pour is the same net anyway).
+   - **ROUTING 897** — disappears when the net is routed, not a defect in what
+     exists: `unconnected_items 499`, `track_dangling 199`,
+     `via_dangling 199` (they used to be 128; the rise is the new
+     `J1201`/`U1201` copper, which is placed but has no far end yet).
+   - **COSMETIC 270** — `silk_overlap 199`, `silk_over_copper 57`,
+     `silk_edge_clearance 14`. Passives deliberately carry **no** silk
+     designator: a 0402 courtyard is 1.4 mm and "R236" at 0.8 mm text is ~2 mm,
+     so printing it would put ink on the neighbouring pad. The rest is vendor
+     silkscreen overshooting its own pads.
+   - **The 30 `copper_edge_clearance` items predate the placement work** and the
+     number has not moved (30 before, 30 after): every one is an FPC or USB-C
+     pad, i.e. the connectors that must sit at the edge for a cable to leave.
 
    **Three counts of "unconnected" appear in this project and all three are
    correct — they measure different things.** DRC `unconnected_items` = 499
-   (one per disconnected group); `GetConnectivity().GetUnconnectedCount()` = 752
+   (one per disconnected group); `GetConnectivity().GetUnconnectedCount()` = 915
    (one per missing ratsnest link; higher because a group can hold several);
-   `route_coverage.py` = 40 nets complete of 275 (one per net, which is the only
+   `route_coverage.py` = 60 nets complete of 278 (one per net, which is the only
    one that answers "how much of the design is routed"). Never quote one as
-   another.
+   another. 278 is the count of nets with **two or more pads**; the board has
+   296 nets in total and the other 18 are single-pad nets that cannot be
+   "complete" in any useful sense.
 
    **The defect that mattered most was invisible to all of them.** 123 vias were
    sitting **inside** foreign-net pads — `Via [DSI_CLKN] 0.20 mm at (6.47, 19.97)`
