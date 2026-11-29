@@ -19,6 +19,16 @@ real routable board under it, **not** a fab-ready one.
 1. Both autorouters stalled at the 0.5 mm BGA fanout. The cause is arithmetic,
    not search budget: a via *beside* a pad needs 0.38 mm in a 0.26 mm gap. The
    board therefore escapes on **via-in-pad**, which fits inside the pad.
+   **The fanout is now complete in the terms that matter, measured from the
+   board:** `U1` has 478 balls = 167 GND + **223 signal with a net** + 88
+   no-connect; of the 223 signal balls **216 carry a fanout via and 7 do not**
+   (`1R11 HALOW_BUSY`, `A4 DDR3_DQ13`, `A8 DDR3_DQ2`, `A15 DDR3_A9`,
+   `AE18 HALOW_MISO`, `B4 DDR3_DQ15`, `U26 SDIO_D0`) — those seven are exactly
+   the nets whose via-in-pad was deleted because it had shorted against
+   neighbouring copper, so they are blocked by copper, not by pad pitch.
+   `U501` (eMMC) is **22 of 22** signal balls fanned out. *An earlier version of
+   this list counted 90 "unescaped" balls; that was wrong — it counted the 88
+   no-connect balls, which have no net and therefore nothing to escape.*
 2. The board was split into ten routing regions and all ten were routed, then
    merged. That is what took it from 0 routed nets to 40 complete nets.
 3. **123 vias were sitting inside foreign-net pads** — DRC's `shorting_items`
