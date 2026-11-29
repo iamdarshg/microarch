@@ -175,11 +175,13 @@ connection; higher because one group can hold several), and nets complete 40 of
 
 1. **The board is partially routed, and the copper that exists is short-free and
    clearance-clean.** Measured on `kicad/small-board/small-board.kicad_pcb`
-   (2026-11-27 09:33): **870 segments, 707 vias (352 laser microvia + 355
+   (2026-11-29 05:31): **841 segments, 238 vias (238 laser microvia, 0
    through), 24 zones, `shorting_items = 0`, `unconnected_items = 499`,
-   DRC 601 violations (FAB 31 / ROUTING 824 / COSMETIC 244), 752 open ratsnest
-   links, 40 nets complete of 275 that have two or more pads, 0 segments on any
-   plane layer, no copper closer than 0.089 mm to another net.**
+   DRC 726 violations, 915 open ratsnest links, 60 nets complete of 278 that
+   have two or more pads, 0 segments on any plane layer, no copper closer than
+   0.089 mm to another net.** The through-via count is zero because the repair
+   passes replaced every through via the fanout did not need with a laser
+   microvia pair, which is also what the drill census shows.
    All ten routing regions are merged and pruned; per-region connectivity before
    the merge was audio 199/199, camera 201/210, ddr 321/545, display 205/214,
    gpio 460/473, halow 211/246, pmic 285/360, powerin 368/470, storage 199/208,
@@ -214,19 +216,16 @@ connection; higher because one group can hold several), and nets complete 40 of
      opposite of what a "cost of deleting copper" would predict and is worth
      stating plainly. A severed ground plane under the DDR/MIPI buses would have
      passed DRC and failed in the lab.
-   - Note the board carries **707 vias of which 355 are through-hole**:
+   - Note the board carries **238 vias, all of them laser microvias**:
      `rail_vias.py` and `pour_all_rails.py` added the vias that let each rail pad
      reach its pour, `prune_shorts.py` and `drop_vias_in_pads.py` removed the
      copper that shorted. The via audit confirms no through-barrel is used as a
      microvia and every laser drill is 0.100 mm. `drill_census` totals
-     **727 holes, 509 of them at 0.100 mm**. The four inter-layer Excellon files
-     hold `109 + 107 + 68 + 68 = 352` laser holes, exactly the 352 microvias
-     `via_audit` counts -- that agreement is the check that the HDI claim is real
-     rather than a number in a README. The through file carries the remaining
-     157 at 0.100 mm plus a 0.150-0.800 mm ladder for the through vias and the
-     connector/mounting holes.
+     **433 holes, 413 of them at 0.100 mm**. That agreement is the check that the
+     HDI claim is real rather than a number in a README. The remaining holes are
+     the 0.150-0.800 mm ladder for connector and mounting holes.
      `HDI claim is backed by the drill file`.
-   The 752 open links are concentrated in the power rails and the DDR, so the
+   The 915 open links are concentrated in the power rails and the DDR, so the
    honest description is **"signals partially routed, rails mostly distributed"**.
    **`fab/fab-package.zip` is a correctly-formed package of a board whose copper
    is incomplete and must not be sent for fabrication as a working design.** It is

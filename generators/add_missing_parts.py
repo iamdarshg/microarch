@@ -50,6 +50,7 @@ SIDE_GAP = 0.20          # part-to-part courtyard clearance (mechanical)
 # with 0 legal 0402 positions while 93 were available at the real floor: pass
 # two placed 0 of 19 parts for exactly this reason.
 COPPER_GAP = 0.090       # electrical: the design rule, plus 1 um of margin
+EDGE_ALLOW = 0.30        # copper_edge_clearance from rules.py, applied to PADS
 GROW = 0.10              # extra keep-out so a raster cell cannot straddle a gap
 STEP = 0.5               # lattice pitch for the free-spot search
 
@@ -821,26 +822,45 @@ class Obstacles:
             # 1 x 6 mm pads reach past its 5.45 mm-tall courtyard, so a part
             # parked on the courtyard-free strip landed on them. Those stray
             # pads are the only ones the raster is missing.
+            # THE FAR-SIDE RULE APPLIES TO EVERY PTH/NPTH PAD, not only to the
+            # ones that stick out of their courtyard. Measured failure of the
+            # narrower rule: `PTH pad 3 [GND] of J401` (a barrel that sits
+            # INSIDE J401's courtyard) shorted U1201's PCIE_TXN pad on B.Cu,
+            # and two `solder_mask_bridge` items appeared where C333 and R1203
+            # landed on J401's rear NPTH shell holes. An NPTH hole has no
+            # copper to short, but its mask aperture still bridges, so it
+            # blocks placement on both faces as well.
             for p in fp.Pads():
                 bb = p.GetBoundingBox()
                 pbb = (mm(bb.GetLeft()), mm(bb.GetTop()),
                        mm(bb.GetRight()), mm(bb.GetBottom()))
                 self.add_copper(side, pbb,
                                 p.GetNetCode())
+                att = p.GetAttribute()
+                pth = att in (pcbnew.PAD_ATTRIB_PTH, pcbnew.PAD_ATTRIB_NPTH)
+                far = "B" if side == "F" else "F"
+                if pth:
+                    # A BARREL IS COPPER ON EVERY LAYER, so it must be
+                    # registered in the COPPER buckets of the far side too --
+                    # not only in the courtyard raster. Measured: with the
+                    # far-side rule applied to the raster alone, `pads_ok_at`
+                    # (which asks the copper buckets) still allowed U1201 onto
+                    # `PTH pad 3 [GND] of J401` at 0.0425 mm, because a
+                    # courtyard mark is invisible to copper_ok.
+                    self.add_copper(far, pbb, p.GetNetCode())
                 if cc is not None and not (
                         pbb[0] >= cc[0] - 1e-6 and pbb[1] >= cc[1] - 1e-6
                         and pbb[2] <= cc[2] + 1e-6 and pbb[3] <= cc[3] + 1e-6):
                     ccp = self._clip(pbb)
                     if ccp is not None:
                         self.ras.mark(side, ccp)
-                        # A THROUGH-HOLE PAD IS COPPER ON EVERY LAYER, so a part
-                        # parked on the BACK opposite a front THT pad still
-                        # shorts it. Measured: `PTH pad 1 [GND] of J401`
-                        # shorting U1201's PCIE_TXP pad on B.Cu -- J401 is on
-                        # F.Cu and its courtyard legitimately does not reach B,
-                        # but the barrel does.
-                        if p.GetAttribute() == pcbnew.PAD_ATTRIB_PTH:
-                            self.ras.mark("B" if side == "F" else "F", ccp)
+                        if pth:
+                            self.ras.mark(far, ccp)
+                elif pth:
+                    # inside the courtyard but still a cross-face hazard
+                    ccp = self._clip(pbb)
+                    if ccp is not None:
+                        self.ras.mark(far, ccp)
         for t in board.GetTracks():
             code = t.GetNetCode()
             if t.Type() == pcbnew.PCB_VIA_T:
@@ -946,20 +966,62 @@ def pad_offsets(fp):
         candidate coordinate instead of calling `SetPosition` ~176k times per
         part. The pads must be tested where they will physically land, but
         moving the footprint for every probe is not required to know that.
+
+        Each entry also carries its OWN net code, because the permission to
+        overlap copper is PER PAD, not per part -- see `pads_ok_at`.
         """
     ox, oy = mm(fp.GetPosition().x), mm(fp.GetPosition().y)
     out = []
     for p in fp.Pads():
         bb = p.GetBoundingBox()
         out.append((mm(bb.GetLeft()) - ox, mm(bb.GetTop()) - oy,
-                    mm(bb.GetRight()) - ox, mm(bb.GetBottom()) - oy))
+                    mm(bb.GetRight()) - ox, mm(bb.GetBottom()) - oy,
+                    p.GetNumber()))
     return out
 
 
-def pads_ok_at(obs, side, offs, gx, gy, allowed, gap):
-    for (dx0, dy0, dx1, dy1) in offs:
-        r = (gx + dx0 - gap, gy + dy0 - gap, gx + dx1 + gap, gy + dy1 + gap)
-        if not obs.copper_ok(side, r, allowed, gap):
+def pads_ok_at(obs, side, offs, gx, gy, allowed, gap, edge_margin=0.0,
+               pin_codes=None):
+    """Is every pad of this part legal at this spot?
+
+        THE PERMISSION TO OVERLAP COPPER IS PER PAD, NOT PER PART. That was a
+        real defect, not a theoretical one: `allowed` used to be the union of
+        the part's nets, so R424 (pad 1 = HOST_PWR_FLT, pad 2 = VCC_3V3) was
+        allowed to sit on the VCC_3V3 track running under pad 1 -- DRC measured
+        `Pad 1 [HOST_PWR_FLT] of R424` at 0.0479 mm from `Track [VCC_3V3] on
+        B.Cu`, a genuine short. The same union let U1201 sit on J401's GND
+        barrel (`PAD_ATTRIB_PTH`, net 1 = GND) because U1201 has its own GND pad.
+
+        Only copper that is on THIS pad's net is a connection. Everything else,
+        including a sibling pad's net, is foreign copper.
+        """
+    for e in offs:
+        dx0, dy0, dx1, dy1 = e[0], e[1], e[2], e[3]
+        pin = e[4] if len(e) > 4 else None
+        x0, y0 = gx + dx0, gy + dy0
+        x1, y1 = gx + dx1, gy + dy1
+        # EDGE CLEARANCE IS A PAD RULE, NOT A COURTYARD RULE. The search
+        # previously only kept courtyards EDGE inside the outline, which is
+        # why U1201 landed with its pads 0.125 mm from the board edge and DRC
+        # produced five copper_edge_clearance items -- a fabricated board
+        # would have those pads damaged by routing breakout. The rule belongs
+        # where the pads are, so it is tested here.
+        if edge_margin > 0.0:
+            m = min(x0, y0, obs.BOARD - x1, obs.BOARD - y1)
+            if m < edge_margin:
+                return False
+        r = (x0 - gap, y0 - gap, x1 + gap, y1 + gap)
+        # Code 0 is copper with no net (a shield, a floating pad): legal to
+        # be near only because it is not a foreign NET, and the courtyard and
+        # DRC still police it.
+        permit = {0}
+        if pin_codes and pin in pin_codes:
+            permit.add(pin_codes[pin])
+        elif allowed:
+            # No pin-level information: fall back to the part's own nets, which
+            # is weaker but never weaker than the old behaviour.
+            permit |= set(allowed)
+        if not obs.copper_ok(side, r, permit, gap):
             return False
     return True
 
@@ -1060,10 +1122,13 @@ def main(argv):
             for rr, pin in nodes:
                 if rr == ref:
                     own.setdefault(pin, netname)
+        # PIN-LEVEL map, because the overlap permission belongs to each pad.
+        pin_codes = {}
         allowed = {0}
-        for netname in own.values():
+        for pin, netname in own.items():
             ni = netobj.get(netname.replace('"', ""))
             if ni is not None:
+                pin_codes[pin] = ni.GetNetCode()
                 allowed.add(ni.GetNetCode())
 
         # ROTATION IS PART OF THE SEARCH, not a fixed preference. A 0402's
@@ -1112,7 +1177,9 @@ def main(argv):
                             # nothing was ever placed (0 of 26, twice). A part's
                             # copper is its pads, so that is what gets tested.
                             if not pads_ok_at(obs, side, offs, gx, gy,
-                                              allowed, COPPER_GAP):
+                                              allowed, COPPER_GAP,
+                                              EDGE_ALLOW,
+                                              pin_codes=pin_codes):
                                 continue
                             d = (gx - bx) ** 2 + (gy - by) ** 2
                             if d < bestd:
@@ -1199,9 +1266,11 @@ def main(argv):
                 if rr == ref:
                     own2.setdefault(pin, netname)
         allowed2 = {0}
-        for netname in own2.values():
+        pin_codes2 = {}
+        for pin, netname in own2.items():
             ni = netobj.get(netname.replace('"', ""))
             if ni is not None:
+                pin_codes2[pin] = ni.GetNetCode()
                 allowed2.add(ni.GetNetCode())
         for gp in (SIDE_GAP + GROW, SIDE_GAP, SIDE_GAP / 2.0, 0.0):
             if slot:
@@ -1210,28 +1279,35 @@ def main(argv):
                 if slot:
                     break
                 fp.SetOrientationDegrees(rot)
-            c = court_rect(fp)
-            hw, hh = (c[2] - c[0]) / 2.0, (c[3] - c[1]) / 2.0
-            offs2 = pad_offsets(fp)
-            for side in ("F", "B"):
-                ny_ = int((H - 2 * edge - 2 * hh) / 0.1) + 1
-                nx_ = int((W - 2 * edge - 2 * hw) / 0.1) + 1
-                for jy in range(ny_):
-                    gy = edge + hh + jy * 0.1
-                    for ix in range(nx_):
-                        gx = edge + hw + ix * 0.1
-                        r = (gx - hw, gy - hh, gx + hw, gy + hh)
-                        if not obs.court_ok(side, r, gp):
-                            continue
-                        if not pads_ok_at(obs, side, offs2, gx, gy,
-                                          allowed2, COPPER_GAP):
-                            continue
-                        slot = (gx, gy, r, side, rot)
-                        break
+                # THE BODY MUST STAY INSIDE THE ROTATION LOOP. It was dedented
+                # when first written, so pass two only ever searched the SECOND
+                # rotation -- `court_rect`/`pad_offsets` were computed after the
+                # loop had already run to completion. That silently disabled the
+                # rotation search that had taken pass one from 18 to 24 parts.
+                c = court_rect(fp)
+                hw, hh = (c[2] - c[0]) / 2.0, (c[3] - c[1]) / 2.0
+                offs2 = pad_offsets(fp)
+                for side in ("F", "B"):
+                    ny_ = int((H - 2 * edge - 2 * hh) / 0.1) + 1
+                    nx_ = int((W - 2 * edge - 2 * hw) / 0.1) + 1
+                    for jy in range(ny_):
+                        gy = edge + hh + jy * 0.1
+                        for ix in range(nx_):
+                            gx = edge + hw + ix * 0.1
+                            r = (gx - hw, gy - hh, gx + hw, gy + hh)
+                            if not obs.court_ok(side, r, gp):
+                                continue
+                            if not pads_ok_at(obs, side, offs2, gx, gy,
+                                              allowed2, COPPER_GAP,
+                                              EDGE_ALLOW,
+                                              pin_codes=pin_codes2):
+                                continue
+                            slot = (gx, gy, r, side, rot)
+                            break
+                        if slot:
+                            break
                     if slot:
                         break
-                if slot:
-                    break
         if slot is None:
             still.append((ref, "no free space on either side, either "
                                "rotation, down to 0.1 mm, with copper counted"))
