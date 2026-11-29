@@ -175,13 +175,22 @@ connection; higher because one group can hold several), and nets complete 40 of
 
 1. **The board is partially routed, and the copper that exists is short-free and
    clearance-clean.** Measured on `kicad/small-board/small-board.kicad_pcb`
-   (2026-11-29 05:31): **841 segments, 238 vias (238 laser microvia, 0
+   (2026-11-29 06:40): **841 segments, 421 vias (390 laser microvia + 31
    through), 24 zones, `shorting_items = 0`, `unconnected_items = 499`,
-   DRC 726 violations, 915 open ratsnest links, 60 nets complete of 278 that
-   have two or more pads, 0 segments on any plane layer, no copper closer than
-   0.089 mm to another net.** The through-via count is zero because the repair
-   passes replaced every through via the fanout did not need with a laser
-   microvia pair, which is also what the drill census shows.
+   DRC 731 violations, 893 open ratsnest links, 60 nets complete of 278 that
+   have two or more pads, 0 segments on any plane layer, and exactly two pieces
+   of copper closer than 0.089 mm (both pre-existing DDR items, 0.0491 and
+   0.0450 mm).** The 31 through vias are GND stitching; every other via is a
+   laser microvia pair, which is what the drill census shows (413 of 433 holes
+   at 0.100 mm).
+   **A defect worth naming: the board had ZERO GND vias of any kind** while 22
+   of U1's 167 GND balls sit outside the F.Cu pour (145 are inside it). A ball
+   with no pour and no via has no ground return, and no counter in this project
+   reports that — `shorting_items` is blind to it and KiCad files the ball as
+   one group. `generators/gnd_via_in_pad.py` (22 front + 54 back stacked
+   microvia pairs) plus `generators/gnd_stitch.py` (31 through vias on a 2 mm
+   grid) restored them; 18 of the 22 now have a coincident via and the other 4
+   are blocked by routed copper.
    All ten routing regions are merged and pruned; per-region connectivity before
    the merge was audio 199/199, camera 201/210, ddr 321/545, display 205/214,
    gpio 460/473, halow 211/246, pmic 285/360, powerin 368/470, storage 199/208,
