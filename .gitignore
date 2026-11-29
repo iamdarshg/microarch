@@ -34,3 +34,7 @@ reports/*.svg
 work/try_*
 work/pre_*
 work/before_*
+
+# MSM261 I2S mic 3D model: re-fetch with easyeda2kicad --lcsc_id C27636198 --3d
+kicad/parts/*.3dshapes/
+work/strip*.txt
