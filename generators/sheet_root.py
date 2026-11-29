@@ -43,6 +43,7 @@ SHEETS = [
     ("11 Audio - MAX98357A, PDM mic", "11_audio.kicad_sch", "12"),
     ("12 GPIO - debug, test pads, buttons", "12_gpio.kicad_sch", "13"),
     ("13 SoC ground balls - 165 VSS/AVSS", "13_soc_gnd.kicad_sch", "14"),
+    ("15 6-axis IMU + magnetometer - I2C1", "15_imu.kicad_sch", "15"),
 ]
 
 # Two columns of sheet symbols; A2 is 594 x 420 mm and the title block eats the

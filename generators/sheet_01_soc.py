@@ -201,9 +201,14 @@ def build(sch):
         # charger and fuel gauge share I2C0), so they become the panel's reset
         # and tearing-effect inputs.
         "AF16": "DSI_RESET_N", "AE15": "DSI_TE",
+        # IMU + magnetometer on I2C1_M0 (sheet 15). These were the only bus
+        # balls still free: AE17/AF18 carry I2C1_SCL/SDA, both in GPIO0 =
+        # PMUIO0 = 3.3 V, and every other candidate pair is already taken
+        # (AF16/AE15 = DSI reset/TE, 1M1/1L1 = panel touch, E1/D3 = camera
+        # SCCB). Both sensors are 3.3 V-capable, so no shifter is needed.
+        "AE17": "I2C1_SCL", "AF18": "I2C1_SDA",
     }
     SYS_NC = (
-        "AE17", "AF18",
         "AF15", "AF23", "AF22", "1R13", "AE24",
         "E25", "G26", "D25", "E26", "E27", "F25",
         "1F1", "1J1", "1F2", "1J2", "1H1", "1L2", "1K1", "1E1",
@@ -216,7 +221,8 @@ def build(sch):
               "1P12", "D26", "F26",
               "AE16", "AG19", "AE18", "AG17",
               "AF17", "1R11", "AF19", "AE19",
-              "1M1", "1L1", "E1", "D3", "AF16", "AE15"):
+              "1M1", "1L1", "E1", "D3", "AF16", "AE15",
+              "AE17", "AF18"):
         assert sys_map.get(p) is not None, p
 
     # ---- column C: clock, reset, straps, LED, debug ---------------------

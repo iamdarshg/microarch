@@ -12442,16 +12442,6 @@
 			)
 		)
 	)
-	(wire
-		(pts
-			(xy 44.45 175.26) (xy 52.07 175.26)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e7fe93c9-b158-580f-8ef1-0e92ca2d97b2")
-	)
 	(text "PCIE_PERST_N  <- U1 ball 1M2  (PCIE20_PERSTN_M1 / GPIO3_B0), bound on sheet 11"
 		(exclude_from_sim no)
 		(at 55 175.895 0)
@@ -12462,7 +12452,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "b1886313-6b83-5b72-9573-c6107b928cf9")
+		(uuid "74d87b62-e1cd-5eed-b93b-84f06cf430f5")
 	)
 	(global_label "PCIE_WAKE_N"
 		(shape input)
@@ -12474,7 +12464,7 @@
 			)
 			(justify left)
 		)
-		(uuid "b037de28-14a3-5629-8342-f1a276158d35")
+		(uuid "22e7d631-95df-5c6b-96ea-73fb43bdc82f")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 44.45 185.42 0)
 			(effects
@@ -12484,16 +12474,6 @@
 				(hide yes)
 			)
 		)
-	)
-	(wire
-		(pts
-			(xy 44.45 185.42) (xy 52.07 185.42)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "036261d6-cfed-5ea7-9dff-036f0ccd2b59")
 	)
 	(text "PCIE_WAKE_N  <- U1 ball L2  (PCIE20_WAKEN_M1 / GPIO3_A7), bound on sheet 11"
 		(exclude_from_sim no)
@@ -12505,7 +12485,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "b582da27-feea-58a6-ace8-928d5767705e")
+		(uuid "1669316d-8602-5946-8734-7bef6d0bf41d")
 	)
 	(text "Unit 10 is owned by sheet 11 (it carries I2S0/PDM there), so this page must not place it:"
 		(exclude_from_sim no)
@@ -12517,7 +12497,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "e57bc775-cbd5-5221-ab63-e0d4a47bc7d9")
+		(uuid "1d5de283-c792-5999-8b8c-e4dd5d4658c0")
 	)
 	(text "two instances of one unit is a duplicate reference and makes the whole project's netlist"
 		(exclude_from_sim no)
@@ -12529,7 +12509,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "c2503e0b-017d-53cb-a7f6-823bec18f7c2")
+		(uuid "b582da27-feea-58a6-ace8-928d5767705e")
 	)
 	(text "report annotation errors. The nets join by name instead. CLKREQ# needs no handoff:"
 		(exclude_from_sim no)
@@ -12541,7 +12521,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "530cbedb-6997-59e2-9306-983ec7914c1b")
+		(uuid "e57bc775-cbd5-5221-ab63-e0d4a47bc7d9")
 	)
 	(text "its ball AG24 is unit 7, which this page places, so it is driven here."
 		(exclude_from_sim no)
@@ -12553,7 +12533,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "a3005745-7a95-5d28-9004-9d6081488d13")
+		(uuid "c2503e0b-017d-53cb-a7f6-823bec18f7c2")
 	)
 	(rectangle
 		(start 170.18 59.69)
@@ -12565,7 +12545,7 @@
 		(fill
 			(type none)
 		)
-		(uuid "318e2ae8-98bd-53ab-b2bc-bb77040f2e60")
+		(uuid "88594517-b450-5f95-b9bd-1d502f40bdd7")
 	)
 	(text "PCIe reference clock AC coupling and open-drain sidebands"
 		(exclude_from_sim no)
@@ -12577,7 +12557,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "42e67088-e3d9-5e0f-8a16-a86955fa11b6")
+		(uuid "a3005745-7a95-5d28-9004-9d6081488d13")
 	)
 	(symbol
 		(lib_id "Device:C_Small")
@@ -12654,7 +12634,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "36d58eae-91ac-5b4f-9dc2-2f9c3e05db51")
+		(uuid "7ab608ae-4536-5a31-9eb5-eed8a833a43e")
 	)
 	(label "PCIE_REFCLKP_SOC"
 		(at 200.66 86.36 180)
@@ -12664,7 +12644,7 @@
 			)
 			(justify right)
 		)
-		(uuid "615d457d-c855-5651-b580-338d8bc13c00")
+		(uuid "9f173cc5-8654-5441-802f-07116be13d63")
 	)
 	(wire
 		(pts
@@ -12674,7 +12654,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e95e73a1-f15a-5507-8b4d-eda9d8084603")
+		(uuid "36d58eae-91ac-5b4f-9dc2-2f9c3e05db51")
 	)
 	(label "PCIE_REFCLKP"
 		(at 210.82 86.36 0)
@@ -12684,7 +12664,7 @@
 			)
 			(justify left)
 		)
-		(uuid "f6a19446-d5f8-5dc2-8b45-38303ba33bf1")
+		(uuid "615d457d-c855-5651-b580-338d8bc13c00")
 	)
 	(symbol
 		(lib_id "Device:C_Small")
@@ -12761,7 +12741,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "3fdd4152-73ba-54f4-9762-0a5631699edc")
+		(uuid "e95e73a1-f15a-5507-8b4d-eda9d8084603")
 	)
 	(label "PCIE_REFCLKN_SOC"
 		(at 200.66 101.6 180)
@@ -12771,7 +12751,7 @@
 			)
 			(justify right)
 		)
-		(uuid "67536098-4eeb-5fc8-8047-e17d70d01e64")
+		(uuid "f6a19446-d5f8-5dc2-8b45-38303ba33bf1")
 	)
 	(wire
 		(pts
@@ -12781,7 +12761,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e5aa1952-39e9-5bf5-817c-6bcf6add1055")
+		(uuid "3fdd4152-73ba-54f4-9762-0a5631699edc")
 	)
 	(label "PCIE_REFCLKN"
 		(at 210.82 101.6 0)
@@ -12791,7 +12771,7 @@
 			)
 			(justify left)
 		)
-		(uuid "c3d6031b-e68f-5e8c-b68d-043727041d27")
+		(uuid "67536098-4eeb-5fc8-8047-e17d70d01e64")
 	)
 	(symbol
 		(lib_id "Device:R_Small")
@@ -12868,7 +12848,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d7ada57d-abd7-5608-9ae9-b620692528a1")
+		(uuid "e5aa1952-39e9-5bf5-817c-6bcf6add1055")
 	)
 	(global_label "PCIE_PERST_N"
 		(shape input)
@@ -12880,7 +12860,7 @@
 			)
 			(justify right)
 		)
-		(uuid "2933a38b-2dc3-5b50-ab0c-2bd0950b5096")
+		(uuid "fda79448-47a2-51a6-af53-c21aec00ab80")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 200.66 124.46 0)
 			(effects
@@ -12899,7 +12879,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "5f07f0ed-e00a-5307-a0a7-00ba42c3f744")
+		(uuid "d7ada57d-abd7-5608-9ae9-b620692528a1")
 	)
 	(global_label "VCC_3V3"
 		(shape input)
@@ -12911,7 +12891,7 @@
 			)
 			(justify left)
 		)
-		(uuid "c375f478-5635-5e23-b725-8102f91b5a5d")
+		(uuid "2933a38b-2dc3-5b50-ab0c-2bd0950b5096")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 210.82 124.46 0)
 			(effects
@@ -12997,7 +12977,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e5fd73f7-f5ec-50f3-8559-612a8a30313a")
+		(uuid "5f07f0ed-e00a-5307-a0a7-00ba42c3f744")
 	)
 	(label "PCIE_CLKREQ_N"
 		(at 200.66 139.7 180)
@@ -13007,7 +12987,7 @@
 			)
 			(justify right)
 		)
-		(uuid "4a52673c-5181-55bc-972d-33ec49cad7ea")
+		(uuid "7bec19a9-0ea2-5d35-806d-a0fa4841883e")
 	)
 	(wire
 		(pts
@@ -13017,7 +12997,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "6175b13f-53a1-581b-bfd4-2be9b07c7d62")
+		(uuid "e5fd73f7-f5ec-50f3-8559-612a8a30313a")
 	)
 	(global_label "VCC_3V3"
 		(shape input)
@@ -13029,7 +13009,7 @@
 			)
 			(justify left)
 		)
-		(uuid "bd718b70-cdef-5b0b-aef6-4ed3ebd070f1")
+		(uuid "779198e5-28ec-5a97-a96c-90fe6d2a5883")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 210.82 139.7 0)
 			(effects
@@ -13115,7 +13095,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "0ddfe188-8b00-5a69-ae93-d01b040e157c")
+		(uuid "6175b13f-53a1-581b-bfd4-2be9b07c7d62")
 	)
 	(global_label "PCIE_WAKE_N"
 		(shape input)
@@ -13127,7 +13107,7 @@
 			)
 			(justify right)
 		)
-		(uuid "6d94ccee-a041-5467-9735-8adaa76560e5")
+		(uuid "bd718b70-cdef-5b0b-aef6-4ed3ebd070f1")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 200.66 156.21 0)
 			(effects
@@ -13146,7 +13126,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f2294095-a630-55f7-8575-fafaf27589f3")
+		(uuid "0ddfe188-8b00-5a69-ae93-d01b040e157c")
 	)
 	(global_label "VCC_3V3"
 		(shape input)
@@ -13158,7 +13138,7 @@
 			)
 			(justify left)
 		)
-		(uuid "673c32e6-4167-54e7-80a5-5a73a908ca76")
+		(uuid "6d94ccee-a041-5467-9735-8adaa76560e5")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 210.82 156.21 0)
 			(effects
@@ -13179,7 +13159,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "5e8675c3-ce12-5ab1-9f0e-3838aae49956")
+		(uuid "24602bb6-f02e-5a4c-a35d-30af289e224e")
 	)
 	(text "PERST#/CLKREQ#/WAKE# are open-drain endpoint-side signals: 10k pull-ups to VCC_3V3 stop"
 		(exclude_from_sim no)
@@ -13191,7 +13171,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "ae59e5bc-26ca-50c0-82d7-c7ec61991f46")
+		(uuid "6388b0d0-8208-592a-985a-e173bcb7aaae")
 	)
 	(text "them floating, which would read to the SoC as permanently asserted."
 		(exclude_from_sim no)
@@ -13203,7 +13183,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "56214e82-bbb2-5c4c-9e8b-aaf8f125ddf5")
+		(uuid "5e8675c3-ce12-5ab1-9f0e-3838aae49956")
 	)
 	(rectangle
 		(start 170.18 176.53)
@@ -13215,7 +13195,7 @@
 		(fill
 			(type none)
 		)
-		(uuid "1cedda8a-3a2d-51b9-8b5d-157ed125231a")
+		(uuid "b0ec4d1d-0127-594d-adbc-c583d81ced61")
 	)
 	(text "SuperSpeed / PCIe ESD  (TPD4E05U06DQAR, 0.42-0.5 pF)"
 		(exclude_from_sim no)
@@ -13227,7 +13207,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "50af9c6d-d520-5563-8880-23e9b7130ab4")
+		(uuid "56214e82-bbb2-5c4c-9e8b-aaf8f125ddf5")
 	)
 	(symbol
 		(lib_id "esd4e05:TPD4E05U06DQAR_C138714")
@@ -13328,10 +13308,30 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "323adf36-1d16-5bcb-a6c4-a8c14521193d")
+		(uuid "9eb6d94d-c653-56e2-b562-834da7e86f2e")
 	)
 	(label "PCIE_TXP"
 		(at 237.49 207.01 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "9ec4486f-d9dc-52b1-bd2a-ce60ec35e8e3")
+	)
+	(wire
+		(pts
+			(xy 240.03 209.55) (xy 237.49 209.55)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "323adf36-1d16-5bcb-a6c4-a8c14521193d")
+	)
+	(label "PCIE_TXN"
+		(at 237.49 209.55 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -13342,7 +13342,7 @@
 	)
 	(wire
 		(pts
-			(xy 240.03 209.55) (xy 237.49 209.55)
+			(xy 240.03 214.63) (xy 237.49 214.63)
 		)
 		(stroke
 			(width 0)
@@ -13350,8 +13350,8 @@
 		)
 		(uuid "27676ec0-826c-5940-8651-c7e2c4c19fe8")
 	)
-	(label "PCIE_TXN"
-		(at 237.49 209.55 180)
+	(label "PCIE_RXP"
+		(at 237.49 214.63 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -13362,7 +13362,7 @@
 	)
 	(wire
 		(pts
-			(xy 240.03 214.63) (xy 237.49 214.63)
+			(xy 240.03 217.17) (xy 237.49 217.17)
 		)
 		(stroke
 			(width 0)
@@ -13370,8 +13370,8 @@
 		)
 		(uuid "cd0cab98-9767-5bc0-9c7a-2bbb283fa7d7")
 	)
-	(label "PCIE_RXP"
-		(at 237.49 214.63 180)
+	(label "PCIE_RXN"
+		(at 237.49 217.17 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -13382,33 +13382,13 @@
 	)
 	(wire
 		(pts
-			(xy 240.03 217.17) (xy 237.49 217.17)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "84828658-2a03-5c8e-a893-5f891854092b")
-	)
-	(label "PCIE_RXN"
-		(at 237.49 217.17 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "4f28293f-61ed-526c-8600-585a30018c49")
-	)
-	(wire
-		(pts
 			(xy 240.03 212.09) (xy 237.49 212.09)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "55131252-cbcd-5393-bc73-cb3234a35d75")
+		(uuid "84828658-2a03-5c8e-a893-5f891854092b")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -13483,7 +13463,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "4443c6a3-9e22-50be-aad8-87963d3dc235")
+		(uuid "12d20003-4a18-5059-97ac-5493fbbb74fa")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -13552,19 +13532,19 @@
 	)
 	(no_connect
 		(at 260.35 217.17)
-		(uuid "22a58c4d-1489-5977-aa12-854cddf775cf")
+		(uuid "59362fba-318b-5236-96be-f0ef49e92df0")
 	)
 	(no_connect
 		(at 260.35 214.63)
-		(uuid "b56fbe93-ed66-5f4b-bbf2-010ef8d7471d")
+		(uuid "1fd3cf05-a212-5c9b-b688-24f14274b1a4")
 	)
 	(no_connect
 		(at 260.35 209.55)
-		(uuid "e5f4c27b-371c-546d-b39f-d9214688fe77")
+		(uuid "22a58c4d-1489-5977-aa12-854cddf775cf")
 	)
 	(no_connect
 		(at 260.35 207.01)
-		(uuid "b1e56c3c-c2f6-5f6c-9226-00679b085120")
+		(uuid "b56fbe93-ed66-5f4b-bbf2-010ef8d7471d")
 	)
 	(text "A TVS array shunts, it does not pass through: each PCIE_* net runs SoC pin -> U1201 pin"
 		(exclude_from_sim no)
@@ -13576,7 +13556,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "38875428-62d5-56d9-b9f6-e34ab153883c")
+		(uuid "be499882-578c-51a2-93c1-c1f256b91070")
 	)
 	(text "-> J1201 pin, so the netlist shows three nodes on one net. Channels: D1 on TX, D2 on RX."
 		(exclude_from_sim no)
@@ -13588,7 +13568,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "3ed6a5ac-34e8-5815-ad7b-e66e4574ff7f")
+		(uuid "3f571850-9136-52b2-9717-b27beb550755")
 	)
 	(text "The four NC pins are the unused ends of the two channels in a 10-pad package."
 		(exclude_from_sim no)
@@ -13600,7 +13580,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "1bb41c41-a544-553b-8b10-62fcc6b62242")
+		(uuid "38875428-62d5-56d9-b9f6-e34ab153883c")
 	)
 	(rectangle
 		(start 454.66 91.44)
@@ -13612,7 +13592,7 @@
 		(fill
 			(type none)
 		)
-		(uuid "4ee486cc-1f64-54e1-aca7-f1de2a113a56")
+		(uuid "1d313606-8c91-51b5-b912-4c5dc3fdc278")
 	)
 	(text "Daughterboard link  J1201  AFC01-S40FCA-00  (40P 0.5mm FPC)"
 		(exclude_from_sim no)
@@ -13624,7 +13604,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "45b8452b-5d2a-5354-a89a-db3a879176ad")
+		(uuid "1bb41c41-a544-553b-8b10-62fcc6b62242")
 	)
 	(symbol
 		(lib_id "afc01_s40:AFC01-S40FCA-00")
@@ -13821,13 +13801,13 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b58b84cb-3a32-5d8a-8919-db2831a08b83")
+		(uuid "6a1f0b21-fd89-586e-82dc-b1846cd1a28b")
 	)
 	(junction
 		(at 487.68 190.5)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "c58c2fb4-7ad5-582a-9b9f-feb2778d5959")
+		(uuid "a3a30679-c36f-51ca-a21d-478aab8c5f25")
 	)
 	(wire
 		(pts
@@ -13837,13 +13817,13 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "1a2f9964-9eb3-50d1-add1-e2485bc19ea8")
+		(uuid "b58b84cb-3a32-5d8a-8919-db2831a08b83")
 	)
 	(junction
 		(at 487.68 198.12)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "c5efdfd6-6748-5797-bf06-bbb4eb534acb")
+		(uuid "c58c2fb4-7ad5-582a-9b9f-feb2778d5959")
 	)
 	(wire
 		(pts
@@ -13853,13 +13833,13 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "35692c9d-ac57-543f-b838-643d2a3cdd7a")
+		(uuid "1a2f9964-9eb3-50d1-add1-e2485bc19ea8")
 	)
 	(junction
 		(at 487.68 205.74)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "d0282bc3-a67b-5039-92be-12690c871db9")
+		(uuid "c5efdfd6-6748-5797-bf06-bbb4eb534acb")
 	)
 	(wire
 		(pts
@@ -13869,13 +13849,13 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f34c85cc-70c6-538a-b247-f54a705a38ed")
+		(uuid "35692c9d-ac57-543f-b838-643d2a3cdd7a")
 	)
 	(junction
 		(at 487.68 213.36)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "d4d3b566-52d9-5557-97b1-2fb3a7029922")
+		(uuid "d0282bc3-a67b-5039-92be-12690c871db9")
 	)
 	(wire
 		(pts
@@ -13885,13 +13865,13 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "9256655a-a120-553a-a641-f2c150373e80")
+		(uuid "f34c85cc-70c6-538a-b247-f54a705a38ed")
 	)
 	(junction
 		(at 487.68 223.52)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "a0b13bb1-af5c-5b6d-a4b0-56b3af580a8a")
+		(uuid "d4d3b566-52d9-5557-97b1-2fb3a7029922")
 	)
 	(wire
 		(pts
@@ -13901,13 +13881,13 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "410bc612-21a6-593a-a99c-ef7c98c9f439")
+		(uuid "9256655a-a120-553a-a641-f2c150373e80")
 	)
 	(junction
 		(at 487.68 228.6)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "120ab3e0-9156-5809-84d0-4eea1fd19e8d")
+		(uuid "a0b13bb1-af5c-5b6d-a4b0-56b3af580a8a")
 	)
 	(wire
 		(pts
@@ -13917,13 +13897,13 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "19cac98a-9571-593e-b878-be99afd87f64")
+		(uuid "410bc612-21a6-593a-a99c-ef7c98c9f439")
 	)
 	(junction
 		(at 487.68 241.3)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "38d5f131-9743-50b3-96e0-c78dee3ece41")
+		(uuid "120ab3e0-9156-5809-84d0-4eea1fd19e8d")
 	)
 	(wire
 		(pts
@@ -13933,13 +13913,13 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "36af382c-a0af-56d1-ae4e-3f5ffb01ab58")
+		(uuid "19cac98a-9571-593e-b878-be99afd87f64")
 	)
 	(junction
 		(at 487.68 254)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "9084a0cc-c8f2-5756-ac63-c025fc40f14a")
+		(uuid "38d5f131-9743-50b3-96e0-c78dee3ece41")
 	)
 	(wire
 		(pts
@@ -13949,13 +13929,13 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "509b46a4-7f43-59c0-8aa6-c6c3c77df71d")
+		(uuid "36af382c-a0af-56d1-ae4e-3f5ffb01ab58")
 	)
 	(junction
 		(at 487.68 266.7)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "50813e2b-a012-596c-9238-94b705e61bfa")
+		(uuid "9084a0cc-c8f2-5756-ac63-c025fc40f14a")
 	)
 	(wire
 		(pts
@@ -13965,13 +13945,13 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "9e8d4a6d-d3fb-5003-8de2-7f3c4dca8f74")
+		(uuid "509b46a4-7f43-59c0-8aa6-c6c3c77df71d")
 	)
 	(junction
 		(at 487.68 281.94)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "32b3bbf5-4877-5481-a7b3-580e3cdaa139")
+		(uuid "50813e2b-a012-596c-9238-94b705e61bfa")
 	)
 	(wire
 		(pts
@@ -13981,13 +13961,13 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "7587c5ea-222f-51b9-9f60-abb232acbc62")
+		(uuid "9e8d4a6d-d3fb-5003-8de2-7f3c4dca8f74")
 	)
 	(junction
 		(at 487.68 287.02)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "2eac9276-e79d-5790-ad73-b63445d3acdd")
+		(uuid "32b3bbf5-4877-5481-a7b3-580e3cdaa139")
 	)
 	(wire
 		(pts
@@ -13997,13 +13977,13 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "6ae37d8a-b8f6-54f4-9112-0789c67f7901")
+		(uuid "7587c5ea-222f-51b9-9f60-abb232acbc62")
 	)
 	(junction
 		(at 487.68 289.56)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "e47f1985-657f-5d5a-82b9-f3597f3de0e1")
+		(uuid "2eac9276-e79d-5790-ad73-b63445d3acdd")
 	)
 	(wire
 		(pts
@@ -14013,7 +13993,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "abe80401-056b-5bba-97b2-89fd3ddda959")
+		(uuid "6ae37d8a-b8f6-54f4-9112-0789c67f7901")
 	)
 	(wire
 		(pts
@@ -14023,7 +14003,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "84f60a8a-d0bc-5350-bea9-90b84f6b6564")
+		(uuid "689dc30b-85d6-505b-a6bb-312596924676")
 	)
 	(wire
 		(pts
@@ -14033,7 +14013,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "8a28a794-31d2-5201-a35b-2f56a0fe5bb7")
+		(uuid "abe80401-056b-5bba-97b2-89fd3ddda959")
 	)
 	(wire
 		(pts
@@ -14043,7 +14023,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f5946fb5-370c-56c0-992c-b0cd747953de")
+		(uuid "84f60a8a-d0bc-5350-bea9-90b84f6b6564")
 	)
 	(wire
 		(pts
@@ -14053,7 +14033,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "aeab43b7-71b8-50f7-870f-4e249a7d6dd1")
+		(uuid "8a28a794-31d2-5201-a35b-2f56a0fe5bb7")
 	)
 	(wire
 		(pts
@@ -14063,7 +14043,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "6b17724e-b203-5e0a-b3f8-1ede4368cf20")
+		(uuid "f5946fb5-370c-56c0-992c-b0cd747953de")
 	)
 	(wire
 		(pts
@@ -14073,7 +14053,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "54363660-bfd4-5f42-bd94-50cb7ea432d5")
+		(uuid "aeab43b7-71b8-50f7-870f-4e249a7d6dd1")
 	)
 	(wire
 		(pts
@@ -14083,7 +14063,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "4c84e785-6350-56e1-9afd-08d8f317996a")
+		(uuid "6b17724e-b203-5e0a-b3f8-1ede4368cf20")
 	)
 	(wire
 		(pts
@@ -14093,7 +14073,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "40b9581c-a520-5f31-a881-a5a055d7c59c")
+		(uuid "54363660-bfd4-5f42-bd94-50cb7ea432d5")
 	)
 	(wire
 		(pts
@@ -14103,7 +14083,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "83035b23-9de5-5306-94d3-74f9c686b3a4")
+		(uuid "4c84e785-6350-56e1-9afd-08d8f317996a")
 	)
 	(wire
 		(pts
@@ -14113,7 +14093,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b67c08f0-9665-58e5-b556-7623f08c447e")
+		(uuid "40b9581c-a520-5f31-a881-a5a055d7c59c")
 	)
 	(wire
 		(pts
@@ -14123,7 +14103,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "621221e6-5757-56c1-adec-7e63a6896db0")
+		(uuid "83035b23-9de5-5306-94d3-74f9c686b3a4")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -14198,10 +14178,30 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "1ab7eec1-5fd8-54bc-84ef-03ec2bda1bea")
+		(uuid "b67c08f0-9665-58e5-b556-7623f08c447e")
 	)
 	(label "PCIE_TXP"
 		(at 491.49 193.04 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "caf7ca05-42a0-5d27-aa6a-9edc625d1807")
+	)
+	(wire
+		(pts
+			(xy 494.03 195.58) (xy 491.49 195.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1ab7eec1-5fd8-54bc-84ef-03ec2bda1bea")
+	)
+	(label "PCIE_TXN"
+		(at 491.49 195.58 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -14212,7 +14212,7 @@
 	)
 	(wire
 		(pts
-			(xy 494.03 195.58) (xy 491.49 195.58)
+			(xy 494.03 200.66) (xy 491.49 200.66)
 		)
 		(stroke
 			(width 0)
@@ -14220,8 +14220,8 @@
 		)
 		(uuid "f8f0520c-71d7-5c7c-96a0-3150468c9b07")
 	)
-	(label "PCIE_TXN"
-		(at 491.49 195.58 180)
+	(label "PCIE_RXP"
+		(at 491.49 200.66 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -14232,7 +14232,7 @@
 	)
 	(wire
 		(pts
-			(xy 494.03 200.66) (xy 491.49 200.66)
+			(xy 494.03 203.2) (xy 491.49 203.2)
 		)
 		(stroke
 			(width 0)
@@ -14240,8 +14240,8 @@
 		)
 		(uuid "8637238d-0206-5194-ad01-ff21519826ec")
 	)
-	(label "PCIE_RXP"
-		(at 491.49 200.66 180)
+	(label "PCIE_RXN"
+		(at 491.49 203.2 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -14252,7 +14252,7 @@
 	)
 	(wire
 		(pts
-			(xy 494.03 203.2) (xy 491.49 203.2)
+			(xy 494.03 208.28) (xy 491.49 208.28)
 		)
 		(stroke
 			(width 0)
@@ -14260,8 +14260,8 @@
 		)
 		(uuid "d3d257bd-26c6-5d28-a8c4-2b84c0d75d30")
 	)
-	(label "PCIE_RXN"
-		(at 491.49 203.2 180)
+	(label "PCIE_REFCLKP"
+		(at 491.49 208.28 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -14272,7 +14272,7 @@
 	)
 	(wire
 		(pts
-			(xy 494.03 208.28) (xy 491.49 208.28)
+			(xy 494.03 210.82) (xy 491.49 210.82)
 		)
 		(stroke
 			(width 0)
@@ -14280,8 +14280,8 @@
 		)
 		(uuid "9b3a5f6a-7f4b-5861-b703-79e5524af390")
 	)
-	(label "PCIE_REFCLKP"
-		(at 491.49 208.28 180)
+	(label "PCIE_REFCLKN"
+		(at 491.49 210.82 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -14292,33 +14292,13 @@
 	)
 	(wire
 		(pts
-			(xy 494.03 210.82) (xy 491.49 210.82)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f565c9cc-2860-5c41-b5dd-3f92c5528e40")
-	)
-	(label "PCIE_REFCLKN"
-		(at 491.49 210.82 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "7aa7fad3-f4d0-5f03-91e4-1bbe826151ca")
-	)
-	(wire
-		(pts
 			(xy 494.03 215.9) (xy 491.49 215.9)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "0112c9f6-e87c-5c4c-b5c5-d8c9f29349c0")
+		(uuid "f565c9cc-2860-5c41-b5dd-3f92c5528e40")
 	)
 	(global_label "PCIE_PERST_N"
 		(shape input)
@@ -14329,7 +14309,7 @@
 			)
 			(justify right)
 		)
-		(uuid "d07c3569-89fb-55b1-bc33-7bce2b2e7cc8")
+		(uuid "7aa7fad3-f4d0-5f03-91e4-1bbe826151ca")
 	)
 	(wire
 		(pts
@@ -14339,7 +14319,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "3c1baa4b-d489-5a9a-9537-4ba48d6c9ac7")
+		(uuid "0112c9f6-e87c-5c4c-b5c5-d8c9f29349c0")
 	)
 	(label "PCIE_CLKREQ_N"
 		(at 491.49 218.44 180)
@@ -14349,7 +14329,7 @@
 			)
 			(justify right)
 		)
-		(uuid "b1517cb9-13d2-50c3-9ca5-fbc26c8ca29f")
+		(uuid "d07c3569-89fb-55b1-bc33-7bce2b2e7cc8")
 	)
 	(wire
 		(pts
@@ -14359,7 +14339,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "2c3d90f0-3f12-59d9-b128-4faade48ed9c")
+		(uuid "3c1baa4b-d489-5a9a-9537-4ba48d6c9ac7")
 	)
 	(global_label "PCIE_WAKE_N"
 		(shape input)
@@ -14370,7 +14350,7 @@
 			)
 			(justify right)
 		)
-		(uuid "eb4ab50c-f626-5dae-86bb-70816770a796")
+		(uuid "b1517cb9-13d2-50c3-9ca5-fbc26c8ca29f")
 	)
 	(wire
 		(pts
@@ -14380,7 +14360,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "3b49c781-c44c-5293-98f4-86ea7d5ac542")
+		(uuid "2c3d90f0-3f12-59d9-b128-4faade48ed9c")
 	)
 	(global_label "PCIE_3V3"
 		(shape input)
@@ -14392,7 +14372,7 @@
 			)
 			(justify right)
 		)
-		(uuid "af12e171-dc41-5d66-a1e0-d2465e482ef1")
+		(uuid "1db32865-1ce8-5e75-85fc-dd21146ed6e1")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 491.49 226.06 0)
 			(effects
@@ -14411,7 +14391,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "ec10320c-bfff-5467-be9e-4ebf24a6e8e8")
+		(uuid "3b49c781-c44c-5293-98f4-86ea7d5ac542")
 	)
 	(global_label "EXP_GPIO_A0"
 		(shape input)
@@ -14423,7 +14403,7 @@
 			)
 			(justify right)
 		)
-		(uuid "44351de1-eef9-55b6-b0c7-b18b68a00be5")
+		(uuid "af12e171-dc41-5d66-a1e0-d2465e482ef1")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 491.49 231.14 0)
 			(effects
@@ -14442,7 +14422,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "caa58cd1-cdfc-5427-899b-e3b1c9d77bc7")
+		(uuid "ec10320c-bfff-5467-be9e-4ebf24a6e8e8")
 	)
 	(global_label "EXP_GPIO_A1"
 		(shape input)
@@ -14454,7 +14434,7 @@
 			)
 			(justify right)
 		)
-		(uuid "941eedf0-12b5-5435-9f49-302a61b3ca25")
+		(uuid "44351de1-eef9-55b6-b0c7-b18b68a00be5")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 491.49 233.68 0)
 			(effects
@@ -14473,7 +14453,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "6c3704df-ae75-54c4-b5d9-4f331c9cd8c9")
+		(uuid "caa58cd1-cdfc-5427-899b-e3b1c9d77bc7")
 	)
 	(global_label "EXP_GPIO_A2"
 		(shape input)
@@ -14485,7 +14465,7 @@
 			)
 			(justify right)
 		)
-		(uuid "e3a27414-600e-5fcf-b33b-1d2cba248114")
+		(uuid "941eedf0-12b5-5435-9f49-302a61b3ca25")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 491.49 236.22 0)
 			(effects
@@ -14504,7 +14484,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "664d4767-32ca-564d-abe5-33973c25d7b5")
+		(uuid "6c3704df-ae75-54c4-b5d9-4f331c9cd8c9")
 	)
 	(global_label "EXP_GPIO_A3"
 		(shape input)
@@ -14516,7 +14496,7 @@
 			)
 			(justify right)
 		)
-		(uuid "a76cbee3-0867-52cc-8075-93c821d6685b")
+		(uuid "e3a27414-600e-5fcf-b33b-1d2cba248114")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 491.49 238.76 0)
 			(effects
@@ -14535,7 +14515,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "2b0de87e-a84c-5891-af77-5107136f4d3a")
+		(uuid "664d4767-32ca-564d-abe5-33973c25d7b5")
 	)
 	(global_label "EXP_GPIO_A4"
 		(shape input)
@@ -14547,7 +14527,7 @@
 			)
 			(justify right)
 		)
-		(uuid "01c7b33f-42f2-5b5d-86f8-091f9ab4c8f9")
+		(uuid "a76cbee3-0867-52cc-8075-93c821d6685b")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 491.49 243.84 0)
 			(effects
@@ -14566,7 +14546,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "267b06da-e85f-5aa9-bb8c-509c69a73bdc")
+		(uuid "2b0de87e-a84c-5891-af77-5107136f4d3a")
 	)
 	(global_label "EXP_GPIO_A5"
 		(shape input)
@@ -14578,7 +14558,7 @@
 			)
 			(justify right)
 		)
-		(uuid "0117bc2b-39f2-55f8-affe-4b131db7d32b")
+		(uuid "01c7b33f-42f2-5b5d-86f8-091f9ab4c8f9")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 491.49 246.38 0)
 			(effects
@@ -14597,7 +14577,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "392e4211-7daa-56b9-8ca3-1cd8b28887eb")
+		(uuid "267b06da-e85f-5aa9-bb8c-509c69a73bdc")
 	)
 	(global_label "EXP_GPIO_A6"
 		(shape input)
@@ -14609,7 +14589,7 @@
 			)
 			(justify right)
 		)
-		(uuid "e9f2a8e4-43b0-594c-8c56-f531e948bf5f")
+		(uuid "0117bc2b-39f2-55f8-affe-4b131db7d32b")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 491.49 248.92 0)
 			(effects
@@ -14628,7 +14608,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d1d37b22-1811-5813-8d75-b77c0c55e6ef")
+		(uuid "392e4211-7daa-56b9-8ca3-1cd8b28887eb")
 	)
 	(global_label "EXP_GPIO_A7"
 		(shape input)
@@ -14640,7 +14620,7 @@
 			)
 			(justify right)
 		)
-		(uuid "ebda31fb-eb5f-5cee-a38c-f49a93dd4c17")
+		(uuid "e9f2a8e4-43b0-594c-8c56-f531e948bf5f")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 491.49 251.46 0)
 			(effects
@@ -14659,7 +14639,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "7e248bbe-4496-52f3-800c-7ee5e9c07729")
+		(uuid "d1d37b22-1811-5813-8d75-b77c0c55e6ef")
 	)
 	(global_label "EXP_GPIO_B0"
 		(shape input)
@@ -14671,7 +14651,7 @@
 			)
 			(justify right)
 		)
-		(uuid "f9257ebc-e8fb-5472-9d9a-d546574676f7")
+		(uuid "ebda31fb-eb5f-5cee-a38c-f49a93dd4c17")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 491.49 256.54 0)
 			(effects
@@ -14690,7 +14670,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "16a964a9-fd34-5631-8e43-6041f2a2a298")
+		(uuid "7e248bbe-4496-52f3-800c-7ee5e9c07729")
 	)
 	(global_label "EXP_GPIO_B1"
 		(shape input)
@@ -14702,7 +14682,7 @@
 			)
 			(justify right)
 		)
-		(uuid "42cb4e23-5dc6-5eee-85ee-5c156ae78b95")
+		(uuid "f9257ebc-e8fb-5472-9d9a-d546574676f7")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 491.49 259.08 0)
 			(effects
@@ -14721,7 +14701,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "9f9bba05-797a-5de3-b2b0-e45f89238094")
+		(uuid "16a964a9-fd34-5631-8e43-6041f2a2a298")
 	)
 	(global_label "EXP_GPIO_B2"
 		(shape input)
@@ -14733,7 +14713,7 @@
 			)
 			(justify right)
 		)
-		(uuid "8638648b-ccd8-59c7-b9ac-6c0834a263d5")
+		(uuid "42cb4e23-5dc6-5eee-85ee-5c156ae78b95")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 491.49 261.62 0)
 			(effects
@@ -14752,7 +14732,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "0afc9ad3-8e6f-5827-9465-d6e19579e8ce")
+		(uuid "9f9bba05-797a-5de3-b2b0-e45f89238094")
 	)
 	(global_label "EXP_GPIO_B3"
 		(shape input)
@@ -14764,7 +14744,7 @@
 			)
 			(justify right)
 		)
-		(uuid "f927da49-60f7-518c-b12b-c9648597e00b")
+		(uuid "8638648b-ccd8-59c7-b9ac-6c0834a263d5")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 491.49 264.16 0)
 			(effects
@@ -14783,7 +14763,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "cd7b1bd1-6695-5b19-a70f-28d302bd2088")
+		(uuid "0afc9ad3-8e6f-5827-9465-d6e19579e8ce")
 	)
 	(global_label "EXP_GPIO_B4"
 		(shape input)
@@ -14795,7 +14775,7 @@
 			)
 			(justify right)
 		)
-		(uuid "4de73f35-9908-5f2b-bef0-6141fc9881bb")
+		(uuid "f927da49-60f7-518c-b12b-c9648597e00b")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 491.49 269.24 0)
 			(effects
@@ -14814,7 +14794,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "bcbd0d16-d0c3-5951-906f-fc7165eaa043")
+		(uuid "cd7b1bd1-6695-5b19-a70f-28d302bd2088")
 	)
 	(global_label "EXP_GPIO_B5"
 		(shape input)
@@ -14826,7 +14806,7 @@
 			)
 			(justify right)
 		)
-		(uuid "87ceac2a-39f4-5ed1-8131-4c4cbcee2713")
+		(uuid "4de73f35-9908-5f2b-bef0-6141fc9881bb")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 491.49 271.78 0)
 			(effects
@@ -14845,7 +14825,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d2862e74-c516-5ded-a152-70441aeea3e3")
+		(uuid "bcbd0d16-d0c3-5951-906f-fc7165eaa043")
 	)
 	(global_label "EXP_GPIO_B6"
 		(shape input)
@@ -14857,7 +14837,7 @@
 			)
 			(justify right)
 		)
-		(uuid "4e268049-2a9e-5cbe-89bc-0764eb87a89f")
+		(uuid "87ceac2a-39f4-5ed1-8131-4c4cbcee2713")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 491.49 274.32 0)
 			(effects
@@ -14876,7 +14856,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "ec727c62-8189-5b11-b45e-026af2aaa356")
+		(uuid "d2862e74-c516-5ded-a152-70441aeea3e3")
 	)
 	(global_label "EXP_GPIO_B7"
 		(shape input)
@@ -14888,7 +14868,7 @@
 			)
 			(justify right)
 		)
-		(uuid "2536731f-96c8-5ee3-a60b-74aee3c592af")
+		(uuid "4e268049-2a9e-5cbe-89bc-0764eb87a89f")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 491.49 276.86 0)
 			(effects
@@ -14907,7 +14887,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "37c90a8b-272a-592d-bf4a-3e32ae38a5ff")
+		(uuid "ec727c62-8189-5b11-b45e-026af2aaa356")
 	)
 	(global_label "EXP_3V3"
 		(shape input)
@@ -14919,7 +14899,7 @@
 			)
 			(justify right)
 		)
-		(uuid "9d3b356e-802f-5dc9-a54c-c997a6eedd98")
+		(uuid "2536731f-96c8-5ee3-a60b-74aee3c592af")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 491.49 279.4 0)
 			(effects
@@ -14938,7 +14918,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "3e254745-d282-5f57-aaaf-a1642bbbed80")
+		(uuid "37c90a8b-272a-592d-bf4a-3e32ae38a5ff")
 	)
 	(global_label "EXP_3V3"
 		(shape input)
@@ -14950,7 +14930,7 @@
 			)
 			(justify right)
 		)
-		(uuid "b8a37c7c-87e7-5e2c-bf70-16dd10918d6e")
+		(uuid "9d3b356e-802f-5dc9-a54c-c997a6eedd98")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 491.49 284.48 0)
 			(effects
@@ -14969,7 +14949,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b7e09a7b-199e-59ed-ad8b-a6424aa4582b")
+		(uuid "3e254745-d282-5f57-aaaf-a1642bbbed80")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -15044,7 +15024,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b8860388-f4b5-5d09-b14f-31ef6ccb3a94")
+		(uuid "23b7a9a5-632e-5885-b60f-a1daa5c95cc6")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -15121,7 +15101,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "ebb1c8b4-abcd-50a1-a370-ca3c791e073b")
+		(uuid "04cffa01-9f7a-5441-8030-a13d1605af34")
 	)
 	(text "generators/sheet_08_usb.py, so the netlist cannot drift from the drawing."
 		(exclude_from_sim no)
@@ -15133,7 +15113,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "21acfeab-cfd8-53f3-9020-75e60b0020ec")
+		(uuid "509920e9-5eab-5398-8a10-3b3c1024e675")
 	)
 	(text "pins 2-3/5-6 TX/RX, 8-9 REFCLK, 11-13 PERST#/CLKREQ#/WAKE#, 15 PCIE_3V3, 17-20 + 22-25"
 		(exclude_from_sim no)
@@ -15145,7 +15125,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "5a36ace0-00f9-5943-bc82-ef91656cfaa7")
+		(uuid "ebb1c8b4-abcd-50a1-a370-ca3c791e073b")
 	)
 	(text "and 27-30 + 32-35 the 16 EXP_GPIO, 36/38 EXP_3V3, the rest GND."
 		(exclude_from_sim no)
@@ -15157,7 +15137,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "b5b23693-08d4-527d-9892-5e34e754f6d3")
+		(uuid "21acfeab-cfd8-53f3-9020-75e60b0020ec")
 	)
 	(symbol
 		(lib_id "Device:R_Small")
@@ -15236,7 +15216,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "2b5aac58-ecb6-5e15-b0b9-d58d34677647")
+		(uuid "003a3351-75e7-50c9-9e0b-ac8ccb527b00")
 	)
 	(global_label "VCC_3V3"
 		(shape input)
@@ -15248,7 +15228,7 @@
 			)
 			(justify right)
 		)
-		(uuid "bf8fd592-291a-5f70-8f5a-a236e1c54050")
+		(uuid "ff326304-51d7-53a1-b477-17c3967ccf90")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 452.12 335.28 0)
 			(effects
@@ -15267,7 +15247,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b2492669-712b-53aa-ab36-53b0ec130ae6")
+		(uuid "2b5aac58-ecb6-5e15-b0b9-d58d34677647")
 	)
 	(global_label "PCIE_3V3"
 		(shape input)
@@ -15279,7 +15259,7 @@
 			)
 			(justify right)
 		)
-		(uuid "5e1e0a7d-ca3f-52d0-bd3c-309ecd502039")
+		(uuid "bf8fd592-291a-5f70-8f5a-a236e1c54050")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 452.12 345.44 0)
 			(effects
@@ -15367,7 +15347,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "5ef3526e-0a8a-5062-b31e-bbffa970d209")
+		(uuid "b2492669-712b-53aa-ab36-53b0ec130ae6")
 	)
 	(global_label "VCC_3V3"
 		(shape input)
@@ -15379,7 +15359,7 @@
 			)
 			(justify right)
 		)
-		(uuid "66f497b6-e9ff-5b01-9926-f8473bca8444")
+		(uuid "5e1e0a7d-ca3f-52d0-bd3c-309ecd502039")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 473.71 335.28 0)
 			(effects
@@ -15398,7 +15378,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "22eb0d03-2b3f-5ed9-b988-6f0ec8e28a07")
+		(uuid "5ef3526e-0a8a-5062-b31e-bbffa970d209")
 	)
 	(global_label "EXP_3V3"
 		(shape input)
@@ -15410,7 +15390,7 @@
 			)
 			(justify right)
 		)
-		(uuid "a81c4db6-1d13-54f6-8a37-30f062f5c582")
+		(uuid "66f497b6-e9ff-5b01-9926-f8473bca8444")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 473.71 345.44 0)
 			(effects
@@ -15431,7 +15411,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "a94f0de0-f66d-5d29-86a5-4ee78a862721")
+		(uuid "08f2bd5f-7604-5f50-b387-7680ae8df027")
 	)
 	(text "second rail. A daughter that shorts them on its own board is its choice to make,"
 		(exclude_from_sim no)
@@ -15443,7 +15423,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "40433307-2735-5713-ab0c-68372f191def")
+		(uuid "a4da4a28-5d7e-56c1-a6b3-0efe9358fb39")
 	)
 	(text "not one this connector makes for it."
 		(exclude_from_sim no)
@@ -15455,7 +15435,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "8367a0a8-0f53-565a-be25-1c241844a416")
+		(uuid "a94f0de0-f66d-5d29-86a5-4ee78a862721")
 	)
 	(text "Pads 41/42 are the mounting lugs, tied to GND."
 		(exclude_from_sim no)
@@ -15467,7 +15447,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "db5e2e3d-6a00-5168-a7c6-e08ba3aee447")
+		(uuid "40433307-2735-5713-ab0c-68372f191def")
 	)
 	(rectangle
 		(start 39.37 299.72)
@@ -15479,7 +15459,7 @@
 		(fill
 			(type none)
 		)
-		(uuid "7293bf44-ee4c-5a9f-83af-32ea5df9cc28")
+		(uuid "46c8e494-a156-578a-bc4f-2a5ff093084c")
 	)
 	(text "VBUS detect and OTG role"
 		(exclude_from_sim no)
@@ -15491,7 +15471,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "6c9012bf-db93-5211-823f-6982441ddc0e")
+		(uuid "db5e2e3d-6a00-5168-a7c6-e08ba3aee447")
 	)
 	(symbol
 		(lib_id "Device:R_Small")
@@ -15639,7 +15619,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d5dba836-8adc-5be6-8b04-01a60087bd98")
+		(uuid "feaef022-c7e4-53e5-95bc-6be58cf77bbf")
 	)
 	(global_label "VBUS_C"
 		(shape input)
@@ -15651,7 +15631,7 @@
 			)
 			(justify right)
 		)
-		(uuid "ff0552ed-4cc2-5923-b268-cf2b76f68778")
+		(uuid "ff06675c-aab9-59d8-8a0f-b4c26d60be37")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 69.85 321.31 0)
 			(effects
@@ -15670,10 +15650,30 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "1d35bc51-855e-5e2e-94d3-2fc2e8d08d25")
+		(uuid "d5dba836-8adc-5be6-8b04-01a60087bd98")
 	)
 	(label "USB_VBUSDET"
 		(at 69.85 331.47 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "fdc1d3e9-de6f-5ce2-bacb-84c7892570a8")
+	)
+	(wire
+		(pts
+			(xy 69.85 331.47) (xy 69.85 328.93)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1d35bc51-855e-5e2e-94d3-2fc2e8d08d25")
+	)
+	(label "USB_VBUSDET"
+		(at 69.85 328.93 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -15684,33 +15684,13 @@
 	)
 	(wire
 		(pts
-			(xy 69.85 331.47) (xy 69.85 328.93)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "bcf12f31-3832-5870-8312-e068a8f37f5a")
-	)
-	(label "USB_VBUSDET"
-		(at 69.85 328.93 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "05db955b-4a14-5461-87af-e095254c9be8")
-	)
-	(wire
-		(pts
 			(xy 69.85 336.55) (xy 69.85 339.09)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "a0c8e2a7-8dc5-5b81-8bcf-63f45a5b01d9")
+		(uuid "bcf12f31-3832-5870-8312-e068a8f37f5a")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -15787,7 +15767,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "768a3263-7a8f-5bed-bbc7-30c44f0e139e")
+		(uuid "db3f2c8c-6d09-5a05-b438-f329effda071")
 	)
 	(text "Ratio INFERRED - the datasheet names ball 1P14 only, no values."
 		(exclude_from_sim no)
@@ -15799,7 +15779,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "484a7b7e-0677-578d-93f0-ca2fd6f65875")
+		(uuid "f7d72d84-f652-5583-a7da-96e2778e28d2")
 	)
 	(text "There is no ID strap here any more: USB_OTG_ID is a real signal from"
 		(exclude_from_sim no)
@@ -15811,7 +15791,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "ec5adeeb-4695-5590-b908-8e3b59c8fa93")
+		(uuid "768a3263-7a8f-5bed-bbc7-30c44f0e139e")
 	)
 	(text "the TUSB320L on sheet 04, so the port can be a host."
 		(exclude_from_sim no)
@@ -15823,7 +15803,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "caab5bdb-4939-548a-b0fe-65f0a0c5087c")
+		(uuid "484a7b7e-0677-578d-93f0-ca2fd6f65875")
 	)
 	(rectangle
 		(start 170.18 299.72)
@@ -15835,7 +15815,7 @@
 		(fill
 			(type none)
 		)
-		(uuid "4f1da9ff-7fa9-531f-b78b-a1bd39c7e4b9")
+		(uuid "5c059237-afcc-594c-9d61-70b8fc1e93a6")
 	)
 	(text "ESD - USB-C data pair (USB2)"
 		(exclude_from_sim no)
@@ -15847,7 +15827,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "0348bb11-89fe-541d-b567-28f7c36ca2ec")
+		(uuid "caab5bdb-4939-548a-b0fe-65f0a0c5087c")
 	)
 	(symbol
 		(lib_id "usblc6:USBLC6-2SC6")
@@ -15936,7 +15916,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "a81aa82b-e239-5ac5-9029-cc9d42d8ec81")
+		(uuid "b4e9dd00-cf27-5ab0-b098-cac9fec4cc50")
 	)
 	(global_label "USB_DP"
 		(shape input)
@@ -15948,7 +15928,7 @@
 			)
 			(justify right)
 		)
-		(uuid "3672e835-0646-5aba-9d6f-1ce1a6c851bd")
+		(uuid "f24a3fa3-2f07-5b8e-b00b-0f8ed59597dc")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 210.82 322.58 0)
 			(effects
@@ -15967,7 +15947,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "48d45982-0f3b-59da-aac7-a27f76c7f4a6")
+		(uuid "a81aa82b-e239-5ac5-9029-cc9d42d8ec81")
 	)
 	(global_label "USB_DP"
 		(shape input)
@@ -15979,7 +15959,7 @@
 			)
 			(justify left)
 		)
-		(uuid "aa68ec92-73a6-56bf-8f75-7a2fdfabaf59")
+		(uuid "3672e835-0646-5aba-9d6f-1ce1a6c851bd")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 248.92 322.58 0)
 			(effects
@@ -15998,7 +15978,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "1ecef53e-1772-5c94-b9a2-952061725042")
+		(uuid "48d45982-0f3b-59da-aac7-a27f76c7f4a6")
 	)
 	(global_label "USB_DN"
 		(shape input)
@@ -16010,7 +15990,7 @@
 			)
 			(justify right)
 		)
-		(uuid "88f75864-925f-5fe1-a3f1-a6e7aed4ba70")
+		(uuid "aa68ec92-73a6-56bf-8f75-7a2fdfabaf59")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 210.82 337.82 0)
 			(effects
@@ -16029,7 +16009,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "43da0a7b-7696-52e4-a2f3-a9442affd496")
+		(uuid "1ecef53e-1772-5c94-b9a2-952061725042")
 	)
 	(global_label "USB_DN"
 		(shape input)
@@ -16041,7 +16021,7 @@
 			)
 			(justify left)
 		)
-		(uuid "f4142814-5304-5568-b518-eeb331346a7e")
+		(uuid "88f75864-925f-5fe1-a3f1-a6e7aed4ba70")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 248.92 337.82 0)
 			(effects
@@ -16060,7 +16040,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e4cfbb34-a23e-514d-a43a-1d191e97a030")
+		(uuid "43da0a7b-7696-52e4-a2f3-a9442affd496")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -16135,7 +16115,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "9c7d3dcb-04a8-537d-aa6b-27e17681e2f1")
+		(uuid "f9d42eba-59b3-538b-b377-2e7c6ac247e5")
 	)
 	(global_label "VBUS_C"
 		(shape input)
@@ -16147,7 +16127,7 @@
 			)
 			(justify left)
 		)
-		(uuid "f578b5ef-f29f-5955-9e7b-77c070e3a9ef")
+		(uuid "f32b736b-f59a-5b80-93b4-a5bb8894e313")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 248.92 330.2 0)
 			(effects
@@ -16168,7 +16148,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "d872c6d8-a062-538b-8adf-a18bb6d7e755")
+		(uuid "336b3fe9-2927-5d72-af7a-abea1b01f72d")
 	)
 	(text "clamped before it reaches U405 or U402. USB_DP/USB_DN are global because sheet 04 wires them."
 		(exclude_from_sim no)
@@ -16180,7 +16160,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "abc63189-ccbb-55d2-806b-277ca2172b9a")
+		(uuid "3261eda7-cfdf-5c40-a8ec-f0b10b479c9a")
 	)
 	(rectangle
 		(start 330.2 176.53)
@@ -16192,7 +16172,7 @@
 		(fill
 			(type none)
 		)
-		(uuid "72508597-fe0d-5880-a722-8138df15f451")
+		(uuid "6f0f2f42-7ed8-51ea-9fb5-90a4860ea73d")
 	)
 	(text "Notes - what the daughterboard gets, and what it does not"
 		(exclude_from_sim no)
@@ -16204,7 +16184,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "3fb83206-6146-5632-9089-1e453a659dea")
+		(uuid "abc63189-ccbb-55d2-806b-277ca2172b9a")
 	)
 	(text "The daughter may use PCIe AND the 16 GPIO at the same time:"
 		(exclude_from_sim no)
@@ -16216,7 +16196,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "1907ae90-f5a9-5099-94b8-82c48d688e85")
+		(uuid "2ef4cb8f-90e4-5688-87f9-7ea29fac2f4a")
 	)
 	(text "the SS pairs carry PCIe and the GPIO are unrelated balls."
 		(exclude_from_sim no)
@@ -16228,7 +16208,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "7024d56d-dd49-544b-b45b-41c7df5009d1")
+		(uuid "3fb83206-6146-5632-9089-1e453a659dea")
 	)
 	(text ""
 		(exclude_from_sim no)
@@ -16239,7 +16219,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "6cbdf029-566c-5a21-90c7-07d0dde7c831")
+		(uuid "1907ae90-f5a9-5099-94b8-82c48d688e85")
 	)
 	(text "It may NOT have USB3 as well. One Multi-PHY, and the SS"
 		(exclude_from_sim no)
@@ -16251,7 +16231,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "c7abd9db-8579-5278-a318-c181868d0197")
+		(uuid "7024d56d-dd49-544b-b45b-41c7df5009d1")
 	)
 	(text "pairs are committed to PCIe by the connector wiring."
 		(exclude_from_sim no)
@@ -16263,7 +16243,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "079cc334-04ca-5771-8a14-f50274a804fe")
+		(uuid "6cbdf029-566c-5a21-90c7-07d0dde7c831")
 	)
 	(text ""
 		(exclude_from_sim no)
@@ -16274,7 +16254,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "b62607f8-51b7-5466-8f59-7fca98cd0fc6")
+		(uuid "c7abd9db-8579-5278-a318-c181868d0197")
 	)
 	(text "TX AC coupling is NOT fitted on the main board. The PCIe"
 		(exclude_from_sim no)
@@ -16286,7 +16266,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "fb13e1ae-3125-5725-94d6-9c0c463ac35b")
+		(uuid "079cc334-04ca-5771-8a14-f50274a804fe")
 	)
 	(text "spec places it at the transmitter; here the transmitter is"
 		(exclude_from_sim no)
@@ -16298,7 +16278,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "fd48ffd0-b840-55db-94f3-275597a3bd41")
+		(uuid "b62607f8-51b7-5466-8f59-7fca98cd0fc6")
 	)
 	(text "the SoC and the caps for the DATA pairs are left to the"
 		(exclude_from_sim no)
@@ -16310,7 +16290,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "bfcc71f6-e173-5c6f-a2e7-e6184fd17855")
+		(uuid "fb13e1ae-3125-5725-94d6-9c0c463ac35b")
 	)
 	(text "daughter, which is where the endpoint's own requirements are"
 		(exclude_from_sim no)
@@ -16322,7 +16302,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "042562e6-7c55-5718-85eb-820dfe118563")
+		(uuid "fd48ffd0-b840-55db-94f3-275597a3bd41")
 	)
 	(text "known. The REFCLK pair IS coupled here (C1201/C1202)."
 		(exclude_from_sim no)
@@ -16334,7 +16314,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "349c5d23-3aec-57e1-b810-090fec1e8d23")
+		(uuid "bfcc71f6-e173-5c6f-a2e7-e6184fd17855")
 	)
 	(text ""
 		(exclude_from_sim no)
@@ -16345,7 +16325,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "beab3e32-8ed0-572b-af90-ef0d91fce470")
+		(uuid "042562e6-7c55-5718-85eb-820dfe118563")
 	)
 	(text "The 16 EXP_GPIO nets are defined on sheet 12, one real SoC"
 		(exclude_from_sim no)
@@ -16357,7 +16337,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "92f36015-c524-561e-9534-b9fe675a632f")
+		(uuid "349c5d23-3aec-57e1-b810-090fec1e8d23")
 	)
 	(text "ball each (two complete SPI buses, UART1_M1, UART9_M0 and"
 		(exclude_from_sim no)
@@ -16369,7 +16349,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "95db4741-31d5-5a06-bbb6-a3dbea221c29")
+		(uuid "beab3e32-8ed0-572b-af90-ef0d91fce470")
 	)
 	(text "two PWMs), and pass through this connector unchanged."
 		(exclude_from_sim no)
@@ -16381,7 +16361,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "e9997499-9ac8-58db-9197-26c125eff448")
+		(uuid "92f36015-c524-561e-9534-b9fe675a632f")
 	)
 	(text ""
 		(exclude_from_sim no)
@@ -16392,7 +16372,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "06358c27-ea43-5747-90d9-00c7a7110a6b")
+		(uuid "95db4741-31d5-5a06-bbb6-a3dbea221c29")
 	)
 	(text "Nothing on this page is a test point or a stub: the old"
 		(exclude_from_sim no)
@@ -16404,7 +16384,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "e1788af0-a93d-5ab6-ac05-b3c950431594")
+		(uuid "e9997499-9ac8-58db-9197-26c125eff448")
 	)
 	(text "TP801-TP804 host pads are gone because the host port is now"
 		(exclude_from_sim no)
@@ -16416,7 +16396,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "f07b8463-12f6-5b7d-a636-e1f51be6f446")
+		(uuid "06358c27-ea43-5747-90d9-00c7a7110a6b")
 	)
 	(text "real (sheet 04, TPS2561) rather than a pad row."
 		(exclude_from_sim no)
@@ -16428,7 +16408,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "a07d8571-a791-58f9-89f8-038d6f0a095a")
+		(uuid "e1788af0-a93d-5ab6-ac05-b3c950431594")
 	)
 	(embedded_fonts no)
 )

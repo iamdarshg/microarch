@@ -288,8 +288,11 @@ def build(sch):
         # with "wire endpoint off grid" -- labels and wires may only sit on the
         # 1.27 mm grid, unlike text.
         gy = 175.26 + i * 10.16
+        # THE STUB WIRE IS GONE, and it was never doing anything. A global label
+        # connects by NAME across sheets; the 7.62 mm wire it was drawn with ran
+        # to 52.07 mm and stopped in empty space, which ERC correctly reported as
+        # `unconnected_wire_endpoint` twice. A label on its own is complete.
         S.global_label(net, 44.45, gy, rot=0, shape="input", justify="left")
-        S.wire(44.45, gy, 52.07, gy)
         S.text("%s  <- U1 ball %s  (%s), bound on sheet 11" % (net, ball, note),
                55.0, gy + 0.635, size=NOTE, italic=True)
     S.text("Unit 10 is owned by sheet 11 (it carries I2S0/PDM there), so this page "

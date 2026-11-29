@@ -11917,7 +11917,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "32b55330-28af-56df-92d1-aeb16dc213dc")
-		(property "Reference" "#PWR001"
+		(property "Reference" "#PWR259"
 			(at 83.82 240.03 0)
 			(effects
 				(font
@@ -11967,7 +11967,7 @@
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/12_gpio.kicad_sch"
-					(reference "#PWR001")
+					(reference "#PWR259")
 					(unit 1)
 				)
 			)
@@ -12196,7 +12196,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "c6d664e6-dab1-5fd9-a731-e426b3c8a56a")
-		(property "Reference" "#PWR002"
+		(property "Reference" "#PWR260"
 			(at 59.69 289.56 0)
 			(effects
 				(font
@@ -12246,7 +12246,7 @@
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/12_gpio.kicad_sch"
-					(reference "#PWR002")
+					(reference "#PWR260")
 					(unit 1)
 				)
 			)

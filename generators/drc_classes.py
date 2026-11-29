@@ -36,6 +36,12 @@ CLASS = OrderedDict([
     ("track_dangling", ("ROUTING", "a track end reaches nothing (yet)")),
     ("via_dangling", ("ROUTING", "a via is joined on one layer only (yet)")),
     ("holes_co_located", ("ROUTING", "two drills at one point, stackup vias")),
+    # ISOLATED COPPER became a real bucket when the incremental placer started
+    # landing parts inside a GND pour: refilling the zones then leaves the old
+    # fill fragment as copper attached to nothing. It is FAB, not ROUTING: it
+    # is copper that exists and connects nothing, and a fab would etch it.
+    ("isolated_copper", ("FAB", "copper island attached to nothing")),
+    ("copper_sliver", ("FAB", "copper sliver thinner than the process")),
     ("silk_overlap", ("COSMETIC", "silkscreen overlaps silkscreen")),
     ("silk_over_copper", ("COSMETIC", "silkscreen over a pad")),
     ("silk_edge_clearance", ("COSMETIC", "silkscreen near the board edge")),

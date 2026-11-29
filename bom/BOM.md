@@ -5,8 +5,8 @@ Prices are LCSC/JLCPCB catalogue, quantity-100 column, exclusive of PCBA fees an
 | Qty | Value | MPN | LCSC | Package | DNP | Unit USD | Ext USD |
 |---|---|---|---|---|---|---|---|
 | 18 | 10uF | CL21A106KOQNNNE | C1713 | 0805 passive |  | 0.0202 | 0.3636 |
-| 34 | 100nF | TCC0402X7R104M160AT | C880604 | 0402 passive |  | 0.0015 | 0.0510 |
-| 20 | 1uF | TCC0603X5R105K160CT | C696901 | 0603 passive |  | 0.0056 | 0.1120 |
+| 38 | 100nF | TCC0402X7R104M160AT | C880604 | 0402 passive |  | 0.0015 | 0.0570 |
+| 21 | 1uF | TCC0603X5R105K160CT | C696901 | 0603 passive |  | 0.0056 | 0.1176 |
 | 2 | 12pF | CC0402JRNPO9BN120 | C106201 | 0402 passive |  | 0.0012 | 0.0024 |
 | 2 | 1nF | 0402B102K500NT | C1523 | 0402 passive |  | 0.0016 | 0.0032 |
 | 6 | 33uF | CL21A226MPQNNNE | C29277 | 0805 passive |  | 0.0260 | 0.1560 |
@@ -43,7 +43,7 @@ Prices are LCSC/JLCPCB catalogue, quantity-100 column, exclusive of PCBA fees an
 | 1 | 1.5uH 4A | CMI201209U1R5KT | C139220 | 0805 passive |  | 0.0210 | 0.0210 |
 | 2 | DNP |  |  | do not populate | DNP | 0.0000 | 0.0000 |
 | 26 | 0R | SCR0402F0R | C5140078 | 0402 passive |  | 0.0006 | 0.0156 |
-| 33 | 10k | 0402WGF1002TCE | C25744 | 0402 passive |  | 0.0009 | 0.0297 |
+| 35 | 10k | 0402WGF1002TCE | C25744 | 0402 passive |  | 0.0009 | 0.0315 |
 | 2 | 1k | RCT021KFLF | C173697 | 0402 passive |  | 0.0009 | 0.0018 |
 | 3 | 240R 1% | HRC0402F2400DNTO | C54920649 | 0402 passive |  | 0.0007 | 0.0021 |
 | 12 | 100k | 0402WGF1003TCE | C25741 | 0402 passive |  | 0.0009 | 0.0108 |
@@ -58,7 +58,7 @@ Prices are LCSC/JLCPCB catalogue, quantity-100 column, exclusive of PCBA fees an
 | 1 | 250k 1% | GR0402F249KTAG00 | C49653201 | 0402 passive |  | 0.0008 | 0.0008 |
 | 1 | 80.6k 1% | CL0402FN80K6P | C49254126 | 0402 passive |  | 0.0007 | 0.0007 |
 | 1 | 470R | HRC0402F4700DNTO | C54920677 | 0402 passive |  | 0.0007 | 0.0007 |
-| 2 | 4.7k | FRC0402F4701TS | C2906869 | 0402 passive |  | 0.0010 | 0.0020 |
+| 4 | 4.7k | FRC0402F4701TS | C2906869 | 0402 passive |  | 0.0010 | 0.0040 |
 | 1 | 2.2k | SC0402F2201F2ANRH | C3152075 | 0402 passive |  | 0.0005 | 0.0005 |
 | 1 | 10m 1% | GR0805F0R01T5G00 | C49656841 | 0805 passive |  | 0.0083 | 0.0083 |
 | 1 | 10k NTC | RCT0210KJLF | C174175 | 0402 passive |  | 0.0008 | 0.0008 |
@@ -90,8 +90,10 @@ Prices are LCSC/JLCPCB catalogue, quantity-100 column, exclusive of PCBA fees an
 | 1 | MMICT390200012 | MMICT390200012 | C3171752 | LGA-5 PDM mic |  | 1.7450 | 1.7450 |
 | 1 | TPD4E05U06DQAR | TPD4E05U06DQAR | C138714 | USON-10 SS ESD |  | 0.0800 | 0.0800 |
 | 1 | TPS2561DRCR | TPS2561DRCR | C140303 | VSON-10 dual switch |  | 1.1000 | 1.1000 |
+| 1 | LSM6DSOETR3 | LSM6DSOETR3 | C5122483 | LGA-14 6-axis IMU |  | 1.7730 | 1.7730 |
+| 1 | BMM150 | BMM150 | C171681 | WLCSP-12 mag |  | 1.3000 | 1.3000 |
 | 1 | 24MHz | SX20Y024000BI1T001 | C20623606 | 24MHz crystal |  | 0.1000 | 0.1000 |
 | 1 | 32.768kHz | X32252768MSB4SI | C32346 | 32.768kHz |  | 0.0700 | 0.0700 |
 | 1 | 37.4MHz | SX20Y037400BI1T001 | C20623606 | 37.4MHz crystal |  | 0.0761 | 0.0761 |
 
-**Components USD 88.48 / INR 7433** (0 unpriced lines)
+**Components USD 91.57 / INR 7692** (0 unpriced lines)

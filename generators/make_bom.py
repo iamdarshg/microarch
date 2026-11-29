@@ -48,6 +48,11 @@ ICS = {
     # and its OTG pin was unconnected. TPS2561 makes 5 V host power real.
     "U1202": ("C140303",  "TPS2561DRCR",          "VSON-10 dual switch",  1.1000),
     "U1201": ("C138714",  "TPD4E05U06DQAR",       "USON-10 SS ESD",       0.0800),
+    # IMU + magnetometer, sheet 15. Chosen over the cheaper QMI8658B +
+    # MMC5603NJ pair (.79 vs .07 at qty 1) because these two have
+    # mainline Linux drivers (st_lsm6dsx, bmc150_magn) and those do not.
+    "U1501": ("C5122483",  "LSM6DSOETR3",          "LGA-14 6-axis IMU",   1.7730),
+    "U1502": ("C171681",   "BMM150",                "WLCSP-12 mag",        1.3000),
     "U501": ("C499918",   "KLM8G1GETF-B041",      "FBGA-153 8GB eMMC",   21.1000),
     "U601": ("C5248079",  "AP6256",               "QFN-44 Wi-Fi5+BT",     8.3583),
     # U701 is the ONE part with no LCSC code anywhere in the catalogue, verified by

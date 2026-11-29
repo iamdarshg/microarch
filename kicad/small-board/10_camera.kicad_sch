@@ -9394,7 +9394,7 @@
 		)
 		(uuid "7891be77-50b2-58d3-a2e3-dc1d8db189b0")
 	)
-	(text "RK3562 MIPI CSI RX0  (4 lanes, 2.5 Gbps per lane)"
+	(text "RK3562 MIPI CSI RX0  (4 lanes + CLK0; RX1 and CLK1 unused)"
 		(exclude_from_sim no)
 		(at 40.64 50.8 0)
 		(effects

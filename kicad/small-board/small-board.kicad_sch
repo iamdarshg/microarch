@@ -545,6 +545,47 @@
 			)
 		)
 	)
+	(sheet
+		(at 310 336)
+		(size 250 36)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "13baabb6-137e-51ee-bf32-6a1c26ed7c31")
+		(property "Sheetname" "15 6-axis IMU + magnetometer - I2C1"
+			(at 310 335.2884 0)
+			(effects
+				(font
+					(size 2.0 2.0)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "15_imu.kicad_sch"
+			(at 310 372.5846 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "small-board"
+				(path "small-board.kicad_sch"
+					(page "15")
+				)
+			)
+		)
+	)
 	(text "RK3562 small board"
 		(exclude_from_sim no)
 		(at 40 44 0)

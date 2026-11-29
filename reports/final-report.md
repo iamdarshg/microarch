@@ -8,11 +8,11 @@ whether to send this to a fab.
 **Bottom line in one sentence:** the system design, schematic and BOM are
 complete and validated against vendor references where references exist; the
 board is placed, poured, carries its HDI microvias, has **zero shorts and zero
-clearance defects**, and **941 of 1,488 netted pads are connected (63.2 %)** — but
-60 of 278 nets are fully routed, so this is a design-complete hand-off with a
+clearance defects**, and **949 of 1,514 netted pads are connected (62.7 %)** — but
+60 of 281 nets are fully routed, so this is a design-complete hand-off with a
 real routable board under it, **not** a fab-ready one.
 
-**Measured state of `kicad/small-board/small-board.kicad_pcb`:** 841 segments and 421 vias (390 laser microvia + 31 through), 24 zones, 1115.7 mm of track, 0 segments on any plane layer, `shorting_items = 0`, `unconnected_items = 499`, **433 drill hits of which 413 are 0.100 mm laser** (`drill_census` reports `HDI claim is backed by the drill file`), and **60 of 278 nets complete, 177 partial, 41 untouched, 893 ratsnest links open**.
+**Measured state of `kicad/small-board/small-board.kicad_pcb`:** 690 segments and 421 vias (390 laser microvia + 31 through), 24 zones, 824.5 mm of track, 0 segments on any plane layer, `shorting_items = 0`, `unconnected_items = 499`, **441 drill hits of which 390 are 0.100 mm laser** (`drill_census` reports `HDI claim is backed by the drill file`), and **60 of 281 nets complete, 177 partial, 44 untouched, 792 ratsnest links open**.
 
 
 **What changed since the first version of this report, in the order it mattered:**
@@ -323,13 +323,14 @@ connection; higher because one group can hold several), and nets complete 40 of
    column rather than carrying a number that cannot be ordered.
    PCBWay PCBA pricing itself is still not quoted — the BOM is LCSC catalogue
    pricing, and assembly/labour/NRE are not in it.
-10. **Seven BOM lines have no land pattern on the board.** The schematic and the
-   priced BOM carry 310 refs; the PCB carries 313 footprints after adding 19 of
-   the 26 that were missing. The seven without copper are **`J1201` (the 40-pin
-   PCIe/GPIO ribbon FPC), `J1301` (the 4-pin debug UART header), `U1202` (the
-   TPS2561 host VBUS switch), `C333`, `C426`, `C427` and `TP807`**. This is a
-   **measured geometric limitation, not an omission**, stated here so nobody
-   orders assembly against a BOM that lists parts with no pads:
+10. **Nine BOM lines have no land pattern on the board.** The schematic and the
+   priced BOM carry 321 refs; the PCB carries 322 footprints after adding 28 of
+   the 37 that were missing at various points. The nine without copper are
+   **`J1201` (the 40-pin PCIe/GPIO ribbon FPC), `J1301` (the 4-pin debug UART
+   header), `U1202` (the TPS2561 host VBUS switch), `U1501` (the LSM6DSO IMU),
+   `C333`, `C426`, `C427`, `C1503` and `TP807`**. This is a **measured geometric
+   limitation, not an omission**, stated here so nobody orders assembly against
+   a BOM that lists parts with no pads:
    - `J1201`'s courtyard is **24.45 × 5.40 mm** (or 5.40 × 24.45). A 0.25 mm
      scan of both faces found **zero legal positions at either rotation, at any
      gap down to zero**. The best 24.45 × 5.40 strip on the front side has only
@@ -337,22 +338,39 @@ connection; higher because one group can hold several), and nets complete 40 of
      cannot fit without moving those two connectors or growing the board, and
      the user has fixed the outline at 42 × 42 mm (m11544: "dont grow the main
      board area").
-   - `J1301` (5.13 × 2.05), `U1202` (3.05 × 3.05), `C426` (3.01 × 1.51),
-     `C427` (3.45 × 2.01), `C333` (2.01 × 1.25) and `TP807` (2.05 × 2.05) each
-     have **no zero-gap hole at either rotation on either face**. Where a hole
-     exists (`TP807` at `B (27.02, 15.03)`) the copper test refuses it because
-     a real track crosses the only opening.
+   - `J1301` (5.13 × 2.05), `U1202` (3.05 × 3.05), `U1501` (3.05 × 2.55),
+     `C426` (3.01 × 1.51), `C427` (3.45 × 2.01), `C333` (3.45 × 2.01),
+     `C1503` (3.01 × 1.51) and `TP807` (2.05 × 2.05) each have **no zero-gap
+     hole at either rotation on either face**. Where a hole exists (`TP807` at
+     `B (27.02, 15.03)`) the copper test refuses it because a real track crosses
+     the only opening.
+   - **`U1501` (the IMU the user asked for in m11568) got the most search of any
+     part here, and the answer is a genuine zero.** An exhaustive scan at
+     0.1 mm across both rotations and both faces — courtyards, per-pad copper
+     and the 0.30 mm edge rule all enforced — found **0 legal positions**. The
+     binding obstacle at the two courtyard-free sites is a **GND through-hole
+     barrel of `J401`** (`PAD_ATTRIB_PTH`, so it is copper on every layer) sitting
+     under the IMU's `VCC_3V3` pad. `generators/find_room.py`,
+     `place_with_prune.py` and `place_by_evict.py` were written to attack this
+     from three directions (name the blockers, pay the copper cost, evict the
+     cheapest part) and each confirmed the same conclusion; forcing the
+     placement anyway produced **6 shorts**, which is why it is not on the board.
+     Moving the one part whose pads reach past its own courtyard (`J1101`, the
+     speaker connector) by 6 mm does create 12 legal IMU sites — but that shift
+     collides with **10 decoupling capacitors** (`C204, C405, R725, C411, C410,
+     C133, C202, R726, C129, C130`), so it is a re-placement of eleven parts, not
+     a nudge. Recorded as the concrete next step rather than attempted silently.
    - **The board is 74.5 % loaded by courtyard area** (front 1 249 mm² + back
-     1 220 mm² of a 3 545 mm² two-sided capacity); the seven parts add 172 mm²,
+     1 220 mm² of a 3 545 mm² two-sided capacity); the nine parts add ~186 mm²,
      so this is a **shape** problem, not a total-area problem: the largest empty
      square is **2.10 mm on the front and 2.70 mm on the back**, and every
      refusal needs a strip at least 24 mm long or 3 mm square.
    - **What this means for the build:** the design is electrically complete (the
-     netlist has all 310 refs and 0 single-node nets), but an assembly house
-     cannot build the PCIe/GPIO ribbon header or the debug header as drawn. The
-     honest options are (a) move `J901`/`J1001` and re-route, (b) enlarge the
-     board, or (c) put the ribbon header on the daughterboard the user asked
-     for anyway. This report does not pretend the parts are there.
+     netlist has all 321 refs and 0 single-node nets), but an assembly house
+     cannot build the PCIe/GPIO ribbon header, the debug header or the IMU as
+     drawn. The honest options are (a) move `J901`/`J1001` and re-route, (b)
+     enlarge the board, or (c) put the ribbon header on the daughterboard the
+     user asked for anyway. This report does not pretend the parts are there.
 9. **PCB DRC, final measured run: `Found 729 violations / 499 unconnected
    items`** (from the project directory, `kicad-cli pcb drc --severity-all
    --units mm`), with `shorting_items = 0` and **exactly two pieces of copper
@@ -360,23 +378,24 @@ connection; higher because one group can hold several), and nets complete 40 of
    (0.0491 mm `VCC_DDR` track vs `DDR3_BA1` microvia, 0.0450 mm `DDR3_DQS1P`
    track vs `DDR3_DQ1` microvia). `generators/drc_classes.py` buckets every
    violation, because the total alone is not a quality statement:
-   - **FAB 33** — real defects in copper that exists: `copper_edge_clearance 30`
+   - **FAB 63** — real defects in copper that exists: `copper_edge_clearance 30`
      (FPC and USB-C pads 0.17–0.27 mm from the outline where the rule wants
      0.30; the connectors are where they must be, so this is a documented
-     acceptance, not an oversight), `clearance 2` (the two pre-existing DDR
-     items above), `solder_mask_bridge 1` (the mic acoustic port beside
-     `U404.9`, accepted: a mask sliver a fab will query, not a short), and
-     `copper_sliver 1`. `starved_thermal`, `annular_width`, `hole_to_hole`,
-     `tracks_crossing` and `via_diameter` were each a real defect and are now 0
-     — `starved_thermal` cleared when the GND zones were switched from
-     thermal-relief spokes to solid connection (a 0.30 mm spoke in a 0.1 mm
-     pour is thin, and the pour is the same net anyway).
+     acceptance, not an oversight), **`isolated_copper 29`** (copper islands that
+     attach to nothing — these appeared only when the incremental placer landed
+     new parts inside the GND pour and the zones were refilled; they are real
+     copper and a fab would etch them, so they are bucketed FAB, not ROUTING),
+     `clearance 2` (the two pre-existing DDR items above: 0.0491 mm `VCC_DDR`
+     track vs `DDR3_BA1` via, 0.0450 mm `DDR3_DQS1P` track vs `DDR3_DQ1` via),
+     `solder_mask_bridge 1` (the mic acoustic port beside `U404.9`, accepted: a
+     mask sliver a fab will query, not a short), and `copper_sliver 1`.
+     `starved_thermal`, `annular_width`, `hole_to_hole`, `tracks_crossing`,
+     `via_diameter` and `shorting_items` are all **0**.
    - **ROUTING 897** — disappears when the net is routed, not a defect in what
      exists: `unconnected_items 499`, `track_dangling 199`,
-     `via_dangling 199` (they used to be 128; the rise is the new
-     `J1201`/`U1201` copper, which is placed but has no far end yet).
-   - **COSMETIC 270** — `silk_overlap 199`, `silk_over_copper 57`,
-     `silk_edge_clearance 14`. Passives deliberately carry **no** silk
+     `via_dangling 199`.
+   - **COSMETIC 281** — `silk_overlap 199`, `silk_over_copper 67`,
+     `silk_edge_clearance 15`. Passives deliberately carry **no** silk
      designator: a 0402 courtyard is 1.4 mm and "R236" at 0.8 mm text is ~2 mm,
      so printing it would put ink on the neighbouring pad. The rest is vendor
      silkscreen overshooting its own pads.
@@ -386,12 +405,12 @@ connection; higher because one group can hold several), and nets complete 40 of
 
    **Three counts of "unconnected" appear in this project and all three are
    correct — they measure different things.** DRC `unconnected_items` = 499
-   (one per disconnected group); `GetConnectivity().GetUnconnectedCount()` = 915
+   (one per disconnected group); `GetConnectivity().GetUnconnectedCount()` = 908
    (one per missing ratsnest link; higher because a group can hold several);
-   `route_coverage.py` = 60 nets complete of 278 (one per net, which is the only
+   `route_coverage.py` = 60 nets complete of 281 (one per net, which is the only
    one that answers "how much of the design is routed"). Never quote one as
-   another. 278 is the count of nets with **two or more pads**; the board has
-   296 nets in total and the other 18 are single-pad nets that cannot be
+   another. 281 is the count of nets with **two or more pads**; the board has
+   301 nets in total and the other 20 are single-pad nets that cannot be
    "complete" in any useful sense.
 
    **The defect that mattered most was invisible to all of them.** 123 vias were
