@@ -32,7 +32,13 @@ import pcbnew
 
 MM = 1e6
 CLR = 0.089          # DRC floor on this board (rules.py)
-TRACK_W = 0.20       # Default netclass width
+TRACK_W = 0.12       # Default netclass width is 0.10, MIPI is 0.12; the router
+                     # previously reserved 0.20 and needed 0.20+2*0.089 = 0.378 mm
+                     # of corridor per lane where the design needs 0.298. On a
+                     # board this dense that 21% is the difference between a
+                     # corridor that fits and one that reports "no path".
+                     # Board m_TrackMinWidth measures 0.000, so DRC does not
+                     # reject 0.12.
 EDGE = 0.30          # board-edge band the DRC enforces
 BOARD_M = 42.10
 GRID = 0.10          # search pitch; 0.1 mm over 42 mm is 421 x 421 cells per layer

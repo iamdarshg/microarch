@@ -559,7 +559,84 @@ datasheet's N.C. pads; the symbol defines 17 pins and they are simply left off t
 
 ---
 
-## 3. Defects found
+### 2.9 PCIe 2.1 via the FPC ribbon — what the reference designs do and do not settle
+
+The RK3562 exposes **one Multi-PHY** shared between USB 3.0 and PCIe 2.1; the
+datasheet states the SoC supports "one of the following interfaces: USB3.0
+Host, PCIe2.1" `[VERIFIED: RK3562_datasheet_V2.1.txt §1.2.10]`. The user chose
+**USB 2.0 on the Type-C port plus PCIe on the ribbon** (m11544), so the
+Multi-PHY drives PCIe and the USB port stays at 480 Mbps (hub-capable).
+
+**Vendor requirement.** `[VERIFIED: same file §1.2.10]` PCIe Gen2.1, one lane,
+2.5 or 5 GT/s. `[VERIFIED: RK3562_TRM_V1.0_Part1.txt]` the controller is
+`PCIE20` with `PCIE20_REFCLKP/N`, `PCIE20_PERSTN_M0`, `PCIE20_CLKREQN_M0`,
+`PCIE20_WAKEN_M0`. Rockchip publishes **no** PCIe routing guideline and its
+Altium EVB project carries **no length or matched-length rule at all**
+`[VERIFIED: research/rk3562/raw/ccagoni_main.zip]` — the same gap already
+recorded for DDR in §2.2. So the lane geometry below is our own derivation,
+stated as such.
+
+**Our schematic.** `[VERIFIED: exported netlist, sheet 08]` SoC unit 7 →
+`J1201` (AFC01-S40FCA-00, 40-pin FPC): `PCIE_TXP/N` = U1.AD26/AD27,
+`PCIE_RXP/N` = U1.AB26/AB27, `PCIE_REFCLKP/N` = U1.AC26/AC27 **through 100 nF
+AC coupling** (`C1201`, `C1202` — PCIe requires the refclock be AC-coupled at
+the transmitter), `PCIE_PERST_N` = U1.`1M2` (**symbol unit 10** — the sideband
+lives on the I2S/PDM unit, not the USB unit; this was got wrong once and is
+recorded here because the ball number looks like a USB ball),
+`PCIE_CLKREQ_N` = U1.AG24, `PCIE_WAKE_N` = U1.L2 (unit 10),
+`PCIE_3V3` = `VCC_3V3`, `EXP_3V3` = `VCC_3V3`, plus the 16 `EXP_GPIO_*` lines
+and 18 grounds. `U1201` (TPD4E05U06DQAR) clamps the SuperSpeed pairs.
+
+- **AC coupling on the REFCLK — MATCH.** `[VERIFIED: netlist]`
+  `PCIE_REFCLKP [C1201.1, U1.AC26]` and `PCIE_REFCLKP_SOC`/`PCIE_REFCLKP` are
+  distinct nets on either side of the capacitor, which is what the coupling
+  requirement needs.
+- **Open-drain sidebands need pull-ups — MATCH.** `PCIE_PERST_N`, `PCIE_CLKREQ_N`
+  and `PCIE_WAKE_N` are each open-drain/OD in the PCIe specification, and
+  `[VERIFIED: netlist]` each carries a 10 kΩ pull-up to `VCC_3V3` (R1201–R1203).
+  This is the third time on this board that an open-drain pin was found with no
+  pull-up (BQ25895 `STAT`/`INT`, and both IMU interrupts), which is why it is
+  now checked by rule.
+- **Lane length matching — NOT VERIFIED, and cannot be.** The FPC ribbon
+  carries the pair to a daughterboard whose length is unknown, so matching the
+  motherboard segment alone matches half a channel. Feasible statements only:
+  the pair width is the `MIPI`-class 0.12 mm and the routing is short.
+- **`J1201` HAS NO LAND PATTERN ON THE BOARD.** Its courtyard is
+  **24.45 × 5.40 mm** and there is no zero-gap hole for it on either face at
+  either rotation (measured; see `final-report.md` §5 item 10). Electrically the
+  design is complete; an assembler cannot build it as drawn. This is the single
+  largest unresolved fit problem on the board.
+
+### 2.10 IMU and magnetometer — I²C1, 3.3 V only
+
+**Vendor requirement — LSM6DSO** `[VERIFIED: research/io/imu-compass.md]`:
+`SDO/SA0` (pin 1) selects the 7-bit address, **0x6A when tied low / 0x6B when
+high**; `CS` (pin 12) must be **high** to select I²C; the part is 1.71–3.6 V.
+**Vendor requirement — BMM150** `[VERIFIED: same file]`: `CSB` high = I²C, `SDO`
+low = **0x10**, `PS` sets the interface rail; 1.62–3.6 V.
+
+**Our schematic.** `[VERIFIED: exported netlist, sheet 15]` `U1501` LSM6DSOETR3:
+pin 1 `SDO/SA0` → GND (**0x6A**), pin 12 `CS` → `VCC_3V3` (I²C mode),
+`SDA`/`SCL` → `I2C1_SDA`/`I2C1_SCL`. `U1502` BMM150: `CSB` → `VCC_3V3`,
+`SDO` → GND (**0x10**), `PS` → `VCC_3V3`. 4.7 kΩ pull-ups on both I²C lines and
+10 kΩ pull-ups on both open-drain interrupt outputs.
+
+- **Both sensors on one 3.3 V rail — MATCH.** The bus is `I2C1_M0` on balls
+  `AE17`/`AF18`, which are **GPIO0 = PMUIO0 = 3.3 V only** on this SoC
+  `[VERIFIED: RK3562 datasheet, PMUIO0 3.3 V only]`, so no level shifter is
+  required and none is fitted.
+- **Address collision — NONE.** 0x6A and 0x10 are clear of the PMIC (0x20),
+  the fuel gauge (0x62) and the TUSB320's I²C address range (0x47/0x67).
+- **IMU is NOT placed on the board.** Exhaustive scan (0.1 mm, both
+  rotations, both faces, courtyards + per-pad copper + 0.30 mm edge rule) gives
+  **0 legal positions**; the magnetometer `U1502` **is** placed at
+  (20.21, 23.01) B.Cu. Recorded as an unresolved fit problem.
+- **Mechanical caveat, not checked by any tool here:** an IMU needs its axes
+  defined relative to the enclosure and the magnetometer needs to be away from
+  the five 0.47 µH buck inductors and two 60 Ω ferrites. Placement cannot prove
+  either; both are stated on sheet 15 as bring-up requirements.
+
+---
 
 Sorted most serious first. A defect is listed only where a vendor source says something specific and
 our exported netlist contradicts it. Categories with no defect are stated explicitly.
