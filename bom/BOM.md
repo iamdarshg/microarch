@@ -5,8 +5,8 @@ Prices are LCSC/JLCPCB catalogue, quantity-100 column, exclusive of PCBA fees an
 | Qty | Value | MPN | LCSC | Package | DNP | Unit USD | Ext USD |
 |---|---|---|---|---|---|---|---|
 | 18 | 10uF | CL21A106KOQNNNE | C1713 | 0805 passive |  | 0.0202 | 0.3636 |
-| 38 | 100nF | TCC0402X7R104M160AT | C880604 | 0402 passive |  | 0.0015 | 0.0570 |
-| 21 | 1uF | TCC0603X5R105K160CT | C696901 | 0603 passive |  | 0.0056 | 0.1176 |
+| 39 | 100nF | TCC0402X7R104M160AT | C880604 | 0402 passive |  | 0.0015 | 0.0585 |
+| 22 | 1uF | TCC0603X5R105K160CT | C696901 | 0603 passive |  | 0.0056 | 0.1232 |
 | 2 | 12pF | CC0402JRNPO9BN120 | C106201 | 0402 passive |  | 0.0012 | 0.0024 |
 | 2 | 1nF | 0402B102K500NT | C1523 | 0402 passive |  | 0.0016 | 0.0032 |
 | 6 | 33uF | CL21A226MPQNNNE | C29277 | 0805 passive |  | 0.0260 | 0.1560 |
@@ -42,7 +42,7 @@ Prices are LCSC/JLCPCB catalogue, quantity-100 column, exclusive of PCBA fees an
 | 1 | 2.2uH 3A | CMI201209U2R2KT | C1043 | 0805 passive |  | 0.0204 | 0.0204 |
 | 1 | 1.5uH 4A | CMI201209U1R5KT | C139220 | 0805 passive |  | 0.0210 | 0.0210 |
 | 2 | DNP |  |  | do not populate | DNP | 0.0000 | 0.0000 |
-| 26 | 0R | SCR0402F0R | C5140078 | 0402 passive |  | 0.0006 | 0.0156 |
+| 25 | 0R | SCR0402F0R | C5140078 | 0402 passive |  | 0.0006 | 0.0150 |
 | 35 | 10k | 0402WGF1002TCE | C25744 | 0402 passive |  | 0.0009 | 0.0315 |
 | 2 | 1k | RCT021KFLF | C173697 | 0402 passive |  | 0.0009 | 0.0018 |
 | 3 | 240R 1% | HRC0402F2400DNTO | C54920649 | 0402 passive |  | 0.0007 | 0.0021 |
@@ -87,7 +87,7 @@ Prices are LCSC/JLCPCB catalogue, quantity-100 column, exclusive of PCBA fees an
 | 1 | HT-HC01 V2 | HT-HC01-V2 (MM6108) | ORDER-DIRECT | HaLow module - not in LCSC, buy direct/AliExpress |  | 11.9000 | 11.9000 |
 | 1 | USBLC6-2SC6 | USBLC6-2SC6 | C7519 | SOT-23-6 ESD |  | 0.1500 | 0.1500 |
 | 1 | MAX98357A | MAX98357AETE+T | C910544 | TQFN-16 amp |  | 1.2575 | 1.2575 |
-| 1 | MMICT390200012 | MMICT390200012 | C3171752 | LGA-5 PDM mic |  | 1.7450 | 1.7450 |
+| 1 | ICS-43434 | ICS-43434 | C5656610 | LGA-6 I2S mic |  | 4.2600 | 4.2600 |
 | 1 | TPD4E05U06DQAR | TPD4E05U06DQAR | C138714 | USON-10 SS ESD |  | 0.0800 | 0.0800 |
 | 1 | TPS2561DRCR | TPS2561DRCR | C140303 | VSON-10 dual switch |  | 1.1000 | 1.1000 |
 | 1 | LSM6DSOETR3 | LSM6DSOETR3 | C5122483 | LGA-14 6-axis IMU |  | 1.7730 | 1.7730 |
@@ -96,4 +96,4 @@ Prices are LCSC/JLCPCB catalogue, quantity-100 column, exclusive of PCBA fees an
 | 1 | 32.768kHz | X32252768MSB4SI | C32346 | 32.768kHz |  | 0.0700 | 0.0700 |
 | 1 | 37.4MHz | SX20Y037400BI1T001 | C20623606 | 37.4MHz crystal |  | 0.0761 | 0.0761 |
 
-**Components USD 91.57 / INR 7692** (0 unpriced lines)
+**Components USD 94.09 / INR 7904** (0 unpriced lines)

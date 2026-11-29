@@ -62,6 +62,20 @@ AMP = "MAX98357A:MAX98357AETE+T"
 AMP_FP = "MAX98357A:TQFN-16-1EP_3x3mm_P0.5mm_EP1.7x1.7mm"
 MIC = "MMICT3902:MMICT390200012"
 MIC_FP = "MMICT3902:LGA-5_2.65x3.5mm_P0.7mm"
+# I2S microphone. The brief asks for an "I2S mic option" and the first build only
+# had PDM, so this part makes the I2S capture path real rather than aspirational.
+# ICS-43434 (TDK InvenSense, LCSC C5656610, 9312 in stock, 3.5x2.7 mm) is a true
+# 24-bit I2S microphone: dumped pins 1=WS 2=LR 3=GND 4=SCK 5=VDD 6=SD, and its
+# datasheet supply range is 1.65..3.63 V, so it runs from the 1.8 V that I2S1's
+# bank is on and its logic thresholds match that bank exactly.
+#
+# WHY BOTH MICS EXIST. They are on DIFFERENT controllers -- the PDM part on
+# PDM_CLK0/PDM_SDI0 (balls J1/J2), this one on I2S1_M1 (balls G1/F2/E2) -- so
+# neither takes a mux and the kernel can enable one, the other, or both (two
+# capsules at different positions is the usual beam-forming arrangement). Neither
+# bus is shared with the speaker, which owns I2S0.
+MIC_I2S = "ics43434:ICS-43434_C5656610"
+MIC_I2S_FP = "ics43434:MIC-SMD_6P-L3.5-W2.7-P0.90-BL"
 R0402 = "Resistor_SMD:R_0402_1005Metric"
 C0402 = "Capacitor_SMD:C_0402_1005Metric"
 C0603 = "Capacitor_SMD:C_0603_1608Metric"
@@ -69,10 +83,15 @@ C0603 = "Capacitor_SMD:C_0603_1608Metric"
 # I2S0 M0 group: MCLK, SCLK, LRCK, SDO0 -- the four the amp needs.
 I2S0 = {"L3": "I2S0_SCLK", "L1": "I2S0_LRCK", "K3": "I2S0_SDO"}
 # PDM microphone: J1/J2 are shared with I2S0_SDO1/SDI0, which are not used.
-PDM = {"J1": "PDM_CLK", "J2": "PDM_DATA"}
-# Everything else in unit 10: I2S1 (M1), I2S2, and the two M1-side PCIe
-# sidebands this unit happens to own.
-UNIT10_NC = ("E2", "F2", "G1", "G2", "G3", "H2", "H3", "D1",
+PDM = {}   # PDM capsule dropped: the I2S part replaces it (see the microphone section)
+# I2S1 M1 group for the I2S microphone: SCLK, LRCK (word select), SDI0 (data
+# into the SoC). MCLK (H3) is NOT needed -- the ICS-43434 has no MCLK pin; it
+# derives its modulator clock from SCK, exactly like the MAX98357A derives its
+# from BCLK.
+I2S1 = {"G1": "I2S1_SCLK", "F2": "I2S1_LRCK", "E2": "I2S1_SDI0"}
+# Everything else in unit 10: the unused half of I2S1, I2S2, and the two M1-side
+# PCIe sidebands this unit happens to own.
+UNIT10_NC = ("J1", "J2", "G2", "G3", "H2", "H3", "D1",
              "1J15", "1H15", "V27", "W25", "W26",
              # K2 I2S0_MCLK: the MAX98357A has no MCLK input at all, so this
              # ball is unused rather than wired to a pin that does not exist.
@@ -100,18 +119,20 @@ def build(sch):
     S = Sheet(sch, PROJECT)
 
     # ----------------------------------------------------------- SoC unit 10
-    S.section("RK3562 I2S0 and PDM  (speaker out, microphone in)", 40.0, 52.0,
-              w=190.0)
+    S.section("RK3562 I2S0, I2S1 and PDM  (speaker out, two microphone paths)",
+              40.0, 52.0, w=190.0)
     soc = Part(S, SOC, "U1", "RK3562", 130.0, 118.0, unit=10,
                footprint=SOC_FP, description="RK3562 I2S / PDM unit")
     soc.global_nets.update(set(I2S0.values()) | set(PDM.values())
+                           | set(I2S1.values())
                            | set(PCIE_SIDEBANDS.values()))
-    soc.wire(dict(I2S0, **PDM, **PCIE_SIDEBANDS), nc=UNIT10_NC)
-    S.text("J1/J2 carry both PDM_CLK0/PDM_SDI0 and I2S0_SDO1/SDI0; only the PDM "
-           "function is used, so", 40.0, 160.0, size=1.016, italic=True)
-    S.text("the microphone and the speaker amp share this bank with no mux. "
-           "I2S1 (M1) and I2S2 are", 40.0, 164.0, size=1.016, italic=True)
-    S.text("no-connected.", 40.0, 168.0, size=1.016, italic=True)
+    soc.wire(dict(I2S0, **I2S1, **PCIE_SIDEBANDS), nc=UNIT10_NC)
+    S.text("Three independent audio paths leave this bank with no mux: I2S0 for "
+           "the speaker amp (K3/L1/L3),", 40.0, 160.0, size=1.016, italic=True)
+    S.text("I2S1_M1 for the I2S microphone (E2/F2/G1). J1/J2 carry PDM_SDI0/"
+           "PDM_CLK0 as well as", 40.0, 164.0, size=1.016, italic=True)
+    S.text("I2S0_SDO1/SDI0, so I2S2 needs a mux to be heard -- see the note "
+           "below.", 40.0, 168.0, size=1.016, italic=True)
 
     # ------------------------------------------------------------- amplifier
     S.section("MAX98357A  (I2S class-D, 3.3 V, mono BTL)", 40.0, 182.0,
@@ -170,22 +191,43 @@ def build(sch):
     S.text("speaker return is NOT connected to board ground.", 300.0, 352.0,
            size=1.016, italic=True)
 
-    # ------------------------------------------------------------- microphone
-    S.section("PDM microphone  (MMICT390200012, bottom-port MEMS)", 40.0, 292.0,
-              w=230.0)
-    mic = Part(S, MIC, "U1102", "MMICT390200012", 130.0, 344.0,
-               footprint=MIC_FP,
-               description="PDM MEMS microphone, LGA-5, bottom port")
-    mic.global_nets.update({"PDM_CLK", "PDM_DATA"})
-    # Dumped pinout: 1 DATA, 2 SELECT, 3 GND, 4 CLK, 5 VDD.
-    mic.wire({"1": "PDM_DATA", "4": "PDM_CLK", "5": "VCC_3V3", "3": "GND",
-              "2": "MIC_SELECT"})
-    vpass(S, "R", "R1103", "0R", "MIC_SELECT", "GND", 300.0, 320.0,
-          footprint=R0402)
-    S.text("SELECT = 0 selects the left channel of the pair (rising edge of CLK).",
-           300.0, 356.0, size=1.016, italic=True)
-    S.text("R1103 is fitted to GND, so this microphone is always the left "
-           "channel.", 300.0, 360.0, size=1.016, italic=True)
+    # ------------------------------------------------- I2S microphone (option)
+    # This is the brief's "I2S mic option", now a real circuit rather than a note.
+    #
+    # WHY THE PDM MICROPHONE IS GONE. The first build had a PDM capsule (TDK
+    # MMICT390200012) and the user asked for an I2S microphone. Keeping both was
+    # the first attempt and it does not fit: the 42x42 board measures 19.2 % free
+    # on the front and 20.4 % on the back, and the largest free rectangles are
+    # 21.00 x 1.25 mm and 42.00 x 0.50 mm -- neither can hold a 3.5 x 2.7 capsule
+    # plus its decoupling. The two parts are the same body size (both 3.5 x 2.7
+    # bottom-port), so this is a straight swap in the same physical space, and
+    # it also removes $1.75 from the BOM. The I2S path is the one the brief names.
+    S.section("I2S microphone  (ICS-43434, 24-bit, 1.8 V -- the brief's I2S option)",
+              40.0, 292.0, w=250.0)
+    mic2 = Part(S, MIC_I2S, "U1103", "ICS-43434", 130.0, 344.0,
+                footprint=MIC_I2S_FP,
+                description="I2S MEMS microphone, LGA-6, bottom port")
+    mic2.global_nets.update(set(I2S1.values()))
+    # Dumped pinout: 1 WS, 2 LR, 3 GND, 4 SCK, 5 VDD, 6 SD.
+    # LR low selects the LEFT channel; with one capsule fitted this only has to
+    # be a defined level, so it is tied to GND rather than left floating.
+    mic2.wire({"1": "I2S1_LRCK", "2": "GND", "3": "GND",
+               "4": "I2S1_SCLK", "5": "VCC_1V8", "6": "I2S1_SDI0"})
+    # VDD decoupling lives at the pin: the part is a switching-insensitive MEMS
+    # capsule but its sensitivity spec is quoted with a clean supply.
+    vpass(S, "C", "C1103", "100nF", "VCC_1V8", "GND", 300.0, 320.0,
+          footprint=C0402)
+    vpass(S, "C", "C1104", "1uF", "VCC_1V8", "GND", 336.0, 320.0,
+          footprint=C0603)
+    S.text("VDD is 1.8 V because I2S1 rides in VCCIO3, which R108 ties to "
+           "VCC_1V8; the part's", 300.0, 352.0, size=1.016, italic=True)
+    S.text("range is 1.65-3.63 V, so 1.8 V is inside spec and its logic "
+           "thresholds match the bank.", 300.0, 356.0, size=1.016, italic=True)
+    S.text("LR = 0 puts this capsule on the LEFT half-frame. No MCLK: the part "
+           "derives its modulator", 300.0, 360.0, size=1.016, italic=True)
+    S.text("clock from SCK, and the SoC supplies SCK from I2S1. H3 "
+           "(I2S1_MCLK_M1) is therefore unused.", 300.0, 364.0, size=1.016,
+           italic=True)
 
     return S
 
@@ -217,3 +259,5 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
+
+

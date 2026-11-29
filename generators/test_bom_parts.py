@@ -56,7 +56,10 @@ REQUIRED = {
     "U701":   ("ORDER-DIRECT", "HaLow module (no LCSC stock anywhere)"),
     "U801":   ("C7519",     "USBLC6 ESD"),
     "U1101":  ("C910544",   "speaker amp"),
-    "U1102":  ("C3171752",  "PDM mic"),
+    # The brief's I2S mic option. This replaces the PDM capsule, which is now
+    # FORBIDDEN below: both are 3.5x2.7 bottom-port and the board has only 19-20 %
+    # free area, so exactly one of them can be fitted and it is the I2S one.
+    "U1103":  ("C5656610",  "I2S mic (brief's I2S option)"),
     "U1201":  ("C138714",   "TPD4E05U06 SS ESD for PCIe TX/RX"),
     "U1202":  ("C140303",   "TPS2561 host VBUS switch"),
     "U203":   ("C34771",    "TPS51200 VTT regulator"),
@@ -80,6 +83,9 @@ REQUIRED = {
 # Parts that were REMOVED and must not come back by accident.
 FORBIDDEN = {
     "C7471904": "HUSB238 -- a PD sink, cannot act as a host; replaced by TUSB320",
+    "C3171752": "MMICT390200012 PDM mic -- the brief asks for the I2S mic and "
+                "both capsules are the same 3.5x2.7 body on a board with no room "
+                "for two; replaced by the ICS-43434 (C5656610)",
 }
 
 # A line may legitimately have no LCSC code only in these cases.

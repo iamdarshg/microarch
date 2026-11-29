@@ -65,7 +65,12 @@ ICS = {
              "HaLow module - not in LCSC, buy direct/AliExpress", 11.9000),
     "U801": ("C7519",     "USBLC6-2SC6",           "SOT-23-6 ESD",         0.1500),
     "U1101": ("C910544",  "MAX98357AETE+T",       "TQFN-16 amp",          1.2575),
-    "U1102": ("C3171752", "MMICT390200012",       "LGA-5 PDM mic",        1.7450),
+    # The PDM microphone (U1102, C3171752) was removed when the brief's I2S option
+    # was added: both capsules are 3.5x2.7 bottom-port and the board has only
+    # 19-20 % free area, in slivers too small for either, so they compete for the
+    # same physical space and only one can be fitted. The I2S path is the one the
+    # brief names, so the I2S part wins.
+    "U1103": ("C5656610", "ICS-43434",            "LGA-6 I2S mic",        4.2600),
     "U203": ("C34771",    "TPS51200DRCR",         "VSON-10 VTT",          0.4759),
     "J901": ("C262671",   "AFC01-S30FCA-00",      "FPC-30 0.5mm",         0.1500),
     "J1001": ("C262668",  "AFC01-S22FCA-00",      "FPC-22 0.5mm",         0.1600),
@@ -230,3 +235,4 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
+

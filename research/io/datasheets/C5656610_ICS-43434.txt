@@ -1,0 +1,627 @@
+ 
+ 
+  ICS-43434 
+Multi-Mode Microphone with I2S Digital Output 
+InvenSense reserves the right to change the detail 
+specifications as may be required to permit 
+improvements in the design of its products. 
+InvenSense Inc. 
+1745 Technology Drive, San Jose, CA 95110 U.S.A 
++1(408) 988–7339 
+www.invensense.com 
+Document Number: DS-000069  
+Revision: 1.2 
+Release Date: 08/29/2016  
+ 
+ 
+GENERAL DESCRIPTION 
+The ICS-43434 is digital I2S output bottom port microphone. The 
+complete ICS-43434 solution consists of a MEMS sensor, signal 
+conditioning, an analog-to-digital converter, decimation and 
+antialiasing filters, power management, and an industry standard 
+24-bit I²S interface. The I²S interface allows the  
+ICS-43434 to connect directly to digital processors, such as DSPs 
+and microcontrollers, without the need for an audio codec in the 
+system.  
+ 
+The ICS-43434 has multiple modes of operation: High 
+Performance, Low Power (AlwaysOn) and Sleep. The ICS-43434 
+has high SNR and 120 dB SPL AOP in all operational modes.  
+ 
+The ICS-43434 has a high SNR of 65 dBA and a wideband frequency 
+response. The sensitivity tolerance of the ICS-43434 is ±1 dB, 
+which enables high-performance microphone arrays without 
+the need for system calibration. 
+ 
+The ICS-43434 is available in a small 3.50 mm × 2.65 mm × 
+0.98 mm surface-mount package. The ICS-43434 is function-
+compatible with the ICS-43432 while providing equivalent 
+electro-acoustic performance at lower power consumption and 
+in a smaller package. 
+ 
+APPLICATIONS 
+• 
+Wearables  
+• 
+Smart Televisions 
+• 
+Remote Controls 
+• 
+IoT Devices 
+• 
+Teleconferencing Systems 
+• 
+Gaming Consoles 
+• 
+Security Systems 
+ 
+FEATURES 
+SPEC 
+HIGH PERFORMANCE 
+MODE 
+LOW-POWER 
+MODE 
+Sensitivity 
+−26 dB FS ±1 dB 
+−26 dB FS ±1 dB 
+SNR 
+65 dBA 
+64 dBA 
+Current 
+490 µA 
+230 µA 
+AOP 
+120 dB SPL 
+120 dB SPL 
+Sample Rate 
+23 – 51.6 kHz 
+6.25 – 18.75 kHz 
+ 
+• 
+Digital I²S interface with high precision 24-bit data  
+• 
+Wide frequency response from 60 Hz to 20 kHz 
+• 
+High power supply rejection: −100 dB FS 
+• 
+Small 3.50 mm × 2.65 mm × 0.98 mm surface-mount 
+package 
+• 
+Compatible with Sn/Pb and Pb-free solder processes  
+• 
+RoHS/WEEE compliant  
+ 
+ 
+ 
+FUNCTIONAL BLOCK DIAGRAM 
+ 
+  
+ 
+ORDERING INFORMATION 
+ 
+PART 
+TEMP RANGE 
+PACKAGING 
+ICS-43434 
+−40°C to +85°C 
+13” Tape & Reel 
+EV_ICS-43434-FX 
+— 
+ 
+ 
+ 
+ 
+ 
+ICS-43434
+ADC
+FILTER
+HARDWARE
+CONTROL
+I2S
+SERIAL
+PORT
+POWER
+MANAGEMENT
+SCK
+SD
+WS
+VDD
+GND
+LR
+ 
+ 
+ICS-43434 
+ 
+Page 2 of 21 
+Document Number: DS-000069  
+Revision: 1.2 
+TABLE OF CONTENTS 
+General Description ..................................................................................................................................................................... 1 
+Applications .................................................................................................................................................................................. 1 
+Features ....................................................................................................................................................................................... 1 
+Functional Block Diagram ............................................................................................................................................................. 1 
+Ordering Information ................................................................................................................................................................... 1 
+Table of Contents .................................................................................................................................................................................... 2 
+Specifications .......................................................................................................................................................................................... 4 
+Table 1. Acoustical/Electrical Characteristics – General .............................................................................................................. 4 
+Table 2. Acoustical/Electrical Characteristics – High-Performance Mode ................................................................................... 4 
+Table 3. Acoustical/Electrical Characteristics – Low-Power Mode .............................................................................................. 5 
+Table 4. Digital Filter Characteristics ............................................................................................................................................ 5 
+Table 5. I²S Digital INPUT/Output ................................................................................................................................................ 6 
+Timing Diagram ............................................................................................................................................................................ 7 
+Absolute Maximum Ratings .................................................................................................................................................................... 8 
+Table 6. Absolute Maximum Ratings ............................................................................................................................................ 8 
+ESD Caution .................................................................................................................................................................................. 8 
+Soldering Profile ........................................................................................................................................................................... 9 
+Table 7. Recommended Soldering Profile .................................................................................................................................... 9 
+Pin Configurations And Function Descriptions ...................................................................................................................................... 10 
+Table 8. Pin Function Descriptions ............................................................................................................................................. 10 
+Typical Performance Characteristics ..................................................................................................................................................... 11 
+Theory of Operation .............................................................................................................................................................................. 12 
+Power Management ................................................................................................................................................................... 12 
+Startup and Normal Operation ....................................................................................................................................... 12 
+Standby Mode ................................................................................................................................................................. 12 
+Synchronizing Microphones ....................................................................................................................................................... 12 
+I²S Data Interface ....................................................................................................................................................................... 12 
+Data Output Mode .......................................................................................................................................................... 12 
+Data Word Length ........................................................................................................................................................... 12 
+Data Word Format .......................................................................................................................................................... 12 
+Data Output Format ........................................................................................................................................................ 13 
+Digital Microphone Sensitivity ................................................................................................................................................... 13 
+Digital Filter Characteristics ....................................................................................................................................................... 14 
+High-Pass Filter ............................................................................................................................................................... 14 
+Low-Pass Decimation Filter ............................................................................................................................................. 14 
+Applications Information ....................................................................................................................................................................... 15 
+Low-Power Mode ....................................................................................................................................................................... 15 
+ 
+ 
+ICS-43434 
+ 
+Page 3 of 21 
+Document Number: DS-000069  
+Revision: 1.2 
+Sleep Mode ................................................................................................................................................................................ 15 
+SD Output Drive Strength ........................................................................................................................................................... 15 
+Power Supply Decoupling .......................................................................................................................................................... 15 
+Supporting Documents .......................................................................................................................................................................... 16 
+Evaluation Board User Guide ..................................................................................................................................................... 16 
+Application Notes ....................................................................................................................................................................... 16 
+PCB Design And Land Pattern Layout .................................................................................................................................................... 17 
+PCB Material And Thickness ....................................................................................................................................................... 17 
+Handling Instructions ............................................................................................................................................................................ 18 
+Pick And Place Equipment .......................................................................................................................................................... 18 
+Reflow Solder ............................................................................................................................................................................. 18 
+Board Wash ................................................................................................................................................................................ 18 
+Outline Dimensions ............................................................................................................................................................................... 19 
+Ordering Guide ........................................................................................................................................................................... 19 
+Revision History .......................................................................................................................................................................... 20 
+Compliance Declaration Disclaimer ...................................................................................................................................................... 21 
+ 
+ 
+ICS-43434 
+ 
+Page 4 of 21 
+Document Number: DS-000069  
+Revision: 1.2 
+SPECIFICATIONS  
+TABLE 1. ACOUSTICAL/ELECTRICAL CHARACTERISTICS – GENERAL 
+TA = 25°C, VDD = 1.8 to 3.3 V, fS = 48 kHz, CLOAD = 30 pF unless otherwise noted. Typical specifications are not guaranteed. 
+PARAMETER  
+CONDITIONS 
+MIN 
+TYP 
+MAX 
+UNITS 
+NOTES 
+PERFORMANCE 
+Directionality 
+ 
+Omni 
+ 
+ 
+Output Polarity 
+Input acoustic pressure vs. 
+output data 
+Non-Inverted 
+ 
+ 
+Supply Voltage (VDD) 
+ 
+1.65 
+ 
+3.63 
+V 
+ 
+Sleep Mode Current (IS) 
+fS < 3.125 kHz 
+ 
+12 
+20 
+µA 
+ 
+ 
+TABLE 2. ACOUSTICAL/ELECTRICAL CHARACTERISTICS – HIGH-PERFORMANCE MODE 
+TA = 25°C, VDD = 1.8 to 3.3 V, fS = 48 kHz, CLOAD = 30 pF unless otherwise noted. Typical specifications are not guaranteed. 
+PARAMETER  
+CONDITIONS 
+MIN 
+TYP 
+MAX 
+UNITS 
+NOTES 
+Sensitivity 
+1 kHz, 94 dB SPL 
+−27 
+−26 
+−25 
+dB FS 
+1 
+Signal-to-Noise Ratio (SNR) 
+20 kHz bandwidth, A-weighted 
+ 
+65 
+ 
+dBA 
+ 
+Equivalent Input Noise (EIN) 
+20 kHz bandwidth, A-weighted 
+ 
+29 
+ 
+dBA SPL 
+ 
+Dynamic Range 
+Derived from EIN and acoustic 
+overload point 
+ 
+91 
+ 
+dB 
+ 
+ 
+Total Harmonic Distortion (THD) 
+105 dB SPL  
+ 
+0.2 
+1 
+% 
+ 
+Power Supply Rejection (PSR) 
+217 Hz, 100 mV p-p square wave 
+superimposed on VDD = 1.8 V, A-
+weighted 
+ 
+−99 
+ 
+dB FS 
+ 
+Power Supply Rejection—Swept 
+Sine 
+1 kHz sine wave, VDD = 1.8 V 
+ 
+−106 
+ 
+dB FS 
+ 
+Acoustic Overload Point 
+10% THD 
+ 
+120 
+ 
+dB SPL 
+ 
+Noise Floor 
+20 Hz to 20 kHz, A-weighted, 
+rms 
+ 
+−90 
+ 
+dB FS 
+ 
+Supply Current (IS) 
+VDD = 1.8 V, no load 
+ 
+490 
+550 
+µA 
+ 
+Note 1:  Sensitivity is relative to the RMS level of a sine wave with positive amplitude equal to 100% 1s density and negative amplitude equal to 0% 1s density. 
+ 
+ 
+ 
+ 
+ICS-43434 
+ 
+Page 5 of 21 
+Document Number: DS-000069  
+Revision: 1.2 
+TABLE 3. ACOUSTICAL/ELECTRICAL CHARACTERISTICS – LOW-POWER MODE 
+TA = 25°C, VDD = 1.8 to 3.3 V, fS = 16 kHz, CLOAD = 30 pF unless otherwise noted. Typical specifications are not guaranteed. 
+PARAMETER  
+CONDITIONS 
+MIN 
+TYP 
+MAX 
+UNITS 
+NOTES 
+Sensitivity 
+1 kHz, 94 dB SPL 
+−27 
+−26 
+−25 
+dB FS 
+1 
+Signal-to-Noise Ratio (SNR) 
+20 kHz bandwidth, A-weighted 
+ 
+64 
+ 
+dBA 
+ 
+Equivalent Input Noise (EIN) 
+20 kHz bandwidth, A-weighted 
+ 
+30 
+ 
+dBA SPL 
+ 
+Dynamic Range 
+Derived from EIN and acoustic 
+overload point 
+ 
+90 
+ 
+dB 
+ 
+ 
+Total Harmonic Distortion (THD) 
+105 dB SPL  
+ 
+0.2 
+1 
+% 
+ 
+Power Supply Rejection (PSR) 
+217 Hz, 100 mV p-p square wave 
+superimposed on VDD = 1.8 V, A-
+weighted 
+ 
+−98 
+ 
+dB FS 
+ 
+Power Supply Rejection—Swept 
+Sine 
+1 kHz sine wave, VDD = 1.8 V 
+ 
+ 
+−100 
+ 
+dB FS 
+ 
+Acoustic Overload Point 
+10% THD 
+ 
+120 
+ 
+dB SPL 
+ 
+Noise Floor 
+20 kHz bandwidth, A-weighted, 
+rms 
+ 
+−90 
+ 
+dB FS 
+ 
+Supply Current (IS) 
+VDD = 1.8 V, no load 
+ 
+230 
+300 
+µA 
+ 
+Note 1:  Sensitivity is relative to the RMS level of a sine wave with positive amplitude equal to 100% 1s density and negative amplitude equal to 0% 1s density. 
+ 
+TABLE 4. DIGITAL FILTER CHARACTERISTICS 
+PARAMETER  
+CONDITIONS 
+MIN 
+TYP 
+MAX 
+UNITS 
+NOTES 
+Group Delay 
+Acoustic input to digital output – 
+includes filter and I2S serial 
+output 
+ 
+2/fS 
+ 
+sec. 
+ 
+Pass Band Ripple 
+ 
+ 
+ 
+±0.3 
+dB 
+ 
+Stop Band Attenuation 
+ 
+ 
+58 
+ 
+dB 
+ 
+Pass Band 
+fs = 48 kHz 
+ 
+20 
+ 
+kHz 
+ 
+ 
+ICS-43434 
+ 
+Page 6 of 21 
+Document Number: DS-000069  
+Revision: 1.2 
+TABLE 5. I²S DIGITAL INPUT/OUTPUT 
+–40°C < TA < +85°C, 1.8 V < VDD < 3.3 V, unless otherwise noted. 
+ 
+PARAMETER  
+CONDITIONS 
+MIN 
+MAX 
+UNITS 
+NOTES 
+MODE SWITCHING 
+Sleep Time 
+Time from fS falling 
+< 3.125 kHz 
+ 
+1 
+ms 
+ 
+Wake-Up Time 
+High-Performance mode, 
+Sleep Mode to 
+fWS > 21.875 kHz, output 
+within 1 dB of final sensitivity, 
+power on 
+ 
+20 
+ms 
+ 
+Wake-Up Time 
+Low-Power Mode, Sleep Mode 
+to fWS > 6.25 kHz, output 
+within 1 dB of final sensitivity, 
+power on 
+ 
+20 
+ms 
+ 
+Switching time 
+Between Low-Power and 
+High-Performance Modes 
+ 
+10 
+ms 
+ 
+INPUT/OUTPUT 
+SCK period (tSCP) 
+Input clock period 
+303 
+2500 
+ns 
+ 
+Sampling Frequency (fS) 
+Sleep Mode 
+ 
+3.125 
+kHz 
+ 
+Low-Power Mode 
+6.25 
+18.75 
+kHz 
+ 
+High-Performance Mode 
+23 
+51.6 
+kHz 
+ 
+SCK high (tSCH) 
+ 
+50 
+ 
+ns 
+ 
+SCK low (tSCL) 
+ 
+50 
+ 
+ns 
+ 
+WS setup (tWSS) 
+ 
+0 
+ 
+ns 
+ 
+WS hold (tWSH) 
+ 
+20 
+ 
+ns 
+ 
+SCK Duty Cycle 
+ 
+40 
+60 
+% 
+ 
+SD Data Valid (tSDV) 
+From SCK falling to valid SD 
+data 
+ 
+75 
+ns 
+ 
+SD Data Disable (tSDD) 
+From SCK falling to SD output 
+tristated 
+ 
+76 
+ns 
+ 
+tRISE 
+SCK rise time (10% to 90% 
+level) 
+ 
+25 
+ns 
+1 
+tFALL 
+SCK fall time (90% to 10% 
+level) 
+ 
+25 
+ns 
+1 
+DIGITAL INPUT 
+Voltage Input Low (VIL) 
+ 
+0 
+0.3 × VDD 
+V 
+ 
+Voltage Input High (VIH) 
+ 
+0.7 × VDD 
+VDD 
+V 
+ 
+SD DIGITAL OUTPUT 
+Voltage Output Low (VOL) 
+ 
+0 
+0.35 × VDD 
+V 
+ 
+Voltage Output High (VOH) 
+ 
+0.65 × VDD 
+VDD 
+V 
+ 
+Maximum Load 
+fS = 48 kHz 
+ 
+85 
+pF 
+ 
+Note 1:  Guaranteed by design 
+ 
