@@ -42,7 +42,11 @@ TRACK_W = 0.12       # Default netclass width is 0.10, MIPI is 0.12; the router
 EDGE = 0.30          # board-edge band the DRC enforces
 BOARD_M = 42.10
 GRID = 0.10          # search pitch; 0.1 mm over 42 mm is 421 x 421 cells per layer
-ESCAPE_R = 0.60      # heuristic unblock disc around each endpoint pad; verify()
+ESCAPE_R = 0.60
+VIA_ESCAPE_R = 0.28   # a via needs only 0.20/2+0.089 = 0.189 mm to a neighbour, so
+                     # 0.28 mm frees the pad centre and its immediate ring without
+                     # un-blocking the next ball's pad (measured: 0.60 mm reached a
+                     # neighbour on a 0.50 mm pitch and would have been a short)      # heuristic unblock disc around each endpoint pad; verify()
                      # still has the last word on whether the escape is legal
 # RIGOROUS INFLATION. A cell centre free at radius R does NOT mean the segment to
 # its neighbour keeps R: a point on that segment can be half a cell diagonal
@@ -53,6 +57,14 @@ ESCAPE_R = 0.60      # heuristic unblock disc around each endpoint pad; verify()
 GRID_PAD = GRID * math.sqrt(2.0) / 2.0
 VIA_DIA = 0.45       # SMALL-class through via (drill 0.20) - the class freerouting used
 VIA_DRILL = 0.20
+# --micro switches to the 0.20/0.10 laser microvia the stackup already supports
+# (0.10 mm outer prepreg, four inter-layer Excellon files, 390 such holes on the
+# board). A through via needs 0.45/2 + 0.089 = 0.314 mm to a neighbour while a
+# microvia needs 0.20/2 + 0.089 = 0.189 mm, and in the DSI/CSI corridor that
+# 0.125 mm difference is the whole question: the ball's In1 island reaches
+# y = 5.9 and the finger's F.Cu island reaches y = 11.1, so the two are only
+# joined by a via dropped in that overlap, where the space between routed
+# tracks is tighter than a through via allows.
 VIA_COST = 25.0      # grid cells charged for a layer change (~5 mm): a detour that
                      # saves less than that is preferred, so vias stay rare
 # In1.Cu IS a routing layer now, and that is the direct consequence of the U1
@@ -65,6 +77,29 @@ VIA_COST = 25.0      # grid cells charged for a layer change (~5 mm): a detour t
 # In2/In5 stay out: they are dedicated GND planes. In3/In4/In6 stay out for now:
 # they carry VCC_DDR/VDD_GPU, VCC_3V3 and VCC_1V8 pours over most of their area.
 SIGNAL_LAYERS = (pcbnew.F_Cu, pcbnew.In1_Cu, pcbnew.B_Cu)
+
+# KiCad layer ids are NOT in depth order: F.Cu=0, F.Mask=1, B.Cu=2, B.Mask=3,
+# In1=4, In2=6, In3=8, In4=10, In5=12, In6=14. Building a layer set with
+# range(F_Cu, In1_Cu) silently includes F.Mask and B.Cu, which made a 0.10 mm
+# laser microvia look like it collided with pads on the FAR face. This is the
+# explicit depth order; use it, never range().
+DEPTH = (pcbnew.F_Cu, pcbnew.In1_Cu, pcbnew.In2_Cu, pcbnew.In3_Cu,
+         pcbnew.In4_Cu, pcbnew.In5_Cu, pcbnew.In6_Cu, pcbnew.B_Cu)
+
+
+def span_layers(lo, hi):
+    """Copper layers a via from `lo` to `hi` physically passes through.
+
+    A plated barrel shorts to any copper it passes, so a via In1->B.Cu conflicts
+    with pads on In1..B.Cu and NOT with an F.Cu-only SMD pad. Getting this wrong
+    in the other direction is what made verify() reject every DSI path against
+    U1.F25, an unused SARADC ball that is an F.Cu pad with no net: ten lanes were
+    reported "viapad:<none>@12.70,10.10" and no retry order could ever help.
+    """
+    a, b = DEPTH.index(lo), DEPTH.index(hi)
+    if a > b:
+        a, b = b, a
+    return frozenset(DEPTH[a:b + 1])
 LAYER_NAME = {pcbnew.F_Cu: "F", pcbnew.In1_Cu: "In1", pcbnew.B_Cu: "B"}
 
 
@@ -230,6 +265,56 @@ class Field:
                 if not hard:
                     buf[base + j] = 1
 
+    def unblock_via_disc(self, cx, cy, r, keep=(), holes=(), net=None):
+        """Free the VIA mask inside a disc, which `unblock_disc` never touched.
+
+        THE BUG THIS FIXES, measured: `via_ok` was 0 at BOTH endpoint pads of
+        every MIPI lane, so `astar` could not take a layer transition anywhere
+        near a pad and every lane reported "no path" no matter how much room the
+        corridor had. The cause is that `unblock_disc` opens only `ok[L]` (the
+        track mask). On a 0.5 mm-pitch BGA the keep-out of each neighbouring ball
+        is 0.189 mm and the pitch is 0.500 mm, so the twelve neighbours blanket
+        the ball completely and a via-in-pad is refused - which is exactly the
+        fanout idiom this board uses 216 times, so refusing it was wrong.
+
+        Still refuses where a foreign pad rectangle or an existing drill covers
+        the cell: a via dropped there is a real short, and this project has
+        already shipped 123 such vias once (`drop_vias_in_pads.py`).
+        """
+        i0 = max(0, int((cx - r) / GRID))
+        i1 = min(self.n - 1, int((cx + r) / GRID) + 1)
+        j0 = max(0, int((cy - r) / GRID))
+        j1 = min(self.n - 1, int((cy + r) / GRID) + 1)
+        r2 = r * r
+        vr = VIA_DIA / 2.0
+        for i in range(i0, i1 + 1):
+            dx = i * GRID - cx
+            base = i * self.n
+            for j in range(j0, j1 + 1):
+                dy = j * GRID - cy
+                if dx * dx + dy * dy > r2:
+                    continue
+                x, y = i * GRID, j * GRID
+                blocked = False
+                for (rx0, ry0, rx1, ry1) in keep:
+                    if rx0 <= x <= rx1 and ry0 <= y <= ry1:
+                        blocked = True
+                        break
+                if not blocked:
+                    for (hx, hy, hr, hnet) in holes:
+                        # A net's OWN via must not block its own escape: every
+                        # MIPI lane already has a fanout via at its SoC ball, so
+                        # refusing cells near "an existing drill" refused the one
+                        # cell the route has to start in. Measured: via_ok was 0
+                        # at the start pad with the goal pad at 1.
+                        if hnet and hnet == net:
+                            continue
+                        if (x - hx) ** 2 + (y - hy) ** 2 <= (hr + vr + CLR + GRID_PAD) ** 2:
+                            blocked = True
+                            break
+                if not blocked:
+                    self.via_ok[base + j] = 1
+
     def block_via_seg(self, ax, ay, bx, by, r):
         """Mark a segment's neighbourhood illegal for a via."""
         n = int(max(abs(bx - ax), abs(by - ay)) / (GRID * 0.5)) + 1
@@ -280,7 +365,7 @@ class Field:
         return 0 <= i < self.n and 0 <= j < self.n and self.ok[L][i * self.n + j]
 
 
-def astar(field, start_layers, goal_layers, start, goal, cap=4000000):
+def astar(field, start_layers, goal_layers, start, goal, cap=4000000, layers=None):
     """A* over (layer, i, j). Returns [(layer, i, j)] or None.
 
     WHY THE LAYER IS PART OF THE STATE. Measured on the real board: with pads
@@ -304,7 +389,11 @@ def astar(field, start_layers, goal_layers, start, goal, cap=4000000):
     # this from start_layers+goal_layers alone made a via unreachable whenever both
     # pads sat on the same outer layer (start=[F], goal=[F] -> transitions=(F,)),
     # which reported "no path" for 26 of 31 nets that a flood fill proves connected.
-    layers = tuple(SIGNAL_LAYERS)
+    # `layers=` restricts the transitions, which a single-layer call must do: a
+    # caller that asked for In1-only otherwise got a path that silently hopped to
+    # F.Cu at the first via cell, so every emitted segment landed on a layer the
+    # caller never checked and verify() rejected the lot ("pad:...", 7 of 10 lanes).
+    layers = tuple(SIGNAL_LAYERS) if layers is None else tuple(layers)
     openq = [(0.0, 0, L, si, sj) for (L, si, sj) in starts]
     heapq.heapify(openq)
     came = {}
@@ -396,12 +485,19 @@ def los(a, b, field, L):
 
 
 # ------------------------------------------------------------------- exact check
-def verify(net, nodes, pad_rect, other_rect, segs, vias, hole_blockers=()):
+def verify(net, nodes, pad_rect, other_rect, segs, vias, hole_blockers=(),
+           via_span=None):
     """Exact clearance check of a (layer, x, y) polyline.
 
-    Returns (ok, why). `hole_blockers` are (x, y, r) of drilled holes a through
-    via must not sit on; a layer change inserts one and is checked against them.
+    Returns (ok, why). `hole_blockers` are (x, y, r, net) of drilled holes a via
+    must not sit on; a layer change inserts one and is checked against them.
+
+    `via_span` is (lo, hi) for the via this route will use. A plated barrel only
+    shorts to the copper it passes, so a pad on a layer outside the span is not a
+    conflict even when its XY covers the barrel. Omitting this made an F.Cu-only
+    no-net SMD pad reject every In1->B.Cu lane on this board.
     """
+    span = None if via_span is None else span_layers(*via_span)
     for k in range(len(nodes) - 1):
         Lk, ax, ay = nodes[k]
         Ln, bx, by = nodes[k + 1]
@@ -409,7 +505,13 @@ def verify(net, nodes, pad_rect, other_rect, segs, vias, hole_blockers=()):
             # a layer change happens exactly at a coincident pair of nodes
             if math.hypot(bx - ax, by - ay) > 1e-6:
                 return False, "layerjump"
-            for (hx, hy, hr) in hole_blockers:
+            for (hx, hy, hr, *_r) in hole_blockers:
+                hnet = _r[0] if _r else ""
+                # A hole on the SAME net is either this lane's own fanout via (which
+                # the route is expected to start from) or another via of the same
+                # net it is entitled to join. Only a FOREIGN drill is a conflict.
+                if hnet and hnet == net:
+                    continue
                 if math.hypot(hx - ax, hy - ay) < hr + VIA_DIA / 2 + CLR:
                     return False, "hole"
             for (vx, vy, dia, vnet) in vias:
@@ -420,9 +522,15 @@ def verify(net, nodes, pad_rect, other_rect, segs, vias, hole_blockers=()):
             for (r, nm, cu) in other_rect:
                 if nm == net or not cu:
                     continue
+                if span is not None and not (span & set(cu)):
+                    # the barrel passes none of this pad's layers
+                    continue
                 g = VIA_DIA / 2 + CLR
                 if r[0] - g <= ax <= r[2] + g and r[1] - g <= ay <= r[3] + g:
-                    return False, "viapad:" + nm
+                    # the coordinate goes into `why` because "viapad:DSI_D0N"
+                    # alone cannot be acted on: the same net name appears at both
+                    # ends of a lane and at unrelated places across the board.
+                    return False, "viapad:%s@%.2f,%.2f" % ((nm or "<none>").split("/")[-1], ax, ay)
             continue
         if math.hypot(bx - ax, by - ay) < 1e-6:
             return False, "zero"
@@ -457,6 +565,17 @@ def main():
     limit = 10 ** 9
     if "--limit" in sys.argv:
         limit = int(sys.argv[sys.argv.index("--limit") + 1])
+    # --join NAME[,NAME...] routes those nets even though both pads already touch
+    # copper, because their copper is in two disjoint islands. See the ISLAND MODE
+    # comment at the target filter for why the default filter cannot see them.
+    join_islands = set()
+    if "--join" in sys.argv:
+        join_islands = set(sys.argv[sys.argv.index("--join") + 1].split(","))
+    global VIA_DIA, VIA_DRILL, MICRO
+    MICRO = "--micro" in sys.argv
+    if MICRO:
+        VIA_DIA = 0.20
+        VIA_DRILL = 0.10
 
     b, pads, pad_rect, other_rect, segs, vias = load(board_path)
     cn = b.GetConnectivity()
@@ -489,12 +608,29 @@ def main():
         return False
 
     targets = []
-    for nm, pl in pads.items():
-        if len(pl) != 2:
-            continue
-        op = [p for p in pl if not joined(p[2], p[3], p[4], nm)]
-        if len(op) == 2:
-            targets.append((nm, op[0], op[1]))
+    if join_islands:
+        # ISLAND MODE. A net whose pads are BOTH already joined is still open if
+        # the copper is in two disjoint pieces -- which is exactly the MIPI lanes:
+        # each has a ~1 mm fanout stub at the SoC and a ~1 mm stub at the FPC
+        # finger, so `joined` is true at both ends and the old filter skipped all
+        # 20 of them while reporting "2-pad nets fully open: 73". The measurement
+        # that exposed it: lane_conn.py said 0/20 electrically complete while
+        # route_coverage.py called the same nets complete, because route_coverage
+        # asks "does this pad touch ANY copper" and lane_conn asks "are the two
+        # pads in the SAME island".
+        for nm, pl in pads.items():
+            if len(pl) != 2:
+                continue
+            if nm.split("/")[-1] not in join_islands:
+                continue
+            targets.append((nm, pl[0], pl[1]))
+    else:
+        for nm, pl in pads.items():
+            if len(pl) != 2:
+                continue
+            op = [p for p in pl if not joined(p[2], p[3], p[4], nm)]
+            if len(op) == 2:
+                targets.append((nm, op[0], op[1]))
     targets.sort(key=lambda t: math.hypot(t[1][2] - t[2][2], t[1][3] - t[2][3]))
     print("2-pad nets fully open: %d" % len(targets))
     if limit < len(targets):
@@ -510,9 +646,9 @@ def main():
             if p.GetDrillSize().x > 0:
                 pos = p.GetPosition()
                 holes.append((pos.x / MM, pos.y / MM,
-                              (p.GetDrillSize().x / MM) / 2.0))
+                              (p.GetDrillSize().x / MM) / 2.0, ""))
     for (vx, vy, dia, vnm) in vias:
-        holes.append((vx, vy, dia / 2.0))
+        holes.append((vx, vy, dia / 2.0, vnm))
     refuse = collections.Counter()
     for (nm, a, c) in targets:
         (ra, na, ax, ay, als), (rc, nc, cx, cy, cls) = a, c
@@ -520,7 +656,7 @@ def main():
         field.block_edge(pcbnew.F_Cu, EDGE + TRACK_W / 2)
         field.block_edge(pcbnew.B_Cu, EDGE + TRACK_W / 2)
         SEP = CLR + TRACK_W / 2 + GRID_PAD
-        for (hx, hy, hr) in holes:
+        for (hx, hy, hr, *_r) in holes:
             field.block_via(hx, hy, hr + VIA_DIA / 2 + CLR + GRID_PAD)
         for L in SIGNAL_LAYERS:
             for (r, onm, ocu) in other_rect:
@@ -576,6 +712,11 @@ def main():
             field.ok[L][gi * field.n + gj] = 1
             field.unblock_disc(L, ax, ay, ESCAPE_R, keep=hard[L])
             field.unblock_disc(L, cx, cy, ESCAPE_R, keep=hard[L])
+        # The VIA mask needs the same escape, or no lane can start or finish with
+        # a via-in-pad -- see the unblock_via_disc docstring for the measurement.
+        for (px, py) in ((ax, ay), (cx, cy)):
+            field.unblock_via_disc(px, py, VIA_ESCAPE_R,
+                                   keep=hard[pcbnew.F_Cu], holes=holes, net=nm)
 
         best = None
         # the two pads need not sit on the SAME signal layer: an SMD pad is on one
@@ -605,7 +746,11 @@ def main():
                 if ok:
                     best = nodes
                 else:
-                    refuse["verify:" + why.split(":")[0]] += 1
+                    # keep the coordinate in the census. Bucketing on the rule
+                    # name alone collapsed every "viapad" refusal onto one line
+                    # and hid which object blocked which lane, which cost a whole
+                    # measuring cycle to recover by hand.
+                    refuse["verify:" + why] += 1
             else:
                 refuse["no path"] += 1
                 if debug:
@@ -651,10 +796,18 @@ def main():
                 # layer change at a coincident node pair -> one through via
                 v = pcbnew.PCB_VIA(b)
                 v.SetPosition(pcbnew.VECTOR2I(int(round(x0 * MM)), int(round(y0 * MM))))
-                v.SetViaType(pcbnew.VIATYPE_THROUGH)
-                v.SetWidth(int(VIA_DIA * MM))
-                v.SetDrill(int(VIA_DRILL * MM))
-                v.SetLayerPair(pcbnew.F_Cu, pcbnew.B_Cu)
+                if MICRO:
+                    # stacked F.Cu->In1 microvia: SetViaType BEFORE SetLayerPair,
+                    # the order matters in this pcbnew build
+                    v.SetViaType(pcbnew.VIATYPE_MICROVIA)
+                    v.SetWidth(int(VIA_DIA * MM))
+                    v.SetDrill(int(VIA_DRILL * MM))
+                    v.SetLayerPair(pcbnew.F_Cu, pcbnew.In1_Cu)
+                else:
+                    v.SetViaType(pcbnew.VIATYPE_THROUGH)
+                    v.SetWidth(int(VIA_DIA * MM))
+                    v.SetDrill(int(VIA_DRILL * MM))
+                    v.SetLayerPair(pcbnew.F_Cu, pcbnew.B_Cu)
                 v.SetNet(net)
                 b.Add(v)
                 nv += 1
@@ -667,3 +820,5 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
+
+

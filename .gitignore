@@ -27,3 +27,10 @@ fab/fab-package.zip
 # Renders and previews are outputs, not sources
 reports/*.png
 reports/*.svg
+# Throwaway boards: scratch copies a tool writes to test a change before it is
+# installed. The real board is kicad/small-board/small-board.kicad_pcb; anything
+# else in work/ that starts with try_ / pre_ / before_ is a rollback point, and
+# the multi-MB ones belong on disk rather than in history.
+work/try_*
+work/pre_*
+work/before_*
