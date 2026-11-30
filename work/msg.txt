@@ -1,37 +1,19 @@
-reports: DRC was measured against factory rules, not this design's rules
+routing: remove 169 floating segments, ratsnest links 772 -> 714, lanes intact
 
-The netclass table lived in the wrong file. generators/rules.py set every class
-through ds.m_NetSettings and called board.Save(), which writes the .kicad_pcb.
-KiCad 9 keeps net classes in the .kicad_pro, and that file carried exactly one
-class -- Default at 0.2000 mm -- and zero netclass_patterns. So every DRC number
-this project has quoted was measured against KiCad's factory table.
+Re-ran the island removal against the ten-lane board rather than the older one.
+65 track groups touch no pad on any shared layer, so they carry no current and
+serve no return path: 169 of 1084 segments deleted, 0 vias.
 
-The violation text said so and I read past it: "netclass 'Default' clearance
-0.2000 mm; actual 0.0912 mm" on a board whose Default class is 0.089 mm. Holding
-a deliberate 0.10/0.08 mm HDI design to 0.20 mm flags its intended geometry.
+The true dangling count is what this is judged on, because kicad-cli caps its
+track_dangling and via_dangling rules at 199 markers each and therefore cannot
+see the difference. Measured by generators/dangle_count.py, which is
+pour-aware: 403 -> 268 dangling segments.
 
-Measured effect of fixing it, same board, same copper:
+Kept because it is not a regression in any other axis:
+  * lane nets electrically complete: 10 / 20, unchanged
+  * DRC 442 -> 436 violations, isolated_copper 33 -> 27, clearance 11 unchanged
+  * open ratsnest links 772 -> 714
 
-    clearance          368  ->  11
-    hole_clearance      80  ->   0
-    copper_edge          61  ->   0
-    total violations   902  -> 442
-
-Three separate defects had to be fixed to get there, each found by reading the
-file back rather than trusting the write:
-
-  * net classes and netclass_patterns now go into the project file, 8 classes
-    over 60 of 303 nets, from the same rules.class_of() the toolchain uses;
-  * the board rule keys are min_hole_clearance and min_copper_edge_clearance.
-    Writing "hole_clearance" looked successful and changed nothing;
-  * hole clearance is 0.09 mm and edge 0.25 mm, not the 0.15/0.20 I first
-    guessed. A microvia in the 0.26 mm BGA pad gap has 0.09 mm to each
-    neighbour, so a 0.15 rule rejects every escape -- measured, it took
-    hole_clearance from 1 to 81.
-
-The eleven remaining clearance violations are real: nine MIPI lane pairs at
-0.090 mm against the 0.100 mm MIPI rule, and two at 0.070 mm which is below
-even the 0.075 mm process floor.
-
-Also records the true dangling census, which the 199-per-rule cap hides:
-1253 segments, 403 with a free end.
+The 268 that remain are not islands: each is a segment at least one of whose
+ends touches a real track or pad, so deleting it would cut a live connection.
+Removing those is a routing job, not a cleanup job.
