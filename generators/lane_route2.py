@@ -71,12 +71,14 @@ CLR = LC.CLR
 UP_LAYER = pcbnew.In6_Cu
 H_LAYER = pcbnew.In4_Cu
 DOWN_LAYERS = (pcbnew.In3_Cu, pcbnew.In4_Cu)
+ORDER = ()         # commit order override, set from --order
+LAST_ORDER = ()    # the order plan() actually iterated (observability, see plan)
 
 
 # --------------------------------------------------------------------------
 # planning
 # --------------------------------------------------------------------------
-def land_columns(lanes, pitch=0.4):
+def land_columns(lanes, pitch=0.4, mode="gap"):
     """Approach column per lane, in the gap to the RIGHT of its own SoC via.
 
     Every lane descends on its column and then runs a horizontal jog along its
@@ -94,7 +96,16 @@ def land_columns(lanes, pitch=0.4):
 
     Columns only ever move right, never left, so a lane can never be pushed past
     a neighbour's via.
+
+    mode="sx" puts every column exactly ON its own SoC via, which deletes the
+    landing jog altogether -- and with it the whole class of refusal where one
+    lane's jog row blocks a neighbour's descent ("DOWN refused:
+    (7.22,24.60)=(free) -> (7.22,19.97)=DSI_D0N"). It is only legal because the
+    down-leg layers already alternate per lane and each row's lanes have distinct
+    sx, so two lanes never share a column on the same copper.
     """
+    if mode == "sx":
+        return {nm: int(lanes[nm]["sx"]) for nm in lanes}
     rows = {}
     for nm in sorted(lanes):
         rows.setdefault(int(lanes[nm]["sy"]), []).append(nm)
@@ -120,24 +131,102 @@ def down_layers(lanes):
     return out
 
 
-def level_ok(g, e, y, cx, dl):
-    """Can this lane use horizontal level y, landing at fx and cx?"""
+def free_run(g, layer, x, y0, y1):
+    """Longest contiguous free run in y at position x, on one layer.
+
+    Used to CHOOSE each lane's up-leg layer, because one shared layer does not
+    have room for ten finger columns. Measured on the board before any lane was
+    routed: at the finger x positions In6 is free for only 1.4-4.6 mm at
+    x 11.70-13.70, while In3 is free for 20-24 mm at the same x. Forcing every
+    up-leg onto In6 therefore made five lanes detour horizontally near y 2, and
+    those detours blocked each other: "UP refused: (12.20,2.02)=DSI_D3N".
+    """
+    step = int(0.1e6)
+    r = VW // 2 + CLR
+    best = 0
+    run = 0
+    y = int(y0)
+    while y <= int(y1):
+        if g.free(layer, int(x) - r, y - r, int(x) + r, y + r, 0):
+            run += step
+            if run > best:
+                best = run
+        else:
+            run = 0
+        y += step
+    return best
+
+
+def up_layers(g, lanes, chosen, candidates):
+    """Pick the up-leg layer per lane from the candidates with the most room."""
+    out = {}
+    for nm, e in lanes.items():
+        y = chosen.get(nm)
+        if y is None:
+            out[nm] = UP_LAYER
+            continue
+        best, pick = -1, UP_LAYER
+        for L in candidates:
+            got = free_run(g, L, e["fx"], int(LC.STUB_TOP * MM), y)
+            if got > best:
+                best, pick = got, L
+        out[nm] = pick
+    return out
+
+
+def free_v(g, layer, x, y0, y1, code):
+    """Is the whole straight vertical at x free, on one layer?"""
+    r = VW // 2 + CLR
+    step = int(0.1e6)
+    y = int(min(y0, y1))
+    ytop = int(max(y0, y1))
+    while y <= ytop:
+        if not g.free(layer, int(x) - r, y - r, int(x) + r, y + r, allow=code):
+            return False
+        y += step
+    return True
+
+
+def level_ok(g, e, y, cx, dl, ul=UP_LAYER):
+    """Can this lane use horizontal level y, landing at fx and cx?
+
+    The up-leg is NOT required to be a pure vertical, and requiring it was a
+    measured mistake: six of the ten finger columns are blocked only in a narrow
+    band (x 7.20 is free 2.0-5.4 and 6.6-25.0, so a 1.2 mm jog at y 5.4-6.6
+    clears it). The pure-vertical version refused CLKN CLKP D0N D0P D3N D3P
+    outright -- "0 cand, level=NONE" -- and took the shipping total from 5 of 10
+    to 4, so the jog is handled by leg_astar + miter instead, which is where it
+    belongs. What is checked here is the ability to REACH the level and leave it.
+    """
     al = e["code"]
     fx = e["fx"]
-    return (g.free_via(fx, y, UP_LAYER, H_LAYER, al)
+    return (g.free_via(fx, y, ul, H_LAYER, al)
             and g.free_via(cx, y, dl, H_LAYER, al)
             and g.free_h(H_LAYER, y, fx, cx, al))
 
 
-def assign_levels(g, lanes, cols, dls, y_lo, y_hi, step):
-    """Interval-graph colouring over the horizontal spans, lowest level first."""
+def assign_levels(g, lanes, cols, dls, y_lo, y_hi, step, ups=None,
+                  ul_cands=None):
+    """Interval-graph colouring over the horizontal spans, lowest level first.
+
+    The up-leg layer is chosen per lane INSIDE the search, not fixed before it.
+    A pure vertical on In6 is impossible at six of the ten finger columns
+    (measured: 0 candidate levels for CLKN CLKP D0N D0P D3N D3P), while In3 is
+    free for 20-24 mm at the same x, so leaving the choice to the caller meant
+    either all-In6 (5 of 10) or all-vertical-In6 (4 of 10). Here each (level,
+    layer) pair is tested and the colouring picks the first that works.
+    """
+    ups = ups or {}
+    ul_cands = ul_cands or (UP_LAYER,)
     cands = {}
     for nm, e in lanes.items():
-        ok = []
+        ok = {}
         y = y_lo
         while y <= y_hi:
-            if level_ok(g, e, y, cols[nm], dls[nm]):
-                ok.append(y)
+            for ul in ([ups[nm]] if nm in ups else ul_cands):
+                if level_ok(g, e, y, cols[nm], dls[nm], ul):
+                    ok[y] = ul
+                    break
             y += step
         cands[nm] = ok
 
@@ -151,16 +240,18 @@ def assign_levels(g, lanes, cols, dls, y_lo, y_hi, step):
         for lv, (xe, _who) in list(in_use.items()):
             if x0 > xe:
                 del in_use[lv]
-        free = [y for y in cands[nm] if y not in in_use]
+        free = [y for y in sorted(cands[nm]) if y not in in_use]
         if not free:
             chosen[nm] = None
             continue
         chosen[nm] = free[0]
+        ups[nm] = cands[nm][free[0]]
         in_use[free[0]] = (x1, nm)
-    return chosen, cands
+    return chosen, cands, ups
 
 
-def leg_astar(g, code, layer, x_from, y_from, x_to, y_to, pad, lo_y):
+def leg_astar(g, code, layer, x_from, y_from, x_to, y_to, pad, lo_y,
+              xs=None, straight_to=None):
     """Shortest path between two points on ONE layer, detouring as it must.
 
     Takes two x values: the up-leg is a pure vertical, the down-leg runs down its
@@ -182,10 +273,19 @@ def leg_astar(g, code, layer, x_from, y_from, x_to, y_to, pad, lo_y):
     """
     S = int(0.1e6)
     TURN = 20          # 20 x 0.1 mm = 2 mm of straight run charged per turn
-    lo_x = int(min(x_from, x_to) - pad * MM)
-    hi_x = int(max(x_from, x_to) + pad * MM)
+    if xs is None:
+        lo_x = int(min(x_from, x_to) - pad * MM)
+        hi_x = int(max(x_from, x_to) + pad * MM)
+    else:
+        lo_x, hi_x = int(min(xs)), int(max(xs))
     lo_y = max(lo_y, int(1.5e6))
     hi_y = int(max(y_from, y_to) + pad * MM)
+    # The escape band must be a pure vertical at the finger x: five of the ten
+    # finger columns have no continuous free vertical on ANY layer (measured --
+    # e.g. x 12.20 is free 2.0-13.3 then blocked 13.3-14.1), so the up-leg has to
+    # jog somewhere. Jogging inside the 0.5 mm inter-finger slot keeps it out of
+    # the neighbours' columns, which is what every refusal was about.
+    band_y = int(straight_to) if straight_to is not None else None
 
     def ok(nx, ny):
         return g.free(layer, nx - VW // 2 - CLR, ny - VW // 2 - CLR,
@@ -219,6 +319,9 @@ def leg_astar(g, code, layer, x_from, y_from, x_to, y_to, pad, lo_y):
         for di, (dx, dy) in enumerate(MOVES):
             nx, ny = cur[0] + dx, cur[1] + dy
             if nx < lo_x or nx > hi_x or ny < lo_y or ny > hi_y:
+                continue
+            # No sideways move while still inside the finger escape band.
+            if band_y is not None and ny <= band_y and nx != start[0]:
                 continue
             if not ok(nx, ny):
                 continue
@@ -350,7 +453,8 @@ def miter(g, layer, code, pts, prefer="h"):
     return simplify(out)
 
 
-def plan(g, lanes, chosen, cols, dls, pad, lo_y, board=None, verbose=True):
+def plan(g, lanes, chosen, cols, dls, pad, lo_y, ups=None, board=None,
+         verbose=True):
     """Route each lane's legs in sequence, committing as we go (see 2)."""
     def who(layer, x, y, code):
         if board is None:
@@ -375,6 +479,16 @@ def plan(g, lanes, chosen, cols, dls, pad, lo_y, board=None, verbose=True):
 
     order = sorted(chosen, key=lambda nm: (chosen[nm] is None,
                                           chosen[nm] if chosen[nm] else 0, nm))
+    if ORDER:
+        rank = {nm: i for i, nm in enumerate(ORDER)}
+        order = sorted(order, key=lambda nm: rank.get(nm, 99))
+    # Recorded so a caller can PROVE which order was iterated. Eight different
+    # --order values returned byte-identical lane sets, which is impossible as a
+    # routing result (the measured spread is 4 to 7 of 10), so the question was
+    # whether the order reached this function at all. Do not remove: it is the
+    # only observable that distinguishes "bad order" from "order ignored".
+    global LAST_ORDER
+    LAST_ORDER = tuple(order)
     plans = {}
     for nm in order:
         y = chosen[nm]
@@ -384,18 +498,19 @@ def plan(g, lanes, chosen, cols, dls, pad, lo_y, board=None, verbose=True):
         e = lanes[nm]
         fx, sx, sy = e["fx"], e["sx"], e["sy"]
         cx, dl = cols[nm], dls[nm]
+        ul = ups.get(nm, UP_LAYER)
         fy = int(LC.STUB_TOP * MM)
         # Both legs search inside `pad`. The up-leg is a pure vertical but still
         # needs room to detour: with a 0.6 mm box it could not get around the
         # obstructions in the finger band and 3 lanes were refused outright
         # ("(6.70,2.02)=(free) -> (6.70,22.60)=(free)" -- both ends free, no path
         # inside the box), taking the total from 7 of 10 down to 4.
-        up = leg_astar(g, e["code"], UP_LAYER, fx, fy, fx, y, pad, lo_y)
+        up = leg_astar(g, e["code"], ul, fx, fy, fx, y, pad, lo_y)
         if up is None:
             if verbose:
                 print("    %-9s UP refused: (%.2f,%.2f)=%s -> (%.2f,%.2f)=%s" % (
-                    nm, fx / MM, fy / MM, who(UP_LAYER, fx, fy, e["code"]),
-                    fx / MM, y / MM, who(UP_LAYER, fx, y, e["code"])))
+                    nm, fx / MM, fy / MM, who(ul, fx, fy, e["code"]),
+                    fx / MM, y / MM, who(ul, fx, y, e["code"])))
             plans[nm] = None
             continue
         down = leg_astar(g, e["code"], dl, cx, y, cx, sy, pad, lo_y)
@@ -406,8 +521,10 @@ def plan(g, lanes, chosen, cols, dls, pad, lo_y, board=None, verbose=True):
                     cx / MM, sy / MM, who(dl, cx, sy, e["code"])))
             plans[nm] = None
             continue
-        plans[nm] = {"up": miter(g, UP_LAYER, e["code"], up, prefer="v"), "down": miter(g, dl, e["code"], down),
-                     "cx": cx, "dl": dl, "y": y, "raw_up": up, "raw_down": down}
+        plans[nm] = {"up": miter(g, ul, e["code"], up, prefer="v"),
+                     "down": miter(g, dl, e["code"], down),
+                     "cx": cx, "dl": dl, "ul": ul, "y": y,
+                     "raw_up": up, "raw_down": down}
         commit_grid(g, e, plans[nm])
     return plans
 
@@ -438,7 +555,8 @@ def commit_grid(g, e, pl):
     al = e["code"]
     r = VW // 2 + CLR
     y, cx, dl = pl["y"], pl["cx"], pl["dl"]
-    for pts, layer in ((pl["up"], UP_LAYER), (pl["down"], dl)):
+    ul = pl.get("ul", UP_LAYER)
+    for pts, layer in ((pl["up"], ul), (pl["down"], dl)):
         for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
             g.mark(layer, min(x0, x1) - r, min(y0, y1) - r,
                    max(x0, x1) + r, max(y0, y1) + r, al)
@@ -449,8 +567,8 @@ def commit_grid(g, e, pl):
            max(cx, e["sx"]) + r, e["sy"] + r, al)
     # vias: at their REAL positions, across their REAL layer span
     vr = VD // 2 + CLR
-    for x, yy, l1, l2 in ((e["fx"], int(LC.STUB_TOP * MM), pcbnew.F_Cu, UP_LAYER),
-                          (e["fx"], y, UP_LAYER, H_LAYER),
+    for x, yy, l1, l2 in ((e["fx"], int(LC.STUB_TOP * MM), pcbnew.F_Cu, ul),
+                          (e["fx"], y, ul, H_LAYER),
                           (cx, y, dl, H_LAYER),
                           (e["sx"], e["sy"], pcbnew.In1_Cu, dl)):
         for L in LC.span_layers(l1, l2) & set(g.layers):
@@ -463,6 +581,7 @@ def commit_grid(g, e, pl):
 def emit(board, e, pl, nm):
     code = e["code"]
     y, cx, dl = pl["y"], pl["cx"], pl["dl"]
+    ul = pl.get("ul", UP_LAYER)
     fx, sx, sy = e["fx"], e["sx"], e["sy"]
     fy = int(LC.STUB_TOP * MM)
 
@@ -494,7 +613,7 @@ def emit(board, e, pl, nm):
     else:
         track(fx, e["fy"], fx, fy, pcbnew.F_Cu, 200000)
 
-    via(fx, fy, pcbnew.F_Cu, UP_LAYER)
+    via(fx, fy, pcbnew.F_Cu, ul)
     # CONNECT THE VIA TO THE PATH EXPLICITLY. A* searches a 0.1 mm lattice, so a
     # path begins at the lattice point nearest its endpoint, not at the endpoint:
     # DSI_D0N's up-leg started at (7.700, 20.000) while its SoC via sits at
@@ -502,12 +621,12 @@ def emit(board, e, pl, nm):
     # electrically OPEN while the drawing looked routed and DRC raised no short.
     # lane_conn.py caught it; nothing else would have.
     if pl["up"]:
-        track(fx, fy, pl["up"][0][0], pl["up"][0][1], UP_LAYER)
+        track(fx, fy, pl["up"][0][0], pl["up"][0][1], ul)
     for a, b in zip(pl["up"], pl["up"][1:]):
-        track(a[0], a[1], b[0], b[1], UP_LAYER)
+        track(a[0], a[1], b[0], b[1], ul)
     if pl["up"]:
-        track(pl["up"][-1][0], pl["up"][-1][1], fx, y, UP_LAYER)
-    via(fx, y, UP_LAYER, H_LAYER)
+        track(pl["up"][-1][0], pl["up"][-1][1], fx, y, ul)
+    via(fx, y, ul, H_LAYER)
     track(fx, y, cx, y, H_LAYER)
     via(cx, y, dl, H_LAYER)
     if pl["down"]:
@@ -551,7 +670,11 @@ def main(argv):
     p.add_option("--step", type="float", default=0.4)
     p.add_option("--force", action="store_true")
     p.add_option("--colpitch", type="float", default=0.4)
+    p.add_option("--order", default="")
+    p.add_option("--colmode", default="gap")
     o, _ = p.parse_args(argv)
+    global ORDER
+    ORDER = tuple(x for x in o.order.split(",") if x)
 
     board = pcbnew.LoadBoard(o.board)
     lanes = LC.lane_ends(board)
@@ -593,21 +716,25 @@ def main(argv):
                   "or pass --force if you really mean to route on top.")
             return 2
     g = LC.fill_grid(board)
-    cols = land_columns(lanes, o.colpitch)
+    cols = land_columns(lanes, o.colpitch, o.colmode)
     dls = down_layers(lanes)
-    chosen, cands = assign_levels(g, lanes, cols, dls,
-                                  int(o.yfrom * MM), int(o.yto * MM),
-                                  int(o.step * MM))
+    ul_cands = (pcbnew.In6_Cu, pcbnew.In3_Cu)
+    chosen, cands, ups = assign_levels(g, lanes, cols, dls,
+                                       int(o.yfrom * MM), int(o.yto * MM),
+                                       int(o.step * MM), ul_cands=ul_cands)
 
     print("levels (step %.2f mm):" % o.step)
     for nm in sorted(lanes):
-        print("  %-9s %2d cand  level=%s  col=%.2f  down=%s" % (
+        print("  %-9s %2d cand  level=%s  col=%.2f  down=%s  up=%s" % (
             nm, len(cands[nm]),
             ("%.2f" % (chosen[nm] / MM)) if chosen[nm] else "NONE",
             cols[nm] / MM,
-            "In3" if dls[nm] == pcbnew.In3_Cu else "In4"))
+            "In3" if dls[nm] == pcbnew.In3_Cu else "In4",
+            {pcbnew.In6_Cu: "In6", pcbnew.In3_Cu: "In3",
+             pcbnew.In4_Cu: "In4"}.get(ups.get(nm), "?")))
 
-    plans = plan(g, lanes, chosen, cols, dls, o.pad, int(o.lo * MM), board=board)
+    plans = plan(g, lanes, chosen, cols, dls, o.pad, int(o.lo * MM), ups=ups,
+                 board=board)
     good = [nm for nm in sorted(lanes) if plans.get(nm)]
     missing = [nm for nm in sorted(lanes) if not plans.get(nm)]
     print("planned %d of %d" % (len(good), len(lanes)))
