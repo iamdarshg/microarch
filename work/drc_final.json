@@ -1,10 +1,10 @@
 {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-11-30T06:12:16+0530",
+    "date": "2026-12-01T04:28:17+0530",
     "kicad_version": "9.0.7",
     "schematic_parity": [],
-    "source": "small-board.kicad_pcb",
+    "source": "__r.kicad_pcb",
     "unconnected_items": [
         {
             "description": "Missing connection between items",
@@ -110,12 +110,12 @@
                     "uuid": "dc22e852-f725-4866-b0f8-47d73b0eece2"
                 },
                 {
-                    "description": "Zone [GND] on B.Cu, priority 0",
+                    "description": "Zone [GND] on In5.Cu, priority 0",
                     "pos": {
                         "x": 0.5,
                         "y": 1.5
                     },
-                    "uuid": "052b2e73-db52-45b1-b13e-3ffecce64c80"
+                    "uuid": "242f4518-3004-4e7f-afb2-6f9bae7e4d82"
                 }
             ],
             "severity": "error",
@@ -332,29 +332,6 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Zone [GND] on F.Cu, priority 0",
-                    "pos": {
-                        "x": 0.5,
-                        "y": 1.5
-                    },
-                    "uuid": "dc22e852-f725-4866-b0f8-47d73b0eece2"
-                },
-                {
-                    "description": "Zone [GND] on B.Cu, priority 0",
-                    "pos": {
-                        "x": 0.5,
-                        "y": 1.5
-                    },
-                    "uuid": "052b2e73-db52-45b1-b13e-3ffecce64c80"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
                     "description": "Pad P26 [GND] of U1 on F.Cu",
                     "pos": {
                         "x": 13.47,
@@ -378,12 +355,35 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Zone [GND] on B.Cu, priority 0",
+                    "description": "Zone [GND] on F.Cu, priority 0",
                     "pos": {
                         "x": 0.5,
                         "y": 1.5
                     },
-                    "uuid": "052b2e73-db52-45b1-b13e-3ffecce64c80"
+                    "uuid": "dc22e852-f725-4866-b0f8-47d73b0eece2"
+                },
+                {
+                    "description": "Zone [GND] on In5.Cu, priority 0",
+                    "pos": {
+                        "x": 0.5,
+                        "y": 1.5
+                    },
+                    "uuid": "242f4518-3004-4e7f-afb2-6f9bae7e4d82"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Zone [GND] on In5.Cu, priority 0",
+                    "pos": {
+                        "x": 0.5,
+                        "y": 1.5
+                    },
+                    "uuid": "242f4518-3004-4e7f-afb2-6f9bae7e4d82"
                 },
                 {
                     "description": "Zone [GND] on F.Cu, priority 0",
@@ -455,12 +455,12 @@
                     "uuid": "dc22e852-f725-4866-b0f8-47d73b0eece2"
                 },
                 {
-                    "description": "Zone [GND] on B.Cu, priority 0",
+                    "description": "Zone [GND] on In5.Cu, priority 0",
                     "pos": {
                         "x": 0.5,
                         "y": 1.5
                     },
-                    "uuid": "052b2e73-db52-45b1-b13e-3ffecce64c80"
+                    "uuid": "242f4518-3004-4e7f-afb2-6f9bae7e4d82"
                 }
             ],
             "severity": "error",
@@ -662,12 +662,12 @@
                     "uuid": "dc22e852-f725-4866-b0f8-47d73b0eece2"
                 },
                 {
-                    "description": "Zone [GND] on B.Cu, priority 0",
+                    "description": "Zone [GND] on In5.Cu, priority 0",
                     "pos": {
                         "x": 0.5,
                         "y": 1.5
                     },
-                    "uuid": "052b2e73-db52-45b1-b13e-3ffecce64c80"
+                    "uuid": "242f4518-3004-4e7f-afb2-6f9bae7e4d82"
                 }
             ],
             "severity": "error",
@@ -708,12 +708,12 @@
                     "uuid": "dc22e852-f725-4866-b0f8-47d73b0eece2"
                 },
                 {
-                    "description": "Zone [GND] on B.Cu, priority 0",
+                    "description": "Zone [GND] on In5.Cu, priority 0",
                     "pos": {
                         "x": 0.5,
                         "y": 1.5
                     },
-                    "uuid": "052b2e73-db52-45b1-b13e-3ffecce64c80"
+                    "uuid": "242f4518-3004-4e7f-afb2-6f9bae7e4d82"
                 }
             ],
             "severity": "error",
@@ -869,12 +869,12 @@
                     "uuid": "bbc70ba8-a0c0-4064-8b26-4e1de39fb7de"
                 },
                 {
-                    "description": "Track [VBAT] on F.Cu, length 0.5500 mm",
+                    "description": "Pad 1 [VBAT] of C408 on F.Cu",
                     "pos": {
                         "x": 24.69,
                         "y": 35.27
                     },
-                    "uuid": "79c78ae9-a755-47ce-9da6-14f01fe6a0e3"
+                    "uuid": "5082fd33-0891-47b1-8425-0697f7947a02"
                 }
             ],
             "severity": "error",
@@ -907,43 +907,20 @@
             "description": "Missing connection between items",
             "items": [
                 {
+                    "description": "Track [VBAT] on In1.Cu, length 0.6000 mm",
+                    "pos": {
+                        "x": 35.92,
+                        "y": 38.49
+                    },
+                    "uuid": "b38f2af1-8128-4bdc-aa87-ec6331c875c4"
+                },
+                {
                     "description": "Track [VBAT] on F.Cu, length 0.6000 mm",
                     "pos": {
                         "x": 35.92,
                         "y": 38.49
                     },
                     "uuid": "fec1caca-3cd0-4a75-92eb-c3817faf5a96"
-                },
-                {
-                    "description": "Track [VBAT] on In1.Cu, length 0.1733 mm",
-                    "pos": {
-                        "x": 35.92,
-                        "y": 38.49
-                    },
-                    "uuid": "e3deabd6-959e-4efe-9ca5-2330bf2ff36f"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "Track [VBAT] on F.Cu, length 0.7000 mm",
-                    "pos": {
-                        "x": 36.7125,
-                        "y": 39.9
-                    },
-                    "uuid": "5692bfa4-4155-429f-ac72-4496a45ef491"
-                },
-                {
-                    "description": "Track [VBAT] on In1.Cu, length 0.3750 mm",
-                    "pos": {
-                        "x": 40.31,
-                        "y": 38.7
-                    },
-                    "uuid": "7aacd023-29f1-44df-b948-de29ff1f3995"
                 }
             ],
             "severity": "error",
@@ -999,20 +976,20 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Track [VBAT] on B.Cu, length 0.3750 mm",
-                    "pos": {
-                        "x": 40.31,
-                        "y": 38.7
-                    },
-                    "uuid": "17de027c-54cd-418c-9289-66fb683d0cf5"
-                },
-                {
                     "description": "Track [VBAT] on In1.Cu, length 0.3750 mm",
                     "pos": {
                         "x": 40.31,
                         "y": 38.7
                     },
-                    "uuid": "3fbec036-80f5-4495-b751-d994db60f822"
+                    "uuid": "7aacd023-29f1-44df-b948-de29ff1f3995"
+                },
+                {
+                    "description": "Track [VBAT] on B.Cu, length 0.3750 mm",
+                    "pos": {
+                        "x": 40.31,
+                        "y": 38.7
+                    },
+                    "uuid": "4e1e2bcc-744c-4395-8f5d-1d1099c8005f"
                 }
             ],
             "severity": "error",
@@ -1242,7 +1219,7 @@
                         "x": 26.94,
                         "y": 3.23
                     },
-                    "uuid": "57133432-1bb3-4ee5-b43d-eb7e99446866"
+                    "uuid": "0e4665f8-4cc6-4256-bd4e-a48f41edd340"
                 }
             ],
             "severity": "error",
@@ -1275,20 +1252,20 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 1L12 [VCC3V3_PMU] of U1 on F.Cu",
+                    "description": "Micro Via [VCC3V3_PMU] on F.Cu - In1.Cu",
                     "pos": {
                         "x": 10.07,
                         "y": 15.92
                     },
-                    "uuid": "5048b989-8260-4061-a689-2806d88be80d"
+                    "uuid": "40a455cf-0c1f-452f-a9d5-a267130b855f"
                 },
                 {
-                    "description": "Pad 1L11 [VCC3V3_PMU] of U1 on F.Cu",
+                    "description": "Micro Via [VCC3V3_PMU] on F.Cu - In1.Cu",
                     "pos": {
                         "x": 9.42,
                         "y": 15.92
                     },
-                    "uuid": "b4359182-ab19-4830-a71e-146e43a1816b"
+                    "uuid": "ec8ea638-8869-4fab-acad-6f8ed880a13f"
                 }
             ],
             "severity": "error",
@@ -1352,12 +1329,12 @@
                     "uuid": "1fb565de-9c14-46ed-8ceb-a6e6076742a9"
                 },
                 {
-                    "description": "Pad 1L12 [VCC3V3_PMU] of U1 on F.Cu",
+                    "description": "Micro Via [VCC3V3_PMU] on F.Cu - In1.Cu",
                     "pos": {
                         "x": 10.07,
                         "y": 15.92
                     },
-                    "uuid": "5048b989-8260-4061-a689-2806d88be80d"
+                    "uuid": "40a455cf-0c1f-452f-a9d5-a267130b855f"
                 }
             ],
             "severity": "error",
@@ -1436,20 +1413,20 @@
             "description": "Missing connection between items",
             "items": [
                 {
+                    "description": "Pad 1 [VCC3V3_SYS] of C307 on B.Cu",
+                    "pos": {
+                        "x": 19.7,
+                        "y": 38.1
+                    },
+                    "uuid": "8bb20470-9df0-468b-b58c-5bbc3647e342"
+                },
+                {
                     "description": "Track [VCC3V3_SYS] on F.Cu, length 1.8517 mm",
                     "pos": {
                         "x": 21.55,
                         "y": 38.18
                     },
                     "uuid": "00773e7f-2cf9-4bbe-9c7a-883cbb7b6e57"
-                },
-                {
-                    "description": "Track [VCC3V3_SYS] on B.Cu, length 2.3517 mm",
-                    "pos": {
-                        "x": 20.63,
-                        "y": 35.94
-                    },
-                    "uuid": "a91b7b01-527e-456b-8849-05dea4c69935"
                 }
             ],
             "severity": "error",
@@ -1459,12 +1436,12 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Track [VCC3V3_SYS] on B.Cu, length 2.3517 mm",
+                    "description": "Track [VCC3V3_SYS] on F.Cu, length 1.8517 mm",
                     "pos": {
-                        "x": 20.63,
-                        "y": 35.94
+                        "x": 21.55,
+                        "y": 38.18
                     },
-                    "uuid": "a91b7b01-527e-456b-8849-05dea4c69935"
+                    "uuid": "00773e7f-2cf9-4bbe-9c7a-883cbb7b6e57"
                 },
                 {
                     "description": "Pad 1 [VCC3V3_SYS] of C310 on B.Cu",
@@ -1513,12 +1490,12 @@
                     "uuid": "833e62bc-f0be-4793-9fa7-141d4060db69"
                 },
                 {
-                    "description": "Pad 26 [VCC3V3_SYS] of U301 on B.Cu",
+                    "description": "Track [VCC3V3_SYS] on B.Cu, length 1.0000 mm",
                     "pos": {
                         "x": 23.53,
                         "y": 7.69
                     },
-                    "uuid": "0b453a5c-3ab0-4904-bd3a-71efeabd980e"
+                    "uuid": "a7ce7dc2-6156-4287-8fe1-4d84c4d370a8"
                 }
             ],
             "severity": "error",
@@ -1551,12 +1528,12 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 26 [VCC3V3_SYS] of U301 on B.Cu",
+                    "description": "Track [VCC3V3_SYS] on B.Cu, length 1.0000 mm",
                     "pos": {
                         "x": 23.53,
                         "y": 7.69
                     },
-                    "uuid": "0b453a5c-3ab0-4904-bd3a-71efeabd980e"
+                    "uuid": "a7ce7dc2-6156-4287-8fe1-4d84c4d370a8"
                 },
                 {
                     "description": "Pad 24 [VCC3V3_SYS] of U301 on B.Cu",
@@ -1873,20 +1850,20 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 7 [VCC3V3_SYS] of U403 on B.Cu",
-                    "pos": {
-                        "x": 36.3,
-                        "y": 14.9275
-                    },
-                    "uuid": "22438fc2-74d2-4aab-b35d-96f571b8610e"
-                },
-                {
                     "description": "Track [VCC3V3_SYS] on F.Cu, length 0.0515 mm",
                     "pos": {
                         "x": 36.3,
                         "y": 14.9275
                     },
                     "uuid": "f2e22c3a-a3b7-4262-8a40-1c119a71269a"
+                },
+                {
+                    "description": "Pad 7 [VCC3V3_SYS] of U403 on B.Cu",
+                    "pos": {
+                        "x": 36.3,
+                        "y": 14.9275
+                    },
+                    "uuid": "22438fc2-74d2-4aab-b35d-96f571b8610e"
                 }
             ],
             "severity": "error",
@@ -1942,12 +1919,12 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Track [VCC3V3_SYS] on F.Cu, length 1.1927 mm",
+                    "description": "Track [VCC3V3_SYS] on F.Cu, length 0.9700 mm",
                     "pos": {
-                        "x": 35.340102,
-                        "y": 28.29
+                        "x": 35.35,
+                        "y": 28.97
                     },
-                    "uuid": "18c58dc0-61ec-4f38-b5dc-d9923cb40334"
+                    "uuid": "4b470fbb-2eaa-4fec-ba42-fba7449b4815"
                 },
                 {
                     "description": "Track [VCC3V3_SYS] on F.Cu, length 0.7661 mm",
@@ -2126,12 +2103,12 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 1L14 [VCCA_0V9_USB] of U1 on F.Cu",
+                    "description": "Micro Via [VCCA_0V9_USB] on F.Cu - In1.Cu",
                     "pos": {
                         "x": 11.37,
                         "y": 15.92
                     },
-                    "uuid": "38e9495f-d371-4b48-8098-f6cf9c44a710"
+                    "uuid": "5d3ad4ca-9f28-4e62-8d56-7045c51a71f3"
                 },
                 {
                     "description": "Pad 2 [VCCA_0V9_USB] of R105 on F.Cu",
@@ -2149,12 +2126,12 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 1G1 [VCCA_1V8] of U1 on F.Cu",
+                    "description": "Micro Via [VCCA_1V8] on F.Cu - In1.Cu",
                     "pos": {
                         "x": 2.92,
                         "y": 13.32
                     },
-                    "uuid": "541ed5c2-18ad-423d-b2ca-b7802ac98f63"
+                    "uuid": "a41e8aee-c35c-490c-9e73-0540512e0d99"
                 },
                 {
                     "description": "Track [VCCA_1V8] on F.Cu, length 0.6175 mm",
@@ -2172,12 +2149,12 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 1L13 [VCCA_1V8] of U1 on F.Cu",
+                    "description": "Micro Via [VCCA_1V8] on F.Cu - In1.Cu",
                     "pos": {
                         "x": 10.72,
                         "y": 15.92
                     },
-                    "uuid": "9475a9cc-b94a-4f8e-8aab-814f9ee4d768"
+                    "uuid": "7afa2697-72e8-4c5a-b06c-6ca5a5fc48bc"
                 },
                 {
                     "description": "Track [VCCA_1V8] on F.Cu, length 0.9400 mm",
@@ -2195,20 +2172,20 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 1L13 [VCCA_1V8] of U1 on F.Cu",
+                    "description": "Micro Via [VCCA_1V8] on F.Cu - In1.Cu",
                     "pos": {
                         "x": 10.72,
                         "y": 15.92
                     },
-                    "uuid": "9475a9cc-b94a-4f8e-8aab-814f9ee4d768"
+                    "uuid": "7afa2697-72e8-4c5a-b06c-6ca5a5fc48bc"
                 },
                 {
-                    "description": "Pad 1K2 [VCCA_1V8] of U1 on F.Cu",
+                    "description": "Micro Via [VCCA_1V8] on F.Cu - In1.Cu",
                     "pos": {
                         "x": 3.57,
                         "y": 15.27
                     },
-                    "uuid": "24b30491-c937-43c9-aa3f-d093cd669f29"
+                    "uuid": "3e48b8a2-93a2-4de9-bdbe-2fa070b3631c"
                 }
             ],
             "severity": "error",
@@ -2241,20 +2218,20 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Micro Via [VCCA_1V8] on F.Cu - In1.Cu",
-                    "pos": {
-                        "x": 11.37,
-                        "y": 12.02
-                    },
-                    "uuid": "d6ea76c7-6e00-4148-9105-913e97838ccc"
-                },
-                {
                     "description": "Track [VCCA_1V8] on B.Cu, length 0.8930 mm",
                     "pos": {
                         "x": 11.735,
                         "y": 11.205
                     },
                     "uuid": "7f2e63a7-7d29-4b5d-9096-281e88330c4e"
+                },
+                {
+                    "description": "Micro Via [VCCA_1V8] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 11.37,
+                        "y": 12.02
+                    },
+                    "uuid": "d6ea76c7-6e00-4148-9105-913e97838ccc"
                 }
             ],
             "severity": "error",
@@ -2264,12 +2241,12 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 1E15 [VCCA_1V8] of U1 on F.Cu",
+                    "description": "Track [VCCA_1V8] on F.Cu, length 0.6500 mm",
                     "pos": {
                         "x": 12.02,
                         "y": 12.02
                     },
-                    "uuid": "0b55251e-3630-4846-b194-e658ae9ad28d"
+                    "uuid": "ade37ea0-042f-4fa7-89bc-9fbc4cde2982"
                 },
                 {
                     "description": "Track [VCCA_1V8] on F.Cu, length 0.4092 mm",
@@ -2287,20 +2264,20 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 1K15 [VCCA_1V8] of U1 on F.Cu",
+                    "description": "Micro Via [VCCA_1V8] on F.Cu - In1.Cu",
                     "pos": {
                         "x": 12.02,
                         "y": 15.27
                     },
-                    "uuid": "03256363-eebf-479a-9b87-eb60ce00a3f8"
+                    "uuid": "414ad090-faf9-483e-8704-37a23f022ee6"
                 },
                 {
-                    "description": "Pad 1M15 [VCCA_1V8] of U1 on F.Cu",
+                    "description": "Track [VCCA_1V8] on F.Cu, length 0.3600 mm",
                     "pos": {
                         "x": 12.02,
                         "y": 16.57
                     },
-                    "uuid": "18c8e0b5-a3a4-4ac5-9a8a-ccd997f09623"
+                    "uuid": "ed93eaba-2a3b-4e38-b2e4-7a5da1aef910"
                 }
             ],
             "severity": "error",
@@ -2310,12 +2287,12 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 1 [VCCA_1V8] of R102 on F.Cu",
+                    "description": "Track [VCCA_1V8] on F.Cu, length 0.5500 mm",
                     "pos": {
                         "x": 15.43,
                         "y": 33.84
                     },
-                    "uuid": "78f1a3ee-7daf-45f0-ab08-49727982ee03"
+                    "uuid": "9ca71aaf-d3ba-4f04-a53f-cc284b16a70f"
                 },
                 {
                     "description": "Pad 1 [VCCA_1V8] of R104 on F.Cu",
@@ -2364,12 +2341,12 @@
                     "uuid": "5a3963b8-7d9a-4471-b019-0a1de66dd785"
                 },
                 {
-                    "description": "Pad 3 [VCCA_1V8] of U301 on B.Cu",
+                    "description": "Track [VCCA_1V8] on B.Cu, length 1.0239 mm",
                     "pos": {
                         "x": 26.94,
                         "y": 2.18
                     },
-                    "uuid": "ab4343f0-9502-467f-bb7e-668ab34e51d1"
+                    "uuid": "bd7e4216-a55a-4ab1-a6b7-8cef86f62788"
                 }
             ],
             "severity": "error",
@@ -2387,12 +2364,12 @@
                     "uuid": "0da9287e-de4a-4abc-816e-d494665f9569"
                 },
                 {
-                    "description": "Pad 1 [VCCA_1V8] of R102 on F.Cu",
+                    "description": "Track [VCCA_1V8] on F.Cu, length 0.5500 mm",
                     "pos": {
                         "x": 15.43,
                         "y": 33.84
                     },
-                    "uuid": "78f1a3ee-7daf-45f0-ab08-49727982ee03"
+                    "uuid": "9ca71aaf-d3ba-4f04-a53f-cc284b16a70f"
                 }
             ],
             "severity": "error",
@@ -2479,12 +2456,12 @@
                     "uuid": "1b974b75-12e6-457a-8592-f31d17f0118c"
                 },
                 {
-                    "description": "Pad 1L3 [VCCIO1] of U1 on F.Cu",
+                    "description": "Micro Via [VCCIO1] on F.Cu - In1.Cu",
                     "pos": {
                         "x": 4.22,
                         "y": 15.92
                     },
-                    "uuid": "cc115951-cb36-4e7c-aa67-b513cfda586c"
+                    "uuid": "c6f82faa-8b4a-4935-8dfd-1041cab67eee"
                 }
             ],
             "severity": "error",
@@ -2525,12 +2502,12 @@
                     "uuid": "e2d0c90f-86f1-451f-bb7b-fbe7e0be0a6f"
                 },
                 {
-                    "description": "Pad 1F14 [VCCIO2] of U1 on F.Cu",
+                    "description": "Micro Via [VCCIO2] on F.Cu - In1.Cu",
                     "pos": {
                         "x": 11.37,
                         "y": 12.67
                     },
-                    "uuid": "84e30804-d0b8-4869-a8c3-d98a47267dff"
+                    "uuid": "8428e73f-fe5d-45eb-a69e-c930503cbc4e"
                 }
             ],
             "severity": "error",
@@ -2563,12 +2540,12 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 1G15 [VCCIO3] of U1 on F.Cu",
+                    "description": "Micro Via [VCCIO3] on F.Cu - In1.Cu",
                     "pos": {
                         "x": 12.02,
                         "y": 13.32
                     },
-                    "uuid": "495e61af-35d0-4874-95cb-2c5b0337c087"
+                    "uuid": "df7dce9f-1a0f-4d2f-9283-d77a996fcec7"
                 },
                 {
                     "description": "Pad 2 [VCCIO3] of R108 on F.Cu",
@@ -2594,12 +2571,12 @@
                     "uuid": "e6ac9fe8-6ca6-4758-9425-b7eb1a49f691"
                 },
                 {
-                    "description": "Pad 1G15 [VCCIO3] of U1 on F.Cu",
+                    "description": "Micro Via [VCCIO3] on F.Cu - In1.Cu",
                     "pos": {
                         "x": 12.02,
                         "y": 13.32
                     },
-                    "uuid": "495e61af-35d0-4874-95cb-2c5b0337c087"
+                    "uuid": "df7dce9f-1a0f-4d2f-9283-d77a996fcec7"
                 }
             ],
             "severity": "error",
@@ -2609,12 +2586,12 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 1H14 [VCCIO4] of U1 on F.Cu",
+                    "description": "Micro Via [VCCIO4] on F.Cu - In1.Cu",
                     "pos": {
                         "x": 11.37,
                         "y": 13.97
                     },
-                    "uuid": "f252e584-f0d2-4cc7-b58c-894ef21aa14d"
+                    "uuid": "d678ff55-e97a-493e-a78b-c8bc3fc44d19"
                 },
                 {
                     "description": "Pad 2 [VCCIO4] of R109 on F.Cu",
@@ -2655,12 +2632,12 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 1K3 [VCCIO5] of U1 on F.Cu",
+                    "description": "Micro Via [VCCIO5] on F.Cu - In1.Cu",
                     "pos": {
                         "x": 4.22,
                         "y": 15.27
                     },
-                    "uuid": "dd7a7f5e-ef35-49d9-89f0-c5974295579e"
+                    "uuid": "09334f0f-5963-48b5-b1df-aee65eee0f2a"
                 },
                 {
                     "description": "Pad 1 [VCCIO5] of C118 on B.Cu",
@@ -2701,20 +2678,20 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 1L5 [VCCIO6] of U1 on F.Cu",
+                    "description": "Micro Via [VCCIO6] on F.Cu - In1.Cu",
                     "pos": {
                         "x": 5.52,
                         "y": 15.92
                     },
-                    "uuid": "866a5019-80cc-45b2-8f2f-f60fcb6bc263"
+                    "uuid": "a4c2d3a6-e98c-47e7-9d76-2e2647aed679"
                 },
                 {
-                    "description": "Pad 1M4 [VCCIO6] of U1 on F.Cu",
+                    "description": "Micro Via [VCCIO6] on F.Cu - In1.Cu",
                     "pos": {
                         "x": 4.87,
                         "y": 16.57
                     },
-                    "uuid": "beec955a-725d-4887-8ead-81fabf65af38"
+                    "uuid": "5bd681b0-cd80-4380-9e3c-8d4ea9cfdae0"
                 }
             ],
             "severity": "error",
@@ -2755,12 +2732,12 @@
                     "uuid": "8cf4d451-d092-486f-b139-aad90b12b562"
                 },
                 {
-                    "description": "Pad 1L5 [VCCIO6] of U1 on F.Cu",
+                    "description": "Micro Via [VCCIO6] on F.Cu - In1.Cu",
                     "pos": {
                         "x": 5.52,
                         "y": 15.92
                     },
-                    "uuid": "866a5019-80cc-45b2-8f2f-f60fcb6bc263"
+                    "uuid": "a4c2d3a6-e98c-47e7-9d76-2e2647aed679"
                 }
             ],
             "severity": "error",
@@ -2801,12 +2778,12 @@
                     "uuid": "7f2e6e4b-6726-411d-a202-191e18c827e8"
                 },
                 {
-                    "description": "Track [VCCIO_SD] on B.Cu, length 1.0000 mm",
+                    "description": "Track [VCCIO_SD] on B.Cu, length 0.1600 mm",
                     "pos": {
                         "x": 22.48,
-                        "y": 7.69
+                        "y": 8.69
                     },
-                    "uuid": "c2af4172-1090-49e9-8c58-f81c22e517df"
+                    "uuid": "a38367ad-f21c-4998-b555-b6fa34541f6d"
                 }
             ],
             "severity": "error",
@@ -2829,7 +2806,7 @@
                         "x": 1.97,
                         "y": 37.875
                     },
-                    "uuid": "e5eebcb4-d8f8-414c-8650-29c74699620a"
+                    "uuid": "002cf5da-1e6c-4d56-90c8-8d36cd4d993d"
                 }
             ],
             "severity": "error",
@@ -2893,12 +2870,12 @@
                     "uuid": "7d0114b1-fb0c-4f12-8ae2-98a5488a97bf"
                 },
                 {
-                    "description": "Pad 22 [VCC_1V8] of U601 on F.Cu",
+                    "description": "Track [VCC_1V8] on F.Cu, length 1.3533 mm",
                     "pos": {
                         "x": 11.64,
                         "y": 33.78
                     },
-                    "uuid": "8dd78a01-e3d2-4a43-baa9-da9af6812e6e"
+                    "uuid": "62d6721f-6fa7-4d7c-ac06-19a43198e146"
                 }
             ],
             "severity": "error",
@@ -3169,12 +3146,12 @@
                     "uuid": "57a79bb9-01df-449c-b3b2-aa18fa1f6242"
                 },
                 {
-                    "description": "Track [VCC_1V8] on In3.Cu, length 0.3750 mm",
+                    "description": "Track [VCC_1V8] on In1.Cu, length 0.3750 mm",
                     "pos": {
                         "x": 37.45,
                         "y": 35.65
                     },
-                    "uuid": "8ca59cac-755d-4910-8941-22b06452a89d"
+                    "uuid": "4a5758b4-1934-47f3-b21c-a2be3ae4c51d"
                 }
             ],
             "severity": "error",
@@ -3184,12 +3161,12 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 1 [VCC_1V8] of R606 on B.Cu",
+                    "description": "Track [VCC_1V8] on B.Cu, length 0.7661 mm",
                     "pos": {
                         "x": 29.21,
                         "y": 24.0
                     },
-                    "uuid": "8938daee-c152-445e-9c7c-506d9ab4e05d"
+                    "uuid": "57a79bb9-01df-449c-b3b2-aa18fa1f6242"
                 },
                 {
                     "description": "Pad 2 [VCC_1V8] of L305 on B.Cu",
@@ -3230,20 +3207,20 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Track [VCC_1V8] on In1.Cu, length 0.3750 mm",
-                    "pos": {
-                        "x": 37.45,
-                        "y": 35.65
-                    },
-                    "uuid": "582f8a5b-d79a-4a56-95ae-fbf939ee063c"
-                },
-                {
                     "description": "Track [VCC_1V8] on In3.Cu, length 0.3750 mm",
                     "pos": {
                         "x": 37.45,
                         "y": 35.65
                     },
                     "uuid": "e2392e7f-c105-48d6-8582-2c19ae847459"
+                },
+                {
+                    "description": "Track [VCC_1V8] on In1.Cu, length 0.3750 mm",
+                    "pos": {
+                        "x": 37.45,
+                        "y": 35.65
+                    },
+                    "uuid": "4a5758b4-1934-47f3-b21c-a2be3ae4c51d"
                 }
             ],
             "severity": "error",
@@ -3307,12 +3284,12 @@
                     "uuid": "4403fc89-acaf-48e3-be1c-60ef84690b69"
                 },
                 {
-                    "description": "Track [VCC_1V8] on In3.Cu, length 0.3750 mm",
+                    "description": "Track [VCC_1V8] on In1.Cu, length 0.3750 mm",
                     "pos": {
                         "x": 37.45,
                         "y": 35.65
                     },
-                    "uuid": "e2392e7f-c105-48d6-8582-2c19ae847459"
+                    "uuid": "582f8a5b-d79a-4a56-95ae-fbf939ee063c"
                 }
             ],
             "severity": "error",
@@ -3598,12 +3575,12 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 1M14 [VCC_3V3] of U1 on F.Cu",
+                    "description": "Micro Via [VCC_3V3] on F.Cu - In1.Cu",
                     "pos": {
                         "x": 11.37,
                         "y": 16.57
                     },
-                    "uuid": "8d017594-77d9-4652-a400-da189d7194be"
+                    "uuid": "b9e55eca-c93c-4723-883b-4b8a2d9d6dcb"
                 },
                 {
                     "description": "Pad 1 [VCC_3V3] of R1204 on B.Cu",
@@ -3851,12 +3828,12 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 30 [VCC_3V3] of J901 on F.Cu",
+                    "description": "Track [VCC_3V3] on F.Cu, length 2.7000 mm",
                     "pos": {
                         "x": 18.7,
                         "y": 1.0175
                     },
-                    "uuid": "9663ad07-cc98-4a03-a004-da6c85ba47b3"
+                    "uuid": "83d45983-b56f-4fd5-92dc-643836b3424e"
                 },
                 {
                     "description": "Pad 29 [VCC_3V3] of J901 on F.Cu",
@@ -4449,20 +4426,20 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad J10 [VCC_3V3] of U501 on B.Cu",
+                    "description": "Micro Via [VCC_3V3] on In6.Cu - B.Cu",
                     "pos": {
                         "x": 32.03,
                         "y": 7.78
                     },
-                    "uuid": "06183e5d-9890-4d1c-86c9-03a6ae688f2a"
+                    "uuid": "342e0d0e-55a0-474f-87ce-f97f4130f292"
                 },
                 {
-                    "description": "Pad K9 [VCC_3V3] of U501 on B.Cu",
+                    "description": "Micro Via [VCC_3V3] on In6.Cu - B.Cu",
                     "pos": {
                         "x": 32.53,
                         "y": 8.28
                     },
-                    "uuid": "d0b2964a-0f88-4bb1-9f33-737aedf4e575"
+                    "uuid": "5c50db2c-0574-4a05-bca4-e70cc70c91e3"
                 }
             ],
             "severity": "error",
@@ -4526,12 +4503,12 @@
                     "uuid": "518ebb95-75a8-43f5-b926-71cd90412f95"
                 },
                 {
-                    "description": "Pad K9 [VCC_3V3] of U501 on B.Cu",
+                    "description": "Micro Via [VCC_3V3] on In6.Cu - B.Cu",
                     "pos": {
                         "x": 32.53,
                         "y": 8.28
                     },
-                    "uuid": "d0b2964a-0f88-4bb1-9f33-737aedf4e575"
+                    "uuid": "5c50db2c-0574-4a05-bca4-e70cc70c91e3"
                 }
             ],
             "severity": "error",
@@ -4549,12 +4526,12 @@
                     "uuid": "8ac3ce3c-e427-4bd2-ae16-5ee250407bf4"
                 },
                 {
-                    "description": "Pad F5 [VCC_3V3] of U501 on B.Cu",
+                    "description": "Micro Via [VCC_3V3] on In6.Cu - B.Cu",
                     "pos": {
                         "x": 34.53,
                         "y": 6.28
                     },
-                    "uuid": "00fa3a25-8d9f-4dc7-b092-72bf09fcfa24"
+                    "uuid": "e4400041-b578-436f-8940-cb4357f198ec"
                 }
             ],
             "severity": "error",
@@ -4572,12 +4549,12 @@
                     "uuid": "8ac3ce3c-e427-4bd2-ae16-5ee250407bf4"
                 },
                 {
-                    "description": "Pad J10 [VCC_3V3] of U501 on B.Cu",
+                    "description": "Micro Via [VCC_3V3] on In6.Cu - B.Cu",
                     "pos": {
                         "x": 32.03,
                         "y": 7.78
                     },
-                    "uuid": "06183e5d-9890-4d1c-86c9-03a6ae688f2a"
+                    "uuid": "342e0d0e-55a0-474f-87ce-f97f4130f292"
                 }
             ],
             "severity": "error",
@@ -4587,12 +4564,12 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad F5 [VCC_3V3] of U501 on B.Cu",
+                    "description": "Micro Via [VCC_3V3] on In6.Cu - B.Cu",
                     "pos": {
                         "x": 34.53,
                         "y": 6.28
                     },
-                    "uuid": "00fa3a25-8d9f-4dc7-b092-72bf09fcfa24"
+                    "uuid": "e4400041-b578-436f-8940-cb4357f198ec"
                 },
                 {
                     "description": "Track [VCC_3V3] on F.Cu, length 1.0161 mm",
@@ -5139,12 +5116,12 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Track [VCC_DDR] on F.Cu, length 0.9192 mm",
+                    "description": "Pad 1D11 [VCC_DDR] of U1 on F.Cu",
                     "pos": {
                         "x": 9.42,
                         "y": 11.37
                     },
-                    "uuid": "61477736-4789-4979-af11-07494de1c380"
+                    "uuid": "99486b34-2239-4231-bae0-b7a0c2e07193"
                 },
                 {
                     "description": "Pad A8 [VCC_DDR] of U201 on F.Cu",
@@ -5254,12 +5231,12 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad B2 [VCC_DDR] of U202 on F.Cu",
+                    "description": "Track [VCC_DDR] on F.Cu, length 3.3941 mm",
                     "pos": {
                         "x": 26.32,
                         "y": 25.92
                     },
-                    "uuid": "da439ec2-935c-466a-8cef-1185ad16f165"
+                    "uuid": "dc725ee8-f21f-4c97-b2ec-cc0e0a564f37"
                 },
                 {
                     "description": "Pad C1 [VCC_DDR] of U202 on F.Cu",
@@ -5492,12 +5469,12 @@
                     "uuid": "01d3d75f-befe-4fb9-ba75-b0290ee3aa4f"
                 },
                 {
-                    "description": "Pad G7 [VCC_DDR] of U202 on F.Cu",
+                    "description": "Track [VCC_DDR] on F.Cu, length 0.7000 mm",
                     "pos": {
                         "x": 30.32,
                         "y": 21.92
                     },
-                    "uuid": "008cef21-d677-464d-b240-d5f5d93e248a"
+                    "uuid": "4bef81be-6078-41d3-909c-87e536fed51a"
                 }
             ],
             "severity": "error",
@@ -5530,12 +5507,12 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 1 [VCC_DDR] of C112 on B.Cu",
+                    "description": "Track [VCC_DDR] on F.Cu, length 0.1208 mm",
                     "pos": {
-                        "x": 29.41,
-                        "y": 26.67
+                        "x": 29.52,
+                        "y": 26.72
                     },
-                    "uuid": "4e5d9ad6-2198-40c1-bcf4-246832b6a9b1"
+                    "uuid": "f7a4a138-45a2-4a0b-8657-2bac286b3f5b"
                 },
                 {
                     "description": "Pad D2 [VCC_DDR] of U202 on F.Cu",
@@ -5653,12 +5630,12 @@
                     "uuid": "8ccfb1a6-3350-4c6c-8878-20c0b8842501"
                 },
                 {
-                    "description": "Pad G7 [VCC_DDR] of U202 on F.Cu",
+                    "description": "Track [VCC_DDR] on F.Cu, length 0.7000 mm",
                     "pos": {
                         "x": 30.32,
                         "y": 21.92
                     },
-                    "uuid": "008cef21-d677-464d-b240-d5f5d93e248a"
+                    "uuid": "4bef81be-6078-41d3-909c-87e536fed51a"
                 }
             ],
             "severity": "error",
@@ -5699,12 +5676,12 @@
                     "uuid": "5cb219a1-6d05-4fa3-ad9d-ac4180ec8576"
                 },
                 {
-                    "description": "Pad F1 [VCC_DDR] of U202 on F.Cu",
+                    "description": "Track [VCC_DDR] on F.Cu, length 0.1208 mm",
                     "pos": {
                         "x": 29.52,
                         "y": 26.72
                     },
-                    "uuid": "985741e1-8c7c-43b8-971b-df3663d8ad0b"
+                    "uuid": "f7a4a138-45a2-4a0b-8657-2bac286b3f5b"
                 }
             ],
             "severity": "error",
@@ -6082,12 +6059,12 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad R9 [VCC_DDR] of U201 on F.Cu",
+                    "description": "Track [VCC_DDR] on F.Cu, length 2.2627 mm",
                     "pos": {
                         "x": 36.72,
                         "y": 7.83
                     },
-                    "uuid": "ffc62a46-6858-4315-9f34-ceb5597340d7"
+                    "uuid": "4987ef19-95b8-4776-b48d-273dec9a196a"
                 },
                 {
                     "description": "Pad N9 [VCC_DDR] of U201 on F.Cu",
@@ -6182,12 +6159,12 @@
                     "uuid": "bace25d9-75eb-4a44-8256-20707871c293"
                 },
                 {
-                    "description": "Track [VDDA_0V9] on B.Cu, length 1.9593 mm",
+                    "description": "Pad 1 [VDDA_0V9] of C317 on B.Cu",
                     "pos": {
                         "x": 9.165,
                         "y": 35.87
                     },
-                    "uuid": "96d8c0a1-feb5-4388-a54a-24f312e131c7"
+                    "uuid": "c67277bd-83c3-4263-b651-455d333959a5"
                 }
             ],
             "severity": "error",
@@ -6205,12 +6182,12 @@
                     "uuid": "b654e1cb-89e5-47fa-8189-bd4c56337dd0"
                 },
                 {
-                    "description": "Pad 1M10 [VDDA_0V9] of U1 on F.Cu",
+                    "description": "Micro Via [VDDA_0V9] on F.Cu - In1.Cu",
                     "pos": {
                         "x": 8.77,
                         "y": 16.57
                     },
-                    "uuid": "ceb328f3-d7c2-4327-83f1-ead79051c60f"
+                    "uuid": "955e5976-8738-478c-84a8-a7ae4f23c9d2"
                 }
             ],
             "severity": "error",
@@ -6228,12 +6205,12 @@
                     "uuid": "e6cd2efe-c6de-4e0f-9b19-4728c600fb2e"
                 },
                 {
-                    "description": "Pad 1M13 [VDDA_0V9] of U1 on F.Cu",
+                    "description": "Micro Via [VDDA_0V9] on F.Cu - In1.Cu",
                     "pos": {
                         "x": 10.72,
                         "y": 16.57
                     },
-                    "uuid": "28bec72b-7299-4205-aa67-89156bbd31fa"
+                    "uuid": "22255f30-3d65-4f1d-bb4a-32039c4b35e2"
                 }
             ],
             "severity": "error",
@@ -6243,12 +6220,12 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 1M13 [VDDA_0V9] of U1 on F.Cu",
+                    "description": "Micro Via [VDDA_0V9] on F.Cu - In1.Cu",
                     "pos": {
                         "x": 10.72,
                         "y": 16.57
                     },
-                    "uuid": "28bec72b-7299-4205-aa67-89156bbd31fa"
+                    "uuid": "22255f30-3d65-4f1d-bb4a-32039c4b35e2"
                 },
                 {
                     "description": "Pad 1 [VDDA_0V9] of C120 on B.Cu",
@@ -6412,12 +6389,12 @@
                     "uuid": "88b4b6a2-be45-466b-8224-178a3b1dd6f0"
                 },
                 {
-                    "description": "Track [VDD_CPU] on F.Cu, length 0.8500 mm",
+                    "description": "Micro Via [VDD_CPU] on F.Cu - In1.Cu",
                     "pos": {
                         "x": 6.17,
                         "y": 13.97
                     },
-                    "uuid": "41f2ad21-4777-4c82-a4c2-fb43d1a64d81"
+                    "uuid": "016df83b-9f74-409b-8223-ed68e77625e8"
                 }
             ],
             "severity": "error",
@@ -6780,12 +6757,12 @@
                     "uuid": "8f64e1ee-a777-48b3-9285-d854c14321eb"
                 },
                 {
-                    "description": "Micro Via [VDD_GPU] on F.Cu - In1.Cu",
+                    "description": "Pad 1E12 [VDD_GPU] of U1 on F.Cu",
                     "pos": {
                         "x": 10.07,
                         "y": 12.02
                     },
-                    "uuid": "d2fb19ae-e109-4559-bc6c-b844746ede79"
+                    "uuid": "f7e6e212-42e5-4a10-b502-a0f446c6790c"
                 }
             ],
             "severity": "error",
@@ -6933,12 +6910,12 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Track [VDD_GPU] on F.Cu, length 0.3536 mm",
+                    "description": "Track [VDD_GPU] on B.Cu, length 0.3536 mm",
                     "pos": {
                         "x": 30.125,
                         "y": 40.225
                     },
-                    "uuid": "4292e6a2-bec0-475c-8cff-991af1c5bb81"
+                    "uuid": "1973627e-f4a3-4024-a910-cddaf836a38d"
                 },
                 {
                     "description": "Track [VDD_GPU] on B.Cu, length 1.8293 mm",
@@ -6979,20 +6956,20 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Track [VDD_GPU] on F.Cu, length 0.5661 mm",
-                    "pos": {
-                        "x": 35.905,
-                        "y": 32.555
-                    },
-                    "uuid": "2f5a5e37-4472-474b-9da5-d521526718ca"
-                },
-                {
                     "description": "Track [VDD_GPU] on B.Cu, length 1.3125 mm",
                     "pos": {
                         "x": 37.215,
                         "y": 31.21
                     },
                     "uuid": "f750dfa9-bda4-4460-8048-aea1236810f8"
+                },
+                {
+                    "description": "Track [VDD_GPU] on F.Cu, length 0.5661 mm",
+                    "pos": {
+                        "x": 35.905,
+                        "y": 32.555
+                    },
+                    "uuid": "2f5a5e37-4472-474b-9da5-d521526718ca"
                 }
             ],
             "severity": "error",
@@ -7004,10 +6981,10 @@
                 {
                     "description": "Track [VDD_LOGIC] on F.Cu, length 0.6500 mm",
                     "pos": {
-                        "x": 8.77,
-                        "y": 13.32
+                        "x": 9.42,
+                        "y": 13.97
                     },
-                    "uuid": "5f0b1478-d8f6-4241-a2fb-bca32a2358ca"
+                    "uuid": "943d30a9-07c3-4d87-bd7d-ab99f57f8ee4"
                 },
                 {
                     "description": "Micro Via [VDD_LOGIC] on F.Cu - In1.Cu",
@@ -7117,20 +7094,20 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 1 [VDD_LOGIC] of C302 on B.Cu",
-                    "pos": {
-                        "x": 16.58,
-                        "y": 35.81
-                    },
-                    "uuid": "10c78889-f85b-4edd-9a90-3f4b4cebca1a"
-                },
-                {
                     "description": "Track [VDD_LOGIC] on In1.Cu, length 0.3750 mm",
                     "pos": {
                         "x": 16.58,
                         "y": 35.81
                     },
                     "uuid": "b6a0a754-ef70-4966-91a2-123586cbbe26"
+                },
+                {
+                    "description": "Pad 1 [VDD_LOGIC] of C302 on B.Cu",
+                    "pos": {
+                        "x": 16.58,
+                        "y": 35.81
+                    },
+                    "uuid": "10c78889-f85b-4edd-9a90-3f4b4cebca1a"
                 }
             ],
             "severity": "error",
@@ -7163,20 +7140,20 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Track [VDD_LOGIC] on F.Cu, length 0.3750 mm",
-                    "pos": {
-                        "x": 20.575,
-                        "y": 25.145
-                    },
-                    "uuid": "47076c9b-1ff9-4965-8f58-888db1f81b4f"
-                },
-                {
                     "description": "Track [VDD_LOGIC] on B.Cu, length 0.3750 mm",
                     "pos": {
                         "x": 20.575,
                         "y": 25.145
                     },
                     "uuid": "254f9d0f-cd05-489e-8add-03b06e5c1f47"
+                },
+                {
+                    "description": "Track [VDD_LOGIC] on F.Cu, length 0.3750 mm",
+                    "pos": {
+                        "x": 20.575,
+                        "y": 25.145
+                    },
+                    "uuid": "47076c9b-1ff9-4965-8f58-888db1f81b4f"
                 }
             ],
             "severity": "error",
@@ -7447,12 +7424,12 @@
                     "uuid": "fe635285-245f-4737-b512-3317a40eec10"
                 },
                 {
-                    "description": "Track [VDD_NPU] on F.Cu, length 0.5350 mm",
+                    "description": "Pad 2 [VDD_NPU] of R308 on F.Cu",
                     "pos": {
                         "x": 30.61,
                         "y": 40.76
                     },
-                    "uuid": "2c11b0d0-e414-42c3-85c3-10a2a8777066"
+                    "uuid": "0b1e57d0-3a93-425e-bd40-9664124b8e0c"
                 }
             ],
             "severity": "error",
@@ -7485,12 +7462,12 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Track [VSYS] on B.Cu, length 0.3750 mm",
+                    "description": "Pad 16 [VSYS] of U402 on B.Cu",
                     "pos": {
                         "x": 1.32,
                         "y": 17.48
                     },
-                    "uuid": "7e82b642-2b24-4a37-b3e2-f0aa33e22762"
+                    "uuid": "974afdca-22c0-4420-8da7-2265cb049a5c"
                 },
                 {
                     "description": "Pad 15 [VSYS] of U402 on B.Cu",
@@ -7508,12 +7485,12 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Track [VSYS] on B.Cu, length 0.3750 mm",
+                    "description": "Pad 16 [VSYS] of U402 on B.Cu",
                     "pos": {
                         "x": 1.32,
                         "y": 17.48
                     },
-                    "uuid": "7e82b642-2b24-4a37-b3e2-f0aa33e22762"
+                    "uuid": "974afdca-22c0-4420-8da7-2265cb049a5c"
                 },
                 {
                     "description": "Pad 2 [VSYS] of L401 on F.Cu",
@@ -7522,29 +7499,6 @@
                         "y": 14.63
                     },
                     "uuid": "371de7dc-404a-4be0-b823-48eb8a7651c9"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "Pad 1 [VSYS] of C403 on B.Cu",
-                    "pos": {
-                        "x": 5.33,
-                        "y": 39.34
-                    },
-                    "uuid": "712daa30-ee82-44bb-a4cf-1d09b30d69ab"
-                },
-                {
-                    "description": "Track [VSYS] on In1.Cu, length 0.3750 mm",
-                    "pos": {
-                        "x": 14.84,
-                        "y": 40.9
-                    },
-                    "uuid": "1342653e-d337-4430-9822-cd0d5a5fe2d4"
                 }
             ],
             "severity": "error",
@@ -7646,6 +7600,29 @@
             "description": "Missing connection between items",
             "items": [
                 {
+                    "description": "Track [VSYS] on F.Cu, length 0.5500 mm",
+                    "pos": {
+                        "x": 32.85,
+                        "y": 31.41
+                    },
+                    "uuid": "1e5ddce3-aa76-440b-8511-cf9830398f84"
+                },
+                {
+                    "description": "Track [VSYS] on In6.Cu, length 0.6000 mm",
+                    "pos": {
+                        "x": 40.49,
+                        "y": 27.42
+                    },
+                    "uuid": "dec421b7-440c-4258-b063-45a95596fa0b"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
                     "description": "Track [VSYS] on In1.Cu, length 1.7194 mm",
                     "pos": {
                         "x": 32.165,
@@ -7723,12 +7700,12 @@
                     "uuid": "2b44c517-9ee0-4f33-8b33-195905413224"
                 },
                 {
-                    "description": "Track [VSYS] on B.Cu, length 1.1597 mm",
+                    "description": "Pad 14 [VSYS] of U403 on B.Cu",
                     "pos": {
                         "x": 39.1,
                         "y": 15.4275
                     },
-                    "uuid": "a1c5d23d-5901-4f89-823d-f9e9a99350b2"
+                    "uuid": "7d36f056-906b-4270-b8ee-594aa74d206d"
                 }
             ],
             "severity": "error",
@@ -7853,12 +7830,12 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Track [VTT] on F.Cu, length 0.5500 mm",
+                    "description": "Pad 2 [VTT] of R228 on F.Cu",
                     "pos": {
                         "x": 7.23,
                         "y": 39.16
                     },
-                    "uuid": "128dcd2d-49d4-4619-9d6f-e22c5f5cb172"
+                    "uuid": "c411e334-c812-45cf-8b76-07fb64daefc5"
                 },
                 {
                     "description": "Track [VTT] on F.Cu, length 2.4003 mm",
@@ -7876,20 +7853,20 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Track [VTT] on F.Cu, length 0.5500 mm",
+                    "description": "Pad 2 [VTT] of R228 on F.Cu",
                     "pos": {
                         "x": 7.23,
                         "y": 39.16
                     },
-                    "uuid": "128dcd2d-49d4-4619-9d6f-e22c5f5cb172"
+                    "uuid": "c411e334-c812-45cf-8b76-07fb64daefc5"
                 },
                 {
-                    "description": "Track [VTT] on F.Cu, length 0.5500 mm",
+                    "description": "Pad 2 [VTT] of R217 on F.Cu",
                     "pos": {
                         "x": 7.23,
                         "y": 37.96
                     },
-                    "uuid": "90a4a57b-4636-4032-ae35-787c5eccfb34"
+                    "uuid": "97b06bc1-5e07-4348-aefc-f1e3489110ed"
                 }
             ],
             "severity": "error",
@@ -7902,9 +7879,9 @@
                     "description": "Track [VTT] on F.Cu, length 1.2100 mm",
                     "pos": {
                         "x": 9.63,
-                        "y": 37.91
+                        "y": 39.12
                     },
-                    "uuid": "8d452253-c432-4452-a364-39b1eeb103fb"
+                    "uuid": "f73afc1f-d647-432a-8283-8ddb4486f36e"
                 },
                 {
                     "description": "Track [VTT] on F.Cu, length 5.1770 mm",
@@ -7999,12 +7976,12 @@
                     "uuid": "26e1dede-baf2-4720-abe2-85c5f327792f"
                 },
                 {
-                    "description": "Track [VTT] on F.Cu, length 0.7566 mm",
+                    "description": "Pad 2 [VTT] of R225 on F.Cu",
                     "pos": {
-                        "x": 16.705,
-                        "y": 37.945
+                        "x": 17.24,
+                        "y": 37.41
                     },
-                    "uuid": "f5c61887-7ee7-4c31-9a81-6d548b3078cb"
+                    "uuid": "97ff0b0f-b1ba-4206-8feb-ba5de0eef4bf"
                 }
             ],
             "severity": "error",
@@ -8198,20 +8175,20 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 1 [VTT] of C205 on B.Cu",
-                    "pos": {
-                        "x": 26.92,
-                        "y": 34.35
-                    },
-                    "uuid": "2d15e1a7-5b4d-42f2-bf92-2c31b274045e"
-                },
-                {
                     "description": "Track [VTT] on F.Cu, length 0.5500 mm",
                     "pos": {
                         "x": 26.92,
                         "y": 34.35
                     },
                     "uuid": "ea1801a7-3424-44f9-9f12-9d60b9622bda"
+                },
+                {
+                    "description": "Pad 1 [VTT] of C205 on B.Cu",
+                    "pos": {
+                        "x": 26.92,
+                        "y": 34.35
+                    },
+                    "uuid": "2d15e1a7-5b4d-42f2-bf92-2c31b274045e"
                 }
             ],
             "severity": "error",
@@ -8313,12 +8290,12 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Track [VTT] on In1.Cu, length 2.4207 mm",
+                    "description": "Track [VTT] on In1.Cu, length 0.3750 mm",
                     "pos": {
                         "x": 32.695,
                         "y": 15.75
                     },
-                    "uuid": "b67c0f85-b5c2-42b7-b9c4-a509649f04d1"
+                    "uuid": "6dc31d48-179b-4ca6-8d53-e27f50418c98"
                 },
                 {
                     "description": "Pad 5 [VTT] of U203 on B.Cu",
@@ -8666,12 +8643,12 @@
                     "uuid": "e3ad344a-d1bb-4514-87d1-fc5721a65c14"
                 },
                 {
-                    "description": "Track [/01 SoC - power, clock, system/LED_STAT_A] on In1.Cu, length 4.4000 mm",
+                    "description": "Track [/01 SoC - power, clock, system/LED_STAT_A] on In1.Cu, length 0.5657 mm",
                     "pos": {
-                        "x": 20.8,
-                        "y": 9.7
+                        "x": 20.4,
+                        "y": 9.3
                     },
-                    "uuid": "28787d51-8482-4e2c-b128-fba5c06764b6"
+                    "uuid": "d8bfbd16-0c68-4a4d-adc8-c8881a2fa410"
                 }
             ],
             "severity": "error",
@@ -8850,12 +8827,12 @@
                     "uuid": "a03e026f-1da9-4e86-b765-68bfaaed1a77"
                 },
                 {
-                    "description": "Pad 1P12 [/01 SoC - power, clock, system/nPOR] of U1 on F.Cu",
+                    "description": "Micro Via [/01 SoC - power, clock, system/nPOR] on F.Cu - In1.Cu",
                     "pos": {
                         "x": 10.07,
                         "y": 17.87
                     },
-                    "uuid": "4f5ef21c-8e21-4483-a6b5-45a7ee448fee"
+                    "uuid": "b6c2a857-777c-4576-ab9d-98529fdd4d1f"
                 }
             ],
             "severity": "error",
@@ -8911,12 +8888,12 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad N3 [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A0] of U202 on F.Cu",
+                    "description": "Track [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A0] on F.Cu, length 0.5738 mm",
                     "pos": {
                         "x": 35.12,
                         "y": 25.12
                     },
-                    "uuid": "9c213bdc-91ad-4dcf-b86e-5edaac801cb8"
+                    "uuid": "70b9da9d-bd52-47c5-b540-73e7abd59790"
                 },
                 {
                     "description": "Track [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A0] on F.Cu, length 0.6778 mm",
@@ -8965,12 +8942,12 @@
                     "uuid": "ae040c36-02dc-4a1d-9d0c-c2eccbd3519b"
                 },
                 {
-                    "description": "Pad P7 [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A1] of U202 on F.Cu",
+                    "description": "Track [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A1] on F.Cu, length 0.5738 mm",
                     "pos": {
                         "x": 35.92,
                         "y": 21.92
                     },
-                    "uuid": "9e834818-c58f-4e87-b207-a17b71a9ac26"
+                    "uuid": "febb95f8-48ea-4186-9a75-47a66b7bb819"
                 }
             ],
             "severity": "error",
@@ -9095,12 +9072,12 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad L7 [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A10] of U201 on F.Cu",
+                    "description": "Track [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A10] on F.Cu, length 0.6619 mm",
                     "pos": {
                         "x": 33.52,
                         "y": 9.43
                     },
-                    "uuid": "a32a3bd4-a21b-4441-bfe9-35cecbbbe2f2"
+                    "uuid": "384621dc-8dc2-48dd-bc4e-d479d9191180"
                 },
                 {
                     "description": "Track [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A10] on F.Cu, length 1.5370 mm",
@@ -9218,12 +9195,12 @@
                     "uuid": "a06d6992-03b7-4574-a613-1642ec34c7df"
                 },
                 {
-                    "description": "Pad N7 [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A12] of U202 on F.Cu",
+                    "description": "Track [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A12] on F.Cu, length 0.5738 mm",
                     "pos": {
                         "x": 35.12,
                         "y": 21.92
                     },
-                    "uuid": "bc2d42f6-2f84-4796-8e67-3aa61d84bd73"
+                    "uuid": "7b3df89c-7a37-4484-8faf-ecd1264950e8"
                 }
             ],
             "severity": "error",
@@ -9348,12 +9325,12 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad A18 [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A14] of U1 on F.Cu",
+                    "description": "Micro Via [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A14] on F.Cu - In1.Cu",
                     "pos": {
                         "x": 9.47,
                         "y": 7.47
                     },
-                    "uuid": "ec0d8df7-aa34-49fb-9d1c-54ff611bc301"
+                    "uuid": "e48ee4c3-bd3e-4150-b852-efc15aa1668e"
                 },
                 {
                     "description": "Pad 1 [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A14] of R216 on F.Cu",
@@ -9379,12 +9356,12 @@
                     "uuid": "4aa887a4-8021-4f52-acf3-0569684a73af"
                 },
                 {
-                    "description": "Pad A18 [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A14] of U1 on F.Cu",
+                    "description": "Micro Via [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A14] on F.Cu - In1.Cu",
                     "pos": {
                         "x": 9.47,
                         "y": 7.47
                     },
-                    "uuid": "ec0d8df7-aa34-49fb-9d1c-54ff611bc301"
+                    "uuid": "e48ee4c3-bd3e-4150-b852-efc15aa1668e"
                 }
             ],
             "severity": "error",
@@ -9555,12 +9532,12 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Track [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A3] on F.Cu, length 2.1213 mm",
+                    "description": "Micro Via [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A3] on F.Cu - In1.Cu",
                     "pos": {
                         "x": 6.47,
                         "y": 7.97
                     },
-                    "uuid": "e60b2f6b-db34-49e5-9171-645e45ca4729"
+                    "uuid": "66285361-2083-4f3a-b649-30fb129a6d3e"
                 },
                 {
                     "description": "Pad N2 [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A3] of U201 on F.Cu",
@@ -9586,12 +9563,12 @@
                     "uuid": "65a1db7b-51c3-43c9-80f5-43872a38d14e"
                 },
                 {
-                    "description": "Track [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A3] on F.Cu, length 0.3214 mm",
+                    "description": "Track [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A3] on F.Cu, length 1.0937 mm",
                     "pos": {
-                        "x": 20.2,
-                        "y": 34.7
+                        "x": 20.52,
+                        "y": 34.67
                     },
-                    "uuid": "ef8bef84-405f-469c-ac77-d170d9032f19"
+                    "uuid": "088a051f-d8a6-48c7-ac9b-833d4de77c00"
                 }
             ],
             "severity": "error",
@@ -9655,12 +9632,12 @@
                     "uuid": "2b4b366c-c292-4888-8108-b930a214da63"
                 },
                 {
-                    "description": "Pad A10 [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A4] of U1 on F.Cu",
+                    "description": "Micro Via [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A4] on F.Cu - In1.Cu",
                     "pos": {
                         "x": 5.47,
                         "y": 7.47
                     },
-                    "uuid": "14bc12e5-050a-4bc1-bb86-a64b27877375"
+                    "uuid": "e4ef952e-3642-4a28-bc55-b20508359980"
                 }
             ],
             "severity": "error",
@@ -9831,12 +9808,12 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Track [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A7] on F.Cu, length 0.7938 mm",
+                    "description": "Micro Via [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A7] on F.Cu - In1.Cu",
                     "pos": {
                         "x": 4.97,
                         "y": 7.97
                     },
-                    "uuid": "276968bc-7ebf-4651-a75e-a5cc150766ba"
+                    "uuid": "df9fe861-e3bd-45fa-b573-ab28477a597d"
                 },
                 {
                     "description": "Pad 1 [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A7] of R223 on F.Cu",
@@ -10475,12 +10452,12 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Track [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_CLKN] on In1.Cu, length 2.3100 mm",
+                    "description": "Pad K7 [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_CLKN] of U202 on F.Cu",
                     "pos": {
                         "x": 32.72,
                         "y": 21.92
                     },
-                    "uuid": "b35336e7-5b87-4270-8753-dc9090c51f9e"
+                    "uuid": "22fd2130-f9fd-470d-8ae3-81e5b30c58ec"
                 },
                 {
                     "description": "Track [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_CLKN] on F.Cu, length 0.7737 mm",
@@ -10506,12 +10483,12 @@
                     "uuid": "424977bf-f371-4776-aee6-71e1d429cd4b"
                 },
                 {
-                    "description": "Pad A13 [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_CLKP] of U1 on F.Cu",
+                    "description": "Micro Via [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_CLKP] on F.Cu - In1.Cu",
                     "pos": {
                         "x": 6.97,
                         "y": 7.47
                     },
-                    "uuid": "04243ba8-dc32-4be3-8a04-4fa702fc737d"
+                    "uuid": "7340fe81-4044-48cd-8946-5493044e0b71"
                 }
             ],
             "severity": "error",
@@ -10713,12 +10690,12 @@
                     "uuid": "389097f1-a2ce-4b25-b713-c116cffcb162"
                 },
                 {
-                    "description": "Pad A2 [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DM1] of U1 on F.Cu",
+                    "description": "Micro Via [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DM1] on F.Cu - In1.Cu",
                     "pos": {
                         "x": 1.47,
                         "y": 7.47
                     },
-                    "uuid": "bf0f3e8f-b8f3-456e-92bf-93ffcca5050b"
+                    "uuid": "92c69587-df51-40ae-8dbb-327021d917ec"
                 }
             ],
             "severity": "error",
@@ -10728,12 +10705,12 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Track [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DM2] on F.Cu, length 1.5811 mm",
+                    "description": "Micro Via [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DM2] on F.Cu - In1.Cu",
                     "pos": {
                         "x": 10.97,
                         "y": 7.97
                     },
-                    "uuid": "5a9ca2be-c334-4859-b6d4-42cc0f3d4d61"
+                    "uuid": "9a30098d-89f3-443e-b3ff-b1eb3a021c76"
                 },
                 {
                     "description": "Pad E7 [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DM2] of U202 on F.Cu",
@@ -10751,12 +10728,12 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad A26 [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DM3] of U1 on F.Cu",
+                    "description": "Micro Via [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DM3] on F.Cu - In1.Cu",
                     "pos": {
                         "x": 13.47,
                         "y": 7.47
                     },
-                    "uuid": "ab4d5c28-c88c-4298-abf2-f938329421a5"
+                    "uuid": "777585b3-56e5-4171-b7c7-7d86322717f1"
                 },
                 {
                     "description": "Track [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DM3] on F.Cu, length 4.0000 mm",
@@ -10805,12 +10782,12 @@
                     "uuid": "5e2589d1-018f-4e8b-bdf7-8feaf25bb9e4"
                 },
                 {
-                    "description": "Pad F7 [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ1] of U201 on F.Cu",
+                    "description": "Track [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ1] on F.Cu, length 0.5738 mm",
                     "pos": {
                         "x": 29.52,
                         "y": 9.43
                     },
-                    "uuid": "d8e2163d-79e7-4947-86ed-b0f8ddaa9582"
+                    "uuid": "5c734588-fac0-4240-a359-da3a117827a4"
                 }
             ],
             "severity": "error",
@@ -10958,20 +10935,20 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Track [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ15] on F.Cu, length 1.3158 mm",
-                    "pos": {
-                        "x": 25.52,
-                        "y": 12.63
-                    },
-                    "uuid": "a43c46f3-bb66-4b37-8ff7-b8f9d54f9dd7"
-                },
-                {
                     "description": "Track [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ15] on In1.Cu, length 0.7200 mm",
                     "pos": {
                         "x": 24.28,
                         "y": 13.07
                     },
                     "uuid": "854c789d-452c-46c6-b868-5def1cca39ab"
+                },
+                {
+                    "description": "Track [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ15] on F.Cu, length 1.3158 mm",
+                    "pos": {
+                        "x": 25.52,
+                        "y": 12.63
+                    },
+                    "uuid": "a43c46f3-bb66-4b37-8ff7-b8f9d54f9dd7"
                 }
             ],
             "severity": "error",
@@ -11004,12 +10981,12 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad A22 [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ17] of U1 on F.Cu",
+                    "description": "Micro Via [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ17] on F.Cu - In1.Cu",
                     "pos": {
                         "x": 11.47,
                         "y": 7.47
                     },
-                    "uuid": "4e16946e-5c53-48d0-bdd5-5c0ce4c0958c"
+                    "uuid": "4ed55d38-3c83-437f-ae01-97b857f22fab"
                 },
                 {
                     "description": "Pad F7 [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ17] of U202 on F.Cu",
@@ -11142,12 +11119,12 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad A20 [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ22] of U1 on F.Cu",
+                    "description": "Micro Via [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ22] on F.Cu - In1.Cu",
                     "pos": {
                         "x": 10.47,
                         "y": 7.47
                     },
-                    "uuid": "353faed3-a308-48c5-981b-0a44c1774098"
+                    "uuid": "e0cd525f-f5ed-4287-a9b3-ebd10e899621"
                 },
                 {
                     "description": "Pad G2 [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ22] of U202 on F.Cu",
@@ -11242,12 +11219,12 @@
                     "uuid": "2f796bac-5d36-46aa-9809-85ca1d728cd7"
                 },
                 {
-                    "description": "Pad A24 [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ25] of U1 on F.Cu",
+                    "description": "Track [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ25] on F.Cu, length 1.0000 mm",
                     "pos": {
                         "x": 12.47,
                         "y": 7.47
                     },
-                    "uuid": "ff6538c8-b2d3-4cb2-ac1e-d1b64b864696"
+                    "uuid": "73aa2828-09d5-4660-86d5-307b8c8d1b52"
                 }
             ],
             "severity": "error",
@@ -11280,12 +11257,12 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad A25 [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ27] of U1 on F.Cu",
+                    "description": "Micro Via [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ27] on F.Cu - In1.Cu",
                     "pos": {
                         "x": 12.97,
                         "y": 7.47
                     },
-                    "uuid": "a25e386c-f1e7-4752-83b7-a885f292e474"
+                    "uuid": "32df9f04-e0de-48a9-b2f3-ada80803cf00"
                 },
                 {
                     "description": "Track [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ27] on F.Cu, length 0.5738 mm",
@@ -11418,12 +11395,12 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad H3 [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ4] of U201 on F.Cu",
+                    "description": "Track [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ4] on F.Cu, length 0.5738 mm",
                     "pos": {
                         "x": 31.12,
                         "y": 12.63
                     },
-                    "uuid": "81a9c684-66fe-4ca7-adbc-6e273f8c0363"
+                    "uuid": "813e6dd8-2366-492b-b68e-3c415b0b2ba9"
                 },
                 {
                     "description": "Micro Via [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ4] on F.Cu - In1.Cu",
@@ -11482,9 +11459,285 @@
             ],
             "severity": "error",
             "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Micro Via [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ7] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 3.47,
+                        "y": 7.47
+                    },
+                    "uuid": "49cba697-c4de-4f07-a969-e6396b9c8c6f"
+                },
+                {
+                    "description": "Pad H7 [/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ7] of U201 on F.Cu",
+                    "pos": {
+                        "x": 31.12,
+                        "y": 9.43
+                    },
+                    "uuid": "a065e376-2f76-40af-93dc-ee56d9d0f54a"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
         }
     ],
     "violations": [
+        {
+            "description": "Clearance violation (netclass 'MIPI' clearance 0.1000 mm; actual 0.0700 mm)",
+            "items": [
+                {
+                    "description": "Track [DSI_D3N] on In3.Cu, length 1.0000 mm",
+                    "pos": {
+                        "x": 5.7,
+                        "y": 21.0
+                    },
+                    "uuid": "703bca67-f623-4dfa-9f2e-df650696d866"
+                },
+                {
+                    "description": "Blind/Buried Via [DSI_D3P] on F.Cu - In4.Cu",
+                    "pos": {
+                        "x": 5.47,
+                        "y": 20.47
+                    },
+                    "uuid": "c4afc02d-35e7-446e-a6a2-76bfb00a8713"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'MIPI' clearance 0.1000 mm; actual 0.0900 mm)",
+            "items": [
+                {
+                    "description": "Track [DSI_D1P] on In3.Cu, length 0.2500 mm",
+                    "pos": {
+                        "x": 7.22,
+                        "y": 19.97
+                    },
+                    "uuid": "82bd2e6b-86e7-4d71-8f61-5383618a0b5e"
+                },
+                {
+                    "description": "Blind/Buried Via [DSI_D0N] on F.Cu - In3.Cu",
+                    "pos": {
+                        "x": 7.47,
+                        "y": 19.97
+                    },
+                    "uuid": "bb119751-28c6-4440-bce4-5b71ac06b6c6"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'MIPI' clearance 0.1000 mm; actual 0.0700 mm)",
+            "items": [
+                {
+                    "description": "Blind/Buried Via [DSI_D0P] on F.Cu - In4.Cu",
+                    "pos": {
+                        "x": 7.47,
+                        "y": 20.47
+                    },
+                    "uuid": "5461fe8a-603a-4c21-981f-8173aea3a64b"
+                },
+                {
+                    "description": "Track [DSI_D0N] on In3.Cu, length 2.6000 mm",
+                    "pos": {
+                        "x": 7.7,
+                        "y": 22.6
+                    },
+                    "uuid": "810ec1cf-2369-443d-8bea-1e6fbcbd9e7b"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'MIPI' clearance 0.1000 mm; actual 0.0900 mm)",
+            "items": [
+                {
+                    "description": "Track [DSI_D3P] on In4.Cu, length 0.2500 mm",
+                    "pos": {
+                        "x": 5.72,
+                        "y": 20.47
+                    },
+                    "uuid": "02c3cc38-3ebf-45c4-80ae-2d4ad889d92c"
+                },
+                {
+                    "description": "Blind/Buried Via [DSI_D2N] on F.Cu - In4.Cu",
+                    "pos": {
+                        "x": 5.97,
+                        "y": 20.47
+                    },
+                    "uuid": "22473589-6a2d-46fe-b736-78249b009214"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'MIPI' clearance 0.1000 mm; actual 0.0900 mm)",
+            "items": [
+                {
+                    "description": "Blind/Buried Via [DSI_D2N] on F.Cu - In4.Cu",
+                    "pos": {
+                        "x": 5.97,
+                        "y": 20.47
+                    },
+                    "uuid": "22473589-6a2d-46fe-b736-78249b009214"
+                },
+                {
+                    "description": "Track [DSI_D3P] on In4.Cu, length 0.0361 mm",
+                    "pos": {
+                        "x": 5.7,
+                        "y": 20.5
+                    },
+                    "uuid": "9793da7e-bb7e-49f2-89a4-5e44f0f61384"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'MIPI' clearance 0.1000 mm; actual 0.0900 mm)",
+            "items": [
+                {
+                    "description": "Blind/Buried Via [DSI_D0P] on F.Cu - In4.Cu",
+                    "pos": {
+                        "x": 7.47,
+                        "y": 20.47
+                    },
+                    "uuid": "5461fe8a-603a-4c21-981f-8173aea3a64b"
+                },
+                {
+                    "description": "Track [DSI_D1N] on In4.Cu, length 0.0361 mm",
+                    "pos": {
+                        "x": 7.2,
+                        "y": 20.5
+                    },
+                    "uuid": "a5204bb8-7a03-45aa-b5a7-660c6b267a29"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'MIPI' clearance 0.1000 mm; actual 0.0700 mm)",
+            "items": [
+                {
+                    "description": "Track [DSI_D1P] on In3.Cu, length 4.6000 mm",
+                    "pos": {
+                        "x": 7.2,
+                        "y": 24.6
+                    },
+                    "uuid": "136f1976-c0f4-40d2-8432-c760cab61a7b"
+                },
+                {
+                    "description": "Blind/Buried Via [DSI_D1N] on F.Cu - In4.Cu",
+                    "pos": {
+                        "x": 6.97,
+                        "y": 20.47
+                    },
+                    "uuid": "3e449ee9-fe56-431d-920e-a552b4972571"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'MIPI' clearance 0.1000 mm; actual 0.0900 mm)",
+            "items": [
+                {
+                    "description": "Blind/Buried Via [DSI_D0P] on F.Cu - In4.Cu",
+                    "pos": {
+                        "x": 7.47,
+                        "y": 20.47
+                    },
+                    "uuid": "5461fe8a-603a-4c21-981f-8173aea3a64b"
+                },
+                {
+                    "description": "Track [DSI_D1N] on In4.Cu, length 0.2500 mm",
+                    "pos": {
+                        "x": 7.22,
+                        "y": 20.47
+                    },
+                    "uuid": "bc4e9984-65df-4428-a680-d2b4767d9750"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'MIPI' clearance 0.1000 mm; actual 0.0900 mm)",
+            "items": [
+                {
+                    "description": "Blind/Buried Via [CSI_D1N] on F.Cu - In3.Cu",
+                    "pos": {
+                        "x": 4.47,
+                        "y": 20.47
+                    },
+                    "uuid": "36424e9d-c9b5-42b0-80a0-77a76aeee7a4"
+                },
+                {
+                    "description": "Track [CSI_CLK0N] on In3.Cu, length 0.2500 mm",
+                    "pos": {
+                        "x": 4.22,
+                        "y": 20.47
+                    },
+                    "uuid": "5455bc95-bc54-4c0c-bf9c-58574063e60d"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'MIPI' clearance 0.1000 mm; actual 0.0900 mm)",
+            "items": [
+                {
+                    "description": "Blind/Buried Via [CSI_D1N] on F.Cu - In3.Cu",
+                    "pos": {
+                        "x": 4.47,
+                        "y": 20.47
+                    },
+                    "uuid": "36424e9d-c9b5-42b0-80a0-77a76aeee7a4"
+                },
+                {
+                    "description": "Track [CSI_CLK0N] on In3.Cu, length 0.0361 mm",
+                    "pos": {
+                        "x": 4.2,
+                        "y": 20.5
+                    },
+                    "uuid": "62986329-b969-4db8-ac25-589f6c908286"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'MIPI' clearance 0.1000 mm; actual 0.0900 mm)",
+            "items": [
+                {
+                    "description": "Blind/Buried Via [DSI_D0N] on F.Cu - In3.Cu",
+                    "pos": {
+                        "x": 7.47,
+                        "y": 19.97
+                    },
+                    "uuid": "bb119751-28c6-4440-bce4-5b71ac06b6c6"
+                },
+                {
+                    "description": "Track [DSI_D1P] on In3.Cu, length 0.0361 mm",
+                    "pos": {
+                        "x": 7.2,
+                        "y": 20.0
+                    },
+                    "uuid": "f8ac7f88-86c6-4ee9-9979-5b6e8bfcaa53"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
         {
             "description": "Track has unconnected end",
             "items": [
@@ -16529,21 +16782,6 @@
             "description": "Via is not connected or connected on only one layer",
             "items": [
                 {
-                    "description": "Micro Via [CSI_CLK0N] on F.Cu - In1.Cu",
-                    "pos": {
-                        "x": 3.97,
-                        "y": 20.47
-                    },
-                    "uuid": "59cf092a-132d-4e7d-a5d7-10a756161110"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
                     "description": "Micro Via [CSI_CLK0P] on F.Cu - In1.Cu",
                     "pos": {
                         "x": 3.97,
@@ -16580,21 +16818,6 @@
                         "y": 19.97
                     },
                     "uuid": "02570671-d134-4584-b5d2-5a61fe56f203"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "Micro Via [CSI_D1N] on F.Cu - In1.Cu",
-                    "pos": {
-                        "x": 4.47,
-                        "y": 20.47
-                    },
-                    "uuid": "08540848-c46c-4228-bc0a-65b9b1daaa65"
                 }
             ],
             "severity": "warning",
@@ -16664,21 +16887,6 @@
             "description": "Via is not connected or connected on only one layer",
             "items": [
                 {
-                    "description": "Micro Via [CSI_D3P] on F.Cu - In1.Cu",
-                    "pos": {
-                        "x": 2.97,
-                        "y": 19.97
-                    },
-                    "uuid": "2e9b78c9-4813-4cac-b437-e9800a1f3ceb"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
                     "description": "Micro Via [DSI_CLKN] on F.Cu - In1.Cu",
                     "pos": {
                         "x": 6.47,
@@ -16709,12 +16917,12 @@
             "description": "Via is not connected or connected on only one layer",
             "items": [
                 {
-                    "description": "Micro Via [DSI_D0N] on F.Cu - In1.Cu",
+                    "description": "Blind/Buried Via [DSI_D0P] on In4.Cu - In4.Cu",
                     "pos": {
-                        "x": 7.47,
-                        "y": 19.97
+                        "x": 7.67,
+                        "y": 23.4
                     },
-                    "uuid": "2ad4617e-acb7-415f-b000-6e47fa8b7b31"
+                    "uuid": "84f6609e-c970-487f-b794-1d4a01ea3e84"
                 }
             ],
             "severity": "warning",
@@ -16724,12 +16932,12 @@
             "description": "Via is not connected or connected on only one layer",
             "items": [
                 {
-                    "description": "Micro Via [DSI_D0P] on F.Cu - In1.Cu",
+                    "description": "Blind/Buried Via [DSI_D1N] on In4.Cu - In4.Cu",
                     "pos": {
-                        "x": 7.47,
-                        "y": 20.47
+                        "x": 7.22,
+                        "y": 23.8
                     },
-                    "uuid": "cd951855-4e70-44ac-ac5a-c5a4d18f4426"
+                    "uuid": "de5326e2-9776-479c-b7e2-37801892ffae"
                 }
             ],
             "severity": "warning",
@@ -16739,27 +16947,12 @@
             "description": "Via is not connected or connected on only one layer",
             "items": [
                 {
-                    "description": "Micro Via [DSI_D1N] on F.Cu - In1.Cu",
+                    "description": "Blind/Buried Via [DSI_D2N] on In4.Cu - In4.Cu",
                     "pos": {
-                        "x": 6.97,
-                        "y": 20.47
+                        "x": 6.22,
+                        "y": 21.8
                     },
-                    "uuid": "446bc447-ece4-4081-87ed-ea04747ad5da"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "Micro Via [DSI_D1P] on F.Cu - In1.Cu",
-                    "pos": {
-                        "x": 6.97,
-                        "y": 19.97
-                    },
-                    "uuid": "cf547fb7-e148-400c-b527-e80e54ec4e64"
+                    "uuid": "355c6cc5-ab1c-4f7c-ac7b-814bfcc20f9b"
                 }
             ],
             "severity": "warning",
@@ -16784,27 +16977,12 @@
             "description": "Via is not connected or connected on only one layer",
             "items": [
                 {
-                    "description": "Micro Via [DSI_D3N] on F.Cu - In1.Cu",
+                    "description": "Blind/Buried Via [DSI_D3P] on In4.Cu - In4.Cu",
                     "pos": {
-                        "x": 5.47,
-                        "y": 19.97
+                        "x": 5.72,
+                        "y": 21.4
                     },
-                    "uuid": "dc76e1b2-c260-4749-a08a-52ffd8af7697"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "Micro Via [DSI_D3P] on F.Cu - In1.Cu",
-                    "pos": {
-                        "x": 5.47,
-                        "y": 20.47
-                    },
-                    "uuid": "8fd4e504-4df3-4787-8fbc-abace8c66b0e"
+                    "uuid": "d3789ff2-3555-49bf-bd80-a6ebc15d1a8f"
                 }
             ],
             "severity": "warning",
@@ -17456,6 +17634,336 @@
             "type": "via_dangling"
         },
         {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Micro Via [PMIC_SCL] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 11.97,
+                        "y": 20.47
+                    },
+                    "uuid": "8de86804-adbe-40ef-b2f9-b435411a703b"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Micro Via [PMIC_SDA] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 11.97,
+                        "y": 19.47
+                    },
+                    "uuid": "8bb7a576-1daf-4ba1-b998-3c6793770b5e"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Micro Via [SDIO_CLK] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 12.97,
+                        "y": 15.47
+                    },
+                    "uuid": "bd892372-85cf-446f-9f72-59b9fd0cd768"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Micro Via [SDIO_CMD] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 13.97,
+                        "y": 14.97
+                    },
+                    "uuid": "5030f7b8-e07d-4fea-9572-3c1371e355ae"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Micro Via [SDIO_D1] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 12.97,
+                        "y": 15.97
+                    },
+                    "uuid": "52917616-b284-4cf3-a050-941c86e521a9"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Isolated copper fill",
+            "items": [
+                {
+                    "description": "Zone [VDD_CPU] on In1.Cu, priority 21",
+                    "pos": {
+                        "x": 5.57,
+                        "y": 3.33
+                    },
+                    "uuid": "1d07652f-cb27-41b0-88d0-a6f13d4c854b"
+                }
+            ],
+            "severity": "warning",
+            "type": "isolated_copper"
+        },
+        {
+            "description": "Isolated copper fill",
+            "items": [
+                {
+                    "description": "Zone [VDD_CPU] on In1.Cu, priority 21",
+                    "pos": {
+                        "x": 5.57,
+                        "y": 3.33
+                    },
+                    "uuid": "1d07652f-cb27-41b0-88d0-a6f13d4c854b"
+                }
+            ],
+            "severity": "warning",
+            "type": "isolated_copper"
+        },
+        {
+            "description": "Isolated copper fill",
+            "items": [
+                {
+                    "description": "Zone [VBAT] on In1.Cu, priority 24",
+                    "pos": {
+                        "x": 0.72,
+                        "y": 0.27
+                    },
+                    "uuid": "41d911bc-2b56-428a-abdf-7606bbc51638"
+                }
+            ],
+            "severity": "warning",
+            "type": "isolated_copper"
+        },
+        {
+            "description": "Isolated copper fill",
+            "items": [
+                {
+                    "description": "Zone [VBAT] on In1.Cu, priority 24",
+                    "pos": {
+                        "x": 0.72,
+                        "y": 0.27
+                    },
+                    "uuid": "41d911bc-2b56-428a-abdf-7606bbc51638"
+                }
+            ],
+            "severity": "warning",
+            "type": "isolated_copper"
+        },
+        {
+            "description": "Isolated copper fill",
+            "items": [
+                {
+                    "description": "Zone [VBAT] on In1.Cu, priority 24",
+                    "pos": {
+                        "x": 0.72,
+                        "y": 0.27
+                    },
+                    "uuid": "41d911bc-2b56-428a-abdf-7606bbc51638"
+                }
+            ],
+            "severity": "warning",
+            "type": "isolated_copper"
+        },
+        {
+            "description": "Isolated copper fill",
+            "items": [
+                {
+                    "description": "Zone [VBAT] on In1.Cu, priority 24",
+                    "pos": {
+                        "x": 0.72,
+                        "y": 0.27
+                    },
+                    "uuid": "41d911bc-2b56-428a-abdf-7606bbc51638"
+                }
+            ],
+            "severity": "warning",
+            "type": "isolated_copper"
+        },
+        {
+            "description": "Isolated copper fill",
+            "items": [
+                {
+                    "description": "Zone [VBAT] on In1.Cu, priority 24",
+                    "pos": {
+                        "x": 0.72,
+                        "y": 0.27
+                    },
+                    "uuid": "41d911bc-2b56-428a-abdf-7606bbc51638"
+                }
+            ],
+            "severity": "warning",
+            "type": "isolated_copper"
+        },
+        {
+            "description": "Isolated copper fill",
+            "items": [
+                {
+                    "description": "Zone [VBAT] on In1.Cu, priority 24",
+                    "pos": {
+                        "x": 0.72,
+                        "y": 0.27
+                    },
+                    "uuid": "41d911bc-2b56-428a-abdf-7606bbc51638"
+                }
+            ],
+            "severity": "warning",
+            "type": "isolated_copper"
+        },
+        {
+            "description": "Isolated copper fill",
+            "items": [
+                {
+                    "description": "Zone [VBAT] on In1.Cu, priority 24",
+                    "pos": {
+                        "x": 0.72,
+                        "y": 0.27
+                    },
+                    "uuid": "41d911bc-2b56-428a-abdf-7606bbc51638"
+                }
+            ],
+            "severity": "warning",
+            "type": "isolated_copper"
+        },
+        {
+            "description": "Isolated copper fill",
+            "items": [
+                {
+                    "description": "Zone [VBAT] on In1.Cu, priority 24",
+                    "pos": {
+                        "x": 0.72,
+                        "y": 0.27
+                    },
+                    "uuid": "41d911bc-2b56-428a-abdf-7606bbc51638"
+                }
+            ],
+            "severity": "warning",
+            "type": "isolated_copper"
+        },
+        {
+            "description": "Isolated copper fill",
+            "items": [
+                {
+                    "description": "Zone [VBAT] on In1.Cu, priority 24",
+                    "pos": {
+                        "x": 0.72,
+                        "y": 0.27
+                    },
+                    "uuid": "41d911bc-2b56-428a-abdf-7606bbc51638"
+                }
+            ],
+            "severity": "warning",
+            "type": "isolated_copper"
+        },
+        {
+            "description": "Isolated copper fill",
+            "items": [
+                {
+                    "description": "Zone [VBAT] on In1.Cu, priority 24",
+                    "pos": {
+                        "x": 0.72,
+                        "y": 0.27
+                    },
+                    "uuid": "41d911bc-2b56-428a-abdf-7606bbc51638"
+                }
+            ],
+            "severity": "warning",
+            "type": "isolated_copper"
+        },
+        {
+            "description": "Isolated copper fill",
+            "items": [
+                {
+                    "description": "Zone [VTT] on In1.Cu, priority 18",
+                    "pos": {
+                        "x": 1.87,
+                        "y": 16.25
+                    },
+                    "uuid": "a1129d34-3dab-4ca2-a645-9c132676f92b"
+                }
+            ],
+            "severity": "warning",
+            "type": "isolated_copper"
+        },
+        {
+            "description": "Isolated copper fill",
+            "items": [
+                {
+                    "description": "Zone [VTT] on In1.Cu, priority 18",
+                    "pos": {
+                        "x": 1.87,
+                        "y": 16.25
+                    },
+                    "uuid": "a1129d34-3dab-4ca2-a645-9c132676f92b"
+                }
+            ],
+            "severity": "warning",
+            "type": "isolated_copper"
+        },
+        {
+            "description": "Isolated copper fill",
+            "items": [
+                {
+                    "description": "Zone [VTT] on In1.Cu, priority 18",
+                    "pos": {
+                        "x": 1.87,
+                        "y": 16.25
+                    },
+                    "uuid": "a1129d34-3dab-4ca2-a645-9c132676f92b"
+                }
+            ],
+            "severity": "warning",
+            "type": "isolated_copper"
+        },
+        {
+            "description": "Isolated copper fill",
+            "items": [
+                {
+                    "description": "Zone [VTT] on In1.Cu, priority 18",
+                    "pos": {
+                        "x": 1.87,
+                        "y": 16.25
+                    },
+                    "uuid": "a1129d34-3dab-4ca2-a645-9c132676f92b"
+                }
+            ],
+            "severity": "warning",
+            "type": "isolated_copper"
+        },
+        {
+            "description": "Isolated copper fill",
+            "items": [
+                {
+                    "description": "Zone [VTT] on In1.Cu, priority 18",
+                    "pos": {
+                        "x": 1.87,
+                        "y": 16.25
+                    },
+                    "uuid": "a1129d34-3dab-4ca2-a645-9c132676f92b"
+                }
+            ],
+            "severity": "warning",
+            "type": "isolated_copper"
+        },
+        {
             "description": "Isolated copper fill",
             "items": [
                 {
@@ -17474,42 +17982,12 @@
             "description": "Isolated copper fill",
             "items": [
                 {
-                    "description": "Zone [VDD_CPU] on In1.Cu, priority 21",
-                    "pos": {
-                        "x": 5.57,
-                        "y": 3.33
-                    },
-                    "uuid": "1d07652f-cb27-41b0-88d0-a6f13d4c854b"
-                }
-            ],
-            "severity": "warning",
-            "type": "isolated_copper"
-        },
-        {
-            "description": "Isolated copper fill",
-            "items": [
-                {
-                    "description": "Zone [VDD_CPU] on In1.Cu, priority 21",
-                    "pos": {
-                        "x": 5.57,
-                        "y": 3.33
-                    },
-                    "uuid": "1d07652f-cb27-41b0-88d0-a6f13d4c854b"
-                }
-            ],
-            "severity": "warning",
-            "type": "isolated_copper"
-        },
-        {
-            "description": "Isolated copper fill",
-            "items": [
-                {
-                    "description": "Zone [VBAT] on In1.Cu, priority 24",
+                    "description": "Zone [VSYS] on In1.Cu, priority 20",
                     "pos": {
                         "x": 0.72,
-                        "y": 0.27
+                        "y": 13.8275
                     },
-                    "uuid": "41d911bc-2b56-428a-abdf-7606bbc51638"
+                    "uuid": "c3a1580b-403c-46b2-afa4-eb3ad6d9b86f"
                 }
             ],
             "severity": "warning",
@@ -17519,12 +17997,12 @@
             "description": "Isolated copper fill",
             "items": [
                 {
-                    "description": "Zone [VBAT] on In1.Cu, priority 24",
+                    "description": "Zone [VSYS] on In1.Cu, priority 20",
                     "pos": {
                         "x": 0.72,
-                        "y": 0.27
+                        "y": 13.8275
                     },
-                    "uuid": "41d911bc-2b56-428a-abdf-7606bbc51638"
+                    "uuid": "c3a1580b-403c-46b2-afa4-eb3ad6d9b86f"
                 }
             ],
             "severity": "warning",
@@ -17534,12 +18012,12 @@
             "description": "Isolated copper fill",
             "items": [
                 {
-                    "description": "Zone [VBAT] on In1.Cu, priority 24",
+                    "description": "Zone [VSYS] on In1.Cu, priority 20",
                     "pos": {
                         "x": 0.72,
-                        "y": 0.27
+                        "y": 13.8275
                     },
-                    "uuid": "41d911bc-2b56-428a-abdf-7606bbc51638"
+                    "uuid": "c3a1580b-403c-46b2-afa4-eb3ad6d9b86f"
                 }
             ],
             "severity": "warning",
@@ -17549,162 +18027,12 @@
             "description": "Isolated copper fill",
             "items": [
                 {
-                    "description": "Zone [VDD_NPU] on In1.Cu, priority 16",
+                    "description": "Zone [VSYS] on In1.Cu, priority 20",
                     "pos": {
-                        "x": 3.619999,
-                        "y": 12.72
+                        "x": 0.72,
+                        "y": 13.8275
                     },
-                    "uuid": "dbde0644-3ce2-4285-91e9-ec3b7e235304"
-                }
-            ],
-            "severity": "warning",
-            "type": "isolated_copper"
-        },
-        {
-            "description": "Isolated copper fill",
-            "items": [
-                {
-                    "description": "Zone [VDD_NPU] on In1.Cu, priority 16",
-                    "pos": {
-                        "x": 3.619999,
-                        "y": 12.72
-                    },
-                    "uuid": "dbde0644-3ce2-4285-91e9-ec3b7e235304"
-                }
-            ],
-            "severity": "warning",
-            "type": "isolated_copper"
-        },
-        {
-            "description": "Isolated copper fill",
-            "items": [
-                {
-                    "description": "Zone [VDD_NPU] on In1.Cu, priority 16",
-                    "pos": {
-                        "x": 3.619999,
-                        "y": 12.72
-                    },
-                    "uuid": "dbde0644-3ce2-4285-91e9-ec3b7e235304"
-                }
-            ],
-            "severity": "warning",
-            "type": "isolated_copper"
-        },
-        {
-            "description": "Isolated copper fill",
-            "items": [
-                {
-                    "description": "Zone [VDD_NPU] on In1.Cu, priority 16",
-                    "pos": {
-                        "x": 3.619999,
-                        "y": 12.72
-                    },
-                    "uuid": "dbde0644-3ce2-4285-91e9-ec3b7e235304"
-                }
-            ],
-            "severity": "warning",
-            "type": "isolated_copper"
-        },
-        {
-            "description": "Isolated copper fill",
-            "items": [
-                {
-                    "description": "Zone [VDD_NPU] on In1.Cu, priority 16",
-                    "pos": {
-                        "x": 3.619999,
-                        "y": 12.72
-                    },
-                    "uuid": "dbde0644-3ce2-4285-91e9-ec3b7e235304"
-                }
-            ],
-            "severity": "warning",
-            "type": "isolated_copper"
-        },
-        {
-            "description": "Isolated copper fill",
-            "items": [
-                {
-                    "description": "Zone [VDD_NPU] on In1.Cu, priority 16",
-                    "pos": {
-                        "x": 3.619999,
-                        "y": 12.72
-                    },
-                    "uuid": "dbde0644-3ce2-4285-91e9-ec3b7e235304"
-                }
-            ],
-            "severity": "warning",
-            "type": "isolated_copper"
-        },
-        {
-            "description": "Isolated copper fill",
-            "items": [
-                {
-                    "description": "Zone [VDD_NPU] on In1.Cu, priority 16",
-                    "pos": {
-                        "x": 3.619999,
-                        "y": 12.72
-                    },
-                    "uuid": "dbde0644-3ce2-4285-91e9-ec3b7e235304"
-                }
-            ],
-            "severity": "warning",
-            "type": "isolated_copper"
-        },
-        {
-            "description": "Isolated copper fill",
-            "items": [
-                {
-                    "description": "Zone [VDD_NPU] on In1.Cu, priority 16",
-                    "pos": {
-                        "x": 3.619999,
-                        "y": 12.72
-                    },
-                    "uuid": "dbde0644-3ce2-4285-91e9-ec3b7e235304"
-                }
-            ],
-            "severity": "warning",
-            "type": "isolated_copper"
-        },
-        {
-            "description": "Isolated copper fill",
-            "items": [
-                {
-                    "description": "Zone [VDD_NPU] on In1.Cu, priority 16",
-                    "pos": {
-                        "x": 3.619999,
-                        "y": 12.72
-                    },
-                    "uuid": "dbde0644-3ce2-4285-91e9-ec3b7e235304"
-                }
-            ],
-            "severity": "warning",
-            "type": "isolated_copper"
-        },
-        {
-            "description": "Isolated copper fill",
-            "items": [
-                {
-                    "description": "Zone [VCC_3V3] on In4.Cu, priority 3",
-                    "pos": {
-                        "x": 0.6,
-                        "y": 0.6
-                    },
-                    "uuid": "88988737-e896-4980-9fab-085a00677d97"
-                }
-            ],
-            "severity": "warning",
-            "type": "isolated_copper"
-        },
-        {
-            "description": "Isolated copper fill",
-            "items": [
-                {
-                    "description": "Zone [VCC_DDR] on In3.Cu, priority 3",
-                    "pos": {
-                        "x": 3.3,
-                        "y": 6.833
-                    },
-                    "uuid": "139de470-9d74-44a8-a077-f0d5d62466c3"
+                    "uuid": "c3a1580b-403c-46b2-afa4-eb3ad6d9b86f"
                 }
             ],
             "severity": "warning",
@@ -17729,12 +18057,12 @@
             "description": "Isolated copper fill",
             "items": [
                 {
-                    "description": "Zone [VDD_GPU] on In3.Cu, priority 2",
+                    "description": "Zone [VCC_DDR] on In3.Cu, priority 3",
                     "pos": {
-                        "x": 8.82,
-                        "y": 0.27
+                        "x": 3.3,
+                        "y": 6.833
                     },
-                    "uuid": "fa9a2e1e-1306-4265-bde6-645b14a8a521"
+                    "uuid": "139de470-9d74-44a8-a077-f0d5d62466c3"
                 }
             ],
             "severity": "warning",
@@ -17759,12 +18087,12 @@
             "description": "Isolated copper fill",
             "items": [
                 {
-                    "description": "Zone [VTT] on In1.Cu, priority 18",
+                    "description": "Zone [VDD_GPU] on In3.Cu, priority 2",
                     "pos": {
-                        "x": 1.87,
-                        "y": 16.25
+                        "x": 8.82,
+                        "y": 0.27
                     },
-                    "uuid": "a1129d34-3dab-4ca2-a645-9c132676f92b"
+                    "uuid": "fa9a2e1e-1306-4265-bde6-645b14a8a521"
                 }
             ],
             "severity": "warning",
@@ -17774,12 +18102,12 @@
             "description": "Isolated copper fill",
             "items": [
                 {
-                    "description": "Zone [VTT] on In1.Cu, priority 18",
+                    "description": "Zone [VCC_3V3] on In4.Cu, priority 3",
                     "pos": {
-                        "x": 1.87,
-                        "y": 16.25
+                        "x": 0.6,
+                        "y": 0.6
                     },
-                    "uuid": "a1129d34-3dab-4ca2-a645-9c132676f92b"
+                    "uuid": "88988737-e896-4980-9fab-085a00677d97"
                 }
             ],
             "severity": "warning",
@@ -17789,12 +18117,12 @@
             "description": "Isolated copper fill",
             "items": [
                 {
-                    "description": "Zone [VTT] on In1.Cu, priority 18",
+                    "description": "Zone [VCC_3V3] on In4.Cu, priority 3",
                     "pos": {
-                        "x": 1.87,
-                        "y": 16.25
+                        "x": 0.6,
+                        "y": 0.6
                     },
-                    "uuid": "a1129d34-3dab-4ca2-a645-9c132676f92b"
+                    "uuid": "88988737-e896-4980-9fab-085a00677d97"
                 }
             ],
             "severity": "warning",
@@ -17804,12 +18132,12 @@
             "description": "Isolated copper fill",
             "items": [
                 {
-                    "description": "Zone [VTT] on In1.Cu, priority 18",
+                    "description": "Zone [VCC_3V3] on In4.Cu, priority 3",
                     "pos": {
-                        "x": 1.87,
-                        "y": 16.25
+                        "x": 0.6,
+                        "y": 0.6
                     },
-                    "uuid": "a1129d34-3dab-4ca2-a645-9c132676f92b"
+                    "uuid": "88988737-e896-4980-9fab-085a00677d97"
                 }
             ],
             "severity": "warning",
@@ -17819,12 +18147,12 @@
             "description": "Isolated copper fill",
             "items": [
                 {
-                    "description": "Zone [VTT] on In1.Cu, priority 18",
+                    "description": "Zone [VCC_3V3] on In4.Cu, priority 3",
                     "pos": {
-                        "x": 1.87,
-                        "y": 16.25
+                        "x": 0.6,
+                        "y": 0.6
                     },
-                    "uuid": "a1129d34-3dab-4ca2-a645-9c132676f92b"
+                    "uuid": "88988737-e896-4980-9fab-085a00677d97"
                 }
             ],
             "severity": "warning",
@@ -17834,12 +18162,12 @@
             "description": "Isolated copper fill",
             "items": [
                 {
-                    "description": "Zone [VSYS] on In1.Cu, priority 20",
+                    "description": "Zone [VCC_3V3] on In4.Cu, priority 3",
                     "pos": {
-                        "x": 0.72,
-                        "y": 13.8275
+                        "x": 0.6,
+                        "y": 0.6
                     },
-                    "uuid": "c3a1580b-403c-46b2-afa4-eb3ad6d9b86f"
+                    "uuid": "88988737-e896-4980-9fab-085a00677d97"
                 }
             ],
             "severity": "warning",
@@ -17849,12 +18177,12 @@
             "description": "Isolated copper fill",
             "items": [
                 {
-                    "description": "Zone [VSYS] on In1.Cu, priority 20",
+                    "description": "Zone [VCC_3V3] on In4.Cu, priority 3",
                     "pos": {
-                        "x": 0.72,
-                        "y": 13.8275
+                        "x": 0.6,
+                        "y": 0.6
                     },
-                    "uuid": "c3a1580b-403c-46b2-afa4-eb3ad6d9b86f"
+                    "uuid": "88988737-e896-4980-9fab-085a00677d97"
                 }
             ],
             "severity": "warning",
@@ -17864,27 +18192,12 @@
             "description": "Isolated copper fill",
             "items": [
                 {
-                    "description": "Zone [VSYS] on In1.Cu, priority 20",
+                    "description": "Zone [VCC_3V3] on In4.Cu, priority 3",
                     "pos": {
-                        "x": 0.72,
-                        "y": 13.8275
+                        "x": 0.6,
+                        "y": 0.6
                     },
-                    "uuid": "c3a1580b-403c-46b2-afa4-eb3ad6d9b86f"
-                }
-            ],
-            "severity": "warning",
-            "type": "isolated_copper"
-        },
-        {
-            "description": "Isolated copper fill",
-            "items": [
-                {
-                    "description": "Zone [VSYS] on In1.Cu, priority 20",
-                    "pos": {
-                        "x": 0.72,
-                        "y": 13.8275
-                    },
-                    "uuid": "c3a1580b-403c-46b2-afa4-eb3ad6d9b86f"
+                    "uuid": "88988737-e896-4980-9fab-085a00677d97"
                 }
             ],
             "severity": "warning",

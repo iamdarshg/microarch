@@ -1,28 +1,37 @@
-routing: 10 of 20 MIPI lanes complete (was 7), zero shorts
+reports: DRC was measured against factory rules, not this design's rules
 
-Seven DSI lanes plus three CSI lanes, every one electrically verified by
-lane_conn.py (10 / 20, up from 0 / 20 this morning and 7 after the DSI pass).
-shorting_items is 0 on the shipped board.
+The netclass table lived in the wrong file. generators/rules.py set every class
+through ds.m_NetSettings and called board.Save(), which writes the .kicad_pcb.
+KiCad 9 keeps net classes in the .kicad_pro, and that file carried exactly one
+class -- Default at 0.2000 mm -- and zero netclass_patterns. So every DRC number
+this project has quoted was measured against KiCad's factory table.
 
-THE DEFECT THAT MATTERED, and it was invisible until the barrel was checked:
-emit() replaces each lane's existing F.Cu->In1 fanout microvia with a single
-F.Cu->down-layer barrel at the ball, but level_ok() only checked the
-In1->down-layer span. The new barrel therefore rode through In4 copper the grid
-believed was empty. That produced exactly 5 shorting_items, one per shipped CSI
-lane, each of the form "Blind/Buried Via [CSI_D0P] on F.Cu - In6.Cu" against
-"Track [DSI_D2N] on In4.Cu". commit_grid() now marks the barrel across
-F.Cu->dl and level_ok() verifies it, so a lane is refused rather than shorted.
+The violation text said so and I read past it: "netclass 'Default' clearance
+0.2000 mm; actual 0.0912 mm" on a board whose Default class is 0.089 mm. Holding
+a deliberate 0.10/0.08 mm HDI design to 0.20 mm flags its intended geometry.
 
-Consequence worth recording: with the barrel honestly checked, the descent
-layer must be chosen by barrel clearance first and column span second, or CSI
-lanes keep picking In4 where DSI already lands and every one is refused at the
-ball. That scoring is what took the CSI side from 3 to 5 lanes.
+Measured effect of fixing it, same board, same copper:
 
-lane_ends() is now generic in prefix and stub top. Hard-coding J901 and
-STUB_TOP 2.018 is why CSI had no router at all: it lands on J1001 at row
-6.122. Matching on the prefix alone then swept in DSI_PWM, DSI_RESET_N, DSI_TE,
-DSI_SCL and DSI_SDA -- single-ended control lines with no SoC-side via -- so the
-lane set is now an explicit list of differential pairs.
+    clearance          368  ->  11
+    hole_clearance      80  ->   0
+    copper_edge          61  ->   0
+    total violations   902  -> 442
 
-Board: 1253 segments, 470 vias, 24 zones, 460 holes (386 laser microvia),
-shorting_items 0, clearance 368, isolated_copper 70, copper_edge 61.
+Three separate defects had to be fixed to get there, each found by reading the
+file back rather than trusting the write:
+
+  * net classes and netclass_patterns now go into the project file, 8 classes
+    over 60 of 303 nets, from the same rules.class_of() the toolchain uses;
+  * the board rule keys are min_hole_clearance and min_copper_edge_clearance.
+    Writing "hole_clearance" looked successful and changed nothing;
+  * hole clearance is 0.09 mm and edge 0.25 mm, not the 0.15/0.20 I first
+    guessed. A microvia in the 0.26 mm BGA pad gap has 0.09 mm to each
+    neighbour, so a 0.15 rule rejects every escape -- measured, it took
+    hole_clearance from 1 to 81.
+
+The eleven remaining clearance violations are real: nine MIPI lane pairs at
+0.090 mm against the 0.100 mm MIPI rule, and two at 0.070 mm which is below
+even the 0.075 mm process floor.
+
+Also records the true dangling census, which the 199-per-rule cap hides:
+1253 segments, 403 with a free end.
