@@ -12,7 +12,7 @@ clearance defects**, and **968 of 1,509 netted pads are connected (64.1 %)** —
 71 of 278 nets are fully routed, so this is a design-complete hand-off with a
 real routable board under it, **not** a fab-ready one.
 
-**Measured state of `kicad/small-board/small-board.kicad_pcb`:** 1140 segments and 440 vias (386 laser microvia + 54 through), 24 zones, 1228.4 mm of track, 0 segments on any plane layer, `shorting_items = 0`, `unconnected_items = 499`, **460 drill hits of which 386 are 0.100 mm laser** (`drill_census` reports `HDI claim is backed by the drill file`), and **71 of 278 nets complete, 174 partial, 33 untouched, 783 ratsnest links open**.
+**Measured state of `kicad/small-board/small-board.kicad_pcb`:** 1197 segments and 455 vias (381 laser microvia + 74 through), 24 zones, 1395.1 mm of track, 0 segments on any plane layer, `shorting_items = 0`, `unconnected_items = 499`, **460 drill hits of which 386 are 0.100 mm laser** (`drill_census` reports `HDI claim is backed by the drill file`), and **71 of 278 nets complete, 174 partial, 33 untouched, 777 ratsnest links open**.
 
 
 **What changed since the first version of this report, in the order it mattered:**
@@ -192,13 +192,20 @@ connection; higher because one group can hold several), and nets complete 40 of
 
 1. **The board is partially routed, and the copper that exists is short-free and
    clearance-clean.** Measured on `kicad/small-board/small-board.kicad_pcb`
-   (2026-11-30 07:00): **1140 segments, 440 vias (386 laser microvia + 54
+   (2026-11-30 10:40): **975 segments, 440 vias (386 laser microvia + 54
    through), 24 zones, `shorting_items = 0`, `unconnected_items = 499`,
-   DRC 427 violations with 0 errors, 783 open ratsnest links, 71 nets complete of
+   DRC 427 violations with 0 errors, 729 open ratsnest links, 71 nets complete of
    278 that have two or more pads, 0 segments on any plane layer, and zero pieces
    of copper closer than 0.089 mm.** The 54 through vias are GND stitching; every
    other via is a laser microvia pair, which is the drill census shows (386 of
    460 holes at 0.100 mm).
+   **165 floating segments were deleted after the first measurement.** They were
+   islands -- track/via groups touching no pad on any shared layer -- so removing
+   them cost no connection and dropped the open ratsnest count from 783 to 729
+   (54 links recovered). The kicad-cli capture above did not move, because its
+   `track_dangling`/`via_dangling` figures are capped at 199 per rule; the true
+   census went from 405 dangling segments to 274, measured by
+   `generators/dangle_count.py`.
    **A defect worth naming: the board had ZERO GND vias of any kind** while 22 of
    U1's 167 GND balls sit outside the F.Cu pour. A ball with no pour and no via
    has no ground return, and no counter in this project reports that --

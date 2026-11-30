@@ -1,12 +1,12 @@
 %TF.GenerationSoftware,KiCad,Pcbnew,9.0.7*%
-%TF.CreationDate,2026-11-30T06:13:56+05:30*%
+%TF.CreationDate,2026-11-30T10:41:01+05:30*%
 %TF.ProjectId,small-board,736d616c-6c2d-4626-9f61-72642e6b6963,rev?*%
 %TF.SameCoordinates,Original*%
 %TF.FileFunction,Copper,L5,Inr*%
 %TF.FilePolarity,Positive*%
 %FSLAX46Y46*%
 G04 Gerber Fmt 4.6, Leading zero omitted, Abs format (unit mm)*
-G04 Created by KiCad (PCBNEW 9.0.7) date 2026-11-30 06:13:56*
+G04 Created by KiCad (PCBNEW 9.0.7) date 2026-11-30 10:41:01*
 %MOMM*%
 %LPD*%
 G01*
@@ -25,9 +25,6 @@ G04 APERTURE LIST*
 %TD*%
 %TA.AperFunction,ViaPad*%
 %ADD14C,0.450000*%
-%TD*%
-%TA.AperFunction,Conductor*%
-%ADD15C,0.090000*%
 %TD*%
 G04 APERTURE END LIST*
 D10*
@@ -128,13 +125,6 @@ X17300000Y-41200000D03*
 %TO.N,I2C1_SCL*%
 X7100000Y-6000000D03*
 X19000000Y-23700000D03*
-%TD*%
-D15*
-%TO.N,/04 Power in - USB-C\u002C charger\u002C 3V3 stage/CHG_TS*%
-X2670000Y-19950000D02*
-X3205000Y-20091500D01*
-X2480000Y-19640000D02*
-X2670000Y-19950000D01*
 %TD*%
 %TA.AperFunction,Conductor*%
 %TO.N,VCC_3V3*%

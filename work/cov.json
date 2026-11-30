@@ -1,0 +1,1959 @@
+{
+ "board": "small-board.kicad_pcb",
+ "nets": 278,
+ "tally": {
+  "complete": 71,
+  "partial": 174,
+  "untouched": 33
+ },
+ "ratsnest": 783,
+ "rows": [
+  {
+   "net": "VDD_NPU",
+   "pads": 8,
+   "joined": 8,
+   "state": "complete",
+   "endpoints": 19
+  },
+  {
+   "net": "/04 Power in - USB-C, charger, 3V3 stage/CHG_TS",
+   "pads": 4,
+   "joined": 4,
+   "state": "complete",
+   "endpoints": 16
+  },
+  {
+   "net": "MIPI_DSI_AVDD_1V8",
+   "pads": 3,
+   "joined": 3,
+   "state": "complete",
+   "endpoints": 5
+  },
+  {
+   "net": "/04 Power in - USB-C, charger, 3V3 stage/FG_ALRT",
+   "pads": 2,
+   "joined": 2,
+   "state": "complete",
+   "endpoints": 28
+  },
+  {
+   "net": "/07 802.11ah HaLow - HT-HC01/HALOW_JTAG_TRST_N",
+   "pads": 2,
+   "joined": 2,
+   "state": "complete",
+   "endpoints": 114
+  },
+  {
+   "net": "/01 SoC - power, clock, system/LED_STAT_A",
+   "pads": 2,
+   "joined": 2,
+   "state": "complete",
+   "endpoints": 64
+  },
+  {
+   "net": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQS1P",
+   "pads": 2,
+   "joined": 2,
+   "state": "complete",
+   "endpoints": 9
+  },
+  {
+   "net": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQS0P",
+   "pads": 2,
+   "joined": 2,
+   "state": "complete",
+   "endpoints": 11
+  },
+  {
+   "net": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQS2P",
+   "pads": 2,
+   "joined": 2,
+   "state": "complete",
+   "endpoints": 5
+  },
+  {
+   "net": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQS3P",
+   "pads": 2,
+   "joined": 2,
+   "state": "complete",
+   "endpoints": 15
+  },
+  {
+   "net": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQS1N",
+   "pads": 2,
+   "joined": 2,
+   "state": "complete",
+   "endpoints": 11
+  },
+  {
+   "net": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQS0N",
+   "pads": 2,
+   "joined": 2,
+   "state": "complete",
+   "endpoints": 23
+  },
+  {
+   "net": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQS2N",
+   "pads": 2,
+   "joined": 2,
+   "state": "complete",
+   "endpoints": 3
+  },
+  {
+   "net": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR_RZQ",
+   "pads": 2,
+   "joined": 2,
+   "state": "complete",
+   "endpoints": 135
+  },
+  {
+   "net": "SDIO_PWREN",
+   "pads": 2,
+   "joined": 2,
+   "state": "complete",
+   "endpoints": 5
+  },
+  {
+   "net": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DM1",
+   "pads": 2,
+   "joined": 2,
+   "state": "complete",
+   "endpoints": 11
+  },
+  {
+   "net": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ11",
+   "pads": 2,
+   "joined": 2,
+   "state": "complete",
+   "endpoints": 17
+  },
+  {
+   "net": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ13",
+   "pads": 2,
+   "joined": 2,
+   "state": "complete",
+   "endpoints": 4
+  },
+  {
+   "net": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ25",
+   "pads": 2,
+   "joined": 2,
+   "state": "complete",
+   "endpoints": 17
+  },
+  {
+   "net": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ27",
+   "pads": 2,
+   "joined": 2,
+   "state": "complete",
+   "endpoints": 5
+  },
+  {
+   "net": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DM3",
+   "pads": 2,
+   "joined": 2,
+   "state": "complete",
+   "endpoints": 7
+  },
+  {
+   "net": "DSI_TE",
+   "pads": 2,
+   "joined": 2,
+   "state": "complete",
+   "endpoints": 5
+  },
+  {
+   "net": "CSI_D3P",
+   "pads": 2,
+   "joined": 2,
+   "state": "complete",
+   "endpoints": 3
+  },
+  {
+   "net": "CSI_D2P",
+   "pads": 2,
+   "joined": 2,
+   "state": "complete",
+   "endpoints": 5
+  },
+  {
+   "net": "CSI_CLK0P",
+   "pads": 2,
+   "joined": 2,
+   "state": "complete",
+   "endpoints": 5
+  },
+  {
+   "net": "CSI_D1P",
+   "pads": 2,
+   "joined": 2,
+   "state": "complete",
+   "endpoints": 5
+  },
+  {
+   "net": "CSI_D0P",
+   "pads": 2,
+   "joined": 2,
+   "state": "complete",
+   "endpoints": 5
+  },
+  {
+   "net": "DSI_D3N",
+   "pads": 2,
+   "joined": 2,
+   "state": "complete",
+   "endpoints": 3
+  },
+  {
+   "net": "DSI_D2P",
+   "pads": 2,
+   "joined": 2,
+   "state": "complete",
+   "endpoints": 3
+  },
+  {
+   "net": "DSI_D1P",
+   "pads": 2,
+   "joined": 2,
+   "state": "complete",
+   "endpoints": 3
+  },
+  {
+   "net": "DSI_D0N",
+   "pads": 2,
+   "joined": 2,
+   "state": "complete",
+   "endpoints": 3
+  },
+  {
+   "net": "DSI_RESET_N",
+   "pads": 2,
+   "joined": 2,
+   "state": "complete",
+   "endpoints": 3
+  },
+  {
+   "net": "CSI_D3N",
+   "pads": 2,
+   "joined": 2,
+   "state": "complete",
+   "endpoints": 9
+  },
+  {
+   "net": "CSI_D2N",
+   "pads": 2,
+   "joined": 2,
+   "state": "complete",
+   "endpoints": 5
+  },
+  {
+   "net": "CSI_D0N",
+   "pads": 2,
+   "joined": 2,
+   "state": "complete",
+   "endpoints": 3
+  },
+  {
+   "net": "DSI_D3P",
+   "pads": 2,
+   "joined": 2,
+   "state": "complete",
+   "endpoints": 3
+  },
+  {
+   "net": "DSI_D2N",
+   "pads": 2,
+   "joined": 2,
+   "state": "complete",
+   "endpoints": 5
+  },
+  {
+   "net": "DSI_CLKP",
+   "pads": 2,
+   "joined": 2,
+   "state": "complete",
+   "endpoints": 3
+  },
+  {
+   "net": "DSI_D0P",
+   "pads": 2,
+   "joined": 2,
+   "state": "complete",
+   "endpoints": 3
+  },
+  {
+   "net": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ9",
+   "pads": 2,
+   "joined": 2,
+   "state": "complete",
+   "endpoints": 5
+  },
+  {
+   "net": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ15",
+   "pads": 2,
+   "joined": 2,
+   "state": "complete",
+   "endpoints": 8
+  },
+  {
+   "net": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ0",
+   "pads": 2,
+   "joined": 2,
+   "state": "complete",
+   "endpoints": 11
+  },
+  {
+   "net": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ4",
+   "pads": 2,
+   "joined": 2,
+   "state": "complete",
+   "endpoints": 3
+  },
+  {
+   "net": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DM2",
+   "pads": 2,
+   "joined": 2,
+   "state": "complete",
+   "endpoints": 5
+  },
+  {
+   "net": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ23",
+   "pads": 2,
+   "joined": 2,
+   "state": "complete",
+   "endpoints": 7
+  },
+  {
+   "net": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ24",
+   "pads": 2,
+   "joined": 2,
+   "state": "complete",
+   "endpoints": 15
+  },
+  {
+   "net": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ26",
+   "pads": 2,
+   "joined": 2,
+   "state": "complete",
+   "endpoints": 9
+  },
+  {
+   "net": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ30",
+   "pads": 2,
+   "joined": 2,
+   "state": "complete",
+   "endpoints": 5
+  },
+  {
+   "net": "EMMC_D2",
+   "pads": 2,
+   "joined": 2,
+   "state": "complete",
+   "endpoints": 6
+  },
+  {
+   "net": "EMMC_D6",
+   "pads": 2,
+   "joined": 2,
+   "state": "complete",
+   "endpoints": 6
+  },
+  {
+   "net": "EMMC_D7",
+   "pads": 2,
+   "joined": 2,
+   "state": "complete",
+   "endpoints": 2
+  },
+  {
+   "net": "EMMC_D0",
+   "pads": 2,
+   "joined": 2,
+   "state": "complete",
+   "endpoints": 6
+  },
+  {
+   "net": "EMMC_D1",
+   "pads": 2,
+   "joined": 2,
+   "state": "complete",
+   "endpoints": 16
+  },
+  {
+   "net": "I2S0_SDO",
+   "pads": 2,
+   "joined": 2,
+   "state": "complete",
+   "endpoints": 9
+  },
+  {
+   "net": "EMMC_D5",
+   "pads": 2,
+   "joined": 2,
+   "state": "complete",
+   "endpoints": 10
+  },
+  {
+   "net": "EMMC_D4",
+   "pads": 2,
+   "joined": 2,
+   "state": "complete",
+   "endpoints": 2
+  },
+  {
+   "net": "EMMC_D3",
+   "pads": 2,
+   "joined": 2,
+   "state": "complete",
+   "endpoints": 2
+  },
+  {
+   "net": "EMMC_CLK",
+   "pads": 2,
+   "joined": 2,
+   "state": "complete",
+   "endpoints": 2
+  },
+  {
+   "net": "DSI_PWM",
+   "pads": 2,
+   "joined": 2,
+   "state": "complete",
+   "endpoints": 7
+  },
+  {
+   "net": "/07 802.11ah HaLow - HT-HC01/HALOW_JTAG_TDI",
+   "pads": 2,
+   "joined": 2,
+   "state": "complete",
+   "endpoints": 129
+  },
+  {
+   "net": "/04 Power in - USB-C, charger, 3V3 stage/PD_GATE",
+   "pads": 2,
+   "joined": 2,
+   "state": "complete",
+   "endpoints": 46
+  },
+  {
+   "net": "I2C1_SCL",
+   "pads": 2,
+   "joined": 2,
+   "state": "complete",
+   "endpoints": 132
+  },
+  {
+   "net": "/10 Camera - MIPI CSI FPC/CAM_IO0",
+   "pads": 2,
+   "joined": 2,
+   "state": "complete",
+   "endpoints": 4
+  },
+  {
+   "net": "/06 Wi-Fi 5 + BT 5.4 - AP6256/WIFI_SDIO_CLK",
+   "pads": 2,
+   "joined": 2,
+   "state": "complete",
+   "endpoints": 59
+  },
+  {
+   "net": "VBUS_HOST",
+   "pads": 2,
+   "joined": 2,
+   "state": "complete",
+   "endpoints": 63
+  },
+  {
+   "net": "/07 802.11ah HaLow - HT-HC01/HALOW_JTAG_TCK",
+   "pads": 2,
+   "joined": 2,
+   "state": "complete",
+   "endpoints": 125
+  },
+  {
+   "net": "/11 Audio - MAX98357A, PDM mic/AMP_SDMODE",
+   "pads": 2,
+   "joined": 2,
+   "state": "complete",
+   "endpoints": 34
+  },
+  {
+   "net": "RECOVERY_N",
+   "pads": 2,
+   "joined": 2,
+   "state": "complete",
+   "endpoints": 36
+  },
+  {
+   "net": "/04 Power in - USB-C, charger, 3V3 stage/SYS_PG",
+   "pads": 2,
+   "joined": 2,
+   "state": "complete",
+   "endpoints": 6
+  },
+  {
+   "net": "SPK_P",
+   "pads": 2,
+   "joined": 2,
+   "state": "complete",
+   "endpoints": 6
+  },
+  {
+   "net": "SPK_N",
+   "pads": 2,
+   "joined": 2,
+   "state": "complete",
+   "endpoints": 6
+  },
+  {
+   "net": "GND",
+   "pads": 490,
+   "joined": 482,
+   "state": "partial",
+   "endpoints": 231
+  },
+  {
+   "net": "VCC_3V3",
+   "pads": 72,
+   "joined": 8,
+   "state": "partial",
+   "endpoints": 21
+  },
+  {
+   "net": "VCC_DDR",
+   "pads": 56,
+   "joined": 18,
+   "state": "partial",
+   "endpoints": 64
+  },
+  {
+   "net": "VTT",
+   "pads": 33,
+   "joined": 9,
+   "state": "partial",
+   "endpoints": 42
+  },
+  {
+   "net": "VCC3V3_SYS",
+   "pads": 32,
+   "joined": 6,
+   "state": "partial",
+   "endpoints": 24
+  },
+  {
+   "net": "VCC_1V8",
+   "pads": 27,
+   "joined": 14,
+   "state": "partial",
+   "endpoints": 48
+  },
+  {
+   "net": "VDD_LOGIC",
+   "pads": 14,
+   "joined": 9,
+   "state": "partial",
+   "endpoints": 51
+  },
+  {
+   "net": "VDD_GPU",
+   "pads": 13,
+   "joined": 11,
+   "state": "partial",
+   "endpoints": 44
+  },
+  {
+   "net": "VDD_CPU",
+   "pads": 13,
+   "joined": 10,
+   "state": "partial",
+   "endpoints": 52
+  },
+  {
+   "net": "VCCA_1V8",
+   "pads": 13,
+   "joined": 10,
+   "state": "partial",
+   "endpoints": 43
+  },
+  {
+   "net": "VSYS",
+   "pads": 12,
+   "joined": 6,
+   "state": "partial",
+   "endpoints": 50
+  },
+  {
+   "net": "VDDA_0V9",
+   "pads": 11,
+   "joined": 9,
+   "state": "partial",
+   "endpoints": 26
+  },
+  {
+   "net": "VBUS_C",
+   "pads": 10,
+   "joined": 2,
+   "state": "partial",
+   "endpoints": 4
+  },
+  {
+   "net": "/07 802.11ah HaLow - HT-HC01/HALOW_GPIO_PD",
+   "pads": 10,
+   "joined": 3,
+   "state": "partial",
+   "endpoints": 14
+  },
+  {
+   "net": "DDR_VREF",
+   "pads": 9,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 1
+  },
+  {
+   "net": "VBAT",
+   "pads": 8,
+   "joined": 3,
+   "state": "partial",
+   "endpoints": 32
+  },
+  {
+   "net": "PMIC_SDA",
+   "pads": 7,
+   "joined": 3,
+   "state": "partial",
+   "endpoints": 13
+  },
+  {
+   "net": "PMIC_SCL",
+   "pads": 7,
+   "joined": 3,
+   "state": "partial",
+   "endpoints": 13
+  },
+  {
+   "net": "/06 Wi-Fi 5 + BT 5.4 - AP6256/WIFI_VBAT",
+   "pads": 7,
+   "joined": 0,
+   "state": "untouched",
+   "endpoints": 0
+  },
+  {
+   "net": "USB_DN",
+   "pads": 6,
+   "joined": 4,
+   "state": "partial",
+   "endpoints": 20
+  },
+  {
+   "net": "USB_DP",
+   "pads": 6,
+   "joined": 5,
+   "state": "partial",
+   "endpoints": 16
+  },
+  {
+   "net": "VCC3V3_PMU",
+   "pads": 6,
+   "joined": 3,
+   "state": "partial",
+   "endpoints": 8
+  },
+  {
+   "net": "VTT_REF",
+   "pads": 5,
+   "joined": 2,
+   "state": "partial",
+   "endpoints": 8
+  },
+  {
+   "net": "/04 Power in - USB-C, charger, 3V3 stage/CHG_PMID",
+   "pads": 5,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 2
+  },
+  {
+   "net": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A9",
+   "pads": 4,
+   "joined": 0,
+   "state": "untouched",
+   "endpoints": 0
+  },
+  {
+   "net": "MIPI_CSI_0V9",
+   "pads": 4,
+   "joined": 2,
+   "state": "partial",
+   "endpoints": 4
+  },
+  {
+   "net": "/03 PMIC - RK809-5 rails and sequencing/PMIC_BATDIV",
+   "pads": 4,
+   "joined": 0,
+   "state": "untouched",
+   "endpoints": 0
+  },
+  {
+   "net": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A15",
+   "pads": 4,
+   "joined": 2,
+   "state": "partial",
+   "endpoints": 3
+  },
+  {
+   "net": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A14",
+   "pads": 4,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 1
+  },
+  {
+   "net": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_BA1",
+   "pads": 4,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 2
+  },
+  {
+   "net": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A5",
+   "pads": 4,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 1
+  },
+  {
+   "net": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A0",
+   "pads": 4,
+   "joined": 3,
+   "state": "partial",
+   "endpoints": 11
+  },
+  {
+   "net": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A10",
+   "pads": 4,
+   "joined": 2,
+   "state": "partial",
+   "endpoints": 9
+  },
+  {
+   "net": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A4",
+   "pads": 4,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 1
+  },
+  {
+   "net": "PMIC_PWRON",
+   "pads": 4,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 4
+  },
+  {
+   "net": "HALOW_FEM_SEL",
+   "pads": 4,
+   "joined": 0,
+   "state": "untouched",
+   "endpoints": 4
+  },
+  {
+   "net": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A8",
+   "pads": 4,
+   "joined": 3,
+   "state": "partial",
+   "endpoints": 13
+  },
+  {
+   "net": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_BA2",
+   "pads": 4,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 1
+  },
+  {
+   "net": "/03 PMIC - RK809-5 rails and sequencing/PMIC_VDC",
+   "pads": 4,
+   "joined": 0,
+   "state": "untouched",
+   "endpoints": 4
+  },
+  {
+   "net": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_ODT0",
+   "pads": 4,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 5
+  },
+  {
+   "net": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_RASN",
+   "pads": 4,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 1
+  },
+  {
+   "net": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_BA0",
+   "pads": 4,
+   "joined": 2,
+   "state": "partial",
+   "endpoints": 5
+  },
+  {
+   "net": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A11",
+   "pads": 4,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 5
+  },
+  {
+   "net": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A12",
+   "pads": 4,
+   "joined": 2,
+   "state": "partial",
+   "endpoints": 11
+  },
+  {
+   "net": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A2",
+   "pads": 4,
+   "joined": 3,
+   "state": "partial",
+   "endpoints": 9
+  },
+  {
+   "net": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_WEN",
+   "pads": 4,
+   "joined": 2,
+   "state": "partial",
+   "endpoints": 3
+  },
+  {
+   "net": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_RESETN",
+   "pads": 4,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 9
+  },
+  {
+   "net": "VCCIO6",
+   "pads": 4,
+   "joined": 2,
+   "state": "partial",
+   "endpoints": 2
+  },
+  {
+   "net": "MIPI_CSI_1V8",
+   "pads": 4,
+   "joined": 3,
+   "state": "partial",
+   "endpoints": 6
+  },
+  {
+   "net": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_CLKP",
+   "pads": 4,
+   "joined": 3,
+   "state": "partial",
+   "endpoints": 13
+  },
+  {
+   "net": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A7",
+   "pads": 4,
+   "joined": 2,
+   "state": "partial",
+   "endpoints": 5
+  },
+  {
+   "net": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A6",
+   "pads": 4,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 1
+  },
+  {
+   "net": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A3",
+   "pads": 4,
+   "joined": 3,
+   "state": "partial",
+   "endpoints": 15
+  },
+  {
+   "net": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_CLKN",
+   "pads": 4,
+   "joined": 2,
+   "state": "partial",
+   "endpoints": 13
+  },
+  {
+   "net": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A13",
+   "pads": 4,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 1
+  },
+  {
+   "net": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_CASN",
+   "pads": 4,
+   "joined": 3,
+   "state": "partial",
+   "endpoints": 11
+  },
+  {
+   "net": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_CS0N",
+   "pads": 4,
+   "joined": 2,
+   "state": "partial",
+   "endpoints": 3
+  },
+  {
+   "net": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_CKE",
+   "pads": 4,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 1
+  },
+  {
+   "net": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_A1",
+   "pads": 4,
+   "joined": 2,
+   "state": "partial",
+   "endpoints": 9
+  },
+  {
+   "net": "HALOW_VBAT",
+   "pads": 4,
+   "joined": 3,
+   "state": "partial",
+   "endpoints": 8
+  },
+  {
+   "net": "/03 PMIC - RK809-5 rails and sequencing/FB3_DIV",
+   "pads": 3,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 8
+  },
+  {
+   "net": "VCCIO1",
+   "pads": 3,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 1
+  },
+  {
+   "net": "/04 Power in - USB-C, charger, 3V3 stage/FG_CTG",
+   "pads": 3,
+   "joined": 0,
+   "state": "untouched",
+   "endpoints": 0
+  },
+  {
+   "net": "HALOW_IRQ",
+   "pads": 3,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 1
+  },
+  {
+   "net": "CHG_DSEL",
+   "pads": 3,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 2
+  },
+  {
+   "net": "VCCIO5",
+   "pads": 3,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 1
+  },
+  {
+   "net": "BAT_PACK",
+   "pads": 3,
+   "joined": 0,
+   "state": "untouched",
+   "endpoints": 0
+  },
+  {
+   "net": "VCCIO2",
+   "pads": 3,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 1
+  },
+  {
+   "net": "/03 PMIC - RK809-5 rails and sequencing/PMIC_XOUT",
+   "pads": 3,
+   "joined": 2,
+   "state": "partial",
+   "endpoints": 4
+  },
+  {
+   "net": "/06 Wi-Fi 5 + BT 5.4 - AP6256/ANT_RF",
+   "pads": 3,
+   "joined": 0,
+   "state": "untouched",
+   "endpoints": 0
+  },
+  {
+   "net": "VCCIO4",
+   "pads": 3,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 1
+  },
+  {
+   "net": "VCCIO3",
+   "pads": 3,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 1
+  },
+  {
+   "net": "DSI_SDA",
+   "pads": 3,
+   "joined": 2,
+   "state": "partial",
+   "endpoints": 3
+  },
+  {
+   "net": "VCCA_0V9_USB",
+   "pads": 3,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 1
+  },
+  {
+   "net": "DSI_SCL",
+   "pads": 3,
+   "joined": 2,
+   "state": "partial",
+   "endpoints": 5
+  },
+  {
+   "net": "MIPI_DSI_AVDD_0V9",
+   "pads": 3,
+   "joined": 2,
+   "state": "partial",
+   "endpoints": 7
+  },
+  {
+   "net": "/08 USB 2.0 OTG + host, ESD/USB_VBUSDET",
+   "pads": 3,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 7
+  },
+  {
+   "net": "HALOW_SCK",
+   "pads": 3,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 1
+  },
+  {
+   "net": "USB_HOST_DN",
+   "pads": 3,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 1
+  },
+  {
+   "net": "USB_HOST_DP",
+   "pads": 3,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 1
+  },
+  {
+   "net": "/01 SoC - power, clock, system/OSC_SOC_XOUT",
+   "pads": 3,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 1
+  },
+  {
+   "net": "HALOW_CSN",
+   "pads": 3,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 1
+  },
+  {
+   "net": "HALOW_MOSI",
+   "pads": 3,
+   "joined": 2,
+   "state": "partial",
+   "endpoints": 7
+  },
+  {
+   "net": "/01 SoC - power, clock, system/OSC_SOC_XIN",
+   "pads": 3,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 1
+  },
+  {
+   "net": "CAM_SDA",
+   "pads": 3,
+   "joined": 2,
+   "state": "partial",
+   "endpoints": 3
+  },
+  {
+   "net": "CAM_SCL",
+   "pads": 3,
+   "joined": 2,
+   "state": "partial",
+   "endpoints": 3
+  },
+  {
+   "net": "EMMC_STRB",
+   "pads": 3,
+   "joined": 2,
+   "state": "partial",
+   "endpoints": 6
+  },
+  {
+   "net": "EMMC_CMD",
+   "pads": 3,
+   "joined": 2,
+   "state": "partial",
+   "endpoints": 2
+  },
+  {
+   "net": "WIFI_REG_ON",
+   "pads": 3,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 1
+  },
+  {
+   "net": "BT_REG_ON",
+   "pads": 3,
+   "joined": 2,
+   "state": "partial",
+   "endpoints": 3
+  },
+  {
+   "net": "SDIO_D2",
+   "pads": 3,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 1
+  },
+  {
+   "net": "SDIO_D3",
+   "pads": 3,
+   "joined": 2,
+   "state": "partial",
+   "endpoints": 3
+  },
+  {
+   "net": "SDIO_CMD",
+   "pads": 3,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 1
+  },
+  {
+   "net": "SDIO_D0",
+   "pads": 3,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 4
+  },
+  {
+   "net": "SDIO_D1",
+   "pads": 3,
+   "joined": 2,
+   "state": "partial",
+   "endpoints": 15
+  },
+  {
+   "net": "/07 802.11ah HaLow - HT-HC01/HALOW_ANT_RF",
+   "pads": 3,
+   "joined": 0,
+   "state": "untouched",
+   "endpoints": 0
+  },
+  {
+   "net": "/07 802.11ah HaLow - HT-HC01/HALOW_ANT",
+   "pads": 3,
+   "joined": 2,
+   "state": "partial",
+   "endpoints": 2
+  },
+  {
+   "net": "/09 Display - MIPI DSI FPC/DSI_3V3_BL",
+   "pads": 3,
+   "joined": 2,
+   "state": "partial",
+   "endpoints": 4
+  },
+  {
+   "net": "/06 Wi-Fi 5 + BT 5.4 - AP6256/WIFI_XTAL_IN",
+   "pads": 3,
+   "joined": 0,
+   "state": "untouched",
+   "endpoints": 0
+  },
+  {
+   "net": "/06 Wi-Fi 5 + BT 5.4 - AP6256/WIFI_XTAL_OUT",
+   "pads": 3,
+   "joined": 0,
+   "state": "untouched",
+   "endpoints": 0
+  },
+  {
+   "net": "/06 Wi-Fi 5 + BT 5.4 - AP6256/ANT",
+   "pads": 3,
+   "joined": 0,
+   "state": "untouched",
+   "endpoints": 0
+  },
+  {
+   "net": "/04 Power in - USB-C, charger, 3V3 stage/SW_CHG",
+   "pads": 3,
+   "joined": 0,
+   "state": "untouched",
+   "endpoints": 0
+  },
+  {
+   "net": "/06 Wi-Fi 5 + BT 5.4 - AP6256/WIFI_LDO_OUT",
+   "pads": 3,
+   "joined": 2,
+   "state": "partial",
+   "endpoints": 6
+  },
+  {
+   "net": "/12 GPIO - debug, test pads, buttons/RECOVERY_PU",
+   "pads": 3,
+   "joined": 0,
+   "state": "untouched",
+   "endpoints": 0
+  },
+  {
+   "net": "/04 Power in - USB-C, charger, 3V3 stage/CHG_REGN",
+   "pads": 3,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 2
+  },
+  {
+   "net": "/03 PMIC - RK809-5 rails and sequencing/PMIC_XIN",
+   "pads": 3,
+   "joined": 2,
+   "state": "partial",
+   "endpoints": 6
+  },
+  {
+   "net": "PMIC_CLK32K",
+   "pads": 3,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 4
+  },
+  {
+   "net": "/04 Power in - USB-C, charger, 3V3 stage/BB_FB",
+   "pads": 3,
+   "joined": 2,
+   "state": "partial",
+   "endpoints": 10
+  },
+  {
+   "net": "VTT_PGOOD",
+   "pads": 2,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 2
+  },
+  {
+   "net": "/04 Power in - USB-C, charger, 3V3 stage/FG_QSTRT",
+   "pads": 2,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 4
+  },
+  {
+   "net": "/04 Power in - USB-C, charger, 3V3 stage/FG_CELL",
+   "pads": 2,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 2
+  },
+  {
+   "net": "/04 Power in - USB-C, charger, 3V3 stage/CHG_DP",
+   "pads": 2,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 2
+  },
+  {
+   "net": "/04 Power in - USB-C, charger, 3V3 stage/CHG_DN",
+   "pads": 2,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 4
+  },
+  {
+   "net": "SOC_USB_DP",
+   "pads": 2,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 1
+  },
+  {
+   "net": "SOC_USB_DN",
+   "pads": 2,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 1
+  },
+  {
+   "net": "/01 SoC - power, clock, system/SARADC0_BOOT",
+   "pads": 2,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 1
+  },
+  {
+   "net": "UART0_RX_M0",
+   "pads": 2,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 1
+  },
+  {
+   "net": "/01 SoC - power, clock, system/RECOVERY_N",
+   "pads": 2,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 1
+  },
+  {
+   "net": "/04 Power in - USB-C, charger, 3V3 stage/BB_L1",
+   "pads": 2,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 4
+  },
+  {
+   "net": "/04 Power in - USB-C, charger, 3V3 stage/BB_L2",
+   "pads": 2,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 2
+  },
+  {
+   "net": "/03 PMIC - RK809-5 rails and sequencing/PMIC_INT",
+   "pads": 2,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 4
+  },
+  {
+   "net": "/04 Power in - USB-C, charger, 3V3 stage/PD_VSET",
+   "pads": 2,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 2
+  },
+  {
+   "net": "UART0_TX_M0",
+   "pads": 2,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 1
+  },
+  {
+   "net": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQS3N",
+   "pads": 2,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 1
+  },
+  {
+   "net": "/01 SoC - power, clock, system/nPOR",
+   "pads": 2,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 1
+  },
+  {
+   "net": "/08 USB 2.0 OTG + host, ESD/USB_OTG_ID",
+   "pads": 2,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 1
+  },
+  {
+   "net": "HALOW_BUSY",
+   "pads": 2,
+   "joined": 0,
+   "state": "untouched",
+   "endpoints": 0
+  },
+  {
+   "net": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ7",
+   "pads": 2,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 1
+  },
+  {
+   "net": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ2",
+   "pads": 2,
+   "joined": 0,
+   "state": "untouched",
+   "endpoints": 0
+  },
+  {
+   "net": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ22",
+   "pads": 2,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 1
+  },
+  {
+   "net": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ17",
+   "pads": 2,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 1
+  },
+  {
+   "net": "BT_UART_RTS",
+   "pads": 2,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 1
+  },
+  {
+   "net": "HALOW_MISO",
+   "pads": 2,
+   "joined": 0,
+   "state": "untouched",
+   "endpoints": 0
+  },
+  {
+   "net": "HALOW_WAKE",
+   "pads": 2,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 1
+  },
+  {
+   "net": "DSI_CLKN",
+   "pads": 2,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 1
+  },
+  {
+   "net": "HALOW_RESET_N",
+   "pads": 2,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 1
+  },
+  {
+   "net": "/01 SoC - power, clock, system/CLK_32K_IN",
+   "pads": 2,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 1
+  },
+  {
+   "net": "CSI_CLK0N",
+   "pads": 2,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 1
+  },
+  {
+   "net": "CSI_D1N",
+   "pads": 2,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 1
+  },
+  {
+   "net": "DSI_D1N",
+   "pads": 2,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 1
+  },
+  {
+   "net": "/01 SoC - power, clock, system/PWM3_M0",
+   "pads": 2,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 1
+  },
+  {
+   "net": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ12",
+   "pads": 2,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 1
+  },
+  {
+   "net": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ8",
+   "pads": 2,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 1
+  },
+  {
+   "net": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ3",
+   "pads": 2,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 1
+  },
+  {
+   "net": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DM0",
+   "pads": 2,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 3
+  },
+  {
+   "net": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_ODT1",
+   "pads": 2,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 1
+  },
+  {
+   "net": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ20",
+   "pads": 2,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 1
+  },
+  {
+   "net": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ16",
+   "pads": 2,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 1
+  },
+  {
+   "net": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ31",
+   "pads": 2,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 3
+  },
+  {
+   "net": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ29",
+   "pads": 2,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 7
+  },
+  {
+   "net": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ28",
+   "pads": 2,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 1
+  },
+  {
+   "net": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ10",
+   "pads": 2,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 1
+  },
+  {
+   "net": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ14",
+   "pads": 2,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 1
+  },
+  {
+   "net": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ1",
+   "pads": 2,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 4
+  },
+  {
+   "net": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ5",
+   "pads": 2,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 1
+  },
+  {
+   "net": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ6",
+   "pads": 2,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 1
+  },
+  {
+   "net": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_CS1N",
+   "pads": 2,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 1
+  },
+  {
+   "net": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ18",
+   "pads": 2,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 1
+  },
+  {
+   "net": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ19",
+   "pads": 2,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 3
+  },
+  {
+   "net": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQ21",
+   "pads": 2,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 3
+  },
+  {
+   "net": "I2S0_LRCK",
+   "pads": 2,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 7
+  },
+  {
+   "net": "I2S0_SCLK",
+   "pads": 2,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 1
+  },
+  {
+   "net": "WIFI_WAKE_HOST",
+   "pads": 2,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 1
+  },
+  {
+   "net": "BT_WAKE",
+   "pads": 2,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 1
+  },
+  {
+   "net": "BT_HOST_WAKE",
+   "pads": 2,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 1
+  },
+  {
+   "net": "SDIO_CLK",
+   "pads": 2,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 1
+  },
+  {
+   "net": "SDIO_DETN",
+   "pads": 2,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 1
+  },
+  {
+   "net": "BT_UART_RX",
+   "pads": 2,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 11
+  },
+  {
+   "net": "BT_UART_TX",
+   "pads": 2,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 1
+  },
+  {
+   "net": "BT_UART_CTS",
+   "pads": 2,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 5
+  },
+  {
+   "net": "/07 802.11ah HaLow - HT-HC01/HALOW_JTAG_TMS",
+   "pads": 2,
+   "joined": 0,
+   "state": "untouched",
+   "endpoints": 0
+  },
+  {
+   "net": "/04 Power in - USB-C, charger, 3V3 stage/USB_CC1",
+   "pads": 2,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 4
+  },
+  {
+   "net": "/04 Power in - USB-C, charger, 3V3 stage/USB_CC2",
+   "pads": 2,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 4
+  },
+  {
+   "net": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR_ZQ0",
+   "pads": 2,
+   "joined": 0,
+   "state": "untouched",
+   "endpoints": 0
+  },
+  {
+   "net": "/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR_ZQ1",
+   "pads": 2,
+   "joined": 0,
+   "state": "untouched",
+   "endpoints": 0
+  },
+  {
+   "net": "/04 Power in - USB-C, charger, 3V3 stage/CHG_CE",
+   "pads": 2,
+   "joined": 0,
+   "state": "untouched",
+   "endpoints": 0
+  },
+  {
+   "net": "/10 Camera - MIPI CSI FPC/CAM_IO1",
+   "pads": 2,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 4
+  },
+  {
+   "net": "CHG_STAT",
+   "pads": 2,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 2
+  },
+  {
+   "net": "/04 Power in - USB-C, charger, 3V3 stage/CHG_ILIM",
+   "pads": 2,
+   "joined": 0,
+   "state": "untouched",
+   "endpoints": 0
+  },
+  {
+   "net": "CAM_3V3",
+   "pads": 2,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 2
+  },
+  {
+   "net": "WIFI_LPO",
+   "pads": 2,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 4
+  },
+  {
+   "net": "/06 Wi-Fi 5 + BT 5.4 - AP6256/WIFI_VSEL",
+   "pads": 2,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 4
+  },
+  {
+   "net": "SYS_RESET_N",
+   "pads": 2,
+   "joined": 0,
+   "state": "untouched",
+   "endpoints": 0
+  },
+  {
+   "net": "/03 PMIC - RK809-5 rails and sequencing/PMIC_SLEEP",
+   "pads": 2,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 2
+  },
+  {
+   "net": "CHG_INT",
+   "pads": 2,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 2
+  },
+  {
+   "net": "/04 Power in - USB-C, charger, 3V3 stage/PD_ISET",
+   "pads": 2,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 4
+  },
+  {
+   "net": "I2C1_SDA",
+   "pads": 2,
+   "joined": 0,
+   "state": "untouched",
+   "endpoints": 0
+  },
+  {
+   "net": "EMMC_RSTN",
+   "pads": 2,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 1
+  },
+  {
+   "net": "/03 PMIC - RK809-5 rails and sequencing/SW4_VDD_GPU",
+   "pads": 2,
+   "joined": 0,
+   "state": "untouched",
+   "endpoints": 0
+  },
+  {
+   "net": "MAG_INT",
+   "pads": 2,
+   "joined": 0,
+   "state": "untouched",
+   "endpoints": 0
+  },
+  {
+   "net": "/05 eMMC - 8 GB HS400/EMMC_VDDI",
+   "pads": 2,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 5
+  },
+  {
+   "net": "SW5_VCC_1V8",
+   "pads": 2,
+   "joined": 0,
+   "state": "untouched",
+   "endpoints": 0
+  },
+  {
+   "net": "/07 802.11ah HaLow - HT-HC01/HALOW_JTAG_TDO",
+   "pads": 2,
+   "joined": 0,
+   "state": "untouched",
+   "endpoints": 0
+  },
+  {
+   "net": "VCC1V8_DVP",
+   "pads": 2,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 4
+  },
+  {
+   "net": "VCC3V3_SD",
+   "pads": 2,
+   "joined": 0,
+   "state": "untouched",
+   "endpoints": 0
+  },
+  {
+   "net": "VCCA1V8_PMU",
+   "pads": 2,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 2
+  },
+  {
+   "net": "/03 PMIC - RK809-5 rails and sequencing/SW1_VDD_LOGIC",
+   "pads": 2,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 6
+  },
+  {
+   "net": "BB_VAUX",
+   "pads": 2,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 4
+  },
+  {
+   "net": "VDDA0V9_PMU",
+   "pads": 2,
+   "joined": 0,
+   "state": "untouched",
+   "endpoints": 0
+  },
+  {
+   "net": "/03 PMIC - RK809-5 rails and sequencing/SW3_VCC_DDR",
+   "pads": 2,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 4
+  },
+  {
+   "net": "/11 Audio - MAX98357A, PDM mic/AMP_GAIN",
+   "pads": 2,
+   "joined": 0,
+   "state": "untouched",
+   "endpoints": 0
+  },
+  {
+   "net": "/03 PMIC - RK809-5 rails and sequencing/SW2_VDD_CPU",
+   "pads": 2,
+   "joined": 0,
+   "state": "untouched",
+   "endpoints": 0
+  },
+  {
+   "net": "VCC2V8_DVP",
+   "pads": 2,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 6
+  },
+  {
+   "net": "VCCIO_ACODEC",
+   "pads": 2,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 2
+  },
+  {
+   "net": "VCCIO_SD",
+   "pads": 2,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 6
+  },
+  {
+   "net": "/07 802.11ah HaLow - HT-HC01/HALOW_D2_PD",
+   "pads": 2,
+   "joined": 1,
+   "state": "partial",
+   "endpoints": 2
+  },
+  {
+   "net": "/04 Power in - USB-C, charger, 3V3 stage/CHG_BTST",
+   "pads": 2,
+   "joined": 0,
+   "state": "untouched",
+   "endpoints": 0
+  }
+ ],
+ "pads": 303
+}
