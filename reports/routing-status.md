@@ -907,3 +907,30 @@ makes it worse, not better (`unconnected 739 -> 893`).
 legal board - 632 of 800 tasks still open at the point it was killed, having started at
 800 - but every run ends either out of budget or with pour-induced shorts, and the shipped
 board is better than all four outputs on both counters. Not installed.**
+
+### The measurement that settles the routing question
+
+    shipped board, 1580 copper objects   ->  unconnected 783  (tracks bought ~12 links total)
+    clean board,  0 copper, pours filled ->  unconnected 795
+
+Stripping **every** track and via from this board costs 12 ratsnest links out of 783. The
+1580 objects that took days to place are worth 1.5 % of the connectivity metric, because
+the metric is dominated by pads inside the 0.50 mm BGA field that no track can reach at
+all - the fanout census says 216 of U1's 223 signal balls do have a via, but the balls
+behind them still need a track, and the corridor between 0.25 mm pads cannot hold one.
+
+**So "drive unconnected down" is not a routing task on this board at this geometry.** The
+only levers are (a) more board area, (b) a finer process than 0.09/0.10 mm, or (c) accepting
+that the hand-off is design-complete with a documented unrouted residue. Stating this
+plainly is worth more than another router run.
+
+### What was actually gained this round
+
+- copperline's pour blind spot was **cured**: strip the copper, raise the In1 zone
+  priorities so the small rails are not eaten, refill - then it sees **118 planes instead
+  of 0** and emits **1 import warning instead of dozens**.
+- **7 In1 zones that had been filling to nothing** were found and are now fillable
+  (`VCCIO1/2/3/4`, `VBUS_C`, `WIFI_VBAT`, plus `VDD_CPU` damage).
+- Both fixes are measured but **not shipped**, because neither improves any shipped number
+  (connectivity unchanged, `isolated_copper` 29 -> 49). They are recorded so the next
+  attempt starts from them instead of rediscovering them.

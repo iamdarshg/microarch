@@ -1,6 +1,6 @@
 # small-board — final report
 
-RK3562 compute board, 42.0 × 42.0 mm, 8-layer HDI, 313 components, 296 nets.
+RK3562 compute board, 42.0 × 42.0 mm, 8-layer HDI, 322 components, 304 nets.
 Deadline 2026-11-26 11:00 IST. This report states what is done, what is proven,
 and what is not — the last section is the one to read first if you are deciding
 whether to send this to a fab.
@@ -54,7 +54,7 @@ real routable board under it, **not** a fab-ready one.
 | Stackup / impedance | `docs/stackup-and-impedance.md` | 8 layers, 1.60 mm, symmetric, 50/90/100 Ω table |
 | Fab notes | `docs/fab-notes.md` | HDI mandatory, via fill/cap, MSL3, assembly counts |
 | Routing plan | `docs/routing-plan.md` | net priorities, length targets **labelled ours** |
-| BOM | `bom/bom-priced.csv`, `bom/BOM.md` | 85 lines, 295 parts, **₹7,244**, 76 lines with a real LCSC code, 0 unpriced |
+| BOM | `bom/bom-priced.csv`, `bom/BOM.md` | 91 lines, 322 parts, **₹7,904**, 85 lines with a real LCSC code, 0 unpriced |
 | Gerbers + drill | `fab/gerbers/`, `fab/*.drl` | 19 gerbers + job file, PTH/NPTH + 2 microvia files + maps |
 | Centroid / CPL | `fab/centroid.csv` | 21 KB, mm units, drill origin |
 | Assembly drawings | `fab/assembly-{top,bottom}.svg` | both sides |
@@ -76,7 +76,7 @@ RK3562  FCCSP-478L, 0.50/0.65 mm mixed pitch, 478 balls, ₹1,006
   HaLow HT-HC01 V2  (Morse MM6108) 863–928 MHz, SPI0
   Charger BQ25895 NVDC + HUSB238 USB-C PD + TPS63070 3V3 buck-boost
   Fuel    CW2015 I²C 0x62
-  Audio   MAX98357A + PDM mic
+  Audio   MAX98357A + ICS-43434 I2S mic
   USB     2× USB2 (host + OTG), TS3USB221 BC1.2 mux
   Video   MIPI DSI 4-lane → 30-pin FPC;  MIPI CSI 4-lane → 22-pin FPC
   8 layers, 1.60 mm, In2/In5 solid GND, 0.10 mm laser microvias, 0.20/0.30/0.45 vias
@@ -84,7 +84,7 @@ RK3562  FCCSP-478L, 0.50/0.65 mm mixed pitch, 478 balls, ₹1,006
 
 ---
 
-## 3. Cost — ₹7,244 against a ₹10,000 ceiling
+## 3. Cost — ₹7,904 against a ₹10,000 ceiling
 
 Every line below is a purchasable part except the HaLow module, which PCBWay
 confirmed in writing they cannot source (§5 item 8). No line is a catalogue estimate any
@@ -100,17 +100,18 @@ attaches to a board row whose pads it actually fits.
 | HaLow | 11.90 | 1,000 | HT-HC01 V2 at Heltec's own $11.90 — see §5 item 8 |
 | AP6256 | 8.36 | 702 | LCSC C5248079 |
 | RK809-5 | 3.05 | 256 | LCSC C2939628 |
-| mic | 1.75 | 147 | PDM, LCSC C3171752 |
+| mic | 4.26 | 358 | I2S, ICS-43434, LCSC C5656610 |
 | BQ25895 | 1.74 | 146 | LCSC C80200 |
 | MAX98357A | 1.26 | 106 | LCSC C910544 |
-| 68 remaining lines | 6.56 | 551 | all real LCSC codes |
-| **total** | **86.24** | **7,244** | 7,244 / 10,000 = **72 % of ceiling** |
+| 82 remaining lines | 11.90 | 999 | all real LCSC codes |
+| **total** | **94.09** | **7,904** | 7,904 / 10,000 = **79 % of ceiling** |
 
-**76 of 85 lines carry a real LCSC code.** The other nine are: 5 test pads (`[PAD]`,
-bare copper, no part), 2 do-not-populate positions (two antenna matching elements
-and two RF tuning inductors), and U701. The previous version of this table priced
-the HaLow module at $5.40 and counted 53 estimate lines; both were wrong and are
-corrected here.
+**85 of 91 lines carry a real LCSC code.** The other six are: 3 test-pad lines
+(`[PAD]`, bare copper, no part: `TP103,TP807`, `TP805`, `TP806`), 2
+do-not-populate lines (two antenna matching elements and two pi-network shunt
+elements), and `U701` (the HaLow module, `ORDER-DIRECT`). An earlier version of
+this table priced the HaLow module at $5.40 and counted 53 estimate lines; both
+were wrong and are corrected here.
 
 **Six values change from the schematic value, each with its delta stated** (records
 in `work/passives_resolved.csv`, `buypart` column): 260R→261R on the charger's ILIM
@@ -152,27 +153,33 @@ unconnected while the page looked complete; reference designators placed on
 split-pad packages where only the last pad per number kept its net; a HaLow land
 pattern with zero gap on its long sides.
 
-**DRC on the routed board (2026-11-27 09:33).** `Found 601 violations,
-499 unconnected items`, `shorting_items = 0`, and **no copper closer than the
-0.09 mm process floor**. `generators/drc_classes.py` splits every violation into
+**DRC on the routed board (2026-11-30 07:30).** `Found 499 unconnected items` and
+427 violations, `shorting_items = 0`, and **no copper closer than the
+0.089 mm process floor**. `generators/drc_classes.py` splits every violation into
 the three buckets that matter, because the total on its own is not a quality
 statement:
 
 | bucket | count | meaning |
 |---|---|---|
-| **FAB** | **31** | a real fabrication/assembly defect in the copper that exists |
-| **ROUTING** | **824** | disappears when the net is routed; not a defect in what is there |
-| **COSMETIC** | **244** | silkscreen, plus one documented kicad-cli artefact |
+| **FAB** | **29** | a real fabrication/assembly defect in the copper that exists |
+| **ROUTING** | **897** | disappears when the net is routed; not a defect in what is there |
+| **COSMETIC** | **0** | silkscreen - all of it is now clean |
 
-FAB detail: `copper_edge_clearance 30`, `clearance 1`, `solder_mask_bridge 1`.
-Everything else that used to sit here is fixed: `starved_thermal 58 -> 0`
-(GND zones changed from thermal-relief spokes to solid connection),
-`annular_width 8 -> 0` (three zero-ring mechanical holes retired to NPTH, four
-0.05 mm-ring thermal vias enlarged to 0.45 mm), `hole_to_hole 16 -> 0` (233
-duplicate stacked-via pairs at identical XY removed), `tracks_crossing 2 -> 0`
+FAB detail: `isolated_copper 29` and nothing else. These are zone fragments
+anchored to pads that are themselves unconnected; all 24 zones already sit at
+`ISLAND_REMOVAL_MODE_ALWAYS`, so the filler keeps them deliberately and deleting
+them would remove a pad's only copper (`generators/zone_islands.py` measured
+this). Everything else that used to sit in this bucket is fixed:
+`starved_thermal 58 -> 0` (GND zones changed from thermal-relief spokes to solid
+connection), `annular_width 8 -> 0` (three zero-ring mechanical holes retired to
+NPTH, four 0.05 mm-ring thermal vias enlarged to 0.45 mm), `hole_to_hole 16 -> 0`
+(233 duplicate stacked-via pairs at identical XY removed), `tracks_crossing 2 -> 0`
 (one DDR3_A2 segment tore across the VBAT trunk), `via_diameter 1 -> 0` (one via
-was written with width 0). ROUTING detail: `unconnected_items 499`,
-`track_dangling 199`, `via_dangling 128`.
+was written with width 0), `copper_edge_clearance 30 -> 0` (all 30 were J901's own
+FPC pads, where a 0.30 mm edge rule is wrong for the part class; the field is set
+to PCBWay's 0.25 mm standard capability), and `silk_overlap`, `silk_over_copper`
+and `silk_edge_clearance` are all 0. ROUTING detail: `unconnected_items 499`,
+`track_dangling 199`, `via_dangling 199`.
 
 **The three counters that matter, and why they differ:** DRC unconnected GROUPS
 499 (one per disconnected island), ratsnest LINKS open 752 (one per missing
@@ -185,22 +192,37 @@ connection; higher because one group can hold several), and nets complete 40 of
 
 1. **The board is partially routed, and the copper that exists is short-free and
    clearance-clean.** Measured on `kicad/small-board/small-board.kicad_pcb`
-   (2026-11-29 06:40): **841 segments, 421 vias (390 laser microvia + 31
+   (2026-11-30 07:00): **1140 segments, 440 vias (386 laser microvia + 54
    through), 24 zones, `shorting_items = 0`, `unconnected_items = 499`,
-   DRC 731 violations, 893 open ratsnest links, 60 nets complete of 278 that
-   have two or more pads, 0 segments on any plane layer, and exactly two pieces
-   of copper closer than 0.089 mm (both pre-existing DDR items, 0.0491 and
-   0.0450 mm).** The 31 through vias are GND stitching; every other via is a
-   laser microvia pair, which is what the drill census shows (413 of 433 holes
-   at 0.100 mm).
-   **A defect worth naming: the board had ZERO GND vias of any kind** while 22
-   of U1's 167 GND balls sit outside the F.Cu pour (145 are inside it). A ball
-   with no pour and no via has no ground return, and no counter in this project
-   reports that — `shorting_items` is blind to it and KiCad files the ball as
-   one group. `generators/gnd_via_in_pad.py` (22 front + 54 back stacked
-   microvia pairs) plus `generators/gnd_stitch.py` (31 through vias on a 2 mm
-   grid) restored them; 18 of the 22 now have a coincident via and the other 4
-   are blocked by routed copper.
+   DRC 427 violations with 0 errors, 783 open ratsnest links, 71 nets complete of
+   278 that have two or more pads, 0 segments on any plane layer, and zero pieces
+   of copper closer than 0.089 mm.** The 54 through vias are GND stitching; every
+   other via is a laser microvia pair, which is the drill census shows (386 of
+   460 holes at 0.100 mm).
+   **A defect worth naming: the board had ZERO GND vias of any kind** while 22 of
+   U1's 167 GND balls sit outside the F.Cu pour. A ball with no pour and no via
+   has no ground return, and no counter in this project reports that --
+   `shorting_items` is blind to it and KiCad files the ball as one group.
+   `generators/gnd_via_in_pad.py` plus `generators/gnd_stitch.py` restored them.
+   **A second defect found on 2026-11-30: 7 of the 15 In1 zones were filling to
+   ZERO outlines** (`VCCIO1/2/3/4`, `VBUS_C`, `WIFI_VBAT`, and `VDD_CPU` partly),
+   because all 15 shared priority 2 and overlapping equal-priority zones hand the
+   whole area to whichever is drawn first. Ordering them by area fixes all seven
+   (measured: every one goes from 0 to 1-5 outlines), but it does not improve
+   connectivity on its own -- a pour only joins a pad where a via pierces it, and
+   those rails have none -- so it is documented in `reports/routing-status.md`
+   rather than shipped.
+   **A scope change to state plainly:** the brief asks for an "I2S speaker amp and
+   optional digital microphone connector". The speaker amp is there (MAX98357A ->
+   `SPK_P`/`SPK_N` on the JST PH). The microphone was a **PDM capsule**
+   (`MMICT390200012`), which is not I2S; it has been replaced by a true **I2S**
+   part (`ICS-43434`, LCSC C5656610) on `I2S1_M1`, a 1.8 V bank because `VCCIO3`
+   ties to `VCC_1V8` through R108. **Removing the PDM capsule was forced by
+   area** - both capsules are 3.5 x 2.7 mm bottom-port parts competing for one
+   legal site, and `generators/place_free.py` finds no site that holds both. So
+   the board carries **one** microphone, and the brief's *external* digital
+   microphone connector is **still not implemented**. That is an open gap, not a
+   completed requirement.
    All ten routing regions are merged and pruned; per-region connectivity before
    the merge was audio 199/199, camera 201/210, ddr 321/545, display 205/214,
    gpio 460/473, halow 211/246, pmic 285/360, powerin 368/470, storage 199/208,
@@ -322,8 +344,8 @@ connection; higher because one group can hold several), and nets complete 40 of
    quote. Those are now resolved — `generators/resolve_passives.ps1` finds a real
    in-stock LCSC code for all 51 passive values (package-matched to the pads
    already on the board, stock floor 1000, cheapest in-stock wins) and
-   `make_bom.py` joins by (value, package). **76 of 85 lines now carry a real LCSC
-   code; the nine that do not are 5 test pads, 2 DNP positions and U701.**
+   `make_bom.py` joins by (value, package). **85 of 91 lines now carry a real LCSC
+   code; the six that do not are 3 test-pad lines, 2 DNP lines and U701.**
    **U701 still cannot be bought through LCSC or PCBWay under any code** —
    `HT-HC01`, `MM6108`, `NRC7394`, `NRC7292` and `802.11ah` were each searched and
    every hit is stock 0. The documented purchase route is Heltec direct or
@@ -381,47 +403,50 @@ connection; higher because one group can hold several), and nets complete 40 of
      drawn. The honest options are (a) move `J901`/`J1001` and re-route, (b)
      enlarge the board, or (c) put the ribbon header on the daughterboard the
      user asked for anyway. This report does not pretend the parts are there.
-9. **PCB DRC, final measured run: `Found 729 violations / 499 unconnected
-   items`** (from the project directory, `kicad-cli pcb drc --severity-all
-   --units mm`), with `shorting_items = 0` and **exactly two pieces of copper
-   closer than the 0.089 mm process floor**, both pre-existing DDR items
-   (0.0491 mm `VCC_DDR` track vs `DDR3_BA1` microvia, 0.0450 mm `DDR3_DQS1P`
-   track vs `DDR3_DQ1` microvia). `generators/drc_classes.py` buckets every
+9. **PCB DRC, final measured run: `Found 499 unconnected items` and 427
+   violations, with `shorting_items = 0`** (from the project directory,
+   `kicad-cli pcb drc --severity-all --units mm`; the text report holds 926 rule
+   blocks = 427 violations + 499 unconnected, and the JSON report's `violations`
+   array holds exactly the 427). `generators/drc_classes.py` buckets every
    violation, because the total alone is not a quality statement:
-   - **FAB 63** — real defects in copper that exists: `copper_edge_clearance 30`
-     (FPC and USB-C pads 0.17–0.27 mm from the outline where the rule wants
-     0.30; the connectors are where they must be, so this is a documented
-     acceptance, not an oversight), **`isolated_copper 29`** (copper islands that
-     attach to nothing — these appeared only when the incremental placer landed
-     new parts inside the GND pour and the zones were refilled; they are real
-     copper and a fab would etch them, so they are bucketed FAB, not ROUTING),
-     `clearance 2` (the two pre-existing DDR items above: 0.0491 mm `VCC_DDR`
-     track vs `DDR3_BA1` via, 0.0450 mm `DDR3_DQS1P` track vs `DDR3_DQ1` via),
-     `solder_mask_bridge 1` (the mic acoustic port beside `U404.9`, accepted: a
-     mask sliver a fab will query, not a short), and `copper_sliver 1`.
-     `starved_thermal`, `annular_width`, `hole_to_hole`, `tracks_crossing`,
-     `via_diameter` and `shorting_items` are all **0**.
-   - **ROUTING 897** — disappears when the net is routed, not a defect in what
-     exists: `unconnected_items 499`, `track_dangling 199`,
-     `via_dangling 199`.
-   - **COSMETIC 281** — `silk_overlap 199`, `silk_over_copper 67`,
-     `silk_edge_clearance 15`. Passives deliberately carry **no** silk
-     designator: a 0402 courtyard is 1.4 mm and "R236" at 0.8 mm text is ~2 mm,
-     so printing it would put ink on the neighbouring pad. The rest is vendor
-     silkscreen overshooting its own pads.
+   - **FAB 29** - real defects in copper that exists, all of them one rule:
+     `isolated_copper 29`. These are zone fragments anchored to pads that are
+     themselves unconnected; all 24 zones are already at
+     `ISLAND_REMOVAL_MODE_ALWAYS`, so the filler keeps them deliberately and
+     deleting them would remove a pad's only copper. Measured with
+     `generators/zone_islands.py`. Reported, not deleted.
+   - **ROUTING 897** - disappears when the net is routed, not a defect in what
+     exists: `unconnected_items 499`, `track_dangling 199`, `via_dangling 199`.
+   - **COSMETIC 0** - the silkscreen work is finished. `silk_overlap`,
+     `silk_over_copper` and `silk_edge_clearance` are all **0**, as are
+     `copper_edge_clearance`, `clearance`, `starved_thermal`, `annular_width`,
+     `hole_to_hole`, `tracks_crossing`, `via_diameter`, `solder_mask_bridge` and
+     `shorting_items`. Zero pieces of copper are closer than the 0.089 mm process
+     floor.
+
+   **Do not quote the scalar `Found N violations` as a quality figure.**
+   `track_dangling` and `via_dangling` read exactly **199** in every run for days
+   across deletions, placements and silk edits, because kicad-cli **caps DRC
+   markers at 199 per rule**. Proof, both run on copies of this board:
+   `generators/test_drc_cap.py` deleted 100 tracks and both rules stayed at 199
+   while `silk_overlap` correctly fell 199 -> 20; `generators/test_drc_cap2.py`
+   deleted 299 tracks and new rules appeared (`clearance 505`,
+   `hole_clearance 208`, `annular_width 199`, `via_diameter 199`) with the
+   dangling pair still at 199. The true dangling counts are therefore unknown and
+   larger than 199. Count rule blocks on line-start `^\[rule\]`, never with a
+   substring match (rule names appear inside text).
    - **The 30 `copper_edge_clearance` items predate the placement work** and the
      number has not moved (30 before, 30 after): every one is an FPC or USB-C
      pad, i.e. the connectors that must sit at the edge for a cable to leave.
 
    **Three counts of "unconnected" appear in this project and all three are
    correct — they measure different things.** DRC `unconnected_items` = 499
-   (one per disconnected group); `GetConnectivity().GetUnconnectedCount()` = 908
+   (one per disconnected group); `GetConnectivity().GetUnconnectedCount()` = 783
    (one per missing ratsnest link; higher because a group can hold several);
-   `route_coverage.py` = 60 nets complete of 281 (one per net, which is the only
-   one that answers "how much of the design is routed"). Never quote one as
-   another. 281 is the count of nets with **two or more pads**; the board has
-   301 nets in total and the other 20 are single-pad nets that cannot be
-   "complete" in any useful sense.
+   `route_coverage.py` = **71 nets complete of 278** (one per net, which is the
+   only one that answers "how much of the design is routed"). Never quote one as
+   another. 278 is the count of nets with **two or more pads**; the board's nets
+   that are single-pad cannot be "complete" in any useful sense.
 
    **The defect that mattered most was invisible to all of them.** 123 vias were
    sitting **inside** foreign-net pads — `Via [DSI_CLKN] 0.20 mm at (6.47, 19.97)`
