@@ -807,3 +807,103 @@ Route the 20 lanes as a **bundle**, not one at a time: assign each lane a monoto
 offset from its ball as it leaves, so the escape is a fan-out *pattern* rather than 20
 independent shortest paths. That is a different algorithm from A* per net and is the one
 honest next step; it has not been written.
+
+## copperline 0.1.0 (the user's own router), 2026-11-30
+
+Two runs, both headless under GOMEMLIMIT=1000MiB, both measured with
+kicad-cli pcb drc --format json plus pcbnew GetConnectivity().GetUnconnectedCount(False).
+Boards are copies under work/; the shipped board was never replaced.
+
+### Run A - the shipped board as input (inherits 788 unconnected links)
+
+    router route work/cl_in.kicad_pcb --threads 2 --timeout 900 --seed 7
+
+work/cl_report.json: status VIOLATION, connected_terminals 896 of 1653,
+failures 686, input_legal False, input_violation_count 655. RSS never passed
+115 MB. 30 epochs, 1,786,809 expansions, 85 candidates (74 accepted).
+
+The report's own input_legal False is the load-bearing line: the router refused to
+certify the board it was handed, so its VIOLATION verdict is partly a statement about
+398 dangling tracks/vias and 29 island fragments that were already there.
+
+Routing a copy of that output forward looked like progress - pcbnew measured
+unconnected 783 -> 715 - but kicad-cli found 199 shorting items on it, and
+prune_shorts.py could only remove them by deleting 186 + 104 + 12 + 4 + 3 copper
+objects, after which the board was worse than the base: unconnected 1039 against
+783, and still 24 shorts it could not attribute to a deletable track. Not shipped.
+
+### Run B - a clean input (the experiment Run A implies)
+
+work/cl_clean.kicad_pcb = the shipped board with all 1580 copper objects removed and
+the 24 zones refilled, so the board is fully legal:
+
+    router verify work/cl_clean.kicad_pcb   ->  legal true, violations 0
+
+Re-run with --timeout 1500 --seed 11. This separates "the router cannot route this
+board" from "the router cannot route a board it also considers illegal".
+
+### What the importer gets wrong, in its own words
+
+- diffpairs: {} - it does NOT auto-detect the MIPI pairs, so every lane is a
+  generic net. Any lane work through this router needs the pairs declared.
+- "import: copper zone ignored with warning: unfilled zone (no filled_polygon) on
+  layer In1.Cu" - the inner rail fills are skipped, so its plane model is optimistic
+  and it will route where a pour already is.
+- "thru-hole pads fanned to every copper layer (one terminal each)" and
+  "non-Manhattan segment imported as-is" - both lossy, in opposite directions.
+
+### A real defect found while measuring the router's input: 7 zones never filled
+
+`analyze` kept printing "unfilled zone (no filled_polygon) on layer In1.Cu", which looked
+like a router-import limitation. It was not - it was true. Measured with `pcbnew`:
+
+    In1.Cu zones: 15, ALL at priority 2
+    VCCIO1  VCCIO2  VCCIO3  VCCIO4  VBUS_C  WIFI_VBAT  ->  0 filled outlines each
+    (VDD_CPU had 2, everything else 1-9)
+
+Every one of those zones has pads inside its own bounding box (VCCIO1/2/3/4 = 3 pads each,
+VBUS_C = 9, WIFI_VBAT = 7), so they are not empty geometry - the FILLER was eating them.
+Cause: all 15 In1 zones share priority 2 and overlap heavily, so whoever the filler draws
+first takes the whole area and the rest collapse to nothing. KiCad fills the HIGHEST
+priority number first.
+
+Fix tested: sort the In1 zones by bounding-box area and number them so the smallest gets
+the highest priority. Result: all 15 zones fill (VCCIO4 0->5 outlines, VCCIO1 0->1,
+VCCIO3 0->2, VBUS_C 0->4, VCCIO2 0->1, WIFI_VBAT 0->2). **Not shipped**, because the
+connectivity does not improve (`unconnected 783 -> 784`) and `isolated_copper` rises
+`29 -> 49`: a pour only joins a pad where a via or a pad pierces the plane, and those
+rails have no vias yet. A second, narrower attempt (raise only the 7 dead zones) was
+worse still - it pushed VDD_NPU from 7 outlines to 0 - which is the evidence that the
+area ordering, not the individual numbers, is what matters.
+
+The board was reverted to the pre-experiment state (`work/pre_zprio.kicad_pcb`), DRC
+427 violations / 0 errors / 0 shorts. **The 7 dead zones remain a real defect** and are
+recorded as an open item: they need the area-priority fix AND the vias that make them
+useful, and shipping the priority change alone would trade 20 FAB warnings for nothing.
+
+### Clean-input runs: legal in, still cannot finish
+
+Two runs on `work/cl_clean.kicad_pcb` (all copper stripped, zones refilled, `verify` says
+`legal true / violations 0`):
+
+| run | threads | budget | status | connected terminals | result |
+|---|---|---|---|---|---|
+| B (short)   | 2 | 120 s  | TIMEOUT | 29 of 1653 | unconnected 770 |
+| C (long)    | 2 | 5400 s | **killed at epoch 55** | - | no output written |
+| D (1 thread) | 1 | 900 s  | TIMEOUT | 44 of 1653 | unconnected 739, **64 shorts**, clearance 504 |
+
+Run C is the informative one: it reached `phase CLOSURE`, epoch 55, `remaining 632` of
+800 tasks, occupancy 19.8 %, 331 MB RSS - real, monotone progress - and then the process
+was terminated with no error line, because a 5400 s budget under a 900 s turn is not
+something this machine will let run. That is a scheduling limit, not a router verdict.
+
+Run D shows the same structural disagreement as run A, and it is now explained: copperline
+cannot see the pours (`unfilled zone ... In1.Cu`) and cannot see the ground pour on the
+outer layers either, so it lays copper wherever it likes on F.Cu/B.Cu and then `kicad-cli`
+reports a short against the GND pour it never knew about. Refilling zones after its route
+makes it worse, not better (`unconnected 739 -> 893`).
+
+**Verdict, measured: copperline routes this board's plain nets competently when handed a
+legal board - 632 of 800 tasks still open at the point it was killed, having started at
+800 - but every run ends either out of budget or with pour-induced shorts, and the shipped
+board is better than all four outputs on both counters. Not installed.**

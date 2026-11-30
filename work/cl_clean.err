@@ -1,0 +1,9 @@
+router: import: thru-hole pads fanned to every copper layer (one terminal each)
+router: import: copper zone ignored with warning: unfilled zone (no filled_polygon) on layer 'In1.Cu'
+router: import: copper zone ignored with warning: no usable polygon on any listed layer
+router: import: copper zone ignored with warning: unfilled zone (no filled_polygon) on layer 'In1.Cu'
+router: import: copper zone ignored with warning: unfilled zone (no filled_polygon) on layer 'In1.Cu'
+router: import: copper zone ignored with warning: unfilled zone (no filled_polygon) on layer 'In1.Cu'
+router: import: copper zone ignored with warning: unfilled zone (no filled_polygon) on layer 'In1.Cu'
+router: import: copper zone ignored with warning: unfilled zone (no filled_polygon) on layer 'In1.Cu'
+router: import: copper zone ignored with warning: unfilled zone (no filled_polygon) on layer 'In1.Cu'

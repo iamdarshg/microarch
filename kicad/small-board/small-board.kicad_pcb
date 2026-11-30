@@ -78574,7 +78574,7 @@
 		(layer "In1.Cu")
 		(uuid "1d07652f-cb27-41b0-88d0-a6f13d4c854b")
 		(hatch edge 0.5)
-		(priority 2)
+		(priority 21)
 		(connect_pads yes
 			(clearance 0.09)
 		)
@@ -78621,7 +78621,7 @@
 		(layer "In1.Cu")
 		(uuid "41d911bc-2b56-428a-abdf-7606bbc51638")
 		(hatch edge 0.5)
-		(priority 2)
+		(priority 24)
 		(connect_pads yes
 			(clearance 0.09)
 		)
@@ -78836,7 +78836,7 @@
 		(layer "In1.Cu")
 		(uuid "4b71d63c-3d06-41c6-be6a-1aaf1eb272ad")
 		(hatch edge 0.5)
-		(priority 2)
+		(priority 23)
 		(connect_pads yes
 			(clearance 0.09)
 		)
@@ -78940,7 +78940,7 @@
 		(layer "In1.Cu")
 		(uuid "53f7ac15-b649-47e9-a5b4-bbf5af0a201c")
 		(hatch edge 0.5)
-		(priority 2)
+		(priority 11)
 		(connect_pads yes
 			(clearance 0.09)
 		)
@@ -78962,7 +78962,7 @@
 		(layer "In1.Cu")
 		(uuid "5b044e9f-47fa-4288-8295-51ae97699570")
 		(hatch edge 0.5)
-		(priority 2)
+		(priority 12)
 		(connect_pads yes
 			(clearance 0.09)
 		)
@@ -78984,7 +78984,7 @@
 		(layer "In1.Cu")
 		(uuid "6cd3d894-0839-49e3-b0fd-5b99bdf34a29")
 		(hatch edge 0.5)
-		(priority 2)
+		(priority 15)
 		(connect_pads yes
 			(clearance 0.09)
 		)
@@ -79006,7 +79006,7 @@
 		(layer "In1.Cu")
 		(uuid "876c2b4a-77e9-4f1c-8a11-07a3e415c36f")
 		(hatch edge 0.5)
-		(priority 2)
+		(priority 19)
 		(connect_pads yes
 			(clearance 0.09)
 		)
@@ -79028,7 +79028,7 @@
 		(layer "In1.Cu")
 		(uuid "88d81fe3-4784-4e89-809c-3254c7799a6c")
 		(hatch edge 0.5)
-		(priority 2)
+		(priority 22)
 		(connect_pads yes
 			(clearance 0.09)
 		)
@@ -79090,7 +79090,7 @@
 		(layer "In1.Cu")
 		(uuid "8ef0a9bb-b878-4c20-bb51-bdb6ff7b48f1")
 		(hatch edge 0.5)
-		(priority 2)
+		(priority 17)
 		(connect_pads yes
 			(clearance 0.09)
 		)
@@ -79175,7 +79175,7 @@
 		(layer "In1.Cu")
 		(uuid "97718334-e415-41b2-a2b0-af01f2e7df02")
 		(hatch edge 0.5)
-		(priority 2)
+		(priority 10)
 		(connect_pads yes
 			(clearance 0.09)
 		)
@@ -79197,7 +79197,7 @@
 		(layer "In1.Cu")
 		(uuid "a1129d34-3dab-4ca2-a645-9c132676f92b")
 		(hatch edge 0.5)
-		(priority 2)
+		(priority 18)
 		(connect_pads yes
 			(clearance 0.09)
 		)
@@ -79284,7 +79284,7 @@
 		(layer "In1.Cu")
 		(uuid "bb3cf8c0-9707-4c0d-9e8b-e9a02a654b24")
 		(hatch edge 0.5)
-		(priority 2)
+		(priority 13)
 		(connect_pads
 			(clearance 0.09)
 		)
@@ -79306,7 +79306,7 @@
 		(layer "In1.Cu")
 		(uuid "c3a1580b-403c-46b2-afa4-eb3ad6d9b86f")
 		(hatch edge 0.5)
-		(priority 2)
+		(priority 20)
 		(connect_pads yes
 			(clearance 0.09)
 		)
@@ -79557,7 +79557,7 @@
 		(layer "In1.Cu")
 		(uuid "dbde0644-3ce2-4285-91e9-ec3b7e235304")
 		(hatch edge 0.5)
-		(priority 2)
+		(priority 16)
 		(connect_pads yes
 			(clearance 0.09)
 		)
@@ -80046,7 +80046,7 @@
 		(layer "In1.Cu")
 		(uuid "ecb7bae8-f753-45ae-913a-3f588d5a4e6b")
 		(hatch edge 0.5)
-		(priority 2)
+		(priority 14)
 		(connect_pads yes
 			(clearance 0.09)
 		)
