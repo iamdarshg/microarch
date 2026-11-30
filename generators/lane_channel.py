@@ -79,13 +79,14 @@ def span_layers(l1, l2):
 class Grid(object):
     """Occupancy per copper layer as NET CODES (0 = free) at G resolution."""
 
-    def __init__(self, board):
+    def __init__(self, board, layers=None):
         bb = board.GetBoardEdgesBoundingBox()
         self.ox = bb.GetLeft() - 2000000
         self.oy = bb.GetTop() - 2000000
         self.w = int((bb.GetWidth() + 4000000) / G) + 2
         self.h = int((bb.GetHeight() + 4000000) / G) + 2
-        self.layers = {L: array("H", bytes(2 * self.w * self.h)) for L in LAYERS}
+        self.layers = {L: array("H", bytes(2 * self.w * self.h))
+                       for L in (layers or LAYERS)}
 
     def mark(self, L, x0, y0, x1, y1, code):
         if x1 < x0:
@@ -144,8 +145,8 @@ class Grid(object):
                    for L in span_layers(l1, l2) & set(self.layers))
 
 
-def fill_grid(board):
-    g = Grid(board)
+def fill_grid(board, layers=None):
+    g = Grid(board, layers)
     for t in board.GetTracks():
         code = t.GetNetCode()
         if t.Type() == pcbnew.PCB_VIA_T:
@@ -186,25 +187,46 @@ def fill_grid(board):
     return g
 
 
-def lane_ends(board):
+def lane_ends(board, prefix="DSI_", stub_top=STUB_TOP):
+    """Both ends of every lane whose name starts with `prefix`.
+
+    Generic in the prefix and the stub top because CSI lands on J1001, whose pad
+    row (y 6.122) and stub top differ from J901's (row 1.018, stub top 2.018).
+    Hard-coding J901 and STUB_TOP is why the CSI lanes had no router at all.
+
+    `fy` is the point where the F.Cu finger stub reaches, i.e. the first place a
+    via may be dropped; `stub_top` is that y for this connector.
+    """
     finger, soc = {}, {}
     for fp in board.GetFootprints():
-        if fp.GetReference() != "J901":
+        if fp.GetReference() not in ("J901", "J1001"):
             continue
         for pad in fp.Pads():
-            finger[pad.GetNetname()] = pad.GetPosition()
+            if pad.GetNetname().startswith(prefix):
+                finger[pad.GetNetname()] = pad.GetPosition()
     for t in board.GetTracks():
         if t.Type() != pcbnew.PCB_VIA_T:
             continue
-        if t.GetNetname().startswith("DSI_"):
+        if t.GetNetname().startswith(prefix):
             soc.setdefault(t.GetNetname(), []).append(t.GetPosition())
+    # ONLY LINES THAT ARE ACTUALLY LANES. Matching on the prefix alone swept in
+    # DSI_PWM, DSI_RESET_N, DSI_TE, DSI_SCL and DSI_SDA, which are single-ended
+    # control lines, not differential pairs, and they have no SoC-side via to
+    # land on -- the run then "planned" them as if they were lanes.
+    lanes_only = {"DSI_": set(DSI_LANES),
+                  "CSI_": {"CSI_D0P", "CSI_D0N", "CSI_D1P", "CSI_D1N",
+                           "CSI_D2P", "CSI_D2N", "CSI_D3P", "CSI_D3N",
+                           "CSI_CLK0P", "CSI_CLK0N"}}.get(prefix)
     out = {}
-    for nm in DSI_LANES:
-        if nm not in finger or nm not in soc:
-            raise SystemExit("lane %s missing a finger pad or SoC via" % nm)
+    for nm in sorted(finger):
+        if lanes_only is not None and nm not in lanes_only:
+            continue
+        if nm not in soc:
+            continue
         p, v = finger[nm], soc[nm][0]
         out[nm] = dict(fx=p.x, fy=p.y, sx=v.x, sy=v.y,
-                       code=board.FindNet(nm).GetNetCode())
+                       code=board.FindNet(nm).GetNetCode(),
+                       stub=int(stub_top * 1e6))
     return out
 
 

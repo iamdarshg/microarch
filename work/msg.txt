@@ -1,0 +1,28 @@
+routing: 10 of 20 MIPI lanes complete (was 7), zero shorts
+
+Seven DSI lanes plus three CSI lanes, every one electrically verified by
+lane_conn.py (10 / 20, up from 0 / 20 this morning and 7 after the DSI pass).
+shorting_items is 0 on the shipped board.
+
+THE DEFECT THAT MATTERED, and it was invisible until the barrel was checked:
+emit() replaces each lane's existing F.Cu->In1 fanout microvia with a single
+F.Cu->down-layer barrel at the ball, but level_ok() only checked the
+In1->down-layer span. The new barrel therefore rode through In4 copper the grid
+believed was empty. That produced exactly 5 shorting_items, one per shipped CSI
+lane, each of the form "Blind/Buried Via [CSI_D0P] on F.Cu - In6.Cu" against
+"Track [DSI_D2N] on In4.Cu". commit_grid() now marks the barrel across
+F.Cu->dl and level_ok() verifies it, so a lane is refused rather than shorted.
+
+Consequence worth recording: with the barrel honestly checked, the descent
+layer must be chosen by barrel clearance first and column span second, or CSI
+lanes keep picking In4 where DSI already lands and every one is refused at the
+ball. That scoring is what took the CSI side from 3 to 5 lanes.
+
+lane_ends() is now generic in prefix and stub top. Hard-coding J901 and
+STUB_TOP 2.018 is why CSI had no router at all: it lands on J1001 at row
+6.122. Matching on the prefix alone then swept in DSI_PWM, DSI_RESET_N, DSI_TE,
+DSI_SCL and DSI_SDA -- single-ended control lines with no SoC-side via -- so the
+lane set is now an explicit list of differential pairs.
+
+Board: 1253 segments, 470 vias, 24 zones, 460 holes (386 laser microvia),
+shorting_items 0, clearance 368, isolated_copper 70, copper_edge 61.

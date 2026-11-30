@@ -71,6 +71,10 @@ CLR = LC.CLR
 UP_LAYER = pcbnew.In6_Cu
 H_LAYER = pcbnew.In4_Cu
 DOWN_LAYERS = (pcbnew.In3_Cu, pcbnew.In4_Cu)
+# B.Cu is added for CSI only, via --downb: the CSI SoC vias sit on the upper row
+# where the DSI lanes already have their landing copper, so the descent has no
+# room on In3/In4 and needs a third layer.
+DOWN_LAYERS_B = (pcbnew.In6_Cu, pcbnew.B_Cu, pcbnew.In3_Cu, pcbnew.In4_Cu)
 ORDER = ()         # commit order override, set from --order
 LAST_ORDER = ()    # the order plan() actually iterated (observability, see plan)
 
@@ -122,12 +126,55 @@ def land_columns(lanes, pitch=0.4, mode="gap"):
     return col
 
 
-def down_layers(lanes):
-    """Alternate the descent layer so same-x pairs never share copper (see 4)."""
+def down_layers(lanes, g=None, cols=None, y_lo=19.0 * MM):
+    """Pick each lane's descent layer, alternating only as a tie-break.
+
+    Alternating alone was enough for the DSI lanes, whose descent columns are the
+    same x where the DSI landing copper already runs. The CSI descents at
+    x 2.97-4.97 run into PRE-EXISTING power copper instead (measured refusals
+    naming CHG_CE, GND, CHG_INT), so a lane whose first-choice layer is blocked
+    for most of its descent has to be moved to a layer that is actually free.
+    Alternation is kept as the tie-break so same-x pairs still never share copper.
+    """
     out = {}
-    for i, nm in enumerate(sorted(lanes, key=lambda n: (lanes[n]["sx"],
-                                                       lanes[n]["sy"]))):
-        out[nm] = DOWN_LAYERS[i % len(DOWN_LAYERS)]
+    order = sorted(lanes, key=lambda n: (lanes[n]["sx"], lanes[n]["sy"]))
+    for i, nm in enumerate(order):
+        base = DOWN_LAYERS[i % len(DOWN_LAYERS)]
+        if g is None or cols is None:
+            out[nm] = base
+            continue
+        e = lanes[nm]
+        cx = cols[nm]
+        # A lane sharing its x with one already placed must NOT take that lane's
+        # layer: measured, the CSI N/P pairs both chose In3 from the free-span
+        # test and then refused each other ("DOWN refused: (2.97,9.40)=CSI_D3N ->
+        # (2.97,19.97)=CSI_D3N"). The same-x pair is exactly the case the
+        # alternation exists for, so the taken layers win over the span test.
+        taken = set(L for k, L in out.items()
+                    if lanes[k]["sx"] == e["sx"])
+        # Order the pool by whether the ball barrel is clear, then by the
+        # alternation, then the rest -- but never DROP a layer just because the
+        # same-x partner took it, because with only three layers the CSI pairs
+        # then ran out of candidates entirely.
+        pool = [L for L in [base] + list(DOWN_LAYERS)
+                if L in g.layers and L not in taken]
+        if not pool:
+            pool = [L for L in [base] + list(DOWN_LAYERS) if L in g.layers]
+        # THE BARREL OUTRANKS THE COLUMN. A down layer is only usable if the
+        # lane's own F.Cu-><layer> barrel at the ball is clear across its whole
+        # span, so that is scored first and by a margin larger than any column
+        # span can reach. Measured: with only the column span scored, CSI lanes
+        # kept choosing In4 and were then refused at the ball because DSI's
+        # landing jog already runs there -- choosing In3 instead, whose barrel
+        # never crosses In4, is the same lane with a different descent.
+        best, pick = -1, pool[0]
+        for L in pool:
+            barrel = g.free_via(e["sx"], e["sy"], pcbnew.F_Cu, L, e["code"])
+            got = free_run(g, L, cx, int(y_lo), int(e["sy"]))
+            score = (1000000 if barrel else 0) + got
+            if score > best:
+                best, pick = score, L
+        out[nm] = pick
     return out
 
 
@@ -167,7 +214,7 @@ def up_layers(g, lanes, chosen, candidates):
             continue
         best, pick = -1, UP_LAYER
         for L in candidates:
-            got = free_run(g, L, e["fx"], int(LC.STUB_TOP * MM), y)
+            got = free_run(g, L, e["fx"], e.get("stub", int(LC.STUB_TOP * MM)), y)
             if got > best:
                 best, pick = got, L
         out[nm] = pick
@@ -200,8 +247,16 @@ def level_ok(g, e, y, cx, dl, ul=UP_LAYER):
     """
     al = e["code"]
     fx = e["fx"]
+    # THE SoC BARREL IS PART OF THE LANE. emit() replaces the existing F.Cu->In1
+    # fanout via with one F.Cu-><down layer> barrel at the ball, so the lane is
+    # only routable if that whole span is clear. It was not checked at all and
+    # that produced exactly 5 shorting_items, one per shipped CSI lane, all of
+    # the form "Blind/Buried Via [CSI_D0P] on F.Cu - In6.Cu || Track [DSI_D2N]
+    # on In4.Cu" -- the new CSI barrel passing through DSI copper on In4 that
+    # the old In1->dl assumption had told the grid was empty.
     return (g.free_via(fx, y, ul, H_LAYER, al)
             and g.free_via(cx, y, dl, H_LAYER, al)
+            and g.free_via(e["sx"], e["sy"], pcbnew.F_Cu, dl, al)
             and g.free_h(H_LAYER, y, fx, cx, al))
 
 
@@ -454,7 +509,7 @@ def miter(g, layer, code, pts, prefer="h"):
 
 
 def plan(g, lanes, chosen, cols, dls, pad, lo_y, ups=None, board=None,
-         verbose=True):
+         verbose=True, upslot=False):
     """Route each lane's legs in sequence, committing as we go (see 2)."""
     def who(layer, x, y, code):
         if board is None:
@@ -499,13 +554,31 @@ def plan(g, lanes, chosen, cols, dls, pad, lo_y, ups=None, board=None,
         fx, sx, sy = e["fx"], e["sx"], e["sy"]
         cx, dl = cols[nm], dls[nm]
         ul = ups.get(nm, UP_LAYER)
-        fy = int(LC.STUB_TOP * MM)
+        fy = e.get("stub", int(LC.STUB_TOP * MM))
         # Both legs search inside `pad`. The up-leg is a pure vertical but still
         # needs room to detour: with a 0.6 mm box it could not get around the
         # obstructions in the finger band and 3 lanes were refused outright
         # ("(6.70,2.02)=(free) -> (6.70,22.60)=(free)" -- both ends free, no path
         # inside the box), taking the total from 7 of 10 down to 4.
-        up = leg_astar(g, e["code"], ul, fx, fy, fx, y, pad, lo_y)
+        # Confine the up-leg's sideways freedom to its OWN inter-finger slot
+        # when the caller asks for it (--upslot). All three remaining refusals
+        # are one lane's stub top colliding with a NEIGHBOUR's F.Cu stub
+        # ("UP refused: (12.20,2.02)=DSI_D3N", "...(13.70,2.02)=DSI_D3P"), and
+        # a 5 mm box lets the search wander into those columns. The slot is
+        # bounded by the midpoints to the adjacent finger x values, which is the
+        # widest span that cannot reach a neighbour's stub at all.
+        if upslot:
+            others = sorted(int(v["fx"]) for k, v in lanes.items()
+                            if k != nm)
+            fxs = int(e["fx"])
+            left = [x for x in others if x < fxs]
+            right = [x for x in others if x > fxs]
+            lo = (fxs + left[-1]) // 2 if left else fxs - int(0.25 * MM)
+            hi = (fxs + right[0]) // 2 if right else fxs + int(0.25 * MM)
+            up = leg_astar(g, e["code"], ul, fx, fy, fx, y, pad, lo_y,
+                           xs=(lo, hi))
+        else:
+            up = leg_astar(g, e["code"], ul, fx, fy, fx, y, pad, lo_y)
         if up is None:
             if verbose:
                 print("    %-9s UP refused: (%.2f,%.2f)=%s -> (%.2f,%.2f)=%s" % (
@@ -567,10 +640,10 @@ def commit_grid(g, e, pl):
            max(cx, e["sx"]) + r, e["sy"] + r, al)
     # vias: at their REAL positions, across their REAL layer span
     vr = VD // 2 + CLR
-    for x, yy, l1, l2 in ((e["fx"], int(LC.STUB_TOP * MM), pcbnew.F_Cu, ul),
+    for x, yy, l1, l2 in ((e["fx"], e.get("stub", int(LC.STUB_TOP * MM)), pcbnew.F_Cu, ul),
                           (e["fx"], y, ul, H_LAYER),
                           (cx, y, dl, H_LAYER),
-                          (e["sx"], e["sy"], pcbnew.In1_Cu, dl)):
+                          (e["sx"], e["sy"], pcbnew.F_Cu, dl)):
         for L in LC.span_layers(l1, l2) & set(g.layers):
             g.mark(L, x - vr, yy - vr, x + vr, yy + vr, al)
 
@@ -583,7 +656,7 @@ def emit(board, e, pl, nm):
     y, cx, dl = pl["y"], pl["cx"], pl["dl"]
     ul = pl.get("ul", UP_LAYER)
     fx, sx, sy = e["fx"], e["sx"], e["sy"]
-    fy = int(LC.STUB_TOP * MM)
+    fy = e.get("stub", int(LC.STUB_TOP * MM))
 
     def via(x, yy, l1, l2):
         v = pcbnew.PCB_VIA(board)
@@ -672,12 +745,16 @@ def main(argv):
     p.add_option("--colpitch", type="float", default=0.4)
     p.add_option("--order", default="")
     p.add_option("--colmode", default="gap")
+    p.add_option("--upslot", action="store_true")
+    p.add_option("--prefix", default="DSI_")
+    p.add_option("--stubtop", type=float, default=2.018)
+    p.add_option("--downb", action="store_true")
     o, _ = p.parse_args(argv)
     global ORDER
     ORDER = tuple(x for x in o.order.split(",") if x)
 
     board = pcbnew.LoadBoard(o.board)
-    lanes = LC.lane_ends(board)
+    lanes = LC.lane_ends(board, o.prefix, o.stubtop)
     if o.only:
         keep = set(x for x in o.only.split(",") if x)
         lanes = {k: v for k, v in lanes.items() if k in keep}
@@ -715,9 +792,12 @@ def main(argv):
             print("Route from a clean board (git checkout the .kicad_pcb first), "
                   "or pass --force if you really mean to route on top.")
             return 2
-    g = LC.fill_grid(board)
+    g = LC.fill_grid(board, tuple(LC.LAYERS) + ((pcbnew.B_Cu,) if o.downb else ()))
     cols = land_columns(lanes, o.colpitch, o.colmode)
-    dls = down_layers(lanes)
+    if o.downb:
+        global DOWN_LAYERS
+        DOWN_LAYERS = DOWN_LAYERS_B
+    dls = down_layers(lanes, g, cols, int(o.yfrom * MM))
     ul_cands = (pcbnew.In6_Cu, pcbnew.In3_Cu)
     chosen, cands, ups = assign_levels(g, lanes, cols, dls,
                                        int(o.yfrom * MM), int(o.yto * MM),
@@ -734,7 +814,7 @@ def main(argv):
              pcbnew.In4_Cu: "In4"}.get(ups.get(nm), "?")))
 
     plans = plan(g, lanes, chosen, cols, dls, o.pad, int(o.lo * MM), ups=ups,
-                 board=board)
+                 board=board, upslot=o.upslot)
     good = [nm for nm in sorted(lanes) if plans.get(nm)]
     missing = [nm for nm in sorted(lanes) if not plans.get(nm)]
     print("planned %d of %d" % (len(good), len(lanes)))
