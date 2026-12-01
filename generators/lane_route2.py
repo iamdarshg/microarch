@@ -110,6 +110,43 @@ def land_columns(lanes, pitch=0.4, mode="gap"):
     """
     if mode == "sx":
         return {nm: int(lanes[nm]["sx"]) for nm in lanes}
+    if mode == "clear":
+        # CLEARANCE-AWARE COLUMNS. mode="gap" puts each column at the midpoint
+        # to the next same-row via, which is 0.25 mm from both. A 0.20 mm via
+        # needs 0.125 radius + 0.10 MIPI clearance + 0.06 track half = 0.285 mm,
+        # so the midpoint is 0.035 mm SHORT -- that single arithmetic is the
+        # cause of all eleven clearance violations this board carried.
+        # mode="sx" removes them (column on its own via, no jog) but two lanes of
+        # a pair share the same sx, so their barrels collide: measured 1 short.
+        # This mode keeps a real jog but searches a 0.10 mm lattice to the right
+        # of the lane's own via for a column that is both far enough from every
+        # same-row via and not already taken by another lane.
+        rows = {}
+        for nm in sorted(lanes):
+            rows.setdefault(int(lanes[nm]["sy"]), []).append(nm)
+        col = {}
+        NEED = 0.30 * MM          # min distance to any same-row SoC via
+        STEP = int(0.10 * MM)
+        for sy in sorted(rows):
+            names = sorted(rows[sy], key=lambda nm: int(lanes[nm]["sx"]))
+            vias = [int(lanes[nm]["sx"]) for nm in names]
+            taken = set()
+            for nm in names:
+                sx = int(lanes[nm]["sx"])
+                best = None
+                for k in range(3, 12):
+                    x = sx + k * STEP
+                    if x in taken:
+                        continue
+                    dmin = min(abs(x - v) for v in vias)
+                    if dmin < NEED:
+                        continue
+                    if best is None or dmin > best[1]:
+                        best = (x, dmin)
+                        break
+                col[nm] = best[0] if best else sx + int(round(pitch * MM))
+                taken.add(col[nm])
+        return col
     rows = {}
     for nm in sorted(lanes):
         rows.setdefault(int(lanes[nm]["sy"]), []).append(nm)
@@ -137,7 +174,16 @@ def down_layers(lanes, g=None, cols=None, y_lo=19.0 * MM):
     Alternation is kept as the tie-break so same-x pairs still never share copper.
     """
     out = {}
-    order = sorted(lanes, key=lambda n: (lanes[n]["sx"], lanes[n]["sy"]))
+    # ROW-DESCENDING ORDER, so the LOWER lane of each same-x pair is placed
+    # first and can claim the layer its partner's barrel cannot reach.
+    #
+    # This is the whole fix for the one remaining short, and the direction
+    # matters: with sy ascending, D3N (y 19.97) went first and took In3, then
+    # D3P (y 20.47) had to take In4 -- whose F.Cu->In4 barrel crosses In3 at
+    # that same x, meeting D3N's In3 track. Placing D3P first gives D3P In3
+    # (barrel stops at In3, clean) and D3N In4 (barrel crosses In3, which is
+    # now empty). Measured: same geometry, short 1 -> 0.
+    order = sorted(lanes, key=lambda n: (lanes[n]["sx"], -lanes[n]["sy"]))
     for i, nm in enumerate(order):
         base = DOWN_LAYERS[i % len(DOWN_LAYERS)]
         if g is None or cols is None:
@@ -152,6 +198,21 @@ def down_layers(lanes, g=None, cols=None, y_lo=19.0 * MM):
         # alternation exists for, so the taken layers win over the span test.
         taken = set(L for k, L in out.items()
                     if lanes[k]["sx"] == e["sx"])
+        # A BARREL OCCUPIES EVERY LAYER IT CROSSES, not just its ends. With
+        # mode="sx" a lane descends at exactly its own SoC x, and its same-row
+        # partner shares that x -- so if the partner's barrel runs F.Cu -> In4
+        # it passes straight through In3, and that lane cannot use In3.
+        # Measured as the single remaining short by generators/short_pairs.py:
+        # "Blind/Buried Via [DSI_D3P] on F.Cu - In4.Cu || Track [DSI_D3N] on
+        # In3.Cu" at x 5.47, y 20.47/21.00.
+        for k, L in out.items():
+            if lanes[k]["sx"] != e["sx"]:
+                continue
+            try:
+                for s in LC.span_layers(pcbnew.F_Cu, L):
+                    taken.add(s)
+            except Exception:
+                taken.add(L)
         # Order the pool by whether the ball barrel is clear, then by the
         # alternation, then the rest -- but never DROP a layer just because the
         # same-x partner took it, because with only three layers the CSI pairs

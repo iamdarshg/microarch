@@ -1,31 +1,35 @@
-reports: every quoted figure re-measured after the netclass fix
+routing: zero clearance violations and zero shorts, 10 of 20 lanes, DRC 424
 
-Three separate defects were making the numbers wrong, and each one looked
-correct from the tool that produced it.
+All eleven clearance violations were one arithmetic mistake in the lane
+router's column choice, and finding it took three separate measurements
+because each obvious fix traded one defect for another.
 
-1. NET CLASSES WERE IN THE WRONG FILE. rules.py set them through
-   ds.m_NetSettings and saved the board; KiCad 9 reads them from the
-   .kicad_pro, which carried one class at 0.2000 mm and no patterns. Every DRC
-   figure in this project was measured against factory rules. Measured effect
-   on identical copper: clearance 368 -> 11, hole_clearance 80 -> 0,
-   copper_edge_clearance 61 -> 0, total 902 -> 442.
+The mistake: land_columns(mode="gap") put each descent column at the MIDPOINT
+to the next same-row via. Two SoC vias 0.50 mm apart leave 0.25 mm at the
+midpoint, and a 0.20 mm via plus 0.10 mm MIPI clearance plus a 0.06 mm
+half-track needs 0.285 mm. Short by 0.035 mm at every pair, which is why nine
+violations sat at 0.090 mm and two at 0.070 mm -- and both of those are real
+defects, the second below even the 0.075 mm process floor.
 
-2. drc_classes.py READS THE TEXT REPORT, not the JSON, and counts
-   unconnected_items into ROUTING. Passed a JSON file it printed "0 violation(s)"
-   and I nearly published that. The real split is FAB 38 / ROUTING 897 of 935,
-   where 935 = 436 violations + 499 unconnected.
+Three attempted fixes, each measured rather than assumed:
 
-3. summarize_board.py CALLED EVERY NON-MICROVIA A THROUGH VIA, so the 40
-   blind/buried HDI barrels were reported as through holes -- a different
-   fabrication step and cost. Now three buckets: 376 microvia + 40 blind/buried
-   + 54 through. report_facts.py's regex expected the old two-key dict and was
-   updated with it, or it would have silently stopped finding the figures.
+  * mode="clear", a 0.10 mm lattice search for a column far enough from every
+    same-row via: 11 clearance violations -> 0, but only 5 of 10 lanes routed,
+    because pushing the column sideways puts it in a neighbour's finger column.
+  * mode="sx", the column exactly ON the lane's own SoC via, deleting the jog:
+    6 of 10 lanes and the clearance defects gone, but ONE new short, because
+    the two lanes of a pair share sx and their F.Cu->In4 barrel crosses the
+    In3 track the partner descends on.
+  * the fix that worked: keep mode="sx" and order each same-x pair ROW
+    DESCENDING, so the lower lane is placed first. D3P (y 20.47) then takes
+    In3, whose barrel stops at In3, and D3N (y 19.97) takes In4, whose barrel
+    crosses the now-empty In3.
 
-The report now states 436 violations, 714 open ratsnest links, 74 nets complete
-of 278, 10 of 20 MIPI lanes, and 268 truly dangling segments (kicad-cli caps
-that rule at 199 and cannot see the difference).
+Result: 10 of 20 lanes (unchanged), 424 violations (was 436), shorting_items 0,
+clearance 0. Also re-ran the floating-island removal on this board since it was
+routed from the pre-cleanup copy: 165 segments out, true dangling count 403 ->
+266, lanes intact, open ratsnest links 772 -> 716.
 
-Removed a duplicated counters paragraph that the previous report patch left
-behind: its end anchor matched an earlier occurrence of the same string than
-the block it was replacing, so the stale 752 / 40-of-275 text survived below
-the corrected text.
+Net classes and board rules were corrected in the previous commit; without that
+this measurement would have read 0.20 mm factory clearance and reported
+hundreds of phantom violations instead of these eleven real ones.
