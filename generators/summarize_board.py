@@ -8,9 +8,19 @@ fps = list(b.GetFootprints())
 tracks = list(b.GetTracks())
 seg = [t for t in tracks if t.Type() == pcbnew.PCB_TRACE_T]
 vias = [t for t in tracks if t.Type() == pcbnew.PCB_VIA_T]
-kinds = collections.Counter({"micro": 0, "thru": 0})
+kinds = collections.Counter({"micro": 0, "blind": 0, "thru": 0})
 for v in vias:
-    kinds["micro" if v.GetViaType() == pcbnew.VIATYPE_MICROVIA else "thru"] += 1
+    # THREE buckets, not two. The old test was "microvia or else thru", which
+    # silently reported the 40 blind/buried HDI barrels as through vias -- and
+    # a through via is a different fabrication step and a different cost, so
+    # that mislabelling overstated the drill cost of the board.
+    t = v.GetViaType()
+    if t == pcbnew.VIATYPE_MICROVIA:
+        kinds["micro"] += 1
+    elif t == pcbnew.VIATYPE_THROUGH:
+        kinds["thru"] += 1
+    else:
+        kinds["blind"] += 1
 spans = collections.Counter()
 for v in vias:
     # PCB_VIA has SetLayerPair but no getter in this pcbnew build; the

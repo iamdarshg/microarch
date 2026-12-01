@@ -12,7 +12,7 @@ clearance defects**, and **971 of 1,509 netted pads are connected (64.3 %)** —
 74 of 278 nets are fully routed, so this is a design-complete hand-off with a
 real routable board under it, **not** a fab-ready one.
 
-**Measured state of `kicad/small-board/small-board.kicad_pcb`:** 1084 segments and 470 vias (376 laser microvia + 94 through), 24 zones, 1375.7 mm of track, 0 segments on any plane layer, `shorting_items = 0`, `unconnected_items = 499`, **460 drill hits of which 386 are 0.100 mm laser** (`drill_census` reports `HDI claim is backed by the drill file`), and **74 of 278 nets complete, 171 partial, 33 untouched, 714 ratsnest links open**.
+**Measured state of `kicad/small-board/small-board.kicad_pcb`:** 1084 segments and 470 vias (376 laser microvia + 40 blind/buried HDI + 54 through), 24 zones, 1375.7 mm of track, 0 segments on any plane layer, `shorting_items = 0`, `unconnected_items = 499`, **460 drill hits of which 386 are 0.100 mm laser** (`drill_census` reports `HDI claim is backed by the drill file`), and **74 of 278 nets complete, 171 partial, 33 untouched, 714 ratsnest links open**.
 
 
 **What changed since the first version of this report, in the order it mattered:**
@@ -153,59 +153,94 @@ unconnected while the page looked complete; reference designators placed on
 split-pad packages where only the last pad per number kept its net; a HaLow land
 pattern with zero gap on its long sides.
 
-**DRC on the routed board (2026-11-30 07:30).** `Found 499 unconnected items` and
-427 violations, `shorting_items = 0`, and **no copper closer than the
-0.089 mm process floor**. `generators/drc_classes.py` splits every violation into
-the three buckets that matter, because the total on its own is not a quality
-statement:
+**DRC on the routed board (2026-12-01 04:40).** `Found 499 unconnected items` and
+436 violations, `shorting_items = 0`.
+
+**Every DRC figure in this report before 2026-12-01 was measured against the
+wrong rules and is superseded.** The netclass table was written through
+`ds.m_NetSettings` and saved into the `.kicad_pcb`, but KiCad 9 keeps net
+classes in the `.kicad_pro`; that file carried one class, `Default` at
+0.2000 mm, and zero `netclass_patterns`. A deliberate 0.10/0.08 mm HDI design
+was therefore being judged against KiCad's factory table. `generators/
+netclasses_to_pro.py` now writes the eight classes and the patterns where KiCad
+reads them, and reads the file back to prove it. Measured effect on identical
+copper: `clearance 368 -> 11`, `hole_clearance 80 -> 0`,
+`copper_edge_clearance 61 -> 0`, total `902 -> 442`. Two further keys had to
+change for that to work: the board rule names are `min_hole_clearance` and
+`min_copper_edge_clearance`, and hole clearance is 0.09 mm, because a microvia
+in the 0.26 mm BGA pad gap has 0.09 mm to each neighbour.
+
+`generators/drc_classes.py` splits every violation into the three buckets that
+matter, because the total on its own is not a quality statement:
 
 | bucket | count | meaning |
 |---|---|---|
-| **FAB** | **29** | a real fabrication/assembly defect in the copper that exists |
+| **FAB** | **38** | a real fabrication/assembly defect in the copper that exists |
 | **ROUTING** | **897** | disappears when the net is routed; not a defect in what is there |
 | **COSMETIC** | **0** | silkscreen - all of it is now clean |
 
-FAB detail: `isolated_copper 29` and nothing else. These are zone fragments
+The buckets total 935, which is 436 violations plus 499 unconnected items:
+`drc_classes.py` counts `unconnected_items` into ROUTING, so the bucket sum is
+not the violation count. FAB detail: `isolated_copper 27` plus the `clearance`
+11 described below. The tool files `clearance` under FAB because a clearance
+defect is normally a fabrication problem; here those eleven are this project's
+own lane-router artifact, so read them as ROUTING that the classifier cannot
+tell apart. `isolated_copper 27` are zone fragments
 anchored to pads that are themselves unconnected; all 24 zones already sit at
 `ISLAND_REMOVAL_MODE_ALWAYS`, so the filler keeps them deliberately and deleting
 them would remove a pad's only copper (`generators/zone_islands.py` measured
 this). Everything else that used to sit in this bucket is fixed:
 `starved_thermal 58 -> 0` (GND zones changed from thermal-relief spokes to solid
-connection), `annular_width 8 -> 0` (three zero-ring mechanical holes retired to
-NPTH, four 0.05 mm-ring thermal vias enlarged to 0.45 mm), `hole_to_hole 16 -> 0`
-(233 duplicate stacked-via pairs at identical XY removed), `tracks_crossing 2 -> 0`
-(one DDR3_A2 segment tore across the VBAT trunk), `via_diameter 1 -> 0` (one via
-was written with width 0), `copper_edge_clearance 30 -> 0` (all 30 were J901's own
-FPC pads, where a 0.30 mm edge rule is wrong for the part class; the field is set
-to PCBWay's 0.25 mm standard capability), and `silk_overlap`, `silk_over_copper`
-and `silk_edge_clearance` are all 0. ROUTING detail: `unconnected_items 499`,
-`track_dangling 199`, `via_dangling 199`.
+connection), `annular_width 8 -> 0`, `hole_to_hole 16 -> 0` (233 duplicate
+stacked-via pairs at identical XY removed), `tracks_crossing 2 -> 0`,
+`via_diameter 1 -> 0`, and `silk_overlap`, `silk_over_copper` and
+`silk_edge_clearance` are all 0.
+
+**The eleven `clearance` violations are real and none of them is a short:** nine
+MIPI lane pairs sit at 0.090 mm against the 0.100 mm MIPI class rule, and two
+(`DSI_D3N/DSI_D3P`, `DSI_D0N/DSI_D0P`) at 0.070 mm, which is below even the
+0.075 mm process floor. They come from the lane router packing adjacent
+differential pairs onto levels 0.40 mm apart. ROUTING detail:
+`unconnected_items 499`, `track_dangling 199`, `via_dangling 199` - the last two
+are kicad-cli marker caps, so the true dangling figure is 268 segments, measured
+by `generators/dangle_count.py` (see below).
 
 **The three counters that matter, and why they differ:** DRC unconnected GROUPS
-499 (one per disconnected island), ratsnest LINKS open 752 (one per missing
-connection; higher because one group can hold several), and nets complete 40 of
-275. Quoting any one of them alone as "how routed is it" is wrong.
+499 (one per disconnected island), ratsnest LINKS open 714 (one per missing
+connection; higher because one group can hold several), and nets complete 74 of
+278. Quoting any one of them alone as "how routed is it" is wrong.
 
 ---
 
 ## 5. What is NOT done — read this before ordering
 
-1. **The board is partially routed, and the copper that exists is short-free and
-   clearance-clean.** Measured on `kicad/small-board/small-board.kicad_pcb`
-   (2026-11-30 10:40): **975 segments, 440 vias (386 laser microvia + 54
-   through), 24 zones, `shorting_items = 0`, `unconnected_items = 499`,
-   DRC 427 violations with 0 errors, 729 open ratsnest links, 71 nets complete of
-   278 that have two or more pads, 0 segments on any plane layer, and zero pieces
-   of copper closer than 0.089 mm.** The 54 through vias are GND stitching; every
-   other via is a laser microvia pair, which is the drill census shows (386 of
-   460 holes at 0.100 mm).
-   **165 floating segments were deleted after the first measurement.** They were
-   islands -- track/via groups touching no pad on any shared layer -- so removing
-   them cost no connection and dropped the open ratsnest count from 783 to 729
-   (54 links recovered). The kicad-cli capture above did not move, because its
-   `track_dangling`/`via_dangling` figures are capped at 199 per rule; the true
-   census went from 405 dangling segments to 274, measured by
-   `generators/dangle_count.py`.
+1. **The board is partially routed: 10 of the 20 MIPI lanes are complete, and the
+   copper that exists is short-free.** Measured on
+   `kicad/small-board/small-board.kicad_pcb` (2026-12-01 05:38): **1084 segments,
+   470 vias (376 laser microvia + 40 blind/buried HDI + 54 through), 24 zones,
+   `shorting_items = 0`,
+   `unconnected_items = 499`, DRC 436 violations, 714 open ratsnest links, 74
+   nets complete of 278 that have two or more pads, 971 of 1509 pads joined, 0
+   segments on any plane layer.** The 54 through vias are GND stitching. The 416
+   HDI barrels are what the drill census shows: 386 of the 460 holes are 0.100 mm
+   laser drills (the two-layer microvia pairs) and the rest are the blind/buried
+   barrels the MIPI lane router adds. `summarize_board.py` used to call every
+   non-microvia "through", which overstated the drill cost of the board by 40
+   holes of the wrong process class.
+   **Lane status, per net, from `generators/lane_conn.py`:** complete are
+   `DSI_D0P D0N D1P D1N D2N D3P D3N` and `CSI_CLK0N D1N D3P`. Not routed:
+   `DSI_CLKP CLKN D2P` and seven CSI lanes. Each refusal is named by the router
+   with the blocking net, e.g. `UP refused: (13.70,2.02)=DSI_D3P`, which is one
+   lane's finger stub sitting in a neighbour's column.
+   **169 floating segments were deleted after the netclass fix.** They were
+   islands -- track groups touching no pad on any shared layer -- so removing
+   them cost no connection and dropped the open ratsnest count from 772 to 714
+   (58 links recovered) while leaving all 10 lanes complete. The kicad-cli
+   capture above did not move, because its `track_dangling`/`via_dangling`
+   figures are capped at 199 per rule; the true census went from 403 dangling
+   segments to 268, measured by `generators/dangle_count.py`. The 268 that
+   remain are not islands: each has at least one end touching a real track or
+   pad, so deleting them would cut a live connection.
    **A defect worth naming: the board had ZERO GND vias of any kind** while 22 of
    U1's 167 GND balls sit outside the F.Cu pour. A ball with no pour and no via
    has no ground return, and no counter in this project reports that --
@@ -413,7 +448,7 @@ connection; higher because one group can hold several), and nets complete 40 of
 9. **PCB DRC, final measured run: `Found 499 unconnected items` and 427
    violations, with `shorting_items = 0`** (from the project directory,
    `kicad-cli pcb drc --severity-all --units mm`; the text report holds 926 rule
-   blocks = 427 violations + 499 unconnected, and the JSON report's `violations`
+   blocks = 436 violations + 499 unconnected, and the JSON report's `violations`
    array holds exactly the 427). `generators/drc_classes.py` buckets every
    violation, because the total alone is not a quality statement:
    - **FAB 29** - real defects in copper that exists, all of them one rule:

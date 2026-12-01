@@ -32,12 +32,13 @@ def facts():
     f = {}
     s = run("summarize_board.py", os.path.join(ROOT, "kicad", "small-board",
                                                "small-board.kicad_pcb"))
-    m = re.search(r"tracks (\d+) segments (\d+) vias (\d+) \{'micro': (\d+), 'thru': (\d+)\}", s)
+    m = re.search(r"tracks (\d+) segments (\d+) vias (\d+) \{'micro': (\d+), 'blind': (\d+), 'thru': (\d+)\}", s)
     if m:
         f["segments"] = int(m.group(2))
         f["vias"] = int(m.group(3))
         f["micro"] = int(m.group(4))
-        f["thru"] = int(m.group(5))
+        f["blind"] = int(m.group(5))
+        f["thru"] = int(m.group(6))
     m = re.search(r"zones (\d+)", s)
     if m:
         f["zones"] = int(m.group(1))
@@ -120,7 +121,8 @@ def main(argv):
                               text, count=1)
     para = (
         "**Measured state of `kicad/small-board/small-board.kicad_pcb`:** "
-        "{segments} segments and {vias} vias ({micro} laser microvia + {thru} through), "
+        "{segments} segments and {vias} vias ({micro} laser microvia + {blind} "
+        "blind/buried HDI + {thru} through), "
         "{zones} zones, {length_mm:.1f} mm of track, {plane_segments} segments on any "
         "plane layer, `shorting_items = 0`, `unconnected_items = 499`, "
         "**{holes} drill hits of which {laser} are 0.100 mm laser** "

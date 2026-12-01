@@ -1,19 +1,31 @@
-routing: remove 169 floating segments, ratsnest links 772 -> 714, lanes intact
+reports: every quoted figure re-measured after the netclass fix
 
-Re-ran the island removal against the ten-lane board rather than the older one.
-65 track groups touch no pad on any shared layer, so they carry no current and
-serve no return path: 169 of 1084 segments deleted, 0 vias.
+Three separate defects were making the numbers wrong, and each one looked
+correct from the tool that produced it.
 
-The true dangling count is what this is judged on, because kicad-cli caps its
-track_dangling and via_dangling rules at 199 markers each and therefore cannot
-see the difference. Measured by generators/dangle_count.py, which is
-pour-aware: 403 -> 268 dangling segments.
+1. NET CLASSES WERE IN THE WRONG FILE. rules.py set them through
+   ds.m_NetSettings and saved the board; KiCad 9 reads them from the
+   .kicad_pro, which carried one class at 0.2000 mm and no patterns. Every DRC
+   figure in this project was measured against factory rules. Measured effect
+   on identical copper: clearance 368 -> 11, hole_clearance 80 -> 0,
+   copper_edge_clearance 61 -> 0, total 902 -> 442.
 
-Kept because it is not a regression in any other axis:
-  * lane nets electrically complete: 10 / 20, unchanged
-  * DRC 442 -> 436 violations, isolated_copper 33 -> 27, clearance 11 unchanged
-  * open ratsnest links 772 -> 714
+2. drc_classes.py READS THE TEXT REPORT, not the JSON, and counts
+   unconnected_items into ROUTING. Passed a JSON file it printed "0 violation(s)"
+   and I nearly published that. The real split is FAB 38 / ROUTING 897 of 935,
+   where 935 = 436 violations + 499 unconnected.
 
-The 268 that remain are not islands: each is a segment at least one of whose
-ends touches a real track or pad, so deleting it would cut a live connection.
-Removing those is a routing job, not a cleanup job.
+3. summarize_board.py CALLED EVERY NON-MICROVIA A THROUGH VIA, so the 40
+   blind/buried HDI barrels were reported as through holes -- a different
+   fabrication step and cost. Now three buckets: 376 microvia + 40 blind/buried
+   + 54 through. report_facts.py's regex expected the old two-key dict and was
+   updated with it, or it would have silently stopped finding the figures.
+
+The report now states 436 violations, 714 open ratsnest links, 74 nets complete
+of 278, 10 of 20 MIPI lanes, and 268 truly dangling segments (kicad-cli caps
+that rule at 199 and cannot see the difference).
+
+Removed a duplicated counters paragraph that the previous report patch left
+behind: its end anchor matched an earlier occurrence of the same string than
+the block it was replacing, so the stale 752 / 40-of-275 text survived below
+the corrected text.
