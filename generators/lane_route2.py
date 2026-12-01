@@ -762,7 +762,16 @@ def emit(board, e, pl, nm):
         track(pl["up"][-1][0], pl["up"][-1][1], fx, y, ul)
     via(fx, y, ul, H_LAYER)
     track(fx, y, cx, y, H_LAYER)
-    via(cx, y, dl, H_LAYER)
+    # A VIA IS A LAYER CHANGE. When the lane descends on In4 and the horizontal
+    # run is also on In4 there is no change to make, and writing the via anyway
+    # produced a barrel whose top and bottom layer are both In4 -- three of them
+    # on the shipped board (DSI_D0N, DSI_D1P, DSI_D3N). Such a via is not a via:
+    # no fab can drill it and KiCad does not flag it, because every via rule
+    # tests the barrel between two DIFFERENT layers. Found by
+    # generators/bad_vias.py, which compares the two ends rather than trusting
+    # DRC.
+    if dl != H_LAYER:
+        via(cx, y, dl, H_LAYER)
     if pl["down"]:
         track(cx, y, pl["down"][0][0], pl["down"][0][1], dl)
     for a, b in zip(pl["down"], pl["down"][1:]):

@@ -1,30 +1,20 @@
-schematic: remove the one ERC error (redundant PWR_FLAG on VBAT)
+routing: remove three vias whose two ends are the same copper layer
 
-The ERC report carried exactly one error: U402 pin 13 (BAT) and #FLG004 both
-typed "Power output" on the VBAT net. A PWR_FLAG exists to declare a net driven
-when nothing else drives it, and the charger's BAT pin already does, so the flag
-was redundant rather than protective.
+A via is a layer change. Three on the board had top layer == bottom layer, both
+In4: DSI_D0N at (7.470, 23.000), DSI_D1P at (6.970, 23.800), DSI_D3N at
+(5.470, 21.000). No fab can drill that, and KiCad never flagged it, because
+every via rule tests the barrel between two DIFFERENT layers.
 
-Removing it took the flag block on sheet 01 from four entries to three, and left
-the other three alone because they are the real cases: GND (driven by nothing by
-definition), VCC_DDR and VCC_1V8 (both rails sit across their buck inductor, so
-no pin drives them).
+Cause: lane_route2.emit() unconditionally wrote a via at the descent point even
+when the descent layer and the horizontal layer were both In4. Fixed at source
+with `if dl != H_LAYER`, and the three already on the board removed by
+generators/drop_bad_vias.py.
 
-ERC: 1 error / 362 warnings -> 0 errors / 360 warnings. The remaining warnings
-are all catalogued: pin_to_pin 334 (easyeda2kicad types vendor pins
-"unspecified"), lib_symbol_issues 13 and footprint_link_issues 8 (kicad-cli
-loads a schematic standalone and ignores the project library table -- proven by
-re-running from the project directory with a generated fp-lib-table), and
-global_label_dangling 5.
+They were harmless to connectivity -- the In4 horizontal and the In4 down-leg
+already meet at that point -- which is why the lanes still report 10 of 20 and
+DRC stays at 424 violations, 0 shorts, 0 clearance. Vias 470 -> 467, so 3 of
+the 40 blind/buried barrels were not barrels at all, which matters because the
+HDI drill count is quoted in the fab notes.
 
-Rebuilt all 15 sheets, renumbered power references (280 #PWR, 5 #FLG, 564
-tokens, 0 duplicates), re-verified the netlist (311 nets, 1600 nodes, 322 parts,
-0 single-node nets, 0 unwired pins), regenerated the BOM (91 lines, 322 parts,
-INR 7904) and the fab package.
-
-Also added generators/erc_census.py: ERC JSON nests violations under "sheets",
-not at the top level like the DRC report, so reading it the DRC way raises
-KeyError and looks like zero violations. And generators/flag_nets.py, which
-maps each PWR_FLAG to the net it actually touches -- necessary because the ERC
-report names the flag and the sheet of the VIOLATION, which are different
-sheets, and I spent a cycle looking for FLG004 on sheet 04 where no flag exists.
+generators/bad_vias.py is the check that found them: it compares TopLayer() to
+BottomLayer() across the depth map rather than trusting DRC.

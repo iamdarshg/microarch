@@ -12,7 +12,7 @@ clearance defects**, and **970 of 1,509 netted pads are connected (64.3 %)** —
 73 of 278 nets are fully routed, so this is a design-complete hand-off with a
 real routable board under it, **not** a fab-ready one.
 
-**Measured state of `kicad/small-board/small-board.kicad_pcb`:** 1070 segments and 470 vias (376 laser microvia + 40 blind/buried HDI + 54 through), 24 zones, 1466.0 mm of track, 0 segments on any plane layer, `shorting_items = 0`, `unconnected_items = 499`, **490 drill hits of which 416 are 0.100 mm laser** (`drill_census` reports `HDI claim is backed by the drill file`), and **73 of 278 nets complete, 172 partial, 33 untouched, 716 ratsnest links open**.
+**Measured state of `kicad/small-board/small-board.kicad_pcb`:** 1070 segments and 467 vias (376 laser microvia + 37 blind/buried HDI + 54 through), 24 zones, 1466.0 mm of track, 0 segments on any plane layer, `shorting_items = 0`, `unconnected_items = 499`, **490 drill hits of which 416 are 0.100 mm laser** (`drill_census` reports `HDI claim is backed by the drill file`), and **73 of 278 nets complete, 172 partial, 33 untouched, 716 ratsnest links open**.
 
 
 **What changed since the first version of this report, in the order it mattered:**
@@ -218,11 +218,11 @@ connection; higher because one group can hold several), and nets complete 73 of
 1. **The board is partially routed: 10 of the 20 MIPI lanes are complete, and the
    copper that exists is short-free.** Measured on
    `kicad/small-board/small-board.kicad_pcb` (2026-12-01 06:44): **1070 segments,
-   470 vias (376 laser microvia + 40 blind/buried HDI + 54 through), 24 zones,
+   467 vias (376 laser microvia + 37 blind/buried HDI + 54 through), 24 zones,
    `shorting_items = 0`,
    `unconnected_items = 499`, DRC 424 violations, 716 open ratsnest links, 73
    nets complete of 278 that have two or more pads, 970 of 1509 pads joined, 0
-   segments on any plane layer.** The 54 through vias are GND stitching. The 416
+   segments on any plane layer.** The 54 through vias are GND stitching. The 413
    HDI barrels are what the drill census shows: 416 of the 490 holes are 0.100 mm
    laser drills (the two-layer microvia pairs) and the rest are the blind/buried
    barrels the MIPI lane router adds. `summarize_board.py` used to call every
