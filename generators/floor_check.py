@@ -42,30 +42,54 @@ def main():
     print("board %.2f x %.2f mm\n" % (bx1 - bx0, by1 - by0))
 
     box = {}
+    side_of = {}
     outside = []
     for f in b.GetFootprints():
         r = CY.court(f)
         if r is None:
             continue
         box[f.GetReference()] = r
+        side_of[f.GetReference()] = "B" if f.IsFlipped() else "F"
         if (r[0] < bx0 - 1e-6 or r[1] < by0 - 1e-6 or
                 r[2] > bx1 + 1e-6 or r[3] > by1 + 1e-6):
             outside.append(f.GetReference())
 
-    # 1. courtyard overlaps
+    # 1. courtyard overlaps, PER SIDE.
+    #
+    # KiCad's courtyards_overlap rule only ever compares parts on the SAME side,
+    # and so must this. Comparing every pair regardless of side reported 328
+    # "overlaps" on a board whose actual same-side count is far lower: C101 is on
+    # the FRONT and its two "colliders" U601 and U501 are on the BACK, which is
+    # ordinary double-sided assembly, not a defect. Confirmed on the saved board
+    # with generators/why_board_overlap.py (C101 front 9.35..11.36 vs U601 back
+    # 1.11..13.16 -- a real 2D overlap of two parts that never share a face).
     refs = sorted(box)
     bad = []
     for i, a in enumerate(refs):
         for c in refs[i + 1:]:
+            if side_of[a] != side_of[c]:
+                continue
             if CY.overlaps(box[a], box[c]):
-                bad.append((a, c))
-    print("1. courtyard overlaps: %d" % len(bad))
-    for a, c in bad[:15]:
-        print("     %-7s %-7s" % (a, c))
+                bad.append((a, c, side_of[a]))
+    print("1. courtyard overlaps (same side): %d" % len(bad))
+    for a, c, sd in bad[:15]:
+        print("     %-7s %-7s  %s" % (a, c, sd))
 
-    # 2 / 5. inside vs outside the outline
-    print("2+5. outside Edge.Cuts: %d  %s"
-          % (len(outside), ", ".join(outside[:20]) if outside else ""))
+    # 2 / 5. inside vs outside the outline.
+    #
+    # A part PARKED IN THE TRAY is outside the outline ON PURPOSE -- the user
+    # asked for exactly that (m17783 "before routing open in kicad once all the
+    # components you can place are placed within the outlines and the others are
+    # outside board outlines for me to place", m17746 "if you want me to place
+    # something i need you put those outside the outline"). So the tray is a
+    # PASS with its contents named, not a failure; only a part sitting slightly
+    # over the edge (inside the tray margin) is a real error.
+    tray = [r for r in outside if box[r][0] > bx1 + 1.0]
+    straddling = [r for r in outside if r not in tray]
+    print("2+5. parked in the tray (outside the outline, as requested): %d  %s"
+          % (len(tray), ", ".join(sorted(tray)) if tray else "none"))
+    print("     straddling the board edge (a real error): %d  %s"
+          % (len(straddling), ", ".join(sorted(straddling)) if straddling else "none"))
 
     # 3. USB-C at the bottom edge, centred
     if "J401" in box:
@@ -95,9 +119,9 @@ def main():
         print("   same side as U1 (%s): %s" % (side["U1"], ", ".join(same)))
         print("   opposite           : %s" % (", ".join(other) or "none"))
 
-    ok = (not bad and not outside)
-    print("\n%s" % ("PASS: floorplan satisfies its hard constraints" if ok
-                    else "FAIL: see 1/2/5 above"))
+    ok = (not bad and not straddling)
+    print("\n%s" % ("PASS: floorplan satisfies its hard constraints"
+                    if ok else "FAIL: see 1 or 2+5 above"))
     return 0 if ok else 1
 
 

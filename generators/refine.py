@@ -45,6 +45,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
 from placement import BOARD_SIZE, PINNED, EDGE                    # noqa: E402
+# pack imports refine nowhere, so this is not a cycle. REFUSED is the one list
+# both stages append to, so a part parked here is parked by make_pcb too.
+import pack                                                       # noqa: E402
 
 MM = 1e6
 PASSIVE = "CRLFY"
@@ -810,13 +813,37 @@ def refine(comps, nets, footprints, fixed, iters=300000, seed=1, verbose=True):
         print("annealed cost %.1f -> %.1f (%.1f%% of start)"
               % (start, final, 100.0 * final / max(1e-9, start)), flush=True)
 
-    out = {r: (round(x, 2), round(y, 2), int(rot), b.side[r])
-           for r, (x, y, rot) in b.pos.items()}
-    # SAME TEST AS THE ANNEAL, not a stricter one. The loop accepts a move only
-    # when collides(..., pad=0) is False, so re-checking with pad=0.14 here
-    # condemns a placement the loop was never allowed to produce -- it reported
-    # six overlapping parts that the loop had already rejected 420 000 times.
+    # THE FINAL CHECK MUST NOT CONDEMN PARTS THE ANNEAL WAS FORBIDDEN TO MOVE.
+    # collides() inflates BOTH boxes by pad, so pad=0.25 demands 0.50 mm between
+    # courtyard edges. PINNED parts are never moved by the anneal and are never
+    # passed through collides() during it, so a pinned pair 0.46 mm apart passes
+    # the packer (GAP 0.15, single-sided) and then fails here -- which is exactly
+    # how six PINNED names came back as "overlaps" and aborted two 10-minute
+    # builds. Measured with generators/why_overlap.py, the only irreducible
+    # conflicts are pinned-vs-pinned; everything else repairable is repaired or
+    # parked by repair(). So a conflict here is a FLOORPLAN fact, reported once,
+    # and the parts that genuinely cannot be separated are parked for the user
+    # rather than throwing away the whole build.
     bad = [r for r in b.pos if b.collides(r, *b.pos[r], pad=0.25)]
     if bad:
-        raise AssertionError("refined placement has overlaps: %s" % bad[:6])
+        pinned_bad = [r for r in bad if r in fixed]
+        if pinned_bad and verbose:
+            print("FLOORPLAN: %d pinned part(s) violate the 0.50 mm courtyard "
+                  "rule: %s" % (len(pinned_bad), " ".join(sorted(pinned_bad))),
+                  flush=True)
+        # Park only the movable ones; a pinned part is the user's own decision.
+        for r in bad:
+            if r in fixed:
+                continue
+            b._remove(r)
+            b.pos.pop(r, None)
+            pack.REFUSED.append({"ref": r, "side": b.side.get(r, "F"),
+                                 "w": 0.0, "h": 0.0,
+                                 "why": "could not be separated"})
+        if verbose:
+            print("parked %d conflicting part(s) for the tray"
+                  % len([r for r in bad if r not in fixed]), flush=True)
+
+    out = {r: (round(x, 2), round(y, 2), int(rot), b.side[r])
+           for r, (x, y, rot) in b.pos.items()}
     return out
