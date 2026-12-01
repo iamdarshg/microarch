@@ -11799,7 +11799,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "66cf5bd9-2674-5459-8b4e-b936dd48e637")
-		(property "Reference" "#PWR001"
+		(property "Reference" "#PWR248"
 			(at 110.49 241.3 0)
 			(effects
 				(font
@@ -11849,7 +11849,7 @@
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/11_audio.kicad_sch"
-					(reference "#PWR001")
+					(reference "#PWR248")
 					(unit 1)
 				)
 			)
@@ -11874,7 +11874,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "3a4a27d7-2ee6-537c-8aa9-543c49165a5d")
-		(property "Reference" "#PWR002"
+		(property "Reference" "#PWR249"
 			(at 148.59 248.92 0)
 			(effects
 				(font
@@ -11924,7 +11924,7 @@
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/11_audio.kicad_sch"
-					(reference "#PWR002")
+					(reference "#PWR249")
 					(unit 1)
 				)
 			)
@@ -11949,7 +11949,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "c94a75ea-9b39-542e-985a-3c60b00ef916")
-		(property "Reference" "#PWR003"
+		(property "Reference" "#PWR250"
 			(at 148.59 238.76 0)
 			(effects
 				(font
@@ -11999,7 +11999,7 @@
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/11_audio.kicad_sch"
-					(reference "#PWR003")
+					(reference "#PWR250")
 					(unit 1)
 				)
 			)
@@ -12024,7 +12024,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "58cc9b2b-6930-52e3-9747-d1f88a9e4725")
-		(property "Reference" "#PWR004"
+		(property "Reference" "#PWR251"
 			(at 129.54 261.62 0)
 			(effects
 				(font
@@ -12074,7 +12074,7 @@
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/11_audio.kicad_sch"
-					(reference "#PWR004")
+					(reference "#PWR251")
 					(unit 1)
 				)
 			)
@@ -12368,7 +12368,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "8427f203-c554-5f98-a1e6-767dd26742aa")
-		(property "Reference" "#PWR005"
+		(property "Reference" "#PWR252"
 			(at 320.04 226.06 0)
 			(effects
 				(font
@@ -12418,7 +12418,7 @@
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/11_audio.kicad_sch"
-					(reference "#PWR005")
+					(reference "#PWR252")
 					(unit 1)
 				)
 			)
@@ -12663,7 +12663,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "18196c94-aa38-5f36-859b-f6cfde2e02de")
-		(property "Reference" "#PWR006"
+		(property "Reference" "#PWR253"
 			(at 396.24 226.06 0)
 			(effects
 				(font
@@ -12713,7 +12713,7 @@
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/11_audio.kicad_sch"
-					(reference "#PWR006")
+					(reference "#PWR253")
 					(unit 1)
 				)
 			)
@@ -12838,7 +12838,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "439c3c14-51e7-5764-a4c6-a4f1c5591059")
-		(property "Reference" "#PWR007"
+		(property "Reference" "#PWR254"
 			(at 424.18 226.06 0)
 			(effects
 				(font
@@ -12888,7 +12888,7 @@
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/11_audio.kicad_sch"
-					(reference "#PWR007")
+					(reference "#PWR254")
 					(unit 1)
 				)
 			)
@@ -13037,7 +13037,8 @@
 		)
 		(uuid "d9d36a53-04b2-58fb-b2f8-24212b7385ad")
 	)
-	(label "SPK_P"
+	(global_label "SPK_P"
+		(shape input)
 		(at 350.52 318.77 180)
 		(effects
 			(font
@@ -13057,7 +13058,8 @@
 		)
 		(uuid "4a8ac83d-b757-5b6d-ae60-0853a9ddb835")
 	)
-	(label "SPK_N"
+	(global_label "SPK_N"
+		(shape input)
 		(at 350.52 321.31 180)
 		(effects
 			(font
@@ -13086,7 +13088,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "d6017938-53b7-549b-9440-6c59f42c811f")
-		(property "Reference" "#PWR008"
+		(property "Reference" "#PWR255"
 			(at 363.22 335.28 0)
 			(effects
 				(font
@@ -13136,7 +13138,7 @@
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/11_audio.kicad_sch"
-					(reference "#PWR008")
+					(reference "#PWR255")
 					(unit 1)
 				)
 			)
@@ -13161,7 +13163,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "a1d67068-6b21-50e4-bcd5-6f0e526d1348")
-		(property "Reference" "#PWR009"
+		(property "Reference" "#PWR256"
 			(at 363.22 317.5 0)
 			(effects
 				(font
@@ -13211,7 +13213,7 @@
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/11_audio.kicad_sch"
-					(reference "#PWR009")
+					(reference "#PWR256")
 					(unit 1)
 				)
 			)
@@ -13406,7 +13408,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "d1098fd5-4143-5098-8e43-3f86c4059446")
-		(property "Reference" "#PWR010"
+		(property "Reference" "#PWR257"
 			(at 118.11 350.52 0)
 			(effects
 				(font
@@ -13456,7 +13458,7 @@
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/11_audio.kicad_sch"
-					(reference "#PWR010")
+					(reference "#PWR257")
 					(unit 1)
 				)
 			)
@@ -13481,7 +13483,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "84d8439f-d3a6-5c40-9d69-430f8193fc06")
-		(property "Reference" "#PWR011"
+		(property "Reference" "#PWR258"
 			(at 118.11 353.06 0)
 			(effects
 				(font
@@ -13531,7 +13533,7 @@
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/11_audio.kicad_sch"
-					(reference "#PWR011")
+					(reference "#PWR258")
 					(unit 1)
 				)
 			)
@@ -13749,7 +13751,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "8c9f5e0b-e055-50cf-8390-b579c1328312")
-		(property "Reference" "#PWR012"
+		(property "Reference" "#PWR259"
 			(at 299.72 331.47 0)
 			(effects
 				(font
@@ -13799,7 +13801,7 @@
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/11_audio.kicad_sch"
-					(reference "#PWR012")
+					(reference "#PWR259")
 					(unit 1)
 				)
 			)
@@ -13924,7 +13926,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "831a26c8-2ad0-5eda-b4c2-91c814d462ed")
-		(property "Reference" "#PWR013"
+		(property "Reference" "#PWR260"
 			(at 336.55 331.47 0)
 			(effects
 				(font
@@ -13974,7 +13976,7 @@
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/11_audio.kicad_sch"
-					(reference "#PWR013")
+					(reference "#PWR260")
 					(unit 1)
 				)
 			)

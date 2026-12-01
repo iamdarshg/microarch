@@ -48,9 +48,9 @@ real routable board under it, **not** a fab-ready one.
 |---|---|---|
 | KiCad project | `kicad/small-board/small-board.kicad_pro` | 13 sheets + root, opens in KiCad 9.0.7 |
 | Schematic PDF | `fab/schematic/small-board-schematic.pdf` | renders, all sheets A2 |
-| ERC | — | **0 errors**, 259 warnings (all catalogued, see §5) |
-| Netlist | `%TEMP%\proj.net` | 296 nets, 313 components, **0 single-node nets, 0 unwired pins** |
-| PCB | `kicad/small-board/small-board.kicad_pcb` | placed, 4 GND zones poured, **0 pads outside outline** |
+| ERC | — | **0 errors**, 360 warnings (all catalogued, see §5) |
+| Netlist | `work/root.net` | 311 nets, 322 components, **0 single-node nets, 0 unwired pins** |
+| PCB | `kicad/small-board/small-board.kicad_pcb` | placed, 24 zones poured, **0 pads outside outline** |
 | Stackup / impedance | `docs/stackup-and-impedance.md` | 8 layers, 1.60 mm, symmetric, 50/90/100 Ω table |
 | Fab notes | `docs/fab-notes.md` | HDI mandatory, via fill/cap, MSL3, assembly counts |
 | Routing plan | `docs/routing-plan.md` | net priorities, length targets **labelled ours** |
@@ -353,13 +353,18 @@ connection; higher because one group can hold several), and nets complete 73 of
    in `docs/routing-plan.md` are self-derived and labelled as such.
 3. **No signal-integrity simulation and no coupon measurement.** The impedance
    table is arithmetic from the stackup.
-4. **259 ERC warnings remain**, all in three catalogued classes: `pin_to_pin` 252
+4. **360 ERC warnings remain and there are no errors.** All five classes are
+   catalogued and none is a connectivity defect: `pin_to_pin` 334
    (easyeda2kicad types most vendor pins `unspecified`, so ERC compares
-   "unspecified to unspecified"), `lib_symbol_issues` 5 (kicad-cli loads a
+   "unspecified to unspecified" and reports every such junction),
+   `lib_symbol_issues` 13 and `footprint_link_issues` 8 (kicad-cli loads a
    schematic standalone and never consults the project table — proven by
    re-running ERC from the project directory with a generated `fp-lib-table` and
-   getting the identical count), `global_label_dangling` 2 (`UART0_TX_M0` /
-   `UART0_RX_M0` leave sheet 01 for test pads).
+   getting the identical count), and `global_label_dangling` 5 (`UART0_TX_M0` /
+   `UART0_RX_M0` leave sheet 01 for test pads, and the IMU bus leaves sheet 15).
+   The single ERC error this project carried — `U402.13 BAT` colliding with a
+   redundant `PWR_FLAG` on `VBAT`, both typed `power_out` — was fixed by
+   deleting the flag, since the charger pin is the net's real driver.
 5. **Sheet 09 (DSI) has no vendor reference.** The 30-pin FPC pinout is ours; the
    EVB's P18 sheet is a 68 KB placeholder (≈3,190 ASCII runs against 4,700–18,200
    on real sheets). Same for sheet 13.

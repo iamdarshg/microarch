@@ -1,35 +1,30 @@
-routing: zero clearance violations and zero shorts, 10 of 20 lanes, DRC 424
+schematic: remove the one ERC error (redundant PWR_FLAG on VBAT)
 
-All eleven clearance violations were one arithmetic mistake in the lane
-router's column choice, and finding it took three separate measurements
-because each obvious fix traded one defect for another.
+The ERC report carried exactly one error: U402 pin 13 (BAT) and #FLG004 both
+typed "Power output" on the VBAT net. A PWR_FLAG exists to declare a net driven
+when nothing else drives it, and the charger's BAT pin already does, so the flag
+was redundant rather than protective.
 
-The mistake: land_columns(mode="gap") put each descent column at the MIDPOINT
-to the next same-row via. Two SoC vias 0.50 mm apart leave 0.25 mm at the
-midpoint, and a 0.20 mm via plus 0.10 mm MIPI clearance plus a 0.06 mm
-half-track needs 0.285 mm. Short by 0.035 mm at every pair, which is why nine
-violations sat at 0.090 mm and two at 0.070 mm -- and both of those are real
-defects, the second below even the 0.075 mm process floor.
+Removing it took the flag block on sheet 01 from four entries to three, and left
+the other three alone because they are the real cases: GND (driven by nothing by
+definition), VCC_DDR and VCC_1V8 (both rails sit across their buck inductor, so
+no pin drives them).
 
-Three attempted fixes, each measured rather than assumed:
+ERC: 1 error / 362 warnings -> 0 errors / 360 warnings. The remaining warnings
+are all catalogued: pin_to_pin 334 (easyeda2kicad types vendor pins
+"unspecified"), lib_symbol_issues 13 and footprint_link_issues 8 (kicad-cli
+loads a schematic standalone and ignores the project library table -- proven by
+re-running from the project directory with a generated fp-lib-table), and
+global_label_dangling 5.
 
-  * mode="clear", a 0.10 mm lattice search for a column far enough from every
-    same-row via: 11 clearance violations -> 0, but only 5 of 10 lanes routed,
-    because pushing the column sideways puts it in a neighbour's finger column.
-  * mode="sx", the column exactly ON the lane's own SoC via, deleting the jog:
-    6 of 10 lanes and the clearance defects gone, but ONE new short, because
-    the two lanes of a pair share sx and their F.Cu->In4 barrel crosses the
-    In3 track the partner descends on.
-  * the fix that worked: keep mode="sx" and order each same-x pair ROW
-    DESCENDING, so the lower lane is placed first. D3P (y 20.47) then takes
-    In3, whose barrel stops at In3, and D3N (y 19.97) takes In4, whose barrel
-    crosses the now-empty In3.
+Rebuilt all 15 sheets, renumbered power references (280 #PWR, 5 #FLG, 564
+tokens, 0 duplicates), re-verified the netlist (311 nets, 1600 nodes, 322 parts,
+0 single-node nets, 0 unwired pins), regenerated the BOM (91 lines, 322 parts,
+INR 7904) and the fab package.
 
-Result: 10 of 20 lanes (unchanged), 424 violations (was 436), shorting_items 0,
-clearance 0. Also re-ran the floating-island removal on this board since it was
-routed from the pre-cleanup copy: 165 segments out, true dangling count 403 ->
-266, lanes intact, open ratsnest links 772 -> 716.
-
-Net classes and board rules were corrected in the previous commit; without that
-this measurement would have read 0.20 mm factory clearance and reported
-hundreds of phantom violations instead of these eleven real ones.
+Also added generators/erc_census.py: ERC JSON nests violations under "sheets",
+not at the top level like the DRC report, so reading it the DRC way raises
+KeyError and looks like zero violations. And generators/flag_nets.py, which
+maps each PWR_FLAG to the net it actually touches -- necessary because the ERC
+report names the flag and the sheet of the VIOLATION, which are different
+sheets, and I spent a cycle looking for FLG004 on sheet 04 where no flag exists.

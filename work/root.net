@@ -1,7 +1,7 @@
 (export (version "E")
   (design
     (source "D:\\CodeProjects\\small-board\\kicad\\small-board\\small-board.kicad_sch")
-    (date "2026-11-29T20:44:05+0530")
+    (date "2026-12-01T07:43:52+0530")
     (tool "Eeschema 9.0.7")
     (sheet (number "1") (name "/") (tstamps "/")
       (title_block

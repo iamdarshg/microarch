@@ -109,7 +109,6 @@ def build(sch):
         ("GND", "reference - driven by nothing and by definition"),
         ("VCC_DDR", "RK809 BUCK3, rail is across L303"),
         ("VCC_1V8", "RK809 BUCK5, rail is across L305"),
-        ("VBAT", "battery behind the 10m R419 shunt"),
     )
     for _i, (_net, _why) in enumerate(_flags):
         _fx = snap(46.0 + _i * 23.0)

@@ -1072,7 +1072,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "63d3cc8b-33fb-5f9c-bca4-073fe76351fb")
-		(property "Reference" "#FLG005"
+		(property "Reference" "#FLG004"
 			(at 37.465 379.73 90)
 			(effects
 				(font
@@ -1122,7 +1122,7 @@
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/07_halow.kicad_sch"
-					(reference "#FLG005")
+					(reference "#FLG004")
 					(unit 1)
 				)
 			)
@@ -1180,7 +1180,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "05ea9ca4-ad52-5734-b2db-b72e18ca6d56")
-		(property "Reference" "#FLG006"
+		(property "Reference" "#FLG005"
 			(at 67.945 379.73 90)
 			(effects
 				(font
@@ -1230,7 +1230,7 @@
 		(instances
 			(project "small-board"
 				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/07_halow.kicad_sch"
-					(reference "#FLG006")
+					(reference "#FLG005")
 					(unit 1)
 				)
 			)
