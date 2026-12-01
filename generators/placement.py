@@ -56,112 +56,136 @@ GAP = 0.15           # courtyard-to-courtyard spacing
 # the SoC and produced collisions every time, because the courtyards (12.4 mm
 # square AP6256, 13.6 mm square RK3562, 17.1 x 12.6 HaLow) are far larger than
 # the package names imply.
+# ---------------------------------------------------------------------------
+# FLOORPLAN (user-specified 2026-12-01, and independently what the pins demand)
+#
+# The user's instruction: "ddr and soc are one chip and the others scramble
+# around it. the usb-c is fixed at the bottom centre and the soc and ddr are
+# fixed at the top-middle centre."
+#
+# That is also the only placement the package supports. Every DDR3 ball on the
+# RK3562 sits on the TOP edge of the die -- measured band y -6.50..-3.90 across
+# the full 13 mm width (generators/pin_geography.py) -- so the two DRAMs must be
+# above the SoC. Measured before this change, with an annealer free to trade:
+#   U1 to U201 edge gap 10.05 mm   (empty board between them)
+#   U1 to U601 edge gap  0.30 mm   (the Wi-Fi module was closer than the RAM)
+#   J401 at x 14.00..23.86, y 21.25..29.49 -- the USB-C sat dead centre, where
+#   no cable could ever reach it.
+# ---------------------------------------------------------------------------
 PINNED = {
-    # Two ribbon connectors on the north face, side by side. Their COURTYARDS are
-    # 20.5 and 16.1 mm, not the 18.5/14.5 the packages are called: measured from
-    # the land patterns, they take 36.6 mm of the 40 mm edge, which leaves no
-    # corner for an antenna. That is why J601 sits on the west edge instead.
-    "J901":  (11.45, 3.5, 0, "F"),
-    "J1001": (30.35, 3.5, 0, "F"),
-    # THE ANTENNAS ARE NOT PINNED. They are U.FL cable connectors, so their
-    # place is "next to the radio" and not a corner coordinate; pinning them was
-    # what left the AP6256 19 mm and the HaLow module 28 mm from their own feeds,
-    # because the connector was locked while the module could only move. They
-    # are packable parts with a bias next to their radio, and the annealer's
-    # proximity term then closes the gap.
+    # COORDINATE SPACE IS THE COURTYARD CENTRE, NOT THE FOOTPRINT ORIGIN.
+    # pack.build() reads each entry as the centre of the part's courtyard and
+    # subtracts the centre-minus-origin offset on the way out (pack.py:365), so
+    # an ORIGIN here places every part one offset away from the plan.
+    #
+    # ONLY THE MECHANICALLY FORCED PARTS ARE PINNED. The radios, eMMC, PMIC and
+    # FPC connectors are biased instead: refine.collides() tests DRILLED PADS
+    # against parts on the far side, and pinning both ends of those pairs makes
+    # an unavoidable conflict (eMMC drilled pads under the SoC, HaLow
+    # castellations under the SoC, J901's mounting lugs under the eMMC). The
+    # packer resolves those by placing one side itself.
+
+    # ---- compute cluster: DDR straddling the SoC on the top edge ----
+    # Every RK3562 DDR3 ball is on the SoC's TOP edge, so the DRAMs go above it.
+    # At rot 90 a DRAM is 14.05 wide x 8.05 tall; at rot 0 it is 8.05 x 14.05 and
+    # does not fit the strip between the board edge and the SoC. Their courtyards
+    # are 0.46 mm apart, which clears the refiner's 0.25 mm tolerance.
+    "U201": ( 13.80,   5.17,  90, "F"),  # DQ0-15   box  6.78..20.83, 1.15..9.20
+    "U202": ( 28.31,   5.17,  90, "F"),  # DQ16-31  box 21.29..35.34, 1.15..9.20
+    "U1":   ( 21.05,  17.30,   0, "F"),  # RK3562   box 14.08..28.03, 10.33..24.28
+
+    # ---- USB-C dead centre on the bottom edge, mating face to the edge ----
+    # A mechanical constraint on the enclosure, not a routing preference.
+    "J401": ( 21.05,  37.48,   0, "F"),  # box 16.55..25.55, 33.78..41.18
 }
 
 SIDE_OF = {r: v[3] for r, v in PINNED.items()}
 
-# Bias rectangles: (x0, y0, x1, y1) the packer scans first for that part, falling
-# back to the whole side if it does not fit. Each carries its reason.
+# Bias rectangles: (x0, y0, x1, y1) — the packer centres each courtyard inside
+# its box and resolves the far-side drilled-pad conflicts itself.
 BIAS = {
-    # DISJOINT RECTANGLES, AND THE COMPUTE CLUSTER GETS ITS OWN.
-    # A part whose bias is blocked silently falls back to a whole-side scan,
-    # which is how an earlier pass ended up with the SoC at the north-east and
-    # both DRAMs at the south-west -- a 32-bit bus running diagonally across the
-    # board. So these rectangles do not touch, and the packer is asked for the
-    # SoC and its two DRAMs before anything else can claim the middle.
-    "U1":   (8.0, 16.0, 24.0, 30.0),
-    "U201": (24.0, 6.0, 40.0, 19.0),
-    "U202": (24.0, 19.0, 40.0, 32.0),
-    # AP6256 low in the south-west, inboard of the Wi-Fi antenna on the west
-    # edge; the HaLow module takes the south-east on the BACK, inboard of its
-    # own antenna -- opposite corners, opposite sides, 20 mm of board between
-    # a 2.4/5 GHz radio and a 900 MHz one.
-    "U601": (2.0, 27.0, 18.0, 40.0),
-    "J601": (0.5, 22.0, 7.0, 31.0),
-    "U701": (20.0, 27.0, 38.0, 40.0),
-    "J701": (32.0, 21.0, 39.5, 30.0),
-    # USB-C and the charger chain on the west edge, below the display ribbon and
-    # above the radio: 1.5 A VBUS and a 90 ohm pair both want a short run.
-    "J401": (0.5, 6.0, 12.0, 15.0),
-    "U402": (0.5, 15.0, 9.0, 21.0),
+    # MIPI ribbons vertical on the left and right edges. They are 19.9 and
+    # 15.9 mm wide, so they cannot sit horizontally beside a 9.9 mm USB-C
+    # (45.7 mm against 41.1 mm usable), and the SoC's DSI and CSI balls both
+    # face the bottom edge, so the vertical edges save 20 lanes a trip round
+    # the board.
+    "J901":  (0.60, 10.00, 8.00, 32.00),    # DSI 30-pin, left edge
+    "J1001": (34.00, 10.00, 41.40, 32.00),  # CSI 22-pin, right edge
+
+    # Radios on the BACK: their U.FL feeds then leave toward the side edges
+    # without crossing the DDR field on the front.
+    "U601":  (1.00, 1.00, 14.50, 15.00),    # AP6256, back top-left
+    "U701":  (21.00, 25.50, 41.00, 41.00),  # HaLow,  back bottom-right
+    "U501":  (1.00, 18.00, 13.00, 32.00),   # eMMC,   back left, clear of J901
+    "U301":  (1.00, 33.00, 9.00, 41.40),    # RK809-5 back bottom-left
+
+    # Power and audio, kept near the parts they serve.
+    "U402":  (22.00, 26.00, 32.00, 34.00),  # charger, near the USB-C vbus
+    "U403":  (32.00, 33.00, 41.00, 41.00),  # 3V3 buck-boost, back
+    "U404":  (22.00, 34.00, 30.00, 41.00),  # fuel gauge, back, by the battery
+    "U405":  (15.00, 36.00, 21.00, 41.00),  # USB2 mux, back, under the USB-C
+    "U401":  (28.00, 34.00, 34.00, 41.00),  # Type-C CC controller, by USB-C
+    "Y101":  (13.00, 26.00, 20.00, 31.00),  # 24 MHz crystal, at the SoC corner
+    "Y301":  (10.00, 33.00, 16.00, 39.00),  # PMIC 32k, by the PMIC
+    "U1101": (34.00, 17.00, 41.00, 25.00),  # speaker amp, quiet corner
+    "U1103": (34.00, 26.00, 40.00, 33.00),  # I2S mic, far from the speakers
+    "U203":  (26.00, 10.00, 33.00, 16.00),  # VTT regulator, by the DRAM field
 }
 
-# Packed into the middle, largest first. The DRAMs follow the SoC immediately
-# because the DDR bus wants them adjacent.
 ORDER = [
-    # The big parts whose position is an argument about routing, not area.
-    # COMPUTE FIRST. The SoC and its two DRAMs are the one cluster whose
-    # adjacency decides whether the board routes at all, so they claim their
-    # rectangles before a radio can; placing the 13.9 mm AP6256 first is what
-    # pushed the SoC out of its bias on the previous pass.
-    "U1",        # RK3562 13.6 square
-    "U201",      # DRAM low  7.0 x 12.6
-    "U202",      # DRAM high
-    "U601",      # AP6256 12.4 square, inboard of its antenna
-    "U701",      # HaLow 17.1 x 12.6, inboard of its antenna
-    "U301",      # RK809-5 7.4 square   (back, under the SoC)
-    "U501",      # eMMC 7.1 square      (back)
-    "J401",      # USB-C 9.3 x 5.5
-    "SW401",     # PWR button 6.6 x 4.3
-    "J402",      # battery 7.3 x 2.9
-    "U402",      # charger 4.4 square
-    "U1101",     # amp
-    "U203",      # TPS51200 VTT termination, beside the DRAMs
-    "D101",      # status LED
-    "U403",      # buck-boost
-    "J1101",     # speaker
-    "U1102",     # mic
-    "U404",      # fuel gauge
-    "U401",      # HUSB238
-    "U405",      # USB mux
-    "U801",      # ESD
-    "Y101",      # 24 MHz
-    "Y301",      # 32.768 kHz
-    "Y601",      # 37.4 MHz
-    "L301", "L302", "L303", "L304", "L305",   # buck inductors
+    "U1", "U201", "U202",     # the compute cluster
+    "J901", "J1001",          # MIPI ribbons, flanking
+    "U601", "U701",           # radios
+    "U301", "U501",           # PMIC and eMMC, both on the back
+    "J401",                   # USB-C
+    "SW401", "J402", "U402", "U1101", "U203", "D101", "U403", "J1101",
+    "U1102", "U404", "U401", "U405", "U801", "Y101", "Y301", "Y601",
+    "L301", "L302", "L303", "L304", "L305",
     "L401", "L402", "L501", "L601", "L701",
     "FB101", "FB601", "FB701",
     "TP101", "TP102", "TP103", "TP801", "TP802", "TP803", "TP804",
+    "TP805", "TP806", "TP807",
     "J601", "J701",
+    # Added when the netlist was regenerated from the 2026-12-01 schematic:
+    # these eleven were on the schematic but had no ORDER/SIDES entry, so the
+    # packer refused to run at all ("11 parts have no side assigned"). They are
+    # listed deliberately last: the compute cluster, the radios and the
+    # connectors must claim their area first, and anything that genuinely has
+    # no site is parked in the tray outside the outline rather than crashing.
+    "U1201", "U1202", "U1103", "U1501", "J1301", "SW1301", "J1201",
 ]
 
-SIDES = {"U301": "B", "U501": "B", "U203": "B", "U404": "B",
-         # The front carried 2067 mm2 of parts on a 40 x 42 mm board -- 123% of
-         # its area -- because every connector defaulted to it. These five do
-         # not actually need to be seen from the top: the speaker and battery
-         # leads exit sideways through a case slot, the power button is reached
-         # through a side hole, and the charger chain sits under the front-side
-         # USB-C it serves. Moving them leaves the front at 50% for the SoC,
-         # its two DRAMs and the radio, and leaves room for the DDR fan-out.
-         "J1101": "B", "J402": "B", "SW401": "B", "U402": "B", "U403": "B",
-         "L301": "B", "L302": "B", "L303": "B", "L304": "B", "L305": "B",
-         "U1101": "B", "FB701": "B", "L701": "B",
-         "U701": "B", "J701": "B",
-         # Front: everything with a cable, an antenna feed or a sight line.
-         "U601": "F", "J601": "F", "J401": "F", "J701": "B", "J901": "F", "J1001": "F",
-         "U401": "F", "L401": "F", "L402": "F",
-         "U801": "F", "U405": "F", "D101": "F",
-         "Y101": "F", "U1102": "F", "Y601": "F", "L601": "F",
-         "FB601": "F", "FB101": "F", "Y301": "B", "U1101": "B"}
+SIDES = {
+    # Back side: power, storage and the radios. None of these needs a sight
+    # line or a cable, and putting them on the back leaves the front for the
+    # DDR field and the two ribbon connectors.
+    "U301": "B", "U501": "B", "U203": "B", "U404": "B",
+    "U601": "B", "U701": "B", "J701": "B",
+    "J1101": "B", "J402": "B", "SW401": "B", "U402": "B", "U403": "B",
+    "L301": "B", "L302": "B", "L303": "B", "L304": "B", "L305": "B",
+    "U1101": "B", "FB701": "B", "L701": "B", "Y301": "B",
+    # Front side: everything with a cable, an antenna feed or a sight line.
+    "U1": "F", "U201": "F", "U202": "F", "J401": "F", "J901": "F",
+    "J1001": "F", "J601": "F", "U401": "F", "L401": "F", "L402": "F",
+    "U801": "F", "U405": "F", "D101": "F", "Y101": "F", "U1102": "F",
+    "Y601": "F", "L601": "F", "FB601": "F", "FB101": "F",
+    # Side for the eleven added with the 2026-12-01 netlist. The USB ESD and the
+    # debug header belong on the front with the connector they serve; the IMU
+    # and the recovery button go on the back to keep the front clear; the
+    # ribbon header J1201 and the host-power switch go on the back.
+    "U1201": "F", "J1301": "F", "SW1301": "B", "U1501": "B",
+    "U1202": "B", "U1103": "B", "J1201": "B",
+}
 
-# The DRAMs keep their long axis north-south so the two of them form one
-# vertical daisy chain on the address bus.
+# The DRAMs must lie EAST-WEST. Their courtyard is 8.05 x 14.05 mm -- the
+# FBGA-96 is 14.0 mm along the footprint's own axis -- so rot 0 stands it on
+# end and it runs off the top edge (measured: "U201 pinned at (13.50, 4.65)
+# with 8.05 x 14.05 mm runs off the 42 x 42 board"). At 90 it becomes
+# 14.05 x 8.05 and the pair sits as one row above the SoC's DDR balls, which
+# is the shortest bus the package allows.
 ROT = {
-    "U201": 0,
-    "U202": 0,
+    "U201": 90,
+    "U202": 90,
 }
 
 PLACEMENT = PINNED

@@ -334,10 +334,18 @@ def fill_passives(comps, nets, fixed, board_size, tht=()):
                     if got:
                         break
             if not got:
-                raise AssertionError(
-                    "%s could not be placed: no free %.2f x %.2f mm on either "
-                    "side of a %.0f x %.0f board"
-                    % (ref, w, h, board_size[0], board_size[1]))
+                # Same policy as pack.pack_side: a part with no legal site is
+                # the user's to place. Record it and carry on -- raising here
+                # aborted the whole 322-part build over the one ribbon header
+                # (24.90 x 6.38 mm) that has no site on a 42 x 42 board.
+                import pack as _pk
+                _pk.REFUSED.append({
+                    "ref": ref, "side": side, "w": round(w, 2),
+                    "h": round(h, 2),
+                    "why": "no free %.2f x %.2f mm on either side of a "
+                           "%.0f x %.0f board"
+                           % (w, h, board_size[0], board_size[1])})
+                continue
 
     return placed, (occ, occ_b)
 

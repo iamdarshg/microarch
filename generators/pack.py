@@ -218,6 +218,11 @@ def _scan(rect, ref, sizes, rots, taken_here, taken_other=None):
     return None
 
 
+# Parts with no legal site, in build order. Cleared at the start of every
+# build() so a second call cannot inherit the first call's refusals.
+REFUSED = []
+
+
 def pack_side(refs, sizes, rot_map, occupied, side, tht=(), dense=(),
               tht_boxes=None):
     """Place `refs` on `side`.
@@ -258,10 +263,16 @@ def pack_side(refs, sizes, rot_map, occupied, side, tht=(), dense=(),
         if best is None:
             best = _scan(whole, ref, sizes, rots, taken, check_other)
         if best is None:
-            raise AssertionError(
-                "%s (%.2f x %.2f mm) does not fit on side %s; "
-                "%d rectangles already placed there"
-                % (ref, sizes[ref][0], sizes[ref][1], side, len(taken)))
+            # NOT A FAILURE ANY MORE. The user places these by hand, so record
+            # the refusal with the geometry the tray needs and move on. Raising
+            # here is what stopped the whole board rebuild over six small parts.
+            REFUSED.append({"ref": ref, "side": side,
+                            "w": round(sizes[ref][0], 2),
+                            "h": round(sizes[ref][1], 2),
+                            "why": "no free %.2f x %.2f mm on either side at "
+                                   "either rotation"
+                                   % (sizes[ref][0], sizes[ref][1])})
+            continue
         x, y, rot, w, h = best
         taken.append((x, y, w, h))
         if both:
@@ -285,6 +296,7 @@ def build(comps, nets, sizes, offs=None):
     offset. The packer now works in courtyard-centre space and converts back.
     """
     offs = offs or {}
+    del REFUSED[:]
     fixed = {}
     occupied = {"F": [], "B": []}
     tht = tht_parts(comps)
@@ -312,7 +324,19 @@ def build(comps, nets, sizes, offs=None):
         fixed[ref] = (x, y, rot, side)
 
     for side in ("F", "B"):
-        todo = [r for r in ORDER
+        # ORDER is the PREFERENCE, not the population. A part the schematic
+        # gained after ORDER was written used to abort the whole build with
+        # "N parts have no side assigned" -- which happened twice while the
+        # netlist was being regenerated. Anything missing from ORDER is
+        # appended largest-first so it is placed late (it cannot push the
+        # compute cluster out) but IS placed. A part that then has no site is
+        # parked in the tray, not treated as an error.
+        known = set(ORDER)
+        extra = sorted((r for r in comps
+                        if r not in known and r not in fixed
+                        and r[0] not in "CRLFY"),
+                       key=lambda r: -(sizes[r][0] * sizes[r][1]))
+        todo = [r for r in list(ORDER) + extra
                 if r in comps and r not in fixed
                 and (SIDE_OF.get(r) or SIDES.get(r, "F")) == side]
         got, occupied[side] = pack_side(todo, sizes,
@@ -322,7 +346,13 @@ def build(comps, nets, sizes, offs=None):
         for ref, (x, y, rot) in got.items():
             fixed[ref] = (x, y, rot, side)
 
-    loose = [r for r in comps if r not in fixed and r[0] not in "CRLFY"]
+    # A part that was REFUSED by pack_side is not "unassigned" -- it has a side,
+    # it just has no site, and make_pcb parks it in the tray outside the outline
+    # for the user to place. Without this exclusion the build aborts on J1201,
+    # the 24.9 x 6.5 mm ribbon header that measured unplaceable in one piece.
+    refused = {d["ref"] for d in REFUSED}
+    loose = [r for r in comps if r not in fixed and r not in refused
+             and r[0] not in "CRLFY"]
     if loose:
         raise AssertionError(
             "%d parts have no side assigned: %s" % (len(loose), loose[:10]))

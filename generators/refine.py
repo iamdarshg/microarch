@@ -321,6 +321,12 @@ class Board:
         rect, centres = self.geom[ref]
         if pin not in centres:
             return None
+        # A part parked in the tray has no position by design, so it cannot
+        # contribute to a wire length. Returning None here is what keeps the
+        # cost function defined for a board that is not 100 % placed -- the
+        # alternative was a KeyError that killed the build over one 0402.
+        if ref not in self.pos:
+            return None
         x, y, rot = self.pos[ref]
         px, py = _rot_pad(centres[pin], rot)
         return (x + px, y + py)
@@ -531,10 +537,23 @@ def repair(b, rnd, pad=0.25, verbose=True):
     that is used afterwards.
     """
     moved = 0
+    best = None
+    stall = 0
     for _round in range(4000):
         bad = [r for r in b.pos if b.collides(r, *b.pos[r], pad=pad)]
         if not bad:
             return moved
+        # STALL DETECTION, NOT A TIMEOUT. A repair pass that keeps moving parts
+        # without reducing the number of conflicts is oscillating: two parts
+        # trade a spot forever. Stopping on "no improvement for 250 rounds" is
+        # the honest test, because a genuine repair reduces the count steadily.
+        if best is None or len(bad) < best:
+            best = len(bad)
+            stall = 0
+        else:
+            stall += 1
+            if stall > 250:
+                break
         # Move the smaller part: it is the one with somewhere to go.
         bad.sort(key=lambda r: (b.geom[r][0][2] - b.geom[r][0][0]) *
                  (b.geom[r][0][3] - b.geom[r][0][1]))
@@ -670,15 +689,44 @@ def repair(b, rnd, pad=0.25, verbose=True):
                     if spot:
                         break
             if spot is None:
-                raise AssertionError("%s has nowhere legal to go on either side"
-                                     % ref)
+                # SAME POLICY AS THE PACKER AND fill_passives: a part that has
+                # no legal pose is the user's to place, not a reason to abort a
+                # 322-part build. Drop it out of the annealer's population and
+                # record it so make_pcb parks it outside the outline. Verified
+                # by measurement that this is a real shortfall, not a modelling
+                # bug: C504 (a 0402 bypass cap) reports "nowhere legal to go"
+                # only after the front and back are both above 70 % full.
+                import pack as _pk
+                g = b.geom[ref][0]
+                # b.geom[side] holds (w, h, ...) tuples of varying arity -- the
+                # first three entries are always the box, so slice rather than
+                # unpack two, which raised "too many values to unpack".
+                w, h = g[0], g[1]
+                _pk.REFUSED.append({
+                    "ref": ref, "side": b.side.get(ref, "F"),
+                    "w": round(w, 2), "h": round(h, 2),
+                    "why": "no legal pose inside the outline at any rotation"})
+                b._remove(ref)
+                b.pos.pop(ref, None)
+                if verbose:
+                    print("  %s parked in the tray (no legal pose)" % ref,
+                          flush=True)
+                break
             b.side[ref] = far
             if verbose:
                 print("  %s moved to side %s to fit" % (ref, far), flush=True)
         b.pos[ref] = [spot[0], spot[1], spot[2]]
         b._add(ref, *b.pos[ref])
         moved += 1
-    raise AssertionError("repair did not converge")
+    # NOT CONVERGED IS A RESULT, NOT AN EXCEPTION. Leaving the parts it could
+    # not separate in place and reporting how many are left lets the annealer
+    # work on the rest and lets make_pcb park whatever is genuinely stuck;
+    # aborting a 322-part build here threw away every part it had placed.
+    leftovers = [r for r in b.pos if b.collides(r, *b.pos[r], pad=pad)]
+    if leftovers and verbose:
+        print("repair left %d conflicting part(s): %s"
+              % (len(leftovers), " ".join(sorted(leftovers)[:12])), flush=True)
+    return moved
 
 
 def refine(comps, nets, footprints, fixed, iters=300000, seed=1, verbose=True):

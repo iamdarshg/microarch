@@ -16,6 +16,7 @@ the side assignment of everything that is not a passive.
 Pass `--no-refine` to build the packed placement directly, which is what to use
 when diagnosing the packer itself.
 """
+import io
 import os
 import sys
 
@@ -69,6 +70,29 @@ def main(argv):
         placed = refine.refine(c, n, footprints_for(c), placed,
                                iters=iters, seed=seed)
         print("refined: %d parts" % len(placed), flush=True)
+
+    # ---------------------------------------------------------------- tray
+    # Park every refused part OUTSIDE the outline, in a single column to the
+    # right of the board, so the user can drag it in. 6 mm clear of Edge.Cuts
+    # so no part in the tray trips an edge-clearance rule while it waits.
+    if getattr(pack, "REFUSED", None):
+        import json
+        tray_x = BOARD_SIZE[0] + 6.0
+        tray_y = 4.0
+        for d in pack.REFUSED:
+            placed[d["ref"]] = (tray_x + d["w"] / 2.0, tray_y + d["h"] / 2.0,
+                                0, d["side"])
+            tray_y += max(d["h"], 8.0) + 4.0
+        print("tray: %d part(s) parked outside the outline: %s"
+              % (len(pack.REFUSED),
+                 ", ".join(d["ref"] for d in pack.REFUSED)), flush=True)
+        p = os.path.join(os.path.dirname(OUT), "..", "..", "work",
+                         "unplaced.json")
+        p = os.path.abspath(p)
+        if not os.path.isdir(os.path.dirname(p)):
+            os.makedirs(os.path.dirname(p))
+        io.open(p, "w", encoding="utf-8").write(
+            json.dumps(pack.REFUSED, indent=1))
 
     got, probs, th = pcb_api.build(c, n, placed, BOARD_SIZE, OUT)
     print("board: placed %d, %.2f mm thick, %d problems" % (got, th, len(probs)),
