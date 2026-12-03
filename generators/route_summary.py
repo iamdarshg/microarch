@@ -1,81 +1,44 @@
-"""Print a copperline route or verify report as ~12 lines instead of 40 KB.
+"""Summarise a Copperline route report without guessing its shape.
 
-WHY. A `route --json` report on this board is 1.4-40 KB of nested JSON, and its
-`verification.unconnected` list can be hundreds of entries of one terminal each.
-Reading it inline wastes context on repetition; the numbers that decide the next
-step are a handful.
-
-Usage: python -X utf8 generators\\route_summary.py <report.json>
+The report's `failures` is a list (not a dict), and an earlier inline reader died
+on `.items()`, which is the kind of thing that makes a good run look unreadable.
+This prints the fields that decide whether the output is worth transplanting.
 """
 import json
 import sys
 from collections import Counter
 
+path = sys.argv[1] if len(sys.argv) > 1 else r"work/run7/route-run7.json"
+d = json.load(open(path, encoding="utf-8"))
 
-def load(path):
-    txt = open(path, encoding="utf-8").read()
-    dec = json.JSONDecoder()
-    i, docs = 0, []
-    while i < len(txt):
-        while i < len(txt) and txt[i] in " \r\n\t":
-            i += 1
-        if i >= len(txt):
-            break
-        o, j = dec.raw_decode(txt, i)
-        docs.append(o)
-        i = j
-    return docs[0] if docs else {}
+print("status                %s" % d.get("status"))
+print("connected_terminals   %s" % d.get("connected_terminals"))
+print("input_legal           %s  (violations %s)"
+      % (d.get("input_legal"), d.get("input_violation_count")))
+for k in ("terminals", "terminal_count", "nets", "net_count", "tasks",
+          "tasks_total", "vias", "total_length_mm", "elapsed_ms", "epochs"):
+    if k in d:
+        print("%-21s %s" % (k, d[k]))
 
+f = d.get("failures")
+if isinstance(f, list):
+    print()
+    print("failures: %d rows" % len(f))
+    reasons = Counter(r.get("reason") for r in f if isinstance(r, dict))
+    for reason, n in reasons.most_common():
+        print("   %-22s %d" % (reason, n))
+    nets = Counter(r.get("net") for r in f if isinstance(r, dict))
+    print("   worst nets:", nets.most_common(6))
+elif isinstance(f, dict):
+    print()
+    print("failures (dict):", {k: v for k, v in f.items()})
+else:
+    print()
+    print("failures: %r" % (f,))
 
-def main(argv):
-    if not argv:
-        print("usage: route_summary.py <report.json>")
-        return 2
-    d = load(argv[0])
-    st = d.get("stats", {})
-    print("status      %s / %s" % (d.get("status"), d.get("result_category")))
-    print("terminals   %s connected, %s remaining of %s"
-          % (d.get("connected_terminals"), d.get("remaining_terminals"),
-             d.get("total_terminals")))
-    print("route       %s/%s nets, %s/%s tasks, %s vias, %.1f mm, %s ms"
-          % (st.get("nets_routed"), st.get("nets_total"),
-             st.get("tasks_routed"), st.get("tasks_total"),
-             st.get("via_count"), st.get("length_mm", 0.0), st.get("time_ms")))
-    print("hierarchy   guided %s / fallback %s"
-          % (st.get("hierarchy_guided_tasks"), st.get("hierarchy_fallback_tasks")))
-    e = d.get("escape", {})
-    if e:
-        print("escape      %s/%s pads (%s infeasible)"
-              % (e.get("pads_escaped"), e.get("pads_total"),
-                 e.get("pads_infeasible")))
-        rs = Counter(e.get("unresolved_reasons") or [])
-        if rs:
-            print("            reasons: %s"
-                  % ", ".join("%s=%d" % kv for kv in rs.most_common(3)))
-    f = d.get("failures") or []
-    if f:
-        cats = Counter(x.get("category", "?") for x in f)
-        why = Counter(x.get("reason", "?") for x in f)
-        print("failures    %d  %s" % (len(f), dict(cats)))
-        print("            reasons: %s" % dict(why.most_common(4)))
-        for x in f[:2]:
-            print("            %s net=%r %s"
-                  % (x.get("reason"), x.get("net_name"), (x.get("blockers") or [])[:1]))
-    v = d.get("verification", {}).get("violations") or d.get("violations") or []
-    if v:
-        by = Counter("%s/%s" % (x.get("type"), x.get("rule")) for x in v)
-        print("violations  %d  %s" % (len(v), dict(by.most_common(4))))
-        zones = Counter(x.get("layer") for x in v)
-        print("            layers: %s" % dict(zones.most_common(4)))
-        nets = Counter(x.get("net_a") for x in v)
-        print("            net_a:  %s" % dict(nets.most_common(4)))
-    un = d.get("verification", {}).get("unconnected") or []
-    if un:
-        bynet = Counter(x.get("net_name") for x in un)
-        print("unconnected %d terminals; worst nets: %s"
-              % (len(un), dict(bynet.most_common(5))))
-    return 0
-
-
-if __name__ == "__main__":
-    sys.exit(main(sys.argv[1:]))
+pa = d.get("plane_access")
+if isinstance(pa, list):
+    print()
+    print("plane_access entries: %d" % len(pa))
+    if pa:
+        print("   sample:", json.dumps(pa[0])[:200])
