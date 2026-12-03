@@ -2590,7 +2590,7 @@
 		)
 		(uuid "5e876494-81e3-5afa-9310-80777fd367c5")
 	)
-	(global_label "BT_UART_RTS"
+	(global_label "BT_UART_CTS"
 		(shape input)
 		(at 176.53 97.79 0)
 		(fields_autoplaced yes)
@@ -2683,7 +2683,7 @@
 		)
 		(uuid "30e95ce2-50cf-5061-96ee-454bd02fb2c4")
 	)
-	(global_label "BT_UART_CTS"
+	(global_label "BT_UART_RTS"
 		(shape input)
 		(at 176.53 90.17 0)
 		(fields_autoplaced yes)

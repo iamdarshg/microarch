@@ -77,8 +77,9 @@ NET = {
     "24": "WIFI_LPO",
     "29": "WIFI_VSEL",
     "34": "BT_REG_ON",
-    "41": "BT_UART_RTS", "42": "BT_UART_RX",
-    "43": "BT_UART_TX", "44": "BT_UART_CTS",
+    # UART net names follow the SoC: each module output goes to a host input.
+    "41": "BT_UART_CTS", "42": "BT_UART_RX",
+    "43": "BT_UART_TX", "44": "BT_UART_RTS",
 }
 GLOBAL = {"WIFI_REG_ON", "BT_REG_ON", "WIFI_WAKE_HOST", "BT_WAKE",
           "BT_HOST_WAKE", "WIFI_LPO", "SDIO_CLK", "SDIO_CMD", "SDIO_D0",
