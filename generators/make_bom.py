@@ -159,14 +159,21 @@ def main():
 
         # These 0805 positions cannot use the mA-rated catalogue substitutes.
         # Keep them on purchasing hold until replacement lands and placement pass.
-        held = {"L401", "L402"}.intersection(ref.strip() for ref in refs)
+        normalized_refs = [ref.strip().upper() for ref in refs]
+        for ref in normalized_refs:
+            interval = re.fullmatch(r"L(\d+)\s*[-–]\s*L?(\d+)", ref)
+            if interval:
+                low, high = sorted(map(int, interval.groups()))
+                if low <= 402 and high >= 401:
+                    raise ValueError("L401/L402 must not be hidden in a BOM range")
+        held = {"L401", "L402"}.intersection(normalized_refs)
         if held:
             if len(held) != 1 or len(refs) != 1 or qty != 1:
                 raise ValueError("L401/L402 must be isolated in the purchase BOM")
             missing += 1
             if dnp or value.strip().upper() == "DNP":
                 raise ValueError("L401/L402 are required and cannot be marked DNP")
-            ref = refs[0].strip()
+            ref = normalized_refs[0]
             out.append({
                 "Refs": ref, "Qty": qty, "Value": value, "MPN": "",
                 "LCSC": "[HOLD]",
