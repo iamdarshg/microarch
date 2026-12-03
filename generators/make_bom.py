@@ -171,6 +171,19 @@ def main():
             })
             continue
 
+        # The active PCB has only an 0805 land here. Do not let the
+        # catalogue fallback quote the known 50 mA substitute for L401.
+        if "L401" in refs:
+            if refs != ["L401"] or qty != 1:
+                raise ValueError("L401 must be isolated from all other BOM positions")
+            missing += 1
+            out.append({
+                "Refs": "L401", "Qty": 1, "Value": value, "MPN": "",
+                "LCSC": "[HOLD]", "Desc": "charger power inductor; placement pending",
+                "DNP": "", "UnitUSD": "", "ExtUSD": "",
+            })
+            continue
+
         if unit is None:
             pkg = passive_pkg(fp)
             r = resolved.get((value, pkg)) if pkg else None
