@@ -51,10 +51,9 @@ mode could not be turned on. Both halves are fixed on this page: `PMID` ->
 TPS2561 current-limited switch -> `VBUS_HOST` -> the receptacle, and the
 charger's `OTG` pin gets a real net (`CHG_OTG_EN`) that the SoC can drive.
 
-Cell is a 1S LiPo, 800 mAh class (XDS102535 per the user). ICHG is programmed
-for 0.5C = 400 mA, which is deliberately conservative: the pack's datasheet is
-not available, and a 800 mAh cell that is charged at 1C when its spec sheet
-says 0.5C is a fire risk, not a performance trade-off.
+The nominal pack is 800 mAh. Its charging specification is not verified.
+R405 enables autonomous charging before software can reduce the 2048 mA
+reset setting. Keep the cell disconnected until the release hold is closed.
 """
 import os
 import sys
@@ -177,7 +176,7 @@ def build(sch):
            40.0, 185.0, size=1.016, italic=True)
 
     # ------------------------------------------------------------- charger
-    S.section("BQ25895 NVDC charger  (1S Li-ion, 400 mA, I2C 0x6A)", 40.0,
+    S.section("BQ25895 charger  (1S, I2C 0x6A) - BATTERY TEST HOLD", 40.0,
               192.0)
     chg = Part(S, CHG, "U402", "BQ25895RTWR", 120.0, 250.0, footprint=CHG_FP,
                description="1S Li-ion NVDC charger 5A, I2C, power path")
@@ -221,11 +220,8 @@ def build(sch):
     chg.global_nets.update({"CHG_OTG_EN"})
     r = Res(S, "R", "R425", "100k", 242.0, 274.0)
     r.both("CHG_OTG_EN", "GND")
-    # Charge current: Ichg = code * 64 mA; 400 mA -> code 6.
-    # Termination is disabled for a 0.5C design: at 400 mA the taper point is
-    # 40 mA, which is below the charger's 64 mA LSB, so we stop on a timer
-    # instead of pretending termination current is programmable. Noted on the
-    # sheet because a reviewer will look for it.
+    # REG04 code 6 represents 384 mA; this is not a hardware limit.
+    # Charge termination and fault handling need pack-specific validation.
     L = Res(S, "L", "L401", "2.2uH 3A", 168.0, 232.0)
     L.both("SW_CHG", "VSYS")
     for ref, val, ax in (("C401", "1uF 25V", 168.0), ("C402", "10uF 10V", 182.0),
@@ -265,7 +261,7 @@ def build(sch):
            size=1.016, italic=True)
     vb = Res(S, "C", "C422", "1uF 25V", 372.0, 262.0)
     vb.both("VBUS_C", "GND")
-    S.text("ILIM 260R -> ~1.5 A input; Ichg code 6 -> 400 mA (0.5C, see docstring)",
+    S.text("Do not attach a cell: CE defaults on; ICHG resets to 2048 mA. Code 6 = 384 mA.",
            40.0, 292.0, size=1.016, italic=True)
     S.text("TS divider matches the datasheet BIOS network for a 10k NTC cell",
            40.0, 296.0, size=1.016, italic=True)

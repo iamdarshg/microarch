@@ -120,7 +120,7 @@ def _pad_geometry(footprint_path):
     n = os.path.basename(footprint_path)[:-len(".kicad_mod")]
     fp = pcbnew.FootprintLoad(d, n)
     if fp is None:
-        return None, {}, []
+        return None, {}, [], []
     centres = {}
     xs, ys = [], []
     for p in fp.Pads():
@@ -130,30 +130,60 @@ def _pad_geometry(footprint_path):
         c = bb.GetCenter()
         centres[p.GetNumber()] = (c.x / MM, c.y / MM)
     if not xs:
-        return None, {}, []
+        return None, {}, [], []
     # THROUGH-HOLE PADS ARE HOLES, NOT COURTYARDS. A QFN's thermal vias are
     # drawn as thru_hole pads, and reserving the WHOLE courtyard on the far side
     # for them made a 3 mm microphone impossible to place: nearly every square
     # millimetre of this board sits under some QFN. What actually blocks the far
     # side is the small rectangle of each drilled pad, so return those.
     holes = []
+    # COPPER OF EVERY PAD, not only the drilled ones. The far-side test used to
+    # fall back to a centre-in-box comparison for SMD neighbours, and an 0402's
+    # pad can overlap a shield pad near its edge with the centre still outside.
+    # Measured on work/floor6.kicad_pcb: all six remaining shorts were a J401
+    # shield pad against an SMD passive on B.Cu, and the drilled-pad-box fix
+    # alone could not see them because the NEIGHBOUR was the SMD one.
+    allrects = []
+    for p in fp.Pads():
+        pb = p.GetBoundingBox()
+        allrects.append((pb.GetLeft() / MM, pb.GetTop() / MM,
+                         pb.GetRight() / MM, pb.GetBottom() / MM))
     for p in fp.Pads():
         if p.GetAttribute() != pcbnew.PAD_ATTRIB_PTH:
             continue
-        # MEASURE THE DRILL, NOT THE PAD. A QFN's exposed pad is itself a
-        # thru_hole pad whose copper is 5.5 mm wide; using its bounding box
-        # declared most of the board off-limits on the far side and made a 7 mm
-        # regulator unplaceable. What physically blocks the other side is the
-        # hole, which is the drill size.
         dr = p.GetDrillSize()
         if dr.x <= 0 and dr.y <= 0:
             continue
         c = p.GetPosition()
+        # A DRILLED PAD THAT CARRIES A NET BLOCKS THE FAR SIDE WITH ITS COPPER,
+        # NOT WITH ITS DRILL. Measured on work/floor4.kicad_pcb: seven real
+        # shorts, every one a J401 shield pad against a back-side passive --
+        # "PTH pad 1 [GND] of J401 at (25.38, 34.77)" versus "Pad 1 [VCC_DDR] of
+        # C113 on B.Cu at (25.19, 35.59)". Only 0.82 mm apart, and the drill test
+        # passed them because the drill is smaller than the pad's copper
+        # annulus while the annulus is what KiCad's clearance rule compares.
+        # So: numbered (net-carrying) pads block with the pad box; UNNUMBERED
+        # pads are the vendor thermal vias, which deliberately keep the drill
+        # test -- using their copper put a 7 mm regulator in the tray.
+        # A PAD IS "NUMBERED" IF IT HAS A PAD NUMBER. GetNetCode() is always 0
+        # here because a footprint loaded standalone has no net assignment, so
+        # testing the net would classify EVERY drilled pad as a thermal via and
+        # reproduce the exact bug this block was written to fix (measured:
+        # padrect parts 0, J401 padrect 0). The vendor thermal vias are the
+        # unnumbered ones, so the number alone is the discriminator.
+        numbered = bool(p.GetNumber())
+        if numbered:
+            # The pad box is already in `allrects` (a shield pad is a pad like
+            # any other), so the edge-to-edge test below reads it from there.
+            # `holes` keeps ONLY the drill-sized boxes of unnumbered pads, which
+            # is what the "is anything sitting under a thermal via" question
+            # needs and what keeps a 3 mm microphone placeable.
+            continue
         hw = (dr.x / MM) / 2.0
         hh = (dr.y / MM) / 2.0
         cx, cy = c.x / MM, c.y / MM
         holes.append((cx - hw, cy - hh, cx + hw, cy + hh))
-    return (min(xs), min(ys), max(xs), max(ys)), centres, holes
+    return (min(xs), min(ys), max(xs), max(ys)), centres, holes, allrects
 
 
 def _min_pad_gap(footprint_path):
@@ -271,9 +301,16 @@ class Board:
         self.geom = {}
         self.holes = {}
         self.court = {}
+        # COPPER OF EVERY PAD. A thru-hole pad is copper on every layer, so its
+        # whole annulus -- not its drill -- is what can short to a far-side part;
+        # and an SMD pad is what the far side shorts TO. Both sides of the
+        # far-side test therefore read from here, edge to edge.
+        self.padrect = {}
         for ref, p in footprints.items():
-            rect, centres, holes = _pad_geometry(p)
+            rect, centres, holes, prects = _pad_geometry(p)
             self.geom[ref] = (rect, centres)
+            if prects:
+                self.padrect[ref] = prects
             cy = _courtyard_rect(p)
             # Fall back to the pad box plus the BGA-style ring when a footprint
             # ships no courtyard at all; never silently treat it as zero-sized.
@@ -281,6 +318,9 @@ class Board:
                                      rect[2] + 0.25, rect[3] + 0.25)
             if holes:
                 self.holes[ref] = holes
+        # `tht` now means "carries unnumbered drilled pads", i.e. thermal vias.
+        # The far-side test reads padrect, which covers every part with a pad,
+        # so a part without thermal vias is no longer skipped.
         self.tht = set(self.holes)
 
         # Parts that must own both sides of the board (see _sides_of).
@@ -289,7 +329,7 @@ class Board:
         VIA_NEED = 0.38
         self.owns_both = set()
         for ref, p in footprints.items():
-            rect, centres, _holes = _pad_geometry(p)
+            rect, centres, _holes, _prects = _pad_geometry(p)
             gap = _min_pad_gap(p)
             if gap is not None and gap < VIA_NEED and len(centres) >= 64:
                 self.owns_both.add(ref)
@@ -505,21 +545,31 @@ class Board:
             if not _hit((r[0] - pad, r[1] - pad, r[2] + pad, r[3] + pad), o):
                 continue
             cand = set()
+            for h in self.padrect.get(ref, ()):
+                hr = _rot_rect(h, rot)
+                cand.add((hr[0] + x, hr[1] + y, hr[2] + x, hr[3] + y))
             for h in self.holes.get(ref, ()):
                 hr = _rot_rect(h, rot)
                 cand.add((hr[0] + x, hr[1] + y, hr[2] + x, hr[3] + y))
             if not cand:
                 continue
-            for op in self.geom[other][1].values():
-                # Pad centres are LOCAL to the footprint, so they are rotated and
-                # added to the footprint ORIGIN. Adding the courtyard corner (o[0])
-                # as well shifted every far-side pad by the courtyard offset, which
-                # made the hole test reject the entire board.
-                pr = _rot_pad(op, self.pos[other][2])
+            # A SHORT IS COPPER EDGE TO COPPER EDGE, so BOTH sides of this test
+            # must be boxes. The earlier version compared the far pad's CENTRE
+            # against the near pad's box, which asks whether one point is inside
+            # a rectangle and misses every case where two pads overlap near
+            # their edges. That is exactly what DRC reported: six shorts on
+            # work/floor6.kicad_pcb, every one a J401 shield pad against an SMD
+            # passive on B.Cu --
+            #     "PTH pad 1 [GND] of J401 at (25.38, 34.77)"
+            #     "Pad 1 [VCC_DDR] of C113 on B.Cu at (25.19, 35.59)"
+            # centres 0.82 mm apart with 0.80 x 1.20 mm pads. The centre test
+            # said clear; the copper touched.
+            for op in self.padrect.get(other, ()):
+                pr = _rot_rect(op, self.pos[other][2])
+                ox, oy = self.pos[other][0], self.pos[other][1]
+                prx = (pr[0] + ox, pr[1] + oy, pr[2] + ox, pr[3] + oy)
                 for hr in cand:
-                    px = self.pos[other][0] + pr[0]
-                    py = self.pos[other][1] + pr[1]
-                    if (hr[0] <= px <= hr[2]) and (hr[1] <= py <= hr[3]):
+                    if _hit(prx, hr):
                         return True
         return False
 
