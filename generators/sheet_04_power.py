@@ -230,7 +230,11 @@ def build(sch):
         c.both("VSYS", "GND")
     for ref, val, ax in (("C404", "47nF", 168.0), ("C405", "4.7uF", 182.0)):
         c = Res(S, "C", ref, val, ax, 236.0)
-        c.both("CHG_BTST" if ref == "C404" else "CHG_REGN", "GND")
+        # BQ25895 BTST is referenced to SW; REGN is bypassed to GND.
+        if ref == "C404":
+            c.both("CHG_BTST", "SW_CHG")
+        else:
+            c.both("CHG_REGN", "GND")
     for ref, val, ax in (("C406", "10uF 10V", 168.0), ("C407", "10uF 10V", 182.0),
                          ("C408", "10uF 10V", 196.0)):
         c = Res(S, "C", ref, val, ax, 264.0)
