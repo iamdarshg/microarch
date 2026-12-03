@@ -5,12 +5,11 @@ Deadline 2026-11-26 11:00 IST. This report states what is done, what is proven,
 and what is not — the last section is the one to read first if you are deciding
 whether to send this to a fab.
 
-**Bottom line in one sentence:** the system design, schematic and BOM are
-complete and validated against vendor references where references exist; the
-board is placed, poured, carries its HDI microvias, has **zero shorts and zero
-clearance defects**, and **970 of 1,509 netted pads are connected (64.3 %)** — but
-73 of 278 nets are fully routed, so this is a design-complete hand-off with a
-real routable board under it, **not** a fab-ready one.
+**Release hold: do not fabricate or connect a Li-ion cell.** The routing figures below describe an earlier board, not the placement review. The schematic also has an unresolved battery-charging defect independent of placement.
+
+On sheet 04, U402 (BQ25895) pin 9 is active-low CE. The exported netlist connects it only to R405 pin 1; R405 pin 2 goes to ground. This enables charging without waiting for firmware. TI SLUSC88C, page 21 and the REG03/REG04 register descriptions, specify charge enabled by default and a 2,048 mA fast-charge setting above 3 V. That setting is 2.56 C for the nominal 800 mAh pack; it is **not a measured cell current**. Input-current limiting and thermal regulation can reduce current but do not enforce the pack's charging limit. The schematic's intended REG04 code 6 is 384 mA (6 × 64 mA), not 400 mA, and is not the reset value.
+
+Release requires a pack-approved charge profile and termination policy, plus a hardware or charger selection that stays within that profile before boot and through charger/watchdog reset. Verify on a battery simulator at USB insertion, host absent, host reset, and watchdog expiry before connecting a cell. This issue is open; the current PCB and prior manufacturing exports do not implement a fix.
 
 **Measured state of `kicad/small-board/small-board.kicad_pcb`:** 1070 segments and 467 vias (376 laser microvia + 37 blind/buried HDI + 54 through), 24 zones, 1466.0 mm of track, 0 segments on any plane layer, `shorting_items = 0`, `unconnected_items = 499`, **490 drill hits of which 416 are 0.100 mm laser** (`drill_census` reports `HDI claim is backed by the drill file`), and **73 of 278 nets complete, 172 partial, 33 untouched, 716 ratsnest links open**.
 
@@ -74,7 +73,8 @@ RK3562  FCCSP-478L, 0.50/0.65 mm mixed pitch, 478 balls, ₹1,006
   PMIC  RK809-5  (9 LDO + 5 buck + 2 switch)
   Wi-Fi AP6256  802.11ac + BT 5.4, SDIO 3.0 + UART1, 37.4 MHz crystal
   HaLow HT-HC01 V2  (Morse MM6108) 863–928 MHz, SPI0
-  Charger BQ25895 NVDC + HUSB238 USB-C PD + TPS63070 3V3 buck-boost
+  Charger BQ25895 NVDC + TUSB320LAI Type-C DRP + TPS63070 3V3 buck-boost
+          (host VBUS via TPS2561; HUSB238 was removed — see §5 item 3)
   Fuel    CW2015 I²C 0x62
   Audio   MAX98357A + ICS-43434 I2S mic
   USB     2× USB2 (host + OTG), TS3USB221 BC1.2 mux
@@ -403,14 +403,26 @@ connection; higher because one group can hold several), and nets complete 73 of
    column rather than carrying a number that cannot be ordered.
    PCBWay PCBA pricing itself is still not quoted — the BOM is LCSC catalogue
    pricing, and assembly/labour/NRE are not in it.
-10. **Nine BOM lines have no land pattern on the board.** The schematic and the
-   priced BOM carry 321 refs; the PCB carries 322 footprints after adding 28 of
-   the 37 that were missing at various points. The nine without copper are
-   **`J1201` (the 40-pin PCIe/GPIO ribbon FPC), `J1301` (the 4-pin debug UART
-   header), `U1202` (the TPS2561 host VBUS switch), `U1501` (the LSM6DSO IMU),
-   `C333`, `C426`, `C427`, `C1503` and `TP807`**. This is a **measured geometric
-   limitation, not an omission**, stated here so nobody orders assembly against
-   a BOM that lists parts with no pads:
+9. **Nine refs were missing a land pattern on the production board
+   `kicad/small-board/small-board.kicad_pcb` — and the owner's placement at
+   `work/owner-16C353FC/base.kicad_pcb` has all nine.** Both facts are measured
+   (`generators/check_refs_present.py`), and the difference matters because this
+   report describes both boards:
+
+   | board | footprints | of the nine present |
+   |---|---:|---|
+   | `kicad/small-board/small-board.kicad_pcb` (production, pre-owner) | 316 | 3 — `J1301`, `U1501`, `TP807` |
+   | `work/owner-16C353FC/base.kicad_pcb` (owner's placement) | 322 | **9 of 9** |
+
+   On the owner's board every one is inside the 42.10 × 42.10 mm outline:
+   `J1201` B (29.25, 6.18) 42 pads 24.90 × 4.13; `J1301` F (28.28, 1.13);
+   `U1202` B (10.78, 22.52) 11 pads; `U1501` B (37.52, 27.77) 14 pads;
+   `C333` F (39.07, 39.94); `C426` F (22.50, 22.25); `C427` F (5.50, 3.89);
+   `C1503` B (22.70, 13.10); `TP807` F (8.78, 10.28). **So the geometric
+   refusals recorded below are historical: they were true of the pre-owner
+   placement, and the owner's manual placement resolved them.** The work that
+   concluded "measured geometric limitation" is kept because the analysis is
+   what found the two-part conflict, but the shipping board is the owner's.
    - `J1201`'s courtyard is **24.45 × 5.40 mm** (or 5.40 × 24.45). A 0.25 mm
      scan of both faces found **zero legal positions at either rotation, at any
      gap down to zero**. The best 24.45 × 5.40 strip on the front side has only
@@ -451,7 +463,7 @@ connection; higher because one group can hold several), and nets complete 73 of
      drawn. The honest options are (a) move `J901`/`J1001` and re-route, (b)
      enlarge the board, or (c) put the ribbon header on the daughterboard the
      user asked for anyway. This report does not pretend the parts are there.
-9. **PCB DRC, final measured run: `Found 499 unconnected items` and 427
+10. **PCB DRC, final measured run: `Found 499 unconnected items` and 427
    violations, with `shorting_items = 0`** (from the project directory,
    `kicad-cli pcb drc --severity-all --units mm`; the text report holds 926 rule
    blocks = 424 violations + 499 unconnected, and the JSON report's `violations`
