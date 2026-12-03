@@ -12323,7 +12323,7 @@
 				)
 			)
 		)
-		(attr smd)
+		(attr smd dnp)
 		(fp_rect
 			(start -0.93 -0.47)
 			(end 0.93 0.47)
@@ -13326,7 +13326,7 @@
 				)
 			)
 		)
-		(attr smd)
+		(attr smd dnp)
 		(fp_line
 			(start -0.107836 -0.36)
 			(end 0.107836 -0.36)
@@ -14549,7 +14549,7 @@
 				)
 			)
 		)
-		(attr smd)
+		(attr smd dnp)
 		(fp_line
 			(start -0.107836 -0.36)
 			(end 0.107836 -0.36)
@@ -65230,7 +65230,7 @@
 				(justify mirror)
 			)
 		)
-		(attr smd)
+		(attr smd dnp)
 		(fp_rect
 			(start -0.93 0.47)
 			(end 0.93 -0.47)

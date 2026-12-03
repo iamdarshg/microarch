@@ -6870,7 +6870,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "8b7063a7-5b67-5958-8974-318db9fe4a19")
 		(property "Reference" "L601"
 			(at 347.218 323.85 0)
@@ -7034,7 +7034,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "98fc33a3-f800-5650-a995-d3081144add6")
 		(property "Reference" "C612"
 			(at 396.748 323.85 0)
