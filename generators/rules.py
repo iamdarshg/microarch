@@ -44,6 +44,22 @@ PROJ = os.path.join(os.path.dirname(HERE), "kicad", "small-board")
 
 
 # name, clearance_mm, track_mm, via_dia_mm, via_drill_mm, description
+# A THROUGH VIA AND A MICRO VIA ARE DIFFERENT PROCESSES AND THE TABLE HAD THEM MIXED.
+#
+# The two middle numbers are the THROUGH via: it spans F.Cu to B.Cu, so its
+# drill has to be plated through 1.60 mm of board. Standard capability is 8:1
+# aspect, premium 10:1, so 1.60 / 0.20 = 8.0:1 is the geometry to hold and
+# anything under ~0.16 mm cannot be quoted at all.
+#
+# This table used to say 0.20 / 0.10 for six of eight classes, i.e. a 16:1
+# through hole. Every tool took it at face value: ExportSpecctraDSN wrote
+# `Via[0-7]_200:100_um`, and copperline then produced 1335 vias that were all
+# 0.100 mm drill straight through the board. I first logged that as a router
+# defect. The router used exactly what it was given.
+#
+# The 0.20 / 0.10 pair is the right geometry for the BGA escape, but as a LASER
+# microvia - one 0.10 mm dielectric deep, not 1.60 mm - so it now lives in
+# MICROVIA below where KiCad reads it as the microvia pair.
 CLASSES = [
     # 0.089, not 0.090: the process floor IS 0.09 mm (PCBWay min 3.5 mil) and the
     # copper on this board sits at exactly 0.0900, but KiCad compares floats and
@@ -51,23 +67,51 @@ CLASSES = [
     # this board, every one at equality. The 1 um allowance stops the equality
     # case being reported while still refusing anything actually below 0.089, so
     # the real constraint is unchanged and the report stops lying about it.
-    ("Default", 0.089, 0.10, 0.20, 0.10,
+    #
+    # via 0.45/0.20 is 8:1 on 1.60 mm with a 0.125 mm ring: the standard
+    # mechanical number, and the one the fabricator will actually quote.
+    ("Default", 0.089, 0.10, 0.45, 0.20,
      "0.10 mm signal, 0.09 mm min gap after etch; BGA escape"),
-    ("Fine", 0.08, 0.10, 0.20, 0.10,
+    ("Fine", 0.08, 0.10, 0.45, 0.20,
      "inside the 0.5 mm BGA field: 0.26 mm pad gap, one 0.10 track"),
     ("Power", 0.089, 0.30, 0.45, 0.20,
      "rails carry up to 2.5 A; 0.30 mm on outer, plane on inner"),
-    ("DDR", 0.089, 0.10, 0.20, 0.10,
+    ("DDR", 0.089, 0.10, 0.45, 0.20,
      "32-bit DDR3L-1600: 0.10 track at 1.35 V, matched within byte lane"),
-    ("MIPI", 0.10, 0.12, 0.25, 0.12,
+    ("MIPI", 0.10, 0.12, 0.45, 0.20,
      "DSI/CSI differential pairs, 100 ohm"),
-    ("USB", 0.089, 0.20, 0.30, 0.15,
+    ("USB", 0.089, 0.20, 0.45, 0.20,
      "USB2 HS 90 ohm pair: floor clearance, controlled width, matched length"),
-    ("RF50", 0.15, 0.30, 0.30, 0.15,
+    ("RF50", 0.15, 0.30, 0.45, 0.20,
      "2.4/5 GHz antenna feed, 50 ohm coplanar on F.Cu"),
-    ("RF900", 0.15, 0.30, 0.30, 0.15,
+    ("RF900", 0.15, 0.30, 0.45, 0.20,
      "868/915 MHz feed, 50 ohm, wider trace than at 2.4 GHz"),
 ]
+
+# The laser via, one dielectric deep. KiCad's `microvia_diameter` /
+# `microvia_drill` pair; 0.10 mm drill is correct HERE because the depth is the
+# 0.10 mm outer prepreg, i.e. 1:1, not the 16:1 it was when written as a
+# through via.
+#
+# This is what makes a 0.5 mm-pitch BGA escapable: the pads leave a 0.26 mm gap,
+# a via needs diameter + 2 x clearance, so 0.20 + 2 x 0.08 = 0.36 mm does not fit
+# between pads -- but it does fit INSIDE a pad (via-in-pad), which is how every
+# 0.5 mm-pitch device on this board escapes.
+MICROVIA = {
+    "Default": (0.20, 0.10),
+    "Fine": (0.20, 0.10),
+    "Power": (0.20, 0.10),
+    "DDR": (0.20, 0.10),
+    "MIPI": (0.20, 0.10),
+    "USB": (0.20, 0.10),
+    "RF50": (0.20, 0.10),
+    "RF900": (0.20, 0.10),
+}
+
+# Minimum drill a mechanical drill may be asked for on this stack. 0.20 mm keeps
+# a through via at 8:1; the floor used to read 0.10, which is a laser number
+# applied to a mechanical process.
+MIN_THROUGH_DRILL = 0.20
 
 # net -> class. Everything not listed is Default.
 NET_CLASS = {}
@@ -194,7 +238,13 @@ def write_board_settings(path):
     ds.m_HoleClearance = int(0.09 * MILLION)
     ds.m_HoleToHoleMin = int(0.09 * MILLION)
     ds.m_CopperEdgeClearance = int(0.30 * MILLION)
-    ds.m_MinThroughDrill = int(0.10 * MILLION)
+    # 0.20, not 0.10: a through via is plated through 1.60 mm of board, so a
+    # 0.10 mm floor permits a 16:1 hole that cannot be made. The 0.10 mm
+    # number belongs to the laser microvia, which is 0.10 mm deep, not
+    # 1.60 mm -- that pair is set from MICROVIA by the netclass writers.
+    ds.m_MinThroughDrill = int(MIN_THROUGH_DRILL * MILLION)
+    ds.m_MicroViasMinSize = int(0.20 * MILLION)
+    ds.m_MicroViasMinDrill = int(0.10 * MILLION)
     ds.m_TrackMinWidth = int(0.08 * MILLION)
     ds.m_MinClearance = int(0.08 * MILLION)
     board.Save(path)
@@ -323,7 +373,11 @@ def main():
     ds.m_MinClearance = pcbnew.FromMM(0.075)
     ds.m_TrackMinWidth = pcbnew.FromMM(0.09)
     ds.m_ViasMinSize = pcbnew.FromMM(0.20)
-    ds.m_MinThroughDrill = pcbnew.FromMM(0.10)
+    # 0.20, not 0.10: a through via must be plated through 1.60 mm, so a
+    # 0.10 mm floor licenses a 16:1 hole no fabricator will make.
+    ds.m_MinThroughDrill = pcbnew.FromMM(MIN_THROUGH_DRILL)
+    ds.m_MicroViasMinSize = pcbnew.FromMM(0.20)
+    ds.m_MicroViasMinDrill = pcbnew.FromMM(0.10)
     ds.m_HoleClearance = pcbnew.FromMM(0.15)
     ds.m_HoleToHoleMin = pcbnew.FromMM(0.20)
     ds.m_CopperEdgeClearance = pcbnew.FromMM(0.20)
@@ -342,6 +396,12 @@ def main():
         c.SetTrackWidth(pcbnew.FromMM(trk))
         c.SetViaDiameter(pcbnew.FromMM(via))
         c.SetViaDrill(pcbnew.FromMM(drill))
+        # The laser pair, which is a DIFFERENT process from the through via
+        # above. `u` is KiCad's micro-via field prefix.
+        if name in MICROVIA:
+            mdia, mdrill = MICROVIA[name]
+            c.SetuViaDiameter(pcbnew.FromMM(mdia))
+            c.SetuViaDrill(pcbnew.FromMM(mdrill))
         ns.SetNetclass(name, c)
         made[name] = c
 
@@ -359,11 +419,13 @@ def main():
     print("net classes assigned to %d nets" % cnt)
     for name in ("Default", "Fine", "Power", "DDR", "MIPI", "USB", "RF50", "RF900"):
         c = made[name]
-        print("  %-8s clearance %.3f track %.3f via %.2f/%.2f"
+        print("  %-8s clearance %.3f track %.3f via %.2f/%.2f uvia %.2f/%.2f"
               % (name, pcbnew.ToMM(c.GetClearance()),
                  pcbnew.ToMM(c.GetTrackWidth()),
                  pcbnew.ToMM(c.GetViaDiameter()),
-                 pcbnew.ToMM(c.GetViaDrill())))
+                 pcbnew.ToMM(c.GetViaDrill()),
+                 pcbnew.ToMM(c.GetuViaDiameter()),
+                 pcbnew.ToMM(c.GetuViaDrill())))
 
     board.Save(pcb)
     write_dru(os.path.join(PROJ, "small-board.kicad_dru"))

@@ -39,6 +39,13 @@ def apply(board):
         nc.SetTrackWidth(int(trk * 1e6))
         nc.SetViaDiameter(int(via_d * 1e6))
         nc.SetViaDrill(int(via_dr * 1e6))
+        # The laser via is a separate process from the through via above: it is
+        # one 0.10 mm dielectric deep, so 0.20/0.10 is correct there and wrong
+        # as a through hole (0.10 mm through 1.60 mm is 16:1).
+        if name in rules.MICROVIA:
+            md, mr = rules.MICROVIA[name]
+            nc.SetuViaDiameter(int(md * 1e6))
+            nc.SetuViaDrill(int(mr * 1e6))
         ns.SetNetclass(name, nc)
     n = 0
     for net in board.GetNetsByName().values():

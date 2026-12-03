@@ -55,12 +55,19 @@ def main(argv):
         print("microvia padstack already present")
         added = False
     else:
-        # Anchor on the first through-via padstack so the insertion point is a
-        # known string rather than a line number.
-        anchor = '(padstack "Via[0-7]_200:100_um"'
+        # Anchor on whatever through-via padstack the DSN actually declares.
+        # This used to hard-code "Via[0-7]_200:100_um", which stopped existing
+        # the moment rules.py stopped declaring an unbuiIdable 16:1 through
+        # via -- the script then raised `ValueError: substring not found` on a
+        # DSN that was correct. Read the set instead of naming one member.
+        cands = re.findall(r'\(padstack "(Via\[[^"]+)"', s)
+        if not cands:
+            raise SystemExit("no through-via padstack found in the DSN; the "
+                             "board declares no via class at all")
+        anchor = '(padstack "%s"' % cands[0]
         i = s.index(anchor)
         s = s[:i] + PAD.strip() + "\n    " + s[i:]
-        print("added padstack %s" % VIA_NAME)
+        print("added padstack %s (anchored on %s)" % (VIA_NAME, cands[0]))
         added = True
 
     m = re.search(r'\(via((?:\s+"[^"]+")+)\s*\)', s)

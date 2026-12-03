@@ -48,6 +48,10 @@ def rebuild(path):
         nc.SetTrackWidth(int(trk * 1e6))
         nc.SetViaDiameter(int(vd * 1e6))
         nc.SetViaDrill(int(vdr * 1e6))
+        if name in rules.MICROVIA:
+            _md, _mr = rules.MICROVIA[name]
+            nc.SetuViaDiameter(int(_md * 1e6))
+            nc.SetuViaDrill(int(_mr * 1e6))
         ns.SetNetclass(name, nc)
 
     n = 0

@@ -227,6 +227,11 @@ def build(comps, nets, placement, size, out_path):
             nc.SetTrackWidth(int(trk * MM))
             nc.SetViaDiameter(int(via_d * MM))
             nc.SetViaDrill(int(via_dr * MM))
+            # Laser via, one dielectric deep, separate from the through via.
+            if name in rules.MICROVIA:
+                _md, _mr = rules.MICROVIA[name]
+                nc.SetuViaDiameter(int(_md * 1e6))
+                nc.SetuViaDrill(int(_mr * 1e6))
             if not ns.HasNetclass(name):
                 ns.SetNetclass(name, nc)
         for net in board.GetNetsByName().keys():
