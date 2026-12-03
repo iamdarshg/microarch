@@ -171,6 +171,21 @@ def main():
             })
             continue
 
+        if refs == ["L402"]:
+            # TI Table 5 exact MPN and verified catalogue identity. The 0805
+            # passive resolver's old part is a 50 mA chip, not a power inductor.
+            # Do not claim a live PCBA quote or order on the existing PCB.
+            desc = "HOLD: PCB fit and PCBA quote not verified"
+            if fp != "tps63070:Coilcraft_XFL4020":
+                desc = "HOLD: regenerate KiCad BOM for the XFL4020 footprint"
+            missing += 1
+            out.append({
+                "Refs": "L402", "Qty": qty, "Value": value,
+                "MPN": "XFL4020-152MEC", "LCSC": "C3033018",
+                "Desc": desc, "DNP": "", "UnitUSD": "", "ExtUSD": "",
+            })
+            continue
+
         if unit is None:
             pkg = passive_pkg(fp)
             r = resolved.get((value, pkg)) if pkg else None
