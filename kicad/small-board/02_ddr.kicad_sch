@@ -23424,10 +23424,8 @@
 		)
 		(uuid "aaf1bf92-307b-5bae-b1fd-e4079b3880a3")
 	)
-	(global_label "VTT_REF"
-		(shape input)
+	(label "DDR_VTT_REFOUT"
 		(at 77.47 354.33 0)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -23435,15 +23433,6 @@
 			(justify left)
 		)
 		(uuid "e68474d8-a5c1-530f-80ce-f09f504d9877")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 77.47 354.33 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
 	)
 	(wire
 		(pts
@@ -24279,10 +24268,8 @@
 		)
 		(uuid "be9d5b7a-afc4-5c15-b5e6-bb34c8ad973c")
 	)
-	(global_label "VTT_REF"
-		(shape input)
+	(label "DDR_VTT_REFOUT"
 		(at 100.33 367.03 180)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -24290,15 +24277,6 @@
 			(justify right)
 		)
 		(uuid "6824a698-a1c2-592b-a72f-a368a9b6d40f")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 100.33 367.03 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
 	)
 	(wire
 		(pts
@@ -28452,6 +28430,181 @@
 			(justify left bottom)
 		)
 		(uuid "a2948194-b893-56b1-90f8-8b5030138500")
+	)
+	(symbol
+		(lib_id "Device:C_Small")
+		(at 129.54 372.11 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "30926800-5120-4d02-8209-000000000001")
+		(property "Reference" "C209"
+			(at 126.238 372.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "1nF"
+			(at 132.842 372.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+			(at 129.54 372.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 129.54 372.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 129.54 372.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "30926800-5120-4d02-8209-000000000002")
+		)
+		(pin "2"
+			(uuid "30926800-5120-4d02-8209-000000000003")
+		)
+		(instances
+			(project "small-board"
+				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/02_ddr.kicad_sch"
+					(reference "C209")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 129.54 369.57) (xy 129.54 367.03)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "30926800-5120-4d02-8209-000000000004")
+	)
+	(global_label "VTT_REF"
+		(shape input)
+		(at 129.54 367.03 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "30926800-5120-4d02-8209-000000000005")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 129.54 367.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 129.54 374.65) (xy 129.54 377.19)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "30926800-5120-4d02-8209-000000000006")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 129.54 377.19 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "30926800-5120-4d02-8209-000000000007")
+		(property "Reference" "#PWR059"
+			(at 129.54 383.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 129.54 381 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 129.54 377.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 129.54 377.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 129.54 377.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "30926800-5120-4d02-8209-000000000008")
+		)
+		(instances
+			(project "small-board"
+				(path "/64526eb2-d1f3-56d1-a0f5-52c8597e5578/02_ddr.kicad_sch"
+					(reference "#PWR059")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(embedded_fonts no)
 )
