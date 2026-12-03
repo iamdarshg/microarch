@@ -171,6 +171,22 @@ def main():
             })
             continue
 
+        # These 0805 positions cannot use the mA-rated catalogue substitutes.
+        # Keep them on purchasing hold until replacement lands and placement pass.
+        held = {"L401", "L402"}.intersection(refs)
+        if held:
+            if len(held) != 1 or len(refs) != 1 or qty != 1:
+                raise ValueError("L401/L402 must be isolated in the purchase BOM")
+            missing += 1
+            ref = refs[0]
+            out.append({
+                "Refs": ref, "Qty": qty, "Value": value, "MPN": "",
+                "LCSC": "[HOLD]",
+                "Desc": "power inductor; replacement placement pending",
+                "DNP": "", "UnitUSD": "", "ExtUSD": "",
+            })
+            continue
+
         if unit is None:
             pkg = passive_pkg(fp)
             r = resolved.get((value, pkg)) if pkg else None

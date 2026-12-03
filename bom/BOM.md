@@ -39,8 +39,8 @@ Prices are LCSC/JLCPCB catalogue, quantity-100 column, exclusive of PCBA fees an
 | 1 | DBG_UART | PZ127-1-04-Z | C5372827 | 1x4 1.27mm header |  | 0.0523 | 0.0523 |
 | 3 | 0.47uH 4A | MHT201210SG-R47M H | C49435078 | 0805 passive |  | 0.0790 | 0.2370 |
 | 2 | 0.47uH 3A | MHT201210SG-R47M H | C49435078 | 0805 passive |  | 0.0790 | 0.1580 |
-| 1 | 2.2uH 3A | CMI201209U2R2KT | C1043 | 0805 passive |  | 0.0204 | 0.0204 |
-| 1 | 1.5uH 4A | CMI201209U1R5KT | C139220 | 0805 passive |  | 0.0210 | 0.0210 |
+| 1 | 2.2uH 3A |  | [HOLD] | power inductor; replacement placement pending |  |  |  |
+| 1 | 1.5uH 4A |  | [HOLD] | power inductor; replacement placement pending |  |  |  |
 | 2 | DNP |  |  | do not populate | DNP | 0.0000 | 0.0000 |
 | 25 | 0R | SCR0402F0R | C5140078 | 0402 passive |  | 0.0006 | 0.0150 |
 | 34 | 10k | 0402WGF1002TCE | C25744 | 0402 passive |  | 0.0009 | 0.0306 |
@@ -97,4 +97,4 @@ Prices are LCSC/JLCPCB catalogue, quantity-100 column, exclusive of PCBA fees an
 | 1 | 32.768kHz | X32252768MSB4SI | C32346 | 32.768kHz |  | 0.0700 | 0.0700 |
 | 1 | 37.4MHz | SX20Y037400BI1T001 | C20623606 | 37.4MHz crystal |  | 0.0761 | 0.0761 |
 
-**Components USD 94.09 / INR 7904** (0 unpriced lines)
+**Components USD 94.05 / INR 7900** (2 unpriced lines)
