@@ -631,6 +631,25 @@ class Sch:
         # and comp() moves the part onto the grid.
         return x, y
 
+    def set_dnp(self, ref):
+        """Mark a placed part do-not-populate, by reference.
+
+        `comp()` takes dnp=, but the passive helpers (Res, divider,
+        series_res) do not forward it, so the only way to flag one part without
+        changing every call site is to edit the element that is already in
+        self.parts. Exactly one chunk may match: two chunks with the same
+        reference means the sheet has a duplicate ref designator, which is a
+        defect in its own right, so that case raises instead of picking one.
+        """
+        hits = [i for i, chunk in enumerate(self.parts)
+                if '"%s"' % ref in chunk and "(dnp no)" in chunk]
+        if len(hits) != 1:
+            raise AssertionError(
+                "set_dnp(%r): %d element(s) carry that reference and a "
+                "(dnp no) flag; expected exactly 1" % (ref, len(hits)))
+        i = hits[0]
+        self.parts[i] = self.parts[i].replace("(dnp no)", "(dnp yes)", 1)
+
     # -- power shortcuts ---------------------------------------------------
     def pwr(self, net, x, y, rot=0, mirror=None):
         """A power symbol: the net name is the symbol name.

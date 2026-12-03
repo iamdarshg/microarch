@@ -242,8 +242,22 @@ def build(sch):
     # ILIM: 260R gives ~1.5 A input limit (KILIM 355 typical).
     r = Res(S, "R", "R404", "260R 1%", 214.0, 232.0)
     r.both("CHG_ILIM", "GND")
-    # CE pulled low = charging enabled; QON beyond 6 s = full reset.
+    # CE: DO NOT POPULATE. This is the release hold, not an oversight.
+    # BQ25895 resets with CHG_CONFIG = 1 and ICHG = 2048 mA, which is 2.56 C on
+    # the 800 mAh pack the brief specifies -- and ICHG is register-only, so no
+    # hardware can prevent that current once CE is low. The datasheet says of CE
+    # (line 403): "The pin contains an internal pull-up to maintain default high
+    # logic", and of charging (line 363): "enabled when CHG_CONFIG = 1 and CE pin
+    # = Low". Leaving this position unfitted therefore holds CE high and makes
+    # the dangerous state unreachable on any power-up with any firmware.
+    #
+    # The pads stay so a 0R can be fitted for bench work that needs charging
+    # without firmware. The shipping configuration drives CE from SoC GPIO0_A3
+    # (ball AF22, symbol unit 11, 3.3 V, reset state pulled up) after firmware
+    # has written ICHG and ITERM; the full argument is in
+    # reports/charger-release-hold.md.
     r = Res(S, "R", "R405", "10k", 214.0, 246.0)
+    r.S.set_dnp("R405")
     r.both("CHG_CE", "GND")
     # TS: datasheet Fig 47 network -- REGN through RT1 to TS, TS through RT2 to
     # GND, and the cell's 10k NTC from TS to GND. THE NTC IS NOT OPTIONAL HERE:

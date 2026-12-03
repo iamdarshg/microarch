@@ -43,7 +43,7 @@ Prices are LCSC/JLCPCB catalogue, quantity-100 column, exclusive of PCBA fees an
 | 1 | 1.5uH 4A | CMI201209U1R5KT | C139220 | 0805 passive |  | 0.0210 | 0.0210 |
 | 2 | DNP |  |  | do not populate | DNP | 0.0000 | 0.0000 |
 | 25 | 0R | SCR0402F0R | C5140078 | 0402 passive |  | 0.0006 | 0.0150 |
-| 35 | 10k | 0402WGF1002TCE | C25744 | 0402 passive |  | 0.0009 | 0.0315 |
+| 34 | 10k | 0402WGF1002TCE | C25744 | 0402 passive |  | 0.0009 | 0.0306 |
 | 2 | 1k | RCT021KFLF | C173697 | 0402 passive |  | 0.0009 | 0.0018 |
 | 3 | 240R 1% | HRC0402F2400DNTO | C54920649 | 0402 passive |  | 0.0007 | 0.0021 |
 | 12 | 100k | 0402WGF1003TCE | C25741 | 0402 passive |  | 0.0009 | 0.0108 |
@@ -53,6 +53,7 @@ Prices are LCSC/JLCPCB catalogue, quantity-100 column, exclusive of PCBA fees an
 | 1 | 140k 1% | GR0402F140KTAG00 | C49653188 | 0402 passive |  | 0.0008 | 0.0008 |
 | 1 | 20k 1% | SC0402F2002F2ANRH | C3152071 | 0402 passive |  | 0.0009 | 0.0009 |
 | 1 | 260R 1% | 0402WGF2610TCE | C25097 | 0402 passive |  | 0.0005 | 0.0005 |
+| 1 | 10k |  |  | do not populate | DNP | 0.0000 | 0.0000 |
 | 1 | 5.23k 1% | GR0402F5K23TAG00 | C49653303 | 0402 passive |  | 0.0008 | 0.0008 |
 | 1 | 30.1k 1% | RCA0230K1FLF | C22369241 | 0402 passive |  | 0.0008 | 0.0008 |
 | 1 | 250k 1% | GR0402F249KTAG00 | C49653201 | 0402 passive |  | 0.0008 | 0.0008 |
