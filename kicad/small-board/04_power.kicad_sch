@@ -10103,7 +10103,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "1.5uH 4A"
+		(property "Value" "1.5uH XFL4020-152MEC"
 			(at 271.272 82.55 0)
 			(effects
 				(font
@@ -10112,7 +10112,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Inductor_SMD:L_0805_2012Metric"
+		(property "Footprint" "tps63070:Coilcraft_XFL4020"
 			(at 267.97 82.55 0)
 			(effects
 				(font

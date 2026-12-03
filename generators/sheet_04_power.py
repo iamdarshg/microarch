@@ -374,7 +374,10 @@ def build(sch):
         # present, because the PMIC on sheet 03 is powered from its output.
         "12": "VSYS", "14": "VSYS", "15": "GND",
     })
-    L = Res(S, "L", "L402", "1.5uH 4A", 268.0, 82.0)
+    # TPS63070 datasheet Table 5: exact recommended 1.5 uH power inductor.
+    # This land pattern is not an in-place replacement for the old 0805 PCB.
+    L = Res(S, "L", "L402", "1.5uH XFL4020-152MEC", 268.0, 82.0,
+            footprint="tps63070:Coilcraft_XFL4020")
     L.both("BB_L1", "BB_L2")
     for ref, val, ax in (("C413", "10uF 10V", 268.0), ("C414", "10uF 10V", 282.0)):
         c = Res(S, "C", ref, val, ax, 110.0)
