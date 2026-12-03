@@ -48,7 +48,7 @@ PROJ = os.path.join(os.path.dirname(HERE), "kicad", "small-board")
 #
 # The two middle numbers are the THROUGH via: it spans F.Cu to B.Cu, so its
 # drill has to be plated through 1.60 mm of board. Standard capability is 8:1
-# aspect, premium 10:1, so 1.60 / 0.20 = 8.0:1 is the geometry to hold and
+# aspect (the cited ceiling is 16:1, see fab_rules.py), so 1.60 / 0.20 =
 # anything under ~0.16 mm cannot be quoted at all.
 #
 # This table used to say 0.20 / 0.10 for six of eight classes, i.e. a 16:1
@@ -69,7 +69,9 @@ CLASSES = [
     # the real constraint is unchanged and the report stops lying about it.
     #
     # via 0.45/0.20 is 8:1 on 1.60 mm with a 0.125 mm ring: the standard
-    # mechanical number, and the one the fabricator will actually quote.
+    # mechanical number and the one the fabricator will actually quote. 8:1 is
+# chosen deliberately: it is the standard tier, well inside the cited 16:1,
+# so the quote cannot depend on a premium process.
     ("Default", 0.089, 0.10, 0.45, 0.20,
      "0.10 mm signal, 0.09 mm min gap after etch; BGA escape"),
     ("Fine", 0.08, 0.10, 0.45, 0.20,
@@ -93,19 +95,24 @@ CLASSES = [
 # 0.10 mm outer prepreg, i.e. 1:1, not the 16:1 it was when written as a
 # through via.
 #
+# 0.25 over a 0.10 hole is the smallest pair whose annular ring meets the
+# fabricator's 0.075 mm blind-via minimum (0.10 + 2 x 0.075 = 0.25), and
+# 0.25 is exactly the RK3562's own BGA pad, so no extra capture pad is
+# needed.
+#
 # This is what makes a 0.5 mm-pitch BGA escapable: the pads leave a 0.26 mm gap,
 # a via needs diameter + 2 x clearance, so 0.20 + 2 x 0.08 = 0.36 mm does not fit
 # between pads -- but it does fit INSIDE a pad (via-in-pad), which is how every
 # 0.5 mm-pitch device on this board escapes.
 MICROVIA = {
-    "Default": (0.20, 0.10),
-    "Fine": (0.20, 0.10),
-    "Power": (0.20, 0.10),
-    "DDR": (0.20, 0.10),
-    "MIPI": (0.20, 0.10),
-    "USB": (0.20, 0.10),
-    "RF50": (0.20, 0.10),
-    "RF900": (0.20, 0.10),
+    "Default": (0.25, 0.10),
+    "Fine": (0.25, 0.10),
+    "Power": (0.25, 0.10),
+    "DDR": (0.25, 0.10),
+    "MIPI": (0.25, 0.10),
+    "USB": (0.25, 0.10),
+    "RF50": (0.25, 0.10),
+    "RF900": (0.25, 0.10),
 }
 
 # Minimum drill a mechanical drill may be asked for on this stack. 0.20 mm keeps

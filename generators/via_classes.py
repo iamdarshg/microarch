@@ -70,7 +70,7 @@ def main(path):
     for drill in (0.100, 0.150, 0.200, 0.250, 0.300):
         print("  drill %.3f mm through %.2f mm = %.1f:1 aspect"
               % (drill, thick, thick / drill))
-    print("  typical mechanical capability is 8:1 standard, 10:1 with a premium;")
+    print("  cited ceiling is 16:1 mechanical (JLCPCB HDI FAQ Q6); 8:1 is the standard tier;")
     print("  laser microvias are limited to roughly one dielectric layer deep.")
     return 0
 
