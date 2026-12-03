@@ -206,9 +206,17 @@ def build(sch):
         # (AF16/AE15 = DSI reset/TE, 1M1/1L1 = panel touch, E1/D3 = camera
         # SCCB). Both sensors are 3.3 V-capable, so no shifter is needed.
         "AE17": "I2C1_SCL", "AF18": "I2C1_SDA",
+        # Charger enable. The BQ25895 resets with CHG_CONFIG = 1 and
+        # ICHG = 2048 mA (2.56 C on the 800 mAh pack), and ICHG is register-only,
+        # so nothing in hardware can stop that current once CE is low. This ball
+        # is _u (reset pulled up), so CE starts high = charging off, and firmware
+        # drives it low after setting ICHG/ITERM. Do not change to a _d ball.
+        "AF22": "CHG_CE",
     }
     SYS_NC = (
-        "AF15", "AF23", "AF22", "1R13", "AE24",
+        # AF22 is NOT here: it drives the charger's CE pin so that charging
+        # cannot start before firmware has written ICHG/ITERM. See SYS_OVR.
+        "AF15", "AF23", "1R13", "AE24",
         "E25", "G26", "D25", "E26", "E27", "F25",
         "1F1", "1J1", "1F2", "1J2", "1H1", "1L2", "1K1", "1E1",
         "D1", "F2", "G2", "H2", "G1", "G3", "H3", "J2",
@@ -221,7 +229,7 @@ def build(sch):
               "AE16", "AG19", "AE18", "AG17",
               "AF17", "1R11", "AF19", "AE19",
               "1M1", "1L1", "E1", "D3", "AF16", "AE15",
-              "AE17", "AF18"):
+              "AE17", "AF18", "AF22"):
         assert sys_map.get(p) is not None, p
 
     # ---- column C: clock, reset, straps, LED, debug ---------------------
