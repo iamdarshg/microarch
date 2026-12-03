@@ -157,6 +157,24 @@ def main():
                 code, mpn, desc, unit = ICS[r]
                 break
 
+        # These 0805 positions cannot use the mA-rated catalogue substitutes.
+        # Keep them on purchasing hold until replacement lands and placement pass.
+        held = {"L401", "L402"}.intersection(ref.strip() for ref in refs)
+        if held:
+            if len(held) != 1 or len(refs) != 1 or qty != 1:
+                raise ValueError("L401/L402 must be isolated in the purchase BOM")
+            missing += 1
+            if dnp or value.strip().upper() == "DNP":
+                raise ValueError("L401/L402 are required and cannot be marked DNP")
+            ref = refs[0].strip()
+            out.append({
+                "Refs": ref, "Qty": qty, "Value": value, "MPN": "",
+                "LCSC": "[HOLD]",
+                "Desc": "power inductor; replacement placement pending",
+                "DNP": "", "UnitUSD": "", "ExtUSD": "",
+            })
+            continue
+
         # A DNP line is a documented do-not-populate position: two antenna
         # matching elements and two RF tuning inductors. It is not purchased, so
         # it must not be resolved to a part or counted in the total - the first
@@ -168,22 +186,6 @@ def main():
                 "Refs": ",".join(refs), "Qty": qty, "Value": value,
                 "MPN": "", "LCSC": "", "Desc": "do not populate", "DNP": "DNP",
                 "UnitUSD": "0.0000", "ExtUSD": "0.0000",
-            })
-            continue
-
-        # These 0805 positions cannot use the mA-rated catalogue substitutes.
-        # Keep them on purchasing hold until replacement lands and placement pass.
-        held = {"L401", "L402"}.intersection(refs)
-        if held:
-            if len(held) != 1 or len(refs) != 1 or qty != 1:
-                raise ValueError("L401/L402 must be isolated in the purchase BOM")
-            missing += 1
-            ref = refs[0]
-            out.append({
-                "Refs": ref, "Qty": qty, "Value": value, "MPN": "",
-                "LCSC": "[HOLD]",
-                "Desc": "power inductor; replacement placement pending",
-                "DNP": "", "UnitUSD": "", "ExtUSD": "",
             })
             continue
 
