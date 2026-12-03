@@ -255,6 +255,8 @@ def build(sch):
           footprint="Inductor_SMD:L_0402_1005Metric")
     vpass(S, "C", "C708", "DNP", "HALOW_ANT", "GND", 392.0, 292.0,
           footprint=C0402)
+    sch.set_dnp("L701")
+    sch.set_dnp("C708")
     S.text("C707 is the 100 pF DC block from the reference design. L701 / C708",
            268.0, 316.0, size=1.016, italic=True)
     S.text("are the unpopulated shunt elements of the pi match: the pads exist",

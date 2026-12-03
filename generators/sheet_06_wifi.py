@@ -264,6 +264,8 @@ def build(sch):
     vpass(S, "L", "L601", "DNP", "ANT_RF", "GND", 350.0, 324.0,
           footprint=L0402)
     vpass(S, "C", "C612", "DNP", "ANT", "GND", 400.0, 324.0, footprint=C0402)
+    sch.set_dnp("L601")
+    sch.set_dnp("C612")
     S.text("C611 is a 100 pF DC block. L601 and C612 are the unpopulated",
            270.0, 350.0, size=1.016, italic=True)
     S.text("pi-network shunt elements: the pads exist so the match can be tuned",
