@@ -1,0 +1,2 @@
+# Microarch review checkpoint: do not fabricate
+Editable KiCad review copy and local parts. Open small-board/small-board.kicad_pro with the parts folder kept beside small-board. Verified outline: 42 x 42 mm. Native review: 363 opens, 2,653 layout findings, and 249 schematic-to-PCB differences. This does not override the canonical layout, custom fabrication rules, purchasing holds, or BOM. No Gerbers are included.
