@@ -1,0 +1,3 @@
+# Microarch routing review checkpoint: do not fabricate
+
+Open `small-board/small-board.kicad_pro` with the `parts` folder kept beside `small-board`. This review retains the 42 × 42 mm design, schematic, project rules, and BOM from the 363-open checkpoint. KiCad counted **325 opens**, including two additional processor ground connections compared with the 327-open review. No rule marker was reported on those two traces. The board still has 249 schematic-to-PCB findings and unresolved clearance and manufacturing issues. This does not overwrite the canonical PCB or enable fabrication. No fabrication outputs are included.
