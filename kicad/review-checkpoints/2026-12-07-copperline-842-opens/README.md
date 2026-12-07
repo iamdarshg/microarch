@@ -1,0 +1,4 @@
+# MicroArch: 842-open Copperline review export
+Review only. Do not fabricate or use as the canonical board. The export rewrites native footprints as Copperline:PAD and decomposes zones; the schematic and existing fabrication files are untouched.
+KiCad 10.0.8 reports 842 unrouted connections (uncapped connectivity API), no reported shorts, and one edge clearance violation: HALOW_CSN via, 0.475 mm actual versus 0.500 mm minimum. Earlier run without temporary edge keepouts reported 31 edge markers. Other DRC violations remain, and some categories hit KiCad report limits.
+This is the edge-keepout trial, not the later ground-and-power native checkpoint.
