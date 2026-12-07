@@ -10,3 +10,6 @@ Not for fabrication. Canonical design and fabrication files are unchanged.
 ## Latest connector-placement routing checkpoint
 The board and project in this folder supersede the 18-error snapshot; the older JSON files document the previous snapshot. Latest KiCad DRC: zero unexcluded layout errors and at least 499 opens (report cap). Five exact mechanical exceptions: four USB-C anchor-hole courtyard markers and C302/C408 courtyard overlap. Assembly fit is not verified. This is not a fabrication release.
 Board SHA-256: CE2F8A67BE02A55DE4CD1E4BC5EF250DC8BE43407E5012A6CE25903DCB348746.
+
+## Validated partial Copperline route
+Imported only signal/power track groups that close real connections. Native KiCad connectivity: 1080 -> 1057 unconnected. Native error-only DRC: zero unexcluded layout errors; the existing five mechanical exceptions remain. Raw Copperline export was not promoted. This is not a fabrication release.
