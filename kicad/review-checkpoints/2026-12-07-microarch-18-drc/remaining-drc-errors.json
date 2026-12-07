@@ -1,0 +1,416 @@
+[
+  {
+    "description": "PTH inside courtyard",
+    "items": [
+      {
+        "description": "PTH pad [GND] of U301",
+        "pos": {
+          "x": 11.0,
+          "y": 5.6
+        },
+        "uuid": "db2218d7-6856-4a58-9c28-4f8e64da1776"
+      },
+      {
+        "description": "Footprint SW1301",
+        "pos": {
+          "x": 11.98,
+          "y": 6.19
+        },
+        "uuid": "0fb0ff87-ea73-4b0b-80bc-4009bc06e86c"
+      }
+    ],
+    "severity": "error",
+    "type": "pth_inside_courtyard"
+  },
+  {
+    "description": "PTH inside courtyard",
+    "items": [
+      {
+        "description": "PTH pad [GND] of U301",
+        "pos": {
+          "x": 11.0,
+          "y": 6.6
+        },
+        "uuid": "e115f246-cbe3-49ea-a009-56eaa8bc484a"
+      },
+      {
+        "description": "Footprint SW1301",
+        "pos": {
+          "x": 11.98,
+          "y": 6.19
+        },
+        "uuid": "0fb0ff87-ea73-4b0b-80bc-4009bc06e86c"
+      }
+    ],
+    "severity": "error",
+    "type": "pth_inside_courtyard"
+  },
+  {
+    "description": "PTH inside courtyard",
+    "items": [
+      {
+        "description": "PTH pad [GND] of U301",
+        "pos": {
+          "x": 11.0,
+          "y": 7.6
+        },
+        "uuid": "a08590a0-c0d5-4113-b4ed-ad13f07892ba"
+      },
+      {
+        "description": "Footprint SW1301",
+        "pos": {
+          "x": 11.98,
+          "y": 6.19
+        },
+        "uuid": "0fb0ff87-ea73-4b0b-80bc-4009bc06e86c"
+      }
+    ],
+    "severity": "error",
+    "type": "pth_inside_courtyard"
+  },
+  {
+    "description": "PTH inside courtyard",
+    "items": [
+      {
+        "description": "PTH pad [GND] of U301",
+        "pos": {
+          "x": 12.0,
+          "y": 5.6
+        },
+        "uuid": "eb417e6b-441e-4565-9750-dc9d6c4ad954"
+      },
+      {
+        "description": "Footprint SW1301",
+        "pos": {
+          "x": 11.98,
+          "y": 6.19
+        },
+        "uuid": "0fb0ff87-ea73-4b0b-80bc-4009bc06e86c"
+      }
+    ],
+    "severity": "error",
+    "type": "pth_inside_courtyard"
+  },
+  {
+    "description": "PTH inside courtyard",
+    "items": [
+      {
+        "description": "PTH pad [GND] of U301",
+        "pos": {
+          "x": 12.0,
+          "y": 6.6
+        },
+        "uuid": "d9e0bf12-b498-421b-8262-33bc22394ddd"
+      },
+      {
+        "description": "Footprint SW1301",
+        "pos": {
+          "x": 11.98,
+          "y": 6.19
+        },
+        "uuid": "0fb0ff87-ea73-4b0b-80bc-4009bc06e86c"
+      }
+    ],
+    "severity": "error",
+    "type": "pth_inside_courtyard"
+  },
+  {
+    "description": "PTH inside courtyard",
+    "items": [
+      {
+        "description": "PTH pad [GND] of U301",
+        "pos": {
+          "x": 12.0,
+          "y": 7.6
+        },
+        "uuid": "36523d14-a050-4771-a836-cc5a117266b0"
+      },
+      {
+        "description": "Footprint SW1301",
+        "pos": {
+          "x": 11.98,
+          "y": 6.19
+        },
+        "uuid": "0fb0ff87-ea73-4b0b-80bc-4009bc06e86c"
+      }
+    ],
+    "severity": "error",
+    "type": "pth_inside_courtyard"
+  },
+  {
+    "description": "PTH inside courtyard",
+    "items": [
+      {
+        "description": "PTH pad [GND] of U301",
+        "pos": {
+          "x": 13.0,
+          "y": 5.6
+        },
+        "uuid": "d98d995e-7733-41c6-b872-eb9eadefc419"
+      },
+      {
+        "description": "Footprint SW1301",
+        "pos": {
+          "x": 11.98,
+          "y": 6.19
+        },
+        "uuid": "0fb0ff87-ea73-4b0b-80bc-4009bc06e86c"
+      }
+    ],
+    "severity": "error",
+    "type": "pth_inside_courtyard"
+  },
+  {
+    "description": "PTH inside courtyard",
+    "items": [
+      {
+        "description": "PTH pad [GND] of U301",
+        "pos": {
+          "x": 13.0,
+          "y": 6.6
+        },
+        "uuid": "41f1b0f6-89f4-41ca-8305-5d1eaeb3191c"
+      },
+      {
+        "description": "Footprint SW1301",
+        "pos": {
+          "x": 11.98,
+          "y": 6.19
+        },
+        "uuid": "0fb0ff87-ea73-4b0b-80bc-4009bc06e86c"
+      }
+    ],
+    "severity": "error",
+    "type": "pth_inside_courtyard"
+  },
+  {
+    "description": "PTH inside courtyard",
+    "items": [
+      {
+        "description": "PTH pad [GND] of U301",
+        "pos": {
+          "x": 13.0,
+          "y": 7.6
+        },
+        "uuid": "6500f8f7-8d0e-49ab-addd-fe82a421c678"
+      },
+      {
+        "description": "Footprint SW1301",
+        "pos": {
+          "x": 11.98,
+          "y": 6.19
+        },
+        "uuid": "0fb0ff87-ea73-4b0b-80bc-4009bc06e86c"
+      }
+    ],
+    "severity": "error",
+    "type": "pth_inside_courtyard"
+  },
+  {
+    "description": "PTH inside courtyard",
+    "items": [
+      {
+        "description": "PTH pad [GND] of J401",
+        "pos": {
+          "x": 23.89,
+          "y": 6.527456
+        },
+        "uuid": "223256de-0cd3-47cb-a30f-d043cc2c1f75"
+      },
+      {
+        "description": "Footprint J1201",
+        "pos": {
+          "x": 29.045,
+          "y": 6.18
+        },
+        "uuid": "4b4ff042-9df6-488d-b8d0-ec4035294bee"
+      }
+    ],
+    "severity": "error",
+    "type": "pth_inside_courtyard"
+  },
+  {
+    "description": "PTH inside courtyard",
+    "items": [
+      {
+        "description": "PTH pad [GND] of J401",
+        "pos": {
+          "x": 18.09,
+          "y": 6.527456
+        },
+        "uuid": "a1781a38-15a9-440e-92f7-5fc3636a402a"
+      },
+      {
+        "description": "Footprint J1201",
+        "pos": {
+          "x": 29.045,
+          "y": 6.18
+        },
+        "uuid": "4b4ff042-9df6-488d-b8d0-ec4035294bee"
+      }
+    ],
+    "severity": "error",
+    "type": "pth_inside_courtyard"
+  },
+  {
+    "description": "PTH inside courtyard",
+    "items": [
+      {
+        "description": "PTH pad 1 [GND] of J401",
+        "pos": {
+          "x": 16.66,
+          "y": 7.027456
+        },
+        "uuid": "e26aad98-c04d-456f-b537-533cf6be17b4"
+      },
+      {
+        "description": "Footprint J1201",
+        "pos": {
+          "x": 29.045,
+          "y": 6.18
+        },
+        "uuid": "4b4ff042-9df6-488d-b8d0-ec4035294bee"
+      }
+    ],
+    "severity": "error",
+    "type": "pth_inside_courtyard"
+  },
+  {
+    "description": "PTH inside courtyard",
+    "items": [
+      {
+        "description": "PTH pad 4 [GND] of J401",
+        "pos": {
+          "x": 25.32,
+          "y": 7.027456
+        },
+        "uuid": "e05e8180-63c9-40d1-83e6-ede0eca22b9d"
+      },
+      {
+        "description": "Footprint J1201",
+        "pos": {
+          "x": 29.045,
+          "y": 6.18
+        },
+        "uuid": "4b4ff042-9df6-488d-b8d0-ec4035294bee"
+      }
+    ],
+    "severity": "error",
+    "type": "pth_inside_courtyard"
+  },
+  {
+    "description": "PTH inside courtyard",
+    "items": [
+      {
+        "description": "PTH pad [GND] of U203",
+        "pos": {
+          "x": 5.21,
+          "y": 8.53
+        },
+        "uuid": "8c437109-8b66-4df2-996c-2aba0ddbf191"
+      },
+      {
+        "description": "Footprint J901",
+        "pos": {
+          "x": 3.075,
+          "y": 15.2
+        },
+        "uuid": "4b58e36a-0015-4039-8824-7e039e274dd8"
+      }
+    ],
+    "severity": "error",
+    "type": "pth_inside_courtyard"
+  },
+  {
+    "description": "PTH inside courtyard",
+    "items": [
+      {
+        "description": "PTH pad [GND] of U203",
+        "pos": {
+          "x": 4.26,
+          "y": 9.11
+        },
+        "uuid": "87981730-9848-40d0-9181-2c9ecfdffac0"
+      },
+      {
+        "description": "Footprint J901",
+        "pos": {
+          "x": 3.075,
+          "y": 15.2
+        },
+        "uuid": "4b58e36a-0015-4039-8824-7e039e274dd8"
+      }
+    ],
+    "severity": "error",
+    "type": "pth_inside_courtyard"
+  },
+  {
+    "description": "PTH inside courtyard",
+    "items": [
+      {
+        "description": "PTH pad [GND] of U203",
+        "pos": {
+          "x": 4.26,
+          "y": 7.95
+        },
+        "uuid": "c9b4a6a2-e4a5-4c34-ac72-82ca74d3ba16"
+      },
+      {
+        "description": "Footprint J901",
+        "pos": {
+          "x": 3.075,
+          "y": 15.2
+        },
+        "uuid": "4b58e36a-0015-4039-8824-7e039e274dd8"
+      }
+    ],
+    "severity": "error",
+    "type": "pth_inside_courtyard"
+  },
+  {
+    "description": "PTH inside courtyard",
+    "items": [
+      {
+        "description": "PTH pad [GND] of U203",
+        "pos": {
+          "x": 3.31,
+          "y": 8.53
+        },
+        "uuid": "8dbfe907-e1c1-4a2f-ac0f-a61cc3e5ff40"
+      },
+      {
+        "description": "Footprint J901",
+        "pos": {
+          "x": 3.075,
+          "y": 15.2
+        },
+        "uuid": "4b58e36a-0015-4039-8824-7e039e274dd8"
+      }
+    ],
+    "severity": "error",
+    "type": "pth_inside_courtyard"
+  },
+  {
+    "description": "PTH inside courtyard",
+    "items": [
+      {
+        "description": "PTH pad 2 [GND] of J401",
+        "pos": {
+          "x": 16.66,
+          "y": 2.847456
+        },
+        "uuid": "01c74d67-cf14-4a78-83b9-445858706739"
+      },
+      {
+        "description": "Footprint J701",
+        "pos": {
+          "x": 18.23,
+          "y": 2.37
+        },
+        "uuid": "9496c91a-db9d-41bb-b433-7b8f44c5f9ed"
+      }
+    ],
+    "severity": "error",
+    "type": "pth_inside_courtyard"
+  }
+]

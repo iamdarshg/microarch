@@ -1,0 +1,15 @@
+{
+  "opens_before": 1078,
+  "opens_after": 1078,
+  "footprints_before": 322,
+  "footprints_after": 322,
+  "changed_footprints": [],
+  "added_footprints": [],
+  "tracks_before": 1797,
+  "tracks_after": 1797,
+  "tracks_removed": 28,
+  "tracks_added": 28,
+  "via_additions": 28,
+  "zones_match": true,
+  "edge_drawings_match": true
+}
