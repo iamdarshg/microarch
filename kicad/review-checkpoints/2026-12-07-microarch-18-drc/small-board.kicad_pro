@@ -70,7 +70,28 @@
         }
       },
       "diff_pair_dimensions": [],
-      "drc_exclusions": [],
+      "drc_exclusions": [
+        [
+          "pth_inside_courtyard|23090000|6227456|223256de-0cd3-47cb-a30f-d043cc2c1f75|4b4ff042-9df6-488d-b8d0-ec4035294bee",
+          "Darsh-approved exception for this exact mechanical courtyard marker only; electrical rules unchanged; confirm assembly fit before fabrication."
+        ],
+        [
+          "pth_inside_courtyard|17290000|6227456|a1781a38-15a9-440e-92f7-5fc3636a402a|4b4ff042-9df6-488d-b8d0-ec4035294bee",
+          "Darsh-approved exception for this exact mechanical courtyard marker only; electrical rules unchanged; confirm assembly fit before fabrication."
+        ],
+        [
+          "pth_inside_courtyard|24520000|6727456|e05e8180-63c9-40d1-83e6-ede0eca22b9d|4b4ff042-9df6-488d-b8d0-ec4035294bee",
+          "Darsh-approved exception for this exact mechanical courtyard marker only; electrical rules unchanged; confirm assembly fit before fabrication."
+        ],
+        [
+          "courtyards_overlap|22185000|835000|6da84187-3c25-4bf9-8e34-2f0bd539822d|c85e7d40-fb21-4819-9871-444662a14426",
+          "Darsh-approved exception for this exact mechanical courtyard marker only; electrical rules unchanged; confirm assembly fit before fabrication."
+        ],
+        [
+          "pth_inside_courtyard|24520000|2547456|31a34626-50b5-49f3-88e5-125797ce12d5|c85e7d40-fb21-4819-9871-444662a14426",
+          "Darsh-approved exception for this exact mechanical courtyard marker only; electrical rules unchanged; confirm assembly fit before fabrication."
+        ]
+      ],
       "meta": {
         "version": 2
       },
