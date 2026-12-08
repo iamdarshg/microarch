@@ -1,3 +1,3 @@
 # MicroArch routing review, Dec 8
 
-Verified native KiCad count: 494 opens, down from 506. Zero layout errors, shorts or hole-to-hole errors. Warnings are tracked separately. Three bounded FreeRouting reviews were retained with original via types, project rules, footprint placement, net assignment and board outline preserved. Canonical PCB unchanged; not fabrication-ready.
+Native KiCad: 493 opens (previously 494), zero layout errors, zero shorts and zero hole-spacing errors. Separate warnings remain, including dangling tracks/vias and library checks. Placement, pad nets, board outline, and project rules are unchanged. The review PCB is not fabrication-ready. The canonical board is untouched.
