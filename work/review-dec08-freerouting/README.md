@@ -1,3 +1,5 @@
-# MicroArch routing review, Dec 8
+# MicroArch routing review, Dec 9 IST
 
-Native KiCad: 480 opens, zero layout errors, zero shorts or hole-to-hole issues. Separate warnings remain. Placement and pad nets, outline and project rules are unchanged. This is a review checkpoint, not fabrication-ready. Canonical PCB unchanged.
+Native KiCad: 466 unrouted connections, zero layout errors, zero shorts or hole-to-hole issues. Warnings remain. The dedicated DDR test checkpoint leaves placement, pads, outline and project rules unchanged. Not fabrication-ready. The canonical project PCB is unchanged.
+
+PCB SHA-256: `ff6a61ec7fc16e8472aaa729334bc841fada4afab0b0caf9e04bcf627d468589`

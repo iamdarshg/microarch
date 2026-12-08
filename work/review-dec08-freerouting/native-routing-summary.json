@@ -1,0 +1,16 @@
+{
+  "baseline_opens": 469,
+  "opens": 466,
+  "errors": {},
+  "warnings": {
+    "track_dangling": 131,
+    "via_dangling": 181,
+    "silk_edge_clearance": 3,
+    "lib_footprint_issues": 199,
+    "silk_overlap": 1,
+    "silk_over_copper": 1
+  },
+  "restored_via_types": 79,
+  "placements_preserved": true,
+  "accepted": true
+}
