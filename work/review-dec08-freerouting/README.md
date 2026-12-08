@@ -1,3 +1,3 @@
 # MicroArch routing review, Dec 8
 
-Native KiCad: 491 opens, down from 492 after a local VTT connection; zero layout errors. 528 separate warnings. Project rules and canonical PCB are unchanged. Not fabrication-ready.
+Native KiCad: 490 opens, zero layout errors, zero shorts or hole-to-hole issues. Separate warnings remain. Placement and pad nets, outline and project rules are unchanged. This is a review checkpoint, not fabrication-ready. Canonical PCB unchanged.
