@@ -1,20 +1,10 @@
-# MicroArch routing checkpoint, 2026-12-08
+# MicroArch routing review checkpoint
 
-Review only: **538 unrouted connections, 0 layout errors, 0 shorts**.
-The routed baseline had 632 unrouted connections; the pass closed 94.
-Placement, board outline, and project settings were preserved. Windows and
-Linux KiCad 10 fresh loads both reproduced the counts. The exact KiCad
-ratsnest count is uncapped; the command-line report lists at most 499 opens.
-Windows also reports 377 warnings, separate from these counts.
+**522 unrouted connections, 0 layout errors, 0 shorts, and 0 hole-to-hole findings** on the saved, reloaded KiCad 10 board. This is not ready for fabrication.
 
-FreeRouting 2.6.0 wrote a partial output after its 30-minute limit.
-Raw import reported 286 layout errors. Native post-processing restored 79
-original microvias that SES had reclassified as buried and refilled the
-unchanged ground-zone outlines. No DRC rule or existing exclusion was changed.
+The prior review board had 538 unrouted connections. A three-minute FreeRouting 2.6.0 pass closed 14 after native import, restoration of 79 existing microvia types, and zone refill. Two additional short VTT connections reduced 524 to 522. The original PCB project settings and footprint/pad coordinates and nets were preserved. The Linux native report lists 537 warnings separately; some individual warning categories can be capped. The connectivity count was taken from KiCad's uncapped ratsnest, not the 499 entries shown by CLI DRC.
 
-This is from the 322-footprint review lineage, not the 316-footprint canonical
-project at the parent commit. The canonical PCB, schematic and fabrication
-files are unchanged. Schematic parity with main and fabrication readiness are
-not claimed.
+This updates only the existing review checkpoint. The canonical PCB and schematic are unchanged and this review copy has a different footprint set.
 
-Input board SHA-256: 78247e41c3a6b74952f1e10ea477f37ab8f13311981d20bb8bf7367483fa9a99
+- Previous checkpoint: `2543edeeb49bbd84da6a085e8a070ad3f59ba48f`
+- Verified PCB SHA-256: `d536f198903fd31abe0b69695c2dfb647ccbf64849af77d0e138d4d210cd8af3`
