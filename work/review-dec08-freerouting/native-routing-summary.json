@@ -1,15 +1,15 @@
 {
-  "baseline_opens": 433,
-  "opens": 431,
-  "signal_opens": 288,
+  "baseline_opens": 431,
+  "opens": 430,
+  "signal_opens": 287,
   "power_or_reference_opens": 135,
   "ground_opens": 8,
   "layout_errors": 0,
-  "warnings": 512,
+  "warnings": 511,
   "placements_preserved": true,
   "local_clearances_mm": {
-    "GPIO_B3_to_GPIO_A5": 0.1389,
-    "DDR_RESETN_via_to_GPIO_A5": 0.141852
+    "GPIO_A0_to_GPIO_A5": 0.1439,
+    "GPIO_A0_to_GPIO_B2": 0.174772
   },
-  "method": "Manual aligned GPIO layer join and local neighboring trace detour."
+  "method": "Manual expansion GPIO_A0 layer join with two local trace detours."
 }
