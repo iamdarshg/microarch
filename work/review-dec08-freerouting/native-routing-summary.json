@@ -1,16 +1,15 @@
 {
-  "baseline_opens": 429,
-  "opens": 427,
-  "signal_opens": 284,
+  "baseline_opens": 427,
+  "opens": 426,
+  "signal_opens": 283,
   "power_or_reference_opens": 135,
   "ground_opens": 8,
   "layout_errors": 0,
   "warnings": 510,
   "placements_preserved": true,
-  "pcb_sha256": "ba4cf045caf7e49f401b8de14e7573ba0fdcdda0f0e78fb6dddd90642d1d553e",
+  "pcb_sha256": "0422165f797794209da79d86dc053bcb446c5cf2c6dd08f485d8f7585e10f864",
   "closed": [
-    "HALOW_BUSY",
-    "/07 802.11ah HaLow - HT-HC01/HALOW_GPIO_PD"
+    "One CAM_SDA connection: J1001.21 to R1003.2; SoC leg remains open."
   ],
-  "method": "Selectively retain native-verified additions from a control-net FreeRouting trial. Only 17 tracks and two through vias added; original copper unchanged and no new traces on In2.Cu or In5.Cu. KiCad 10.0.8, exact original project rules."
+  "method": "Native KiCad additive route: 18 new 0.1524 mm traces on F.Cu/In1.Cu and two F.Cu to In1.Cu 0.102/0.300 mm laser blind microvias with 0.099 mm annular ring. Existing copper unchanged. No new PCBWay geometry overlay hits on added items. F.Cu to In1.Cu dielectric nominal 0.100 mm per repository stackup; vendor stack approval pending. Review only; not fab-ready."
 }
