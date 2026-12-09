@@ -1,5 +1,5 @@
 # MicroArch routing review, Dec 9 IST
 
-Native KiCad: 434 opens (290 signal, 135 power/reference, 9 ground), down two signals from 436. Zero layout errors including shorts or hole-to-hole markers; 515 warnings. Two new clean signal routes kept; USB-C assembly region and original project rules and placements retained. This is a review checkpoint, not fab-ready. Canonical PCB unchanged.
+Native KiCad: 433 opens (289 signal, 135 power/reference, 9 ground), one fewer signal than the prior checkpoint. Zero layout errors including shorts or hole-to-hole markers. Kept the UART0_TX_M0 closure without USB-C assembly region changes. Review only: not fab-ready, canonical PCB unchanged, memory timing not validated.
 
-PCB SHA-256: `d1d73b1a220914c9de7c920bb00f21142e414209c1cf2be371d6ecd4914fda81`
+PCB SHA-256: `d6519127edccc9b14eafcda4a1ce229bb9028f58fc98eca576fcd5a5e78df5ef`
