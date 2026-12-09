@@ -1,5 +1,5 @@
 # MicroArch routing review, Dec 9 IST
 
-Native KiCad: 436 unrouted connections, down from 438, with zero layout errors, shorts or hole-to-hole markers. 515 warnings remain. Kept two new power connections from the FreeRouting trial without accepting five new GND opens. The board remains a review checkpoint, not fabrication-ready. The canonical project PCB is unchanged.
+Native KiCad: 434 opens (290 signal, 135 power/reference, 9 ground), down two signals from 436. Zero layout errors including shorts or hole-to-hole markers; 515 warnings. Two new clean signal routes kept; USB-C assembly region and original project rules and placements retained. This is a review checkpoint, not fab-ready. Canonical PCB unchanged.
 
-PCB SHA-256: `d334457b086e3668715b6711d388b3475632d942be19b44eec71e745c9883771`
+PCB SHA-256: `d1d73b1a220914c9de7c920bb00f21142e414209c1cf2be371d6ecd4914fda81`

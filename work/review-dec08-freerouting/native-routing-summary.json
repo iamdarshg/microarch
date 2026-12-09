@@ -1,16 +1,11 @@
 {
-  "baseline_opens": 438,
-  "opens": 436,
-  "errors": {},
-  "warnings": {
-    "track_dangling": 132,
-    "via_dangling": 179,
-    "silk_edge_clearance": 3,
-    "lib_footprint_issues": 199,
-    "silk_overlap": 1,
-    "silk_over_copper": 1
-  },
+  "baseline_opens": 436,
+  "opens": 434,
+  "signal_opens": 290,
+  "power_or_reference_opens": 135,
+  "ground_opens": 9,
+  "layout_errors": 0,
+  "warnings": 515,
   "placements_preserved": true,
-  "accepted": true,
-  "method": "Selectively retained VCC3V3_SYS and PMIC_VDC additions, then refilled and rechecked."
+  "method": "Signal-first trial, followed by selective route retention to preserve USB-C area."
 }
