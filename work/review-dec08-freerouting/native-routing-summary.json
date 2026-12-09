@@ -1,10 +1,10 @@
 {
-  "baseline_opens": 469,
-  "opens": 466,
+  "baseline_opens": 444,
+  "opens": 438,
   "errors": {},
   "warnings": {
-    "track_dangling": 131,
-    "via_dangling": 181,
+    "track_dangling": 132,
+    "via_dangling": 179,
     "silk_edge_clearance": 3,
     "lib_footprint_issues": 199,
     "silk_overlap": 1,
