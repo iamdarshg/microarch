@@ -1,15 +1,11 @@
 {
-  "baseline_opens": 431,
-  "opens": 430,
-  "signal_opens": 287,
+  "baseline_opens": 430,
+  "opens": 429,
+  "signal_opens": 286,
   "power_or_reference_opens": 135,
   "ground_opens": 8,
   "layout_errors": 0,
   "warnings": 511,
   "placements_preserved": true,
-  "local_clearances_mm": {
-    "GPIO_A0_to_GPIO_A5": 0.1439,
-    "GPIO_A0_to_GPIO_B2": 0.174772
-  },
-  "method": "Manual expansion GPIO_A0 layer join with two local trace detours."
+  "method": "Selectively kept clean PMIC_SCL additions from Copperline 2b854a3 via temporary zone-net compatibility input; rechecked natively."
 }
