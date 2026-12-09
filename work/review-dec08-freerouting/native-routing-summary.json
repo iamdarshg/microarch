@@ -1,11 +1,16 @@
 {
-  "baseline_opens": 430,
-  "opens": 429,
-  "signal_opens": 286,
+  "baseline_opens": 429,
+  "opens": 427,
+  "signal_opens": 284,
   "power_or_reference_opens": 135,
   "ground_opens": 8,
   "layout_errors": 0,
-  "warnings": 511,
+  "warnings": 510,
   "placements_preserved": true,
-  "method": "Selectively kept clean PMIC_SCL additions from Copperline 2b854a3 via temporary zone-net compatibility input; rechecked natively."
+  "pcb_sha256": "ba4cf045caf7e49f401b8de14e7573ba0fdcdda0f0e78fb6dddd90642d1d553e",
+  "closed": [
+    "HALOW_BUSY",
+    "/07 802.11ah HaLow - HT-HC01/HALOW_GPIO_PD"
+  ],
+  "method": "Selectively retain native-verified additions from a control-net FreeRouting trial. Only 17 tracks and two through vias added; original copper unchanged and no new traces on In2.Cu or In5.Cu. KiCad 10.0.8, exact original project rules."
 }
