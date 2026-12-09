@@ -1,6 +1,6 @@
 {
-  "baseline_opens": 444,
-  "opens": 438,
+  "baseline_opens": 438,
+  "opens": 436,
   "errors": {},
   "warnings": {
     "track_dangling": 132,
@@ -10,7 +10,7 @@
     "silk_overlap": 1,
     "silk_over_copper": 1
   },
-  "restored_via_types": 79,
   "placements_preserved": true,
-  "accepted": true
+  "accepted": true,
+  "method": "Selectively retained VCC3V3_SYS and PMIC_VDC additions, then refilled and rechecked."
 }
