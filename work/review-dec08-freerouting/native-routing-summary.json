@@ -1,11 +1,15 @@
 {
-  "baseline_opens": 434,
-  "opens": 433,
-  "signal_opens": 289,
+  "baseline_opens": 433,
+  "opens": 431,
+  "signal_opens": 288,
   "power_or_reference_opens": 135,
-  "ground_opens": 9,
+  "ground_opens": 8,
   "layout_errors": 0,
-  "warnings": 515,
+  "warnings": 512,
   "placements_preserved": true,
-  "method": "Retained the verified UART0_TX_M0 signal closure without USB-C changes."
+  "local_clearances_mm": {
+    "GPIO_B3_to_GPIO_A5": 0.1389,
+    "DDR_RESETN_via_to_GPIO_A5": 0.141852
+  },
+  "method": "Manual aligned GPIO layer join and local neighboring trace detour."
 }
