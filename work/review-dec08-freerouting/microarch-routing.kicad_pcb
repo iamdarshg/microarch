@@ -93278,14 +93278,6 @@
 		(uuid "a60c591d-a78b-4dbc-aeb2-a75bb7f8807b")
 	)
 	(segment
-		(start 14.5 29.8)
-		(end 14.2 29.8)
-		(width 0.2)
-		(layer "In1.Cu")
-		(net "CAM_SCL")
-		(uuid "e21f9fcf-7327-4497-9ad5-0f0b7673af98")
-	)
-	(segment
 		(start 14.3509 29.8)
 		(end 14.6572 30.1063)
 		(width 0.2)
@@ -95724,14 +95716,6 @@
 		(layer "In3.Cu")
 		(net "EXP_GPIO_A6")
 		(uuid "05f15cc7-4f20-4206-a110-1830b77aa2e0")
-	)
-	(segment
-		(start 18 37.15)
-		(end 18 37.2)
-		(width 0.2)
-		(layer "In3.Cu")
-		(net "EXP_GPIO_A6")
-		(uuid "0e190bcb-398b-4ba9-928d-9b3b92719f83")
 	)
 	(segment
 		(start 18.1 39.15)
