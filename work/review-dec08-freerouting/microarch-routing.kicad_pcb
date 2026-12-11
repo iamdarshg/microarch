@@ -106093,4 +106093,16 @@
 	(segment (start 6.340000 1.500000) (end 6.340000 1.163600) (width 0.153000) (layer "In6.Cu") (net "I2C1_SDA") (uuid "61c0c315-39b6-5017-806f-e603ea19fae1"))
 	(segment (start 6.340000 1.163600) (end 6.553600 1.163600) (width 0.153000) (layer "In6.Cu") (net "I2C1_SDA") (uuid "460be924-e5b0-5ada-87b4-0c3fdb0b1722"))
 	(via micro (at 37.780900 19.679600) (size 0.300000) (drill 0.102000) (layers "In6.Cu" "B.Cu") (net "I2C1_SDA") (uuid "b6fb251f-6691-58dc-8fd3-545194e63c5f"))
+
+	(segment (start 40.760000 31.990000) (end 40.950000 31.125000) (width 0.153000) (layer "B.Cu") (net "VBUS_C") (uuid "179299fa-3cc8-57f0-b95c-8372097cd2a2"))
+	(via micro (at 40.950000 31.125000) (size 0.300000) (drill 0.102000) (layers "In6.Cu" "B.Cu") (net "VBUS_C") (uuid "0f6fd905-91d5-5607-afd9-2bfd95b2cffe"))
+	(segment (start 40.950000 31.125000) (end 40.950000 27.375000) (width 0.153000) (layer "In6.Cu") (net "VBUS_C") (uuid "21c3ca07-2da6-57d4-98af-1b8a9632b810"))
+	(via micro (at 40.950000 27.375000) (size 0.300000) (drill 0.102000) (layers "In6.Cu" "B.Cu") (net "VBUS_C") (uuid "1f62ee2c-e8cb-5f56-aa51-05227d4bbb82"))
+	(segment (start 40.950000 27.375000) (end 40.840000 26.840000) (width 0.153000) (layer "B.Cu") (net "VBUS_C") (uuid "dda1066c-bf50-506a-b14e-62a6be0114c7"))
+
+	(segment (start 18.520000 9.240000) (end 18.075000 9.975000) (width 0.254000) (layer "F.Cu") (net "VBUS_C") (uuid "89e263ff-cd8c-5a5f-93a2-b410892df2c5"))
+	(segment (start 18.075000 9.975000) (end 17.850000 10.125000) (width 0.254000) (layer "F.Cu") (net "VBUS_C") (uuid "29e2e0b6-a4d9-5a72-82a9-02c483d164e9"))
+	(segment (start 17.850000 10.125000) (end 16.050000 10.950000) (width 0.254000) (layer "F.Cu") (net "VBUS_C") (uuid "f9d36bb1-131f-5266-a6f6-4eeab83637f4"))
+	(via micro (at 16.050000 10.950000) (size 0.300000) (drill 0.102000) (layers "F.Cu" "In1.Cu") (net "VBUS_C") (uuid "311f3740-24c0-50de-9348-df9196995b1c"))
+	(segment (start 16.050000 10.950000) (end 13.724300 11.975600) (width 0.254000) (layer "In1.Cu") (net "VBUS_C") (uuid "7566f2f1-7959-582f-a8fc-18a9bad99899"))
 )
