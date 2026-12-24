@@ -1,8 +1,18 @@
 # Fabrication and assembly notes
 
-Board: **42.0 × 42.0 mm**, 1.60 mm, 8 layers, 1 oz outer copper, ENIG, 1.0 mm
-corner radius, double-sided assembly. Every number below is read from the board
-file or the BOM, not from a target sheet.
+Intended fabrication specification: **42.0 × 42.0 mm**, 1.60 mm, 8 layers,
+1 oz outer copper, ENIG, 1.0 mm corner radius, double-sided assembly.
+These notes are not a verified copy of a current manufacturing package.
+
+> **Release status (2026-12-24): FAIL.** At audited source commit
+> `b1956bde6f043a8634b16fcdc1635afbbd8cd95c`, the PCB has eight copper
+> layers and a nominal 1.60 mm thickness but no serialized stackup. The
+> older committed Gerber job (2026-12-01) reports finish `None` and
+> uniform 0.1857 mm dielectrics rather than the intended ENIG/stackup.
+> The nominal outline centerline is 42 × 42 mm; the 0.10 mm Edge.Cuts
+> stroke is consistent with the job's 42.1 × 42.1 mm bounding dimensions.
+> Neither the committed plots nor these notes establish PCBWay approval.
+> See [the exact-source HDI release gate](pcbway-release-gate-ledger.md).
 
 ## Coordinate convention in `fab/centroid.csv`
 
@@ -82,7 +92,10 @@ well.
 
 ## Drill summary
 
-The Excellon plot in `fab/` is the authority. Classes:
+The Excellon plots in `fab/` are historical exports, not a verified authority for
+this source revision. The examples below describe intended classes; the exact
+source via inventory and drill-output inconsistencies are recorded in the
+[HDI release gate](pcbway-release-gate-ledger.md).
 
 | Drill | Count | Class |
 |---|---|---|
@@ -91,7 +104,9 @@ The Excellon plot in `fab/` is the authority. Classes:
 | 0.30 mm | see plot | through via / PTH |
 | 0.90–1.00 mm | see plot | connector mounting |
 
-`annular_width 7` and `drill_out_of_range 4` DRC warnings come from **vendor
+The historical `annular_width 7` and `drill_out_of_range 4` counts below
+have not been reproduced for the audited source and are not current release
+waivers. The historical notes attributed them to **vendor
 supplied** land patterns whose thermal vias are 0.20 mm and whose annular ring is
 zero on a 0.20 mm hole (they are tented via-in-pad on the thermal pad, not
 plated annuli). They are not routing errors and they do not affect a fab that

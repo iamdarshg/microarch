@@ -1,10 +1,18 @@
 # Stackup and impedance
 
-8 layers, 1.60 mm finished, symmetric about the mid-plane so the board does not
-bow during reflow. This is the JLC04161H-3313 / PCBWay equivalent class, quoted
-without a special request. Every number here is what the board file actually
-contains (`generators/pcb_api.py::DIELECTRICS`), not a target sheet the fab then
-substitutes.
+Intended stackup: eight layers, 1.60 mm finished, symmetric about the mid-plane.
+The table below records the design intent associated with `generators/pcb_api.py::DIELECTRICS`,
+not an independently verified PCBWay manufacturing stackup.
+
+> **Release status (2026-12-24): FAIL.** At audited source commit
+> `b1956bde6f043a8634b16fcdc1635afbbd8cd95c`, the canonical PCB has no
+> serialized stackup. Its committed Dec 1 Gerber job specifies 0.1857 mm
+> for all seven dielectric gaps, which differs from the intended table.
+> The documented HDI build-up, actual via spans, and selected stackup do
+> not yet have a matching process approval. Do not interpret the generic
+> JLC/PCBWay equivalence statement as a confirmed quote or approval. The
+> intended specifications below are unchanged. See the
+> [exact-source HDI release gate](pcbway-release-gate-ledger.md).
 
 ## Copper and dielectric
 
