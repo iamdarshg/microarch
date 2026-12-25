@@ -60874,6 +60874,22 @@
 		(uuid "20299b04-ed43-4239-bbcf-a3764a2ae56a")
 	)
 	(segment
+		(start 37.79 35.42)
+		(end 37.6 34.83)
+		(width 0.2)
+		(layer "F.Cu")
+		(net 30)
+		(uuid "7f1c0a6e-2b2f-4f7e-9d6c-5e2b8a4c9d31")
+	)
+	(segment
+		(start 37.6 34.83)
+		(end 37.81 34.24)
+		(width 0.2)
+		(layer "F.Cu")
+		(net 30)
+		(uuid "b4e9c2d1-6a3f-4c58-8e7b-1d2a9f0c3e57")
+	)
+	(segment
 		(start 14.265 39.385)
 		(end 16.705 37.945)
 		(width 0.25)
