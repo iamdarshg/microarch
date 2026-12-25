@@ -1,0 +1,34 @@
+{
+  "allExistingObjects": 1549,
+  "newObjects": 338,
+  "newFullyConnected": 331,
+  "improvements": [
+    "76758a5e-d322-4fee-bda7-ee2026f12282",
+    "5eef004a-ece7-45b2-ba2e-b3e94ff106e9",
+    "414ad090-faf9-483e-8704-37a23f022ee6",
+    "7afa2697-72e8-4c5a-b06c-6ca5a5fc48bc",
+    "8af90d8b-106b-4b9c-ab1c-30106fad3b14",
+    "e499d9ce-a5b2-4d5b-a407-e94d88522389",
+    "a8c153bd-ff5d-4989-b4af-0365d82f6700",
+    "342e0d0e-55a0-474f-87ce-f97f4130f292",
+    "be035b57-999b-414a-9a59-6198fe2c3345",
+    "e4400041-b578-436f-8940-cb4357f198ec",
+    "595a50f3-a3e3-4a7a-8bc7-944a6ea258ad",
+    "c08c8c20-fe9e-475a-9bb3-1af2ffd9b6c5",
+    "22255f30-3d65-4f1d-bb4a-32039c4b35e2",
+    "3dde87dd-c96a-4516-9bc8-48ea3f7986e5",
+    "ce89090f-a621-45e9-822c-c1018a0fa8c0"
+  ],
+  "regressions": [],
+  "newDangling": [
+    "fc5a8eb8-a3d5-54d4-98fd-7dbe0903aecb",
+    "ba25c15d-021a-5e08-ab59-97ab3071c435",
+    "4afe503d-b1a5-566e-b9dd-c85fe187b612",
+    "ac56c948-bb2c-57a3-97c0-d10bc9dc97c4",
+    "33c9247f-c83f-587b-8aa9-c21181b9fdfe",
+    "f602d40b-0b1b-5060-8e8b-a7dfbd1710b0",
+    "29b0e17c-4a54-5693-b8e4-26acace64a92"
+  ],
+  "baseSha": "b5873fc07c2e682eab402fe77ba38a2b5d161ee7595a1ce4aeeaa79bd6de5ea4",
+  "candidateSha": "ae432a27df9bf81e57bc09bb9df29fb2932857ee9c449f155e9a2ec11093f1bb"
+}

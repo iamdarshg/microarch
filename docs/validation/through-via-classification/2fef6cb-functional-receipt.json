@@ -1,0 +1,1034 @@
+[
+  {
+    "uuid": "4afe503d-b1a5-566e-b9dd-c85fe187b612",
+    "net": "VCC_1V8",
+    "source_pad": "R108.1",
+    "pad_native_uuid": "7d0114b1-fb0c-4f12-8ae2-98a5488a97bf",
+    "pad_to_exact_via_native_graph": true,
+    "all_layer_native_connected": {
+      "F.Cu": true,
+      "In1.Cu": false,
+      "In2.Cu": false,
+      "In3.Cu": false,
+      "In4.Cu": false,
+      "In5.Cu": false,
+      "In6.Cu": true,
+      "B.Cu": false
+    },
+    "intended_plane_layer": "In6.Cu",
+    "zone_uuid": "33d1a822-89d6-42f9-a1a6-a0528448a2b7",
+    "point_in_filled_plane": true,
+    "filled_polygon_indices": [
+      0
+    ],
+    "connected_same_polygon_peer_vias_count": 11,
+    "peers": [
+      {
+        "uuid": "33c9247f-c83f-587b-8aa9-c21181b9fdfe",
+        "xy_mm": [
+          13.0,
+          37.75
+        ],
+        "layer_state": {
+          "F.Cu": false,
+          "B.Cu": true
+        }
+      },
+      {
+        "uuid": "6170c258-186d-4b3d-9263-1d2c26dab479",
+        "xy_mm": [
+          31.66,
+          1.85
+        ],
+        "layer_state": {
+          "F.Cu": true,
+          "B.Cu": false
+        }
+      },
+      {
+        "uuid": "ffb0bfb7-e6e6-4ebf-93bf-d40f8b377472",
+        "xy_mm": [
+          37.5,
+          19.55
+        ],
+        "layer_state": {
+          "F.Cu": true,
+          "B.Cu": true
+        }
+      },
+      {
+        "uuid": "083fef86-3731-4c8c-9175-dc483844258a",
+        "xy_mm": [
+          34.53,
+          10.28
+        ],
+        "layer_state": {
+          "In6.Cu": true,
+          "B.Cu": true
+        }
+      },
+      {
+        "uuid": "2a151fa9-aaa3-5b87-98b0-a4ff286774f1",
+        "xy_mm": [
+          19.5,
+          40.45
+        ],
+        "layer_state": {
+          "In6.Cu": true,
+          "B.Cu": true
+        }
+      },
+      {
+        "uuid": "34db26fa-0d93-4fe2-a554-bab62e1cdcfa",
+        "xy_mm": [
+          23.21,
+          36.25
+        ],
+        "layer_state": {
+          "In6.Cu": true,
+          "B.Cu": true
+        }
+      },
+      {
+        "uuid": "60444163-794a-4c80-abd9-f3ddecd33c1e",
+        "xy_mm": [
+          35.53,
+          10.28
+        ],
+        "layer_state": {
+          "In6.Cu": true,
+          "B.Cu": true
+        }
+      },
+      {
+        "uuid": "69297198-9872-438a-8e5e-2d3ebdf54570",
+        "xy_mm": [
+          35.03,
+          9.78
+        ],
+        "layer_state": {
+          "In6.Cu": true,
+          "B.Cu": true
+        }
+      },
+      {
+        "uuid": "75496109-72d4-4811-ace2-ed5a8fabee52",
+        "xy_mm": [
+          35.03,
+          9.28
+        ],
+        "layer_state": {
+          "In6.Cu": true,
+          "B.Cu": true
+        }
+      },
+      {
+        "uuid": "ac6a70b7-c795-40cc-84d1-2d487fa08fea",
+        "xy_mm": [
+          24.01,
+          40.39
+        ],
+        "layer_state": {
+          "In6.Cu": true,
+          "B.Cu": true
+        }
+      },
+      {
+        "uuid": "e6cb5611-146a-4aa0-9e3e-0aa9566be1f7",
+        "xy_mm": [
+          34.03,
+          4.78
+        ],
+        "layer_state": {
+          "In6.Cu": true,
+          "B.Cu": true
+        }
+      }
+    ],
+    "native_track_uuids_traversed": [
+      "a5efd2be-80eb-5677-9637-a9b54990014b"
+    ]
+  },
+  {
+    "uuid": "ac56c948-bb2c-57a3-97c0-d10bc9dc97c4",
+    "net": "VCC_3V3",
+    "source_pad": "C325.1",
+    "pad_native_uuid": "86cd8416-b1ab-41a7-a6ae-f069f0cb0eb2",
+    "pad_to_exact_via_native_graph": true,
+    "all_layer_native_connected": {
+      "F.Cu": false,
+      "In1.Cu": false,
+      "In2.Cu": false,
+      "In3.Cu": false,
+      "In4.Cu": true,
+      "In5.Cu": false,
+      "In6.Cu": false,
+      "B.Cu": true
+    },
+    "intended_plane_layer": "In4.Cu",
+    "zone_uuid": "88988737-e896-4980-9fab-085a00677d97",
+    "point_in_filled_plane": true,
+    "filled_polygon_indices": [
+      0
+    ],
+    "connected_same_polygon_peer_vias_count": 7,
+    "peers": [
+      {
+        "uuid": "1fa9ee5b-b766-4588-b431-474e2a92cd68",
+        "xy_mm": [
+          40.6,
+          26.25
+        ],
+        "layer_state": {
+          "F.Cu": true,
+          "B.Cu": true
+        }
+      },
+      {
+        "uuid": "29b0e17c-4a54-5693-b8e4-26acace64a92",
+        "xy_mm": [
+          15.7,
+          36.75
+        ],
+        "layer_state": {
+          "F.Cu": false,
+          "B.Cu": true
+        }
+      },
+      {
+        "uuid": "ba25c15d-021a-5e08-ab59-97ab3071c435",
+        "xy_mm": [
+          15.0,
+          34.55
+        ],
+        "layer_state": {
+          "F.Cu": false,
+          "B.Cu": true
+        }
+      },
+      {
+        "uuid": "3467236a-335a-42be-996a-3cba7baebf1b",
+        "xy_mm": [
+          37.79,
+          5.37
+        ],
+        "layer_state": {
+          "In3.Cu": true,
+          "In4.Cu": true
+        }
+      },
+      {
+        "uuid": "33029bd8-2984-4e98-88e5-404cef8b0d8c",
+        "xy_mm": [
+          40.02,
+          3.34
+        ],
+        "layer_state": {
+          "In4.Cu": true,
+          "In5.Cu": true
+        }
+      },
+      {
+        "uuid": "53ef646e-6d4e-436f-8678-4fb711e8edac",
+        "xy_mm": [
+          34.53,
+          6.28
+        ],
+        "layer_state": {
+          "In4.Cu": true,
+          "In5.Cu": true
+        }
+      },
+      {
+        "uuid": "ac8101b3-2f57-4ee0-be5d-fd86ead3086e",
+        "xy_mm": [
+          33.500102,
+          14.05
+        ],
+        "layer_state": {
+          "In4.Cu": true,
+          "In5.Cu": true
+        }
+      }
+    ],
+    "native_track_uuids_traversed": [
+      "9f555ac2-7a06-5211-b8dc-16d236b8feca",
+      "f3017a45-d1e9-57f1-9d11-325f9d63f1d1"
+    ]
+  },
+  {
+    "uuid": "ba25c15d-021a-5e08-ab59-97ab3071c435",
+    "net": "VCC_3V3",
+    "source_pad": "C503.1",
+    "pad_native_uuid": "5647257a-2bc3-422f-81ce-55a958e777ff",
+    "pad_to_exact_via_native_graph": true,
+    "all_layer_native_connected": {
+      "F.Cu": false,
+      "In1.Cu": false,
+      "In2.Cu": false,
+      "In3.Cu": false,
+      "In4.Cu": true,
+      "In5.Cu": false,
+      "In6.Cu": false,
+      "B.Cu": true
+    },
+    "intended_plane_layer": "In4.Cu",
+    "zone_uuid": "88988737-e896-4980-9fab-085a00677d97",
+    "point_in_filled_plane": true,
+    "filled_polygon_indices": [
+      0
+    ],
+    "connected_same_polygon_peer_vias_count": 7,
+    "peers": [
+      {
+        "uuid": "1fa9ee5b-b766-4588-b431-474e2a92cd68",
+        "xy_mm": [
+          40.6,
+          26.25
+        ],
+        "layer_state": {
+          "F.Cu": true,
+          "B.Cu": true
+        }
+      },
+      {
+        "uuid": "29b0e17c-4a54-5693-b8e4-26acace64a92",
+        "xy_mm": [
+          15.7,
+          36.75
+        ],
+        "layer_state": {
+          "F.Cu": false,
+          "B.Cu": true
+        }
+      },
+      {
+        "uuid": "ac56c948-bb2c-57a3-97c0-d10bc9dc97c4",
+        "xy_mm": [
+          8.1,
+          38.5
+        ],
+        "layer_state": {
+          "F.Cu": false,
+          "B.Cu": true
+        }
+      },
+      {
+        "uuid": "3467236a-335a-42be-996a-3cba7baebf1b",
+        "xy_mm": [
+          37.79,
+          5.37
+        ],
+        "layer_state": {
+          "In3.Cu": true,
+          "In4.Cu": true
+        }
+      },
+      {
+        "uuid": "33029bd8-2984-4e98-88e5-404cef8b0d8c",
+        "xy_mm": [
+          40.02,
+          3.34
+        ],
+        "layer_state": {
+          "In4.Cu": true,
+          "In5.Cu": true
+        }
+      },
+      {
+        "uuid": "53ef646e-6d4e-436f-8678-4fb711e8edac",
+        "xy_mm": [
+          34.53,
+          6.28
+        ],
+        "layer_state": {
+          "In4.Cu": true,
+          "In5.Cu": true
+        }
+      },
+      {
+        "uuid": "ac8101b3-2f57-4ee0-be5d-fd86ead3086e",
+        "xy_mm": [
+          33.500102,
+          14.05
+        ],
+        "layer_state": {
+          "In4.Cu": true,
+          "In5.Cu": true
+        }
+      }
+    ],
+    "native_track_uuids_traversed": [
+      "1e6d5bb2-041d-51e4-837d-c96d700c6c4a",
+      "28108e6f-9d37-567c-b6cf-cf2269f8e2d5"
+    ]
+  },
+  {
+    "uuid": "33c9247f-c83f-587b-8aa9-c21181b9fdfe",
+    "net": "VCC_1V8",
+    "source_pad": "C506.1",
+    "pad_native_uuid": "074d23bd-be9c-4110-9942-c3820fd0da4a",
+    "pad_to_exact_via_native_graph": true,
+    "all_layer_native_connected": {
+      "F.Cu": false,
+      "In1.Cu": false,
+      "In2.Cu": false,
+      "In3.Cu": false,
+      "In4.Cu": false,
+      "In5.Cu": false,
+      "In6.Cu": true,
+      "B.Cu": true
+    },
+    "intended_plane_layer": "In6.Cu",
+    "zone_uuid": "33d1a822-89d6-42f9-a1a6-a0528448a2b7",
+    "point_in_filled_plane": true,
+    "filled_polygon_indices": [
+      0
+    ],
+    "connected_same_polygon_peer_vias_count": 11,
+    "peers": [
+      {
+        "uuid": "4afe503d-b1a5-566e-b9dd-c85fe187b612",
+        "xy_mm": [
+          4.25,
+          36.05
+        ],
+        "layer_state": {
+          "F.Cu": true,
+          "B.Cu": false
+        }
+      },
+      {
+        "uuid": "6170c258-186d-4b3d-9263-1d2c26dab479",
+        "xy_mm": [
+          31.66,
+          1.85
+        ],
+        "layer_state": {
+          "F.Cu": true,
+          "B.Cu": false
+        }
+      },
+      {
+        "uuid": "ffb0bfb7-e6e6-4ebf-93bf-d40f8b377472",
+        "xy_mm": [
+          37.5,
+          19.55
+        ],
+        "layer_state": {
+          "F.Cu": true,
+          "B.Cu": true
+        }
+      },
+      {
+        "uuid": "083fef86-3731-4c8c-9175-dc483844258a",
+        "xy_mm": [
+          34.53,
+          10.28
+        ],
+        "layer_state": {
+          "In6.Cu": true,
+          "B.Cu": true
+        }
+      },
+      {
+        "uuid": "2a151fa9-aaa3-5b87-98b0-a4ff286774f1",
+        "xy_mm": [
+          19.5,
+          40.45
+        ],
+        "layer_state": {
+          "In6.Cu": true,
+          "B.Cu": true
+        }
+      },
+      {
+        "uuid": "34db26fa-0d93-4fe2-a554-bab62e1cdcfa",
+        "xy_mm": [
+          23.21,
+          36.25
+        ],
+        "layer_state": {
+          "In6.Cu": true,
+          "B.Cu": true
+        }
+      },
+      {
+        "uuid": "60444163-794a-4c80-abd9-f3ddecd33c1e",
+        "xy_mm": [
+          35.53,
+          10.28
+        ],
+        "layer_state": {
+          "In6.Cu": true,
+          "B.Cu": true
+        }
+      },
+      {
+        "uuid": "69297198-9872-438a-8e5e-2d3ebdf54570",
+        "xy_mm": [
+          35.03,
+          9.78
+        ],
+        "layer_state": {
+          "In6.Cu": true,
+          "B.Cu": true
+        }
+      },
+      {
+        "uuid": "75496109-72d4-4811-ace2-ed5a8fabee52",
+        "xy_mm": [
+          35.03,
+          9.28
+        ],
+        "layer_state": {
+          "In6.Cu": true,
+          "B.Cu": true
+        }
+      },
+      {
+        "uuid": "ac6a70b7-c795-40cc-84d1-2d487fa08fea",
+        "xy_mm": [
+          24.01,
+          40.39
+        ],
+        "layer_state": {
+          "In6.Cu": true,
+          "B.Cu": true
+        }
+      },
+      {
+        "uuid": "e6cb5611-146a-4aa0-9e3e-0aa9566be1f7",
+        "xy_mm": [
+          34.03,
+          4.78
+        ],
+        "layer_state": {
+          "In6.Cu": true,
+          "B.Cu": true
+        }
+      }
+    ],
+    "native_track_uuids_traversed": [
+      "0d44c7f7-023a-5648-a214-142df94a6906",
+      "b7430591-4184-5027-9b15-e39057d88c79",
+      "10cf52c2-2b6e-5cce-8c09-fce58125e101"
+    ]
+  },
+  {
+    "uuid": "29b0e17c-4a54-5693-b8e4-26acace64a92",
+    "net": "VCC_3V3",
+    "source_pad": "C504.1",
+    "pad_native_uuid": "ff84cc09-42c0-4a4e-876d-e5d8d0762ebd",
+    "pad_to_exact_via_native_graph": true,
+    "all_layer_native_connected": {
+      "F.Cu": false,
+      "In1.Cu": false,
+      "In2.Cu": false,
+      "In3.Cu": false,
+      "In4.Cu": true,
+      "In5.Cu": false,
+      "In6.Cu": false,
+      "B.Cu": true
+    },
+    "intended_plane_layer": "In4.Cu",
+    "zone_uuid": "88988737-e896-4980-9fab-085a00677d97",
+    "point_in_filled_plane": true,
+    "filled_polygon_indices": [
+      0
+    ],
+    "connected_same_polygon_peer_vias_count": 7,
+    "peers": [
+      {
+        "uuid": "1fa9ee5b-b766-4588-b431-474e2a92cd68",
+        "xy_mm": [
+          40.6,
+          26.25
+        ],
+        "layer_state": {
+          "F.Cu": true,
+          "B.Cu": true
+        }
+      },
+      {
+        "uuid": "ac56c948-bb2c-57a3-97c0-d10bc9dc97c4",
+        "xy_mm": [
+          8.1,
+          38.5
+        ],
+        "layer_state": {
+          "F.Cu": false,
+          "B.Cu": true
+        }
+      },
+      {
+        "uuid": "ba25c15d-021a-5e08-ab59-97ab3071c435",
+        "xy_mm": [
+          15.0,
+          34.55
+        ],
+        "layer_state": {
+          "F.Cu": false,
+          "B.Cu": true
+        }
+      },
+      {
+        "uuid": "3467236a-335a-42be-996a-3cba7baebf1b",
+        "xy_mm": [
+          37.79,
+          5.37
+        ],
+        "layer_state": {
+          "In3.Cu": true,
+          "In4.Cu": true
+        }
+      },
+      {
+        "uuid": "33029bd8-2984-4e98-88e5-404cef8b0d8c",
+        "xy_mm": [
+          40.02,
+          3.34
+        ],
+        "layer_state": {
+          "In4.Cu": true,
+          "In5.Cu": true
+        }
+      },
+      {
+        "uuid": "53ef646e-6d4e-436f-8678-4fb711e8edac",
+        "xy_mm": [
+          34.53,
+          6.28
+        ],
+        "layer_state": {
+          "In4.Cu": true,
+          "In5.Cu": true
+        }
+      },
+      {
+        "uuid": "ac8101b3-2f57-4ee0-be5d-fd86ead3086e",
+        "xy_mm": [
+          33.500102,
+          14.05
+        ],
+        "layer_state": {
+          "In4.Cu": true,
+          "In5.Cu": true
+        }
+      }
+    ],
+    "native_track_uuids_traversed": [
+      "965b70c9-0a5a-5ecb-9efc-8363677a55d6"
+    ]
+  },
+  {
+    "uuid": "fc5a8eb8-a3d5-54d4-98fd-7dbe0903aecb",
+    "net": "VCC_DDR",
+    "source_pad": "R201.2",
+    "pad_native_uuid": "0b875eef-3f2f-4b93-b30e-505a2eb44eb7",
+    "pad_to_exact_via_native_graph": true,
+    "all_layer_native_connected": {
+      "F.Cu": true,
+      "In1.Cu": false,
+      "In2.Cu": false,
+      "In3.Cu": true,
+      "In4.Cu": false,
+      "In5.Cu": false,
+      "In6.Cu": false,
+      "B.Cu": false
+    },
+    "intended_plane_layer": "In3.Cu",
+    "zone_uuid": "139de470-9d74-44a8-a077-f0d5d62466c3",
+    "point_in_filled_plane": true,
+    "filled_polygon_indices": [
+      0
+    ],
+    "connected_same_polygon_peer_vias_count": 16,
+    "peers": [
+      {
+        "uuid": "0b5587b5-c32e-49c1-a168-32464cf029b1",
+        "xy_mm": [
+          29.15,
+          27.25
+        ],
+        "layer_state": {
+          "F.Cu": true,
+          "B.Cu": true
+        }
+      },
+      {
+        "uuid": "a08a9b8e-203a-4ced-9f8e-938da176caa2",
+        "xy_mm": [
+          27.1,
+          27.7
+        ],
+        "layer_state": {
+          "F.Cu": true,
+          "B.Cu": true
+        }
+      },
+      {
+        "uuid": "ad33d037-8686-428a-a0ef-3f90ba69af21",
+        "xy_mm": [
+          38.3,
+          26.4
+        ],
+        "layer_state": {
+          "F.Cu": true,
+          "B.Cu": true
+        }
+      },
+      {
+        "uuid": "f602d40b-0b1b-5060-8e8b-a7dfbd1710b0",
+        "xy_mm": [
+          14.15,
+          37.05
+        ],
+        "layer_state": {
+          "F.Cu": true,
+          "B.Cu": false
+        }
+      },
+      {
+        "uuid": "09b77faf-cbf7-42aa-947f-418d34a662ac",
+        "xy_mm": [
+          35.12,
+          20.32
+        ],
+        "layer_state": {
+          "In2.Cu": true,
+          "In3.Cu": true
+        }
+      },
+      {
+        "uuid": "0f050d78-678c-4cc6-b592-357ef0fda441",
+        "xy_mm": [
+          26.32,
+          13.43
+        ],
+        "layer_state": {
+          "In2.Cu": true,
+          "In3.Cu": true
+        }
+      },
+      {
+        "uuid": "17341671-d1bd-4c76-80c4-150f3ce5a587",
+        "xy_mm": [
+          35.12,
+          14.23
+        ],
+        "layer_state": {
+          "In2.Cu": true,
+          "In3.Cu": true
+        }
+      },
+      {
+        "uuid": "273cf5e9-72ac-444a-9bde-d9559d390a0b",
+        "xy_mm": [
+          30.32,
+          9.43
+        ],
+        "layer_state": {
+          "In2.Cu": true,
+          "In3.Cu": true
+        }
+      },
+      {
+        "uuid": "68ad5de1-6da2-48d1-b8c1-422b8fe76d1f",
+        "xy_mm": [
+          27.92,
+          7.83
+        ],
+        "layer_state": {
+          "In2.Cu": true,
+          "In3.Cu": true
+        }
+      },
+      {
+        "uuid": "7a919352-b9f3-4f4d-adc6-bb2cc3c89331",
+        "xy_mm": [
+          31.12,
+          13.43
+        ],
+        "layer_state": {
+          "In2.Cu": true,
+          "In3.Cu": true
+        }
+      },
+      {
+        "uuid": "d0adf3b6-b01a-4d58-8147-348d222886c3",
+        "xy_mm": [
+          31.12,
+          20.32
+        ],
+        "layer_state": {
+          "In2.Cu": true,
+          "In3.Cu": true
+        }
+      },
+      {
+        "uuid": "ee1606a7-5200-4e25-8498-2c78a15b9dbf",
+        "xy_mm": [
+          29.52,
+          14.23
+        ],
+        "layer_state": {
+          "In2.Cu": true,
+          "In3.Cu": true
+        }
+      },
+      {
+        "uuid": "f4759cc2-4f0d-42c0-bb6c-384489f21c02",
+        "xy_mm": [
+          35.12,
+          7.83
+        ],
+        "layer_state": {
+          "In2.Cu": true,
+          "In3.Cu": true
+        }
+      },
+      {
+        "uuid": "fc91472c-9b35-46d0-869c-ac20ad4385ea",
+        "xy_mm": [
+          27.92,
+          13.43
+        ],
+        "layer_state": {
+          "In2.Cu": true,
+          "In3.Cu": true
+        }
+      },
+      {
+        "uuid": "fd28088c-c0db-46b7-95ff-f7453bc95694",
+        "xy_mm": [
+          34.95,
+          18.55
+        ],
+        "layer_state": {
+          "In2.Cu": true,
+          "In3.Cu": true
+        }
+      },
+      {
+        "uuid": "c62a6ff3-881d-47a5-a4c0-3b04636ea4cc",
+        "xy_mm": [
+          34.500102,
+          16.85
+        ],
+        "layer_state": {
+          "In3.Cu": true,
+          "In4.Cu": true
+        }
+      }
+    ],
+    "native_track_uuids_traversed": [
+      "ba390fa9-850c-5412-bae2-e87908b0c73c"
+    ]
+  },
+  {
+    "uuid": "f602d40b-0b1b-5060-8e8b-a7dfbd1710b0",
+    "net": "VCC_DDR",
+    "source_pad": "R206.1",
+    "pad_native_uuid": "c93128d7-3068-4308-b3e8-78d123258698",
+    "pad_to_exact_via_native_graph": true,
+    "all_layer_native_connected": {
+      "F.Cu": true,
+      "In1.Cu": false,
+      "In2.Cu": false,
+      "In3.Cu": true,
+      "In4.Cu": false,
+      "In5.Cu": false,
+      "In6.Cu": false,
+      "B.Cu": false
+    },
+    "intended_plane_layer": "In3.Cu",
+    "zone_uuid": "139de470-9d74-44a8-a077-f0d5d62466c3",
+    "point_in_filled_plane": true,
+    "filled_polygon_indices": [
+      0
+    ],
+    "connected_same_polygon_peer_vias_count": 16,
+    "peers": [
+      {
+        "uuid": "0b5587b5-c32e-49c1-a168-32464cf029b1",
+        "xy_mm": [
+          29.15,
+          27.25
+        ],
+        "layer_state": {
+          "F.Cu": true,
+          "B.Cu": true
+        }
+      },
+      {
+        "uuid": "a08a9b8e-203a-4ced-9f8e-938da176caa2",
+        "xy_mm": [
+          27.1,
+          27.7
+        ],
+        "layer_state": {
+          "F.Cu": true,
+          "B.Cu": true
+        }
+      },
+      {
+        "uuid": "ad33d037-8686-428a-a0ef-3f90ba69af21",
+        "xy_mm": [
+          38.3,
+          26.4
+        ],
+        "layer_state": {
+          "F.Cu": true,
+          "B.Cu": true
+        }
+      },
+      {
+        "uuid": "fc5a8eb8-a3d5-54d4-98fd-7dbe0903aecb",
+        "xy_mm": [
+          10.15,
+          36.7
+        ],
+        "layer_state": {
+          "F.Cu": true,
+          "B.Cu": false
+        }
+      },
+      {
+        "uuid": "09b77faf-cbf7-42aa-947f-418d34a662ac",
+        "xy_mm": [
+          35.12,
+          20.32
+        ],
+        "layer_state": {
+          "In2.Cu": true,
+          "In3.Cu": true
+        }
+      },
+      {
+        "uuid": "0f050d78-678c-4cc6-b592-357ef0fda441",
+        "xy_mm": [
+          26.32,
+          13.43
+        ],
+        "layer_state": {
+          "In2.Cu": true,
+          "In3.Cu": true
+        }
+      },
+      {
+        "uuid": "17341671-d1bd-4c76-80c4-150f3ce5a587",
+        "xy_mm": [
+          35.12,
+          14.23
+        ],
+        "layer_state": {
+          "In2.Cu": true,
+          "In3.Cu": true
+        }
+      },
+      {
+        "uuid": "273cf5e9-72ac-444a-9bde-d9559d390a0b",
+        "xy_mm": [
+          30.32,
+          9.43
+        ],
+        "layer_state": {
+          "In2.Cu": true,
+          "In3.Cu": true
+        }
+      },
+      {
+        "uuid": "68ad5de1-6da2-48d1-b8c1-422b8fe76d1f",
+        "xy_mm": [
+          27.92,
+          7.83
+        ],
+        "layer_state": {
+          "In2.Cu": true,
+          "In3.Cu": true
+        }
+      },
+      {
+        "uuid": "7a919352-b9f3-4f4d-adc6-bb2cc3c89331",
+        "xy_mm": [
+          31.12,
+          13.43
+        ],
+        "layer_state": {
+          "In2.Cu": true,
+          "In3.Cu": true
+        }
+      },
+      {
+        "uuid": "d0adf3b6-b01a-4d58-8147-348d222886c3",
+        "xy_mm": [
+          31.12,
+          20.32
+        ],
+        "layer_state": {
+          "In2.Cu": true,
+          "In3.Cu": true
+        }
+      },
+      {
+        "uuid": "ee1606a7-5200-4e25-8498-2c78a15b9dbf",
+        "xy_mm": [
+          29.52,
+          14.23
+        ],
+        "layer_state": {
+          "In2.Cu": true,
+          "In3.Cu": true
+        }
+      },
+      {
+        "uuid": "f4759cc2-4f0d-42c0-bb6c-384489f21c02",
+        "xy_mm": [
+          35.12,
+          7.83
+        ],
+        "layer_state": {
+          "In2.Cu": true,
+          "In3.Cu": true
+        }
+      },
+      {
+        "uuid": "fc91472c-9b35-46d0-869c-ac20ad4385ea",
+        "xy_mm": [
+          27.92,
+          13.43
+        ],
+        "layer_state": {
+          "In2.Cu": true,
+          "In3.Cu": true
+        }
+      },
+      {
+        "uuid": "fd28088c-c0db-46b7-95ff-f7453bc95694",
+        "xy_mm": [
+          34.95,
+          18.55
+        ],
+        "layer_state": {
+          "In2.Cu": true,
+          "In3.Cu": true
+        }
+      },
+      {
+        "uuid": "c62a6ff3-881d-47a5-a4c0-3b04636ea4cc",
+        "xy_mm": [
+          34.500102,
+          16.85
+        ],
+        "layer_state": {
+          "In3.Cu": true,
+          "In4.Cu": true
+        }
+      }
+    ],
+    "native_track_uuids_traversed": [
+      "a2271a48-4a42-5c88-8702-bf37f2b6678b"
+    ]
+  }
+]
