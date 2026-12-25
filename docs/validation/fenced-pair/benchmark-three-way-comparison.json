@@ -1,0 +1,120 @@
+{
+  "base": {
+    "original-vs-sequential": {
+      "exact": {
+        "added": 128,
+        "removed": 128,
+        "counts": [
+          499,
+          499
+        ]
+      },
+      "unordered_uuid_pair": {
+        "added": 124,
+        "removed": 124,
+        "counts": [
+          499,
+          499
+        ]
+      }
+    },
+    "original-vs-concurrent": {
+      "exact": {
+        "added": 144,
+        "removed": 144,
+        "counts": [
+          499,
+          499
+        ]
+      },
+      "unordered_uuid_pair": {
+        "added": 143,
+        "removed": 143,
+        "counts": [
+          499,
+          499
+        ]
+      }
+    },
+    "sequential-vs-concurrent": {
+      "exact": {
+        "added": 69,
+        "removed": 69,
+        "counts": [
+          499,
+          499
+        ]
+      },
+      "unordered_uuid_pair": {
+        "added": 65,
+        "removed": 65,
+        "counts": [
+          499,
+          499
+        ]
+      }
+    }
+  },
+  "candidate": {
+    "original-vs-sequential": {
+      "exact": {
+        "added": 58,
+        "removed": 58,
+        "counts": [
+          499,
+          499
+        ]
+      },
+      "unordered_uuid_pair": {
+        "added": 57,
+        "removed": 57,
+        "counts": [
+          499,
+          499
+        ]
+      }
+    },
+    "original-vs-concurrent": {
+      "exact": {
+        "added": 162,
+        "removed": 162,
+        "counts": [
+          499,
+          499
+        ]
+      },
+      "unordered_uuid_pair": {
+        "added": 160,
+        "removed": 160,
+        "counts": [
+          499,
+          499
+        ]
+      }
+    },
+    "sequential-vs-concurrent": {
+      "exact": {
+        "added": 181,
+        "removed": 181,
+        "counts": [
+          499,
+          499
+        ]
+      },
+      "unordered_uuid_pair": {
+        "added": 180,
+        "removed": 180,
+        "counts": [
+          499,
+          499
+        ]
+      }
+    }
+  },
+  "timing": {
+    "sequential_seconds": 44.922,
+    "concurrent_seconds": 25.437,
+    "speedup": 1.7660101427055075,
+    "wall_reduction_pct": 43.37518365166287
+  }
+}

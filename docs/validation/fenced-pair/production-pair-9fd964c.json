@@ -1,0 +1,62 @@
+{
+  "status": "PASS",
+  "worker_count": 2,
+  "initial_memory": {
+    "available_mib": 6495.5,
+    "commit_headroom_mib": 4938.0
+  },
+  "minimum_memory": {
+    "available_mib": 6034.8,
+    "commit_headroom_mib": 4419.6
+  },
+  "source_before": {
+    "base.kicad_pcb": "47a1671460cc473549ecca29b62863af9399d721ffd91dc2af0b9a69db08b68e",
+    "base.kicad_pro": "28dbde213095dd78a89767ed51a6f5bd9069c171416aafbd7c7399441b0b2915",
+    "base.kicad_dru": "8b6b27fd902d76be97ffbb9989ee62727d19581956e8d17a807f1db2d1607afc",
+    "candidate.kicad_pcb": "f57c427617bec79ac00a993ea89650d5dee94c9cf198effbf3081cef53964b24",
+    "candidate.kicad_pro": "28dbde213095dd78a89767ed51a6f5bd9069c171416aafbd7c7399441b0b2915",
+    "candidate.kicad_dru": "8b6b27fd902d76be97ffbb9989ee62727d19581956e8d17a807f1db2d1607afc"
+  },
+  "workers": {
+    "base": {
+      "refill": {
+        "seconds": 13.328,
+        "peak_mib": 217.7
+      },
+      "drc": {
+        "seconds": 10.593,
+        "peak_mib": 220.54
+      },
+      "uncapped": 633,
+      "board_sha": "47a1671460cc473549ecca29b62863af9399d721ffd91dc2af0b9a69db08b68e",
+      "report_sha": "b4553948056faf0afe49c6cc2c33682294b694994c6f46edc5fddf604f9c353f"
+    },
+    "candidate": {
+      "refill": {
+        "seconds": 13.61,
+        "peak_mib": 218.77
+      },
+      "drc": {
+        "seconds": 10.719,
+        "peak_mib": 220.64
+      },
+      "uncapped": 629,
+      "board_sha": "9097811032eaba28a930b25e4067e497461fbe402785c0cd4232e16de33ec635",
+      "report_sha": "e8a3bcf9872edc7bd628853f50ba0324a780db52318155eb0a2bf68a73da1849"
+    }
+  },
+  "peak_combined_mib": 433.15234375,
+  "source_after": {
+    "base.kicad_pcb": "47a1671460cc473549ecca29b62863af9399d721ffd91dc2af0b9a69db08b68e",
+    "base.kicad_pro": "28dbde213095dd78a89767ed51a6f5bd9069c171416aafbd7c7399441b0b2915",
+    "base.kicad_dru": "8b6b27fd902d76be97ffbb9989ee62727d19581956e8d17a807f1db2d1607afc",
+    "candidate.kicad_pcb": "f57c427617bec79ac00a993ea89650d5dee94c9cf198effbf3081cef53964b24",
+    "candidate.kicad_pro": "28dbde213095dd78a89767ed51a6f5bd9069c171416aafbd7c7399441b0b2915",
+    "candidate.kicad_dru": "8b6b27fd902d76be97ffbb9989ee62727d19581956e8d17a807f1db2d1607afc"
+  },
+  "elapsed_seconds": 24.594,
+  "ending_memory": {
+    "available_mib": 6561.2,
+    "commit_headroom_mib": 5006.7
+  }
+}

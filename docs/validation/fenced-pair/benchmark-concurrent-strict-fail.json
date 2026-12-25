@@ -1,0 +1,130 @@
+{
+  "initial_memory": {
+    "available_mib": 5987.1,
+    "commit_headroom_mib": 4671.8
+  },
+  "source_before": {
+    "base.kicad_dru": "8b6b27fd902d76be97ffbb9989ee62727d19581956e8d17a807f1db2d1607afc",
+    "base.kicad_pcb": "efdc2de7ec5069c17a226dec34acc5637c2231e2777512a29cd47b376b893f98",
+    "base.kicad_pro": "28dbde213095dd78a89767ed51a6f5bd9069c171416aafbd7c7399441b0b2915",
+    "candidate.kicad_dru": "8b6b27fd902d76be97ffbb9989ee62727d19581956e8d17a807f1db2d1607afc",
+    "candidate.kicad_pcb": "077b71bc5fe693d89b686ac2deb9af1275c3f06cba27b2d4417f2c95c2defad8",
+    "candidate.kicad_pro": "28dbde213095dd78a89767ed51a6f5bd9069c171416aafbd7c7399441b0b2915",
+    "filled-base.json": "905b0c363228d9a04bb666b2c139d729ca2c1e6748780185739bb1a866b6ad75",
+    "filled-base.kicad_pcb": "efdc2de7ec5069c17a226dec34acc5637c2231e2777512a29cd47b376b893f98",
+    "filled-candidate.json": "c696d90b0bef96a2fd45164553c648e49cadbd5c3e0a7ea8f08b1ab0d27c7ffe",
+    "filled-candidate.kicad_pcb": "6216ff25d4b5f717d8f0b1b8813d929e99b608a62c7aef6b1f9310d65c17a664"
+  },
+  "workers": {
+    "base": {
+      "refill": {
+        "seconds": 14.031,
+        "peak_working_set_mib_sampled": 218.23,
+        "log": "base-refill.log"
+      },
+      "drc": {
+        "seconds": 10.688,
+        "peak_working_set_mib_sampled": 221.94,
+        "log": "base-drc.log"
+      },
+      "uncapped": 653,
+      "board_sha": "efdc2de7ec5069c17a226dec34acc5637c2231e2777512a29cd47b376b893f98",
+      "project_sha": "28dbde213095dd78a89767ed51a6f5bd9069c171416aafbd7c7399441b0b2915",
+      "rule_sha": "8b6b27fd902d76be97ffbb9989ee62727d19581956e8d17a807f1db2d1607afc",
+      "match_board": true,
+      "match_project": true,
+      "match_rule": true,
+      "report_comparison": {
+        "violations": {
+          "prior": 545,
+          "new": 545,
+          "added": 0,
+          "removed": 0,
+          "same": true
+        },
+        "unconnected_items": {
+          "prior": 499,
+          "new": 499,
+          "added": 144,
+          "removed": 144,
+          "same": false
+        },
+        "schematic_parity": {
+          "prior": 0,
+          "new": 0,
+          "added": 0,
+          "removed": 0,
+          "same": true
+        }
+      }
+    },
+    "candidate": {
+      "refill": {
+        "seconds": 14.156,
+        "peak_working_set_mib_sampled": 219.08,
+        "log": "candidate-refill.log"
+      },
+      "drc": {
+        "seconds": 10.922,
+        "peak_working_set_mib_sampled": 218.36,
+        "log": "candidate-drc.log"
+      },
+      "uncapped": 649,
+      "board_sha": "6216ff25d4b5f717d8f0b1b8813d929e99b608a62c7aef6b1f9310d65c17a664",
+      "project_sha": "28dbde213095dd78a89767ed51a6f5bd9069c171416aafbd7c7399441b0b2915",
+      "rule_sha": "8b6b27fd902d76be97ffbb9989ee62727d19581956e8d17a807f1db2d1607afc",
+      "match_board": true,
+      "match_project": true,
+      "match_rule": true,
+      "report_comparison": {
+        "violations": {
+          "prior": 545,
+          "new": 545,
+          "added": 0,
+          "removed": 0,
+          "same": true
+        },
+        "unconnected_items": {
+          "prior": 499,
+          "new": 499,
+          "added": 162,
+          "removed": 162,
+          "same": false
+        },
+        "schematic_parity": {
+          "prior": 0,
+          "new": 0,
+          "added": 0,
+          "removed": 0,
+          "same": true
+        }
+      }
+    }
+  },
+  "status": "FAIL",
+  "combined_peak_working_set_mib": 437.48,
+  "lower_memory": {
+    "available_mib": 5422.2,
+    "commit_headroom_mib": 4069.8
+  },
+  "source_after": {
+    "base.kicad_dru": "8b6b27fd902d76be97ffbb9989ee62727d19581956e8d17a807f1db2d1607afc",
+    "base.kicad_pcb": "efdc2de7ec5069c17a226dec34acc5637c2231e2777512a29cd47b376b893f98",
+    "base.kicad_pro": "28dbde213095dd78a89767ed51a6f5bd9069c171416aafbd7c7399441b0b2915",
+    "candidate.kicad_dru": "8b6b27fd902d76be97ffbb9989ee62727d19581956e8d17a807f1db2d1607afc",
+    "candidate.kicad_pcb": "077b71bc5fe693d89b686ac2deb9af1275c3f06cba27b2d4417f2c95c2defad8",
+    "candidate.kicad_pro": "28dbde213095dd78a89767ed51a6f5bd9069c171416aafbd7c7399441b0b2915",
+    "filled-base.json": "905b0c363228d9a04bb666b2c139d729ca2c1e6748780185739bb1a866b6ad75",
+    "filled-base.kicad_pcb": "efdc2de7ec5069c17a226dec34acc5637c2231e2777512a29cd47b376b893f98",
+    "filled-candidate.json": "c696d90b0bef96a2fd45164553c648e49cadbd5c3e0a7ea8f08b1ab0d27c7ffe",
+    "filled-candidate.kicad_pcb": "6216ff25d4b5f717d8f0b1b8813d929e99b608a62c7aef6b1f9310d65c17a664"
+  },
+  "source_unchanged": true,
+  "local_source_match": true,
+  "matches": false,
+  "elapsed_seconds": 25.437,
+  "ending_memory": {
+    "available_mib": 5930.2,
+    "commit_headroom_mib": 4619.2
+  }
+}
