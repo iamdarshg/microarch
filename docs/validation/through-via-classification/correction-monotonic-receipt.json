@@ -1,0 +1,12 @@
+{
+  "allExistingObjects": 1843,
+  "newObjects": 1,
+  "newFullyConnected": 1,
+  "improvements": [
+    "489ab185-26a4-4b3b-87f0-18640483104c"
+  ],
+  "regressions": [],
+  "newDangling": [],
+  "baseSha": "7a822f1b4240b86f3f27359d8d490a88379ab4068830356074798d06fb94ce50",
+  "candidateSha": "aaae30ca88a5c91b2f5afe64f7cb62b9bcef61d697349b69d33f30ff36bf4086"
+}

@@ -1,0 +1,197 @@
+{
+  "board_sha256": "3edb37138e9ec88c29867a03c58312c111402faedebf3dc26ba76bf00dbbe4ca",
+  "canonical_docs_commit": "cb864b579c1d99bab3109b494522196f39379be6",
+  "raw_cumulative_outer_endpoint_audit": "FAIL_UNCHANGED",
+  "raw_cumulative_receipt_sha": "d4d3868a4f1c8ff9a3db247422531899da03bed62b3b5e146d2abba6ca2c2a14",
+  "raw_cumulative_states_sha": "1fe0e44d413923b7b01ca0421928bcc96750d43961c016ffac3c8bef1cbd01f6",
+  "scope": "NARROW CLASSIFICATION OF THESE EXACT SEVEN UUIDs ONLY; unrelated true regression not waived, no global audit pass. No board edit, no claimed closure, no manufacturing/current/thermal/physical qualification.",
+  "rows": [
+    {
+      "uuid": "4afe503d-b1a5-566e-b9dd-c85fe187b612",
+      "net": "VCC_1V8",
+      "source_pad": "R108.1",
+      "intended_plane": "In6.Cu",
+      "historical_connected_layers": [
+        "F.Cu",
+        "In6.Cu"
+      ],
+      "current_connected_layers": [
+        "F.Cu",
+        "In6.Cu"
+      ],
+      "unused_outer_face": [
+        "B.Cu"
+      ],
+      "native_source_to_via_to_filled_plane": "PASS historical and current",
+      "same_continuous_plane_peer_count_historical": 6,
+      "same_continuous_plane_peer_count_current": 10,
+      "introducing_commit": "75b61085b9c7e09ab4ce545dd73c6ef3e10025c8",
+      "parent_commit": "f502b0b5fc6a6f686d00e107639515a444675499",
+      "classification": "INTENTIONAL_UNUSED_THROUGH_BARREL_END_NOT_REQUIRED_BRANCH_OPEN",
+      "layout_edit": "NONE"
+    },
+    {
+      "uuid": "ac56c948-bb2c-57a3-97c0-d10bc9dc97c4",
+      "net": "VCC_3V3",
+      "source_pad": "C325.1",
+      "intended_plane": "In4.Cu",
+      "historical_connected_layers": [
+        "In4.Cu",
+        "B.Cu"
+      ],
+      "current_connected_layers": [
+        "In4.Cu",
+        "B.Cu"
+      ],
+      "unused_outer_face": [
+        "F.Cu"
+      ],
+      "native_source_to_via_to_filled_plane": "PASS historical and current",
+      "same_continuous_plane_peer_count_historical": 2,
+      "same_continuous_plane_peer_count_current": 5,
+      "introducing_commit": "75b61085b9c7e09ab4ce545dd73c6ef3e10025c8",
+      "parent_commit": "f502b0b5fc6a6f686d00e107639515a444675499",
+      "classification": "INTENTIONAL_UNUSED_THROUGH_BARREL_END_NOT_REQUIRED_BRANCH_OPEN",
+      "layout_edit": "NONE"
+    },
+    {
+      "uuid": "ba25c15d-021a-5e08-ab59-97ab3071c435",
+      "net": "VCC_3V3",
+      "source_pad": "C503.1",
+      "intended_plane": "In4.Cu",
+      "historical_connected_layers": [
+        "In4.Cu",
+        "B.Cu"
+      ],
+      "current_connected_layers": [
+        "In4.Cu",
+        "B.Cu"
+      ],
+      "unused_outer_face": [
+        "F.Cu"
+      ],
+      "native_source_to_via_to_filled_plane": "PASS historical and current",
+      "same_continuous_plane_peer_count_historical": 2,
+      "same_continuous_plane_peer_count_current": 5,
+      "introducing_commit": "75b61085b9c7e09ab4ce545dd73c6ef3e10025c8",
+      "parent_commit": "f502b0b5fc6a6f686d00e107639515a444675499",
+      "classification": "INTENTIONAL_UNUSED_THROUGH_BARREL_END_NOT_REQUIRED_BRANCH_OPEN",
+      "layout_edit": "NONE"
+    },
+    {
+      "uuid": "33c9247f-c83f-587b-8aa9-c21181b9fdfe",
+      "net": "VCC_1V8",
+      "source_pad": "C506.1",
+      "intended_plane": "In6.Cu",
+      "historical_connected_layers": [
+        "In6.Cu",
+        "B.Cu"
+      ],
+      "current_connected_layers": [
+        "In6.Cu",
+        "B.Cu"
+      ],
+      "unused_outer_face": [
+        "F.Cu"
+      ],
+      "native_source_to_via_to_filled_plane": "PASS historical and current",
+      "same_continuous_plane_peer_count_historical": 7,
+      "same_continuous_plane_peer_count_current": 10,
+      "introducing_commit": "eb063ec17b516f1d61704a6b82d1dcaee04401f7",
+      "parent_commit": "d2f59ab16b3290e98c855c654f2f120547863936",
+      "classification": "INTENTIONAL_UNUSED_THROUGH_BARREL_END_NOT_REQUIRED_BRANCH_OPEN",
+      "layout_edit": "NONE"
+    },
+    {
+      "uuid": "29b0e17c-4a54-5693-b8e4-26acace64a92",
+      "net": "VCC_3V3",
+      "source_pad": "C504.1",
+      "intended_plane": "In4.Cu",
+      "historical_connected_layers": [
+        "In4.Cu",
+        "B.Cu"
+      ],
+      "current_connected_layers": [
+        "In4.Cu",
+        "B.Cu"
+      ],
+      "unused_outer_face": [
+        "F.Cu"
+      ],
+      "native_source_to_via_to_filled_plane": "PASS historical and current",
+      "same_continuous_plane_peer_count_historical": 2,
+      "same_continuous_plane_peer_count_current": 5,
+      "introducing_commit": "75b61085b9c7e09ab4ce545dd73c6ef3e10025c8",
+      "parent_commit": "f502b0b5fc6a6f686d00e107639515a444675499",
+      "classification": "INTENTIONAL_UNUSED_THROUGH_BARREL_END_NOT_REQUIRED_BRANCH_OPEN",
+      "layout_edit": "NONE"
+    },
+    {
+      "uuid": "fc5a8eb8-a3d5-54d4-98fd-7dbe0903aecb",
+      "net": "VCC_DDR",
+      "source_pad": "R201.2",
+      "intended_plane": "In3.Cu",
+      "historical_connected_layers": [
+        "F.Cu",
+        "In3.Cu"
+      ],
+      "current_connected_layers": [
+        "F.Cu",
+        "In3.Cu"
+      ],
+      "unused_outer_face": [
+        "B.Cu"
+      ],
+      "native_source_to_via_to_filled_plane": "PASS historical and current",
+      "same_continuous_plane_peer_count_historical": 1,
+      "same_continuous_plane_peer_count_current": 14,
+      "introducing_commit": "75b61085b9c7e09ab4ce545dd73c6ef3e10025c8",
+      "parent_commit": "f502b0b5fc6a6f686d00e107639515a444675499",
+      "classification": "INTENTIONAL_UNUSED_THROUGH_BARREL_END_NOT_REQUIRED_BRANCH_OPEN",
+      "layout_edit": "NONE"
+    },
+    {
+      "uuid": "f602d40b-0b1b-5060-8e8b-a7dfbd1710b0",
+      "net": "VCC_DDR",
+      "source_pad": "R206.1",
+      "intended_plane": "In3.Cu",
+      "historical_connected_layers": [
+        "F.Cu",
+        "In3.Cu"
+      ],
+      "current_connected_layers": [
+        "F.Cu",
+        "In3.Cu"
+      ],
+      "unused_outer_face": [
+        "B.Cu"
+      ],
+      "native_source_to_via_to_filled_plane": "PASS historical and current",
+      "same_continuous_plane_peer_count_historical": 1,
+      "same_continuous_plane_peer_count_current": 14,
+      "introducing_commit": "75b61085b9c7e09ab4ce545dd73c6ef3e10025c8",
+      "parent_commit": "f502b0b5fc6a6f686d00e107639515a444675499",
+      "classification": "INTENTIONAL_UNUSED_THROUGH_BARREL_END_NOT_REQUIRED_BRANCH_OPEN",
+      "layout_edit": "NONE"
+    }
+  ],
+  "manufacturer_sources": [
+    {
+      "url": "https://www.pcbway.com/blog/12/What_is_a_PCB_Via_PCB_Knowledge_ce45ad4e.html",
+      "supports": "Through-hole via passes whole board yet can connect outer to inner layers."
+    },
+    {
+      "url": "https://www.pcbway.com/helpcenter/ordering_parameter_instruction/What_is_back_drilling_in_PCBs_.html",
+      "supports": "Unused plated barrel portion is a recognized stub, with backdrilling for high-frequency transmission; not a mandatory connection to opposite outer face."
+    }
+  ],
+  "evidence_sha": {
+    "seven-functional-paths.json": "d9e48963ea48aa3118bf2c4515e98a333477e623102afacceea0dcbec4e91156",
+    "historical-r2-d.json": "6ae6fedf48dcbb28328ef2589550c5be69770934bd1a2e10b44e9a05babd29f6",
+    "historical-r3-a.json": "c356ea9a3794de72dd30fbd2052d4209880bf2c76bc499c57964e7e4b9f236f7",
+    "introducing-commit-proof.json": "9441fc7f3af9e277ab3b0eab0b51545bf5edcb09d6601f8f43f657ff89d64946",
+    "functional-paths.py": "a6f23e8377273e20436b4863d30c2471762612da770d85e1c5bc7ebcad71e0c5",
+    "historical-functional.py": "9f00e8abac002951a2bd5b647a484b33076dd1aea27b374d3f20fcf4d15653e9"
+  },
+  "future_gate": "For every newly added through via, explicitly identify intended pad/source net and required layer(s); prove native same-net connectivity to these intended layers and filled plane/peer connectivity where relevant. Keep raw unused outer endpoint findings visible; do not add dummy copper or blanket waive any via. Physical current/thermal/manufacturing validation remains required."
+}
