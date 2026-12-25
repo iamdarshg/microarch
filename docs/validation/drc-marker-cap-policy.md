@@ -48,3 +48,11 @@ Use the comparator with the KiCad-bundled Python that provides pcbnew, an isolat
 - Board SHA-256 6216FF25D4B5F717D8F0B1B8813D929E99B608A62C7AEF6B1F9310D65C17A664.
 - Report SHA-256 C696D90B0BEF96A2FD45164553C648E49CADBD5C3E0A7EA8F08B1AB0D27C7FFE.
 - Exact receipts: [first](cap-receipt-37c9efd.json), [second](cap-receipt-327d3fd.json). Newly surfaced UUIDs remain existing unresolved findings; no blanket DRC exclusion.
+ 
+## V2 narrow extension: actual isolated-copper warning removal
+
+The original comparator is unchanged. A separately versioned [V2](verify-native-capped-dangling-v2.py) accepts a disappearing isolated_copper warning only when its category genuinely decreases and no new non-dangling warning/error is introduced; the existing native all-object monotonic proof and exact baseline marker equivalence remain mandatory.
+
+Actual tested base 4f5bef194d1098f515f4e4c026b88a7633c4f739, accepted board commit 0c31f7f37a5e430224e374553ada40be027d3337: 647 → 642 uncapped, 545 → 544 other findings. One capped track warning proved already present and one isolated-copper warning genuinely disappeared. All 1,647 existing states verified, 15 new objects non-dangling; no regression, non-fill semantic identity exact. [Receipt](cap-receipt-0c31f7f.json) SHA-256 EC440409F55EA18F500BB9A996BDD93AD3CE8B44A76D9909A2274827951056CD.
+
+Regression test of V2 on isolated copied actual reports with an injected synthetic clearance error: exit 1, explicit rejection, no acceptance receipt. V2 actual valid case exit 0. This is a narrow verified change, not a generic suppression of new warnings/errors.

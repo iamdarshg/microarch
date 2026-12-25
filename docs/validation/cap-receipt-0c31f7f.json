@@ -1,0 +1,66 @@
+{
+  "capGate": true,
+  "nativePrior": 647,
+  "nativeAfter": 642,
+  "priorFindings": 545,
+  "candidateFindings": 544,
+  "candidateSha": "a12eef57c335456c154f35fe21cb8ed1c7f4a49f5992bb709bf60a9ffc626360",
+  "candidateReportSha": "b5bb5bbc779782ab84da8e79395a46ca8be437652466c4eb68465b9e1d521b29",
+  "allExistingObjects": 1647,
+  "newObjects": 15,
+  "improvedIds": [
+    "5eef004a-ece7-45b2-ba2e-b3e94ff106e9"
+  ],
+  "nativeRegressionCount": 0,
+  "markerChanges": {
+    "new": [
+      {
+        "description": "Track has unconnected end",
+        "items": [
+          {
+            "description": "Track [DSI_D2P] on F.Cu, length 1.0000 mm",
+            "pos": {
+              "x": 12.2,
+              "y": 1.0175
+            },
+            "uuid": "49805671-2ec1-409a-b927-192502b59200"
+          }
+        ],
+        "severity": "warning",
+        "type": "track_dangling"
+      }
+    ],
+    "gone": [
+      {
+        "description": "Track has unconnected end",
+        "items": [
+          {
+            "description": "Track [VCCA_1V8] on F.Cu, length 0.6175 mm",
+            "pos": {
+              "x": 3.57,
+              "y": 15.27
+            },
+            "uuid": "5eef004a-ece7-45b2-ba2e-b3e94ff106e9"
+          }
+        ],
+        "severity": "warning",
+        "type": "track_dangling"
+      },
+      {
+        "description": "Isolated copper fill",
+        "items": [
+          {
+            "description": "Zone [VCC3V3_SYS] on In1.Cu, priority 23",
+            "pos": {
+              "x": 4.66,
+              "y": 0.27
+            },
+            "uuid": "4b71d63c-3d06-41c6-be6a-1aaf1eb272ad"
+          }
+        ],
+        "severity": "warning",
+        "type": "isolated_copper"
+      }
+    ]
+  }
+}
