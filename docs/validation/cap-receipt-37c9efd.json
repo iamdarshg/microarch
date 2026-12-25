@@ -1,0 +1,113 @@
+{
+  "capGate": true,
+  "nativePrior": 655,
+  "nativeAfter": 653,
+  "priorFindings": 545,
+  "candidateFindings": 545,
+  "candidateSha": "efdc2de7ec5069c17a226dec34acc5637c2231e2777512a29cd47b376b893f98",
+  "candidateReportSha": "f5e8e604cf543b2207c0c7f1d1c7351ab2dfdfbfe3b4035cd09b782ad89a49f8",
+  "allExistingObjects": 1635,
+  "newObjects": 2,
+  "improvedIds": [
+    "414ad090-faf9-483e-8704-37a23f022ee6",
+    "8af90d8b-106b-4b9c-ab1c-30106fad3b14",
+    "ce89090f-a621-45e9-822c-c1018a0fa8c0"
+  ],
+  "nativeRegressionCount": 0,
+  "markerChanges": {
+    "new": [
+      {
+        "description": "Track has unconnected end",
+        "items": [
+          {
+            "description": "Track [DSI_D2N] on In1.Cu, length 1.0000 mm",
+            "pos": {
+              "x": 5.97,
+              "y": 20.47
+            },
+            "uuid": "262a5211-58d7-4203-ac33-3e6c92e84ddf"
+          }
+        ],
+        "severity": "warning",
+        "type": "track_dangling"
+      },
+      {
+        "description": "Via is not connected or connected on only one layer",
+        "items": [
+          {
+            "description": "Micro Via [SOC_USB_DN] on F.Cu - In1.Cu",
+            "pos": {
+              "x": 13.47,
+              "y": 19.97
+            },
+            "uuid": "3e24bf9e-a6d7-4838-8cee-8ddfce9d94e1"
+          }
+        ],
+        "severity": "warning",
+        "type": "via_dangling"
+      },
+      {
+        "description": "Via is not connected or connected on only one layer",
+        "items": [
+          {
+            "description": "Micro Via [SOC_USB_DP] on F.Cu - In1.Cu",
+            "pos": {
+              "x": 13.97,
+              "y": 19.97
+            },
+            "uuid": "00e0ea49-3557-45f7-816b-33a74f55469b"
+          }
+        ],
+        "severity": "warning",
+        "type": "via_dangling"
+      }
+    ],
+    "gone": [
+      {
+        "description": "Via is not connected or connected on only one layer",
+        "items": [
+          {
+            "description": "Micro Via [VCCA_1V8] on F.Cu - In1.Cu",
+            "pos": {
+              "x": 12.02,
+              "y": 15.27
+            },
+            "uuid": "414ad090-faf9-483e-8704-37a23f022ee6"
+          }
+        ],
+        "severity": "warning",
+        "type": "via_dangling"
+      },
+      {
+        "description": "Via is not connected or connected on only one layer",
+        "items": [
+          {
+            "description": "Micro Via [VCCA_1V8] on F.Cu - In1.Cu",
+            "pos": {
+              "x": 12.02,
+              "y": 16.57
+            },
+            "uuid": "8af90d8b-106b-4b9c-ab1c-30106fad3b14"
+          }
+        ],
+        "severity": "warning",
+        "type": "via_dangling"
+      },
+      {
+        "description": "Track has unconnected end",
+        "items": [
+          {
+            "description": "Track [VTT] on F.Cu, length 0.9700 mm",
+            "pos": {
+              "x": 5.725,
+              "y": 39.695
+            },
+            "uuid": "ce89090f-a621-45e9-822c-c1018a0fa8c0"
+          }
+        ],
+        "severity": "warning",
+        "type": "track_dangling"
+      }
+    ]
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "capGate": true,
+  "nativePrior": 653,
+  "nativeAfter": 649,
+  "priorFindings": 545,
+  "candidateFindings": 545,
+  "candidateSha": "6216ff25d4b5f717d8f0b1b8813d929e99b608a62c7aef6b1f9310d65c17a664",
+  "candidateReportSha": "c696d90b0bef96a2fd45164553c648e49cadbd5c3e0a7ea8f08b1ab0d27c7ffe",
+  "allExistingObjects": 1637,
+  "newObjects": 8,
+  "improvedIds": [
+    "7afa2697-72e8-4c5a-b06c-6ca5a5fc48bc",
+    "22255f30-3d65-4f1d-bb4a-32039c4b35e2"
+  ],
+  "nativeRegressionCount": 0,
+  "markerChanges": {
+    "new": [
+      {
+        "description": "Via is not connected or connected on only one layer",
+        "items": [
+          {
+            "description": "Micro Via [UART0_RX_M0] on F.Cu - In1.Cu",
+            "pos": {
+              "x": 10.47,
+              "y": 19.97
+            },
+            "uuid": "348d71d9-2c5b-4563-8eb3-2ff5b5f905d1"
+          }
+        ],
+        "severity": "warning",
+        "type": "via_dangling"
+      },
+      {
+        "description": "Via is not connected or connected on only one layer",
+        "items": [
+          {
+            "description": "Micro Via [UART0_TX_M0] on F.Cu - In1.Cu",
+            "pos": {
+              "x": 10.47,
+              "y": 19.47
+            },
+            "uuid": "47e29c1d-9ee0-46a1-9f52-5aed9137fde7"
+          }
+        ],
+        "severity": "warning",
+        "type": "via_dangling"
+      }
+    ],
+    "gone": [
+      {
+        "description": "Via is not connected or connected on only one layer",
+        "items": [
+          {
+            "description": "Micro Via [VCCA_1V8] on F.Cu - In1.Cu",
+            "pos": {
+              "x": 10.72,
+              "y": 15.92
+            },
+            "uuid": "7afa2697-72e8-4c5a-b06c-6ca5a5fc48bc"
+          }
+        ],
+        "severity": "warning",
+        "type": "via_dangling"
+      },
+      {
+        "description": "Via is not connected or connected on only one layer",
+        "items": [
+          {
+            "description": "Micro Via [VDDA_0V9] on F.Cu - In1.Cu",
+            "pos": {
+              "x": 10.72,
+              "y": 16.57
+            },
+            "uuid": "22255f30-3d65-4f1d-bb4a-32039c4b35e2"
+          }
+        ],
+        "severity": "warning",
+        "type": "via_dangling"
+      }
+    ]
+  }
+}
