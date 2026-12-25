@@ -86236,4 +86236,12 @@
 		(net 21)
 		(uuid "af332682-cfcb-422c-970b-abdf795c509a")
 	)
+	(segment
+		(start 8.77 14.62)
+		(end 9.42 13.97)
+		(width 0.127)
+		(layer "F.Cu")
+		(net 27)
+		(uuid "5c40187e-281e-5463-8cdc-723426caafe3")
+	)
 )
