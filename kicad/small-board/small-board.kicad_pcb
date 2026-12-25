@@ -86559,4 +86559,12 @@
 		)
 	)
 	(embedded_fonts no)
+	(segment
+		(start 34.53 6.28)
+		(end 34.03 5.78)
+		(width 0.127)
+		(layer "B.Cu")
+		(net 21)
+		(uuid "638ccaa2-35fd-46e1-a540-035b845710c3")
+	)
 )
