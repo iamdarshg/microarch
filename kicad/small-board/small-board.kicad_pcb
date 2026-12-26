@@ -42273,7 +42273,7 @@
 	(footprint "R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "4737b979-3007-4274-8461-74f52a2a3d05")
-		(at 40.29 12.64 180)
+		(at 41.15 12.64 -90)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 		(tags "resistor")
 		(property "Reference" "R1004"
@@ -42364,7 +42364,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -0.51 0 180)
+			(at -0.51 0 -90)
 			(size 0.54 0.64)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -42372,7 +42372,7 @@
 			(uuid "e54e78db-a6f7-4ee7-8d15-96a5a116fb3f")
 		)
 		(pad "2" smd roundrect
-			(at 0.51 0 180)
+			(at 0.51 0 -90)
 			(size 0.54 0.64)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -58330,8 +58330,8 @@
 		(uuid "fda3629b-5b77-5e92-a610-b5bce59e1775")
 	)
 	(segment
-		(start 39.71 12.57)
-		(end 39.53 12.39)
+		(start 41.08 13.08)
+		(end 40.90 12.90)
 		(width 0.127)
 		(layer "In5.Cu")
 		(net 1)
@@ -58442,7 +58442,7 @@
 		(uuid "423d97c2-a87c-42fe-94d8-993bb98e286b")
 	)
 	(via micro
-		(at 39.78 12.64)
+		(at 41.15 13.15)
 		(size 0.2)
 		(drill 0.1)
 		(layers "In5.Cu" "In6.Cu")
@@ -58842,7 +58842,7 @@
 		(uuid "147976cf-5ee4-4a79-8298-72365f7f611d")
 	)
 	(via micro
-		(at 39.78 12.64)
+		(at 41.15 13.15)
 		(size 0.2)
 		(drill 0.1)
 		(layers "In6.Cu" "B.Cu")
