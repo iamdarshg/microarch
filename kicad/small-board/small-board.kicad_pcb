@@ -69162,14 +69162,6 @@
 		(uuid "d337dd95-bd06-4f8f-be1d-3b3f24ea2f64")
 	)
 	(segment
-		(start 40.8 12.64)
-		(end 40.265 10.515)
-		(width 0.09)
-		(layer "B.Cu")
-		(net 172)
-		(uuid "9c0cdc1a-35b2-43d8-a7a1-53d388418eff")
-	)
-	(segment
 		(start 33.6 6.1225)
 		(end 33.6 7.1225)
 		(width 0.2)
