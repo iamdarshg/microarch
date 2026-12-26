@@ -23606,12 +23606,12 @@
 		(descr "SMD rectangular pad as test Point, square 1.0mm side length")
 		(tags "test point SMD pad rectangle square")
 		(property "Reference" "TP807"
-			(at 0 -1.448 0)
+			(at -1.8 2.6 90)
 			(layer "F.SilkS")
 			(uuid "b74817ed-dfad-4a93-912f-2efe844b4022")
 			(effects
 				(font
-					(size 1 1)
+					(size 0.8 0.8)
 					(thickness 0.15)
 				)
 			)
