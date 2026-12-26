@@ -6,8 +6,10 @@ not an independently verified PCBWay manufacturing stackup.
 
 > **Release status (2026-12-24): FAIL.** At audited source commit
 > `b1956bde6f043a8634b16fcdc1635afbbd8cd95c`, the canonical PCB has no
-> serialized stackup. Its committed Dec 1 Gerber job specifies 0.1857 mm
-> for all seven dielectric gaps, which differs from the intended table.
+> serialized stackup. The Dec 1 Gerber export in that historical commit differs
+> from the intended table; the obsolete export is retired from current main.
+> The intended stackup below is the working design reference, not a confirmed
+> manufacturing stackup. Generate a new export only from the accepted revision.
 > The documented HDI build-up, actual via spans, and selected stackup do
 > not yet have a matching process approval. Do not interpret the generic
 > JLC/PCBWay equivalence statement as a confirmed quote or approval. The
