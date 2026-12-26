@@ -40945,7 +40945,7 @@
 	(footprint "R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "4015498d-b5c9-4fcf-98e9-2963c85c7468")
-		(at 40.53 14.2 180)
+		(at 41.15 14.71 -90)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 		(tags "resistor")
 		(property "Reference" "R408"
@@ -41036,7 +41036,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -0.51 0 180)
+			(at -0.51 0 -90)
 			(size 0.54 0.64)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -41044,7 +41044,7 @@
 			(uuid "07d6e647-3227-4236-9fa9-ebf54e179272")
 		)
 		(pad "2" smd roundrect
-			(at 0.51 0 180)
+			(at 0.51 0 -90)
 			(size 0.54 0.64)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -66611,7 +66611,7 @@
 	)
 	(segment
 		(start 41.55 15.64)
-		(end 40.02 14.2)
+		(end 41.15 15.22)
 		(width 0.2)
 		(layer "B.Cu")
 		(net 129)
