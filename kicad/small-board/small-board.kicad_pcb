@@ -57570,6 +57570,14 @@
 		(uuid "203bb438-3a33-4caf-af67-9bee181bc1db")
 	)
 	(segment
+		(start 8.12 10.07)
+		(end 8.77 10.72)
+		(width 0.125)
+		(layer "F.Cu")
+		(net 1)
+		(uuid "28dab75b-4332-4c88-bcec-67bab2003a9e")
+	)
+	(segment
 		(start 31.53 32.22)
 		(end 31.03 32.22)
 		(width 0.3)
