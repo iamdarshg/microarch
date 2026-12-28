@@ -21,4 +21,5 @@
   (lib (name "TYPE-C-31-M-12")(type "KiCad")(uri "${KIPRJMOD}/../parts/TYPE-C-31-M-12.pretty")(options "")(descr ""))
   (lib (name "tps63070")(type "KiCad")(uri "${KIPRJMOD}/../parts/tps63070.pretty")(options "")(descr ""))
   (lib (name "usblc6")(type "KiCad")(uri "${KIPRJMOD}/../parts/usblc6.pretty")(options "")(descr ""))
+  (lib (name "tusb320")(type "KiCad")(uri "${KIPRJMOD}/../parts/tusb320.pretty")(options "")(descr ""))
 )
