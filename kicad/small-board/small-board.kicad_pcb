@@ -3910,12 +3910,12 @@
 		(uuid "24718a38-cebc-4cc1-a770-724f6a786035")
 		(at 40.175 13.715 90)
 		(property "Reference" "J1301"
-			(at 0 -4 90)
+			(at 2.015 -4.525 0)
 			(layer "F.SilkS")
 			(uuid "0bcbbb67-5a9f-4557-8d2e-6f59f98cd9cc")
 			(effects
 				(font
-					(size 1 1)
+					(size 0.8 0.8)
 					(thickness 0.15)
 				)
 			)
