@@ -1,51 +1,69 @@
 # Scratch and working files -- kept on disk, kept out of history.
 # The design source of record is kicad/, plus fab/, bom/ and docs/.
 
-# Python scratch / one-off repair scripts
-*.py
+# --- Python scratch / one-off repair scripts -------------------------------
+# A bare *.py is wrong: git never re-includes a file when a parent DIRECTORY
+# is excluded, and it also hid legitimate library modules under generators/
+# and research/. The exclusion is therefore anchored to the repository root,
+# where the scratch scripts actually live.
+/*.py
+/*.ps1
 __pycache__/
 *.pyc
 *.pyo
 
-# ...except the shipped tooling, which is part of the source of record
-!tools/pcb_optimize.py
-!tests/test_pcb_optimize.py
-!tests/run_tests.py
-
-# PowerShell publish/verify wrappers
-*.ps1
-
-# Per-repair working snapshots and review scratch
+# --- Per-repair working snapshots and review scratch ----------------------
 manual-repair-*/
 parity-repair-*/
 batch-*/
-batch-*.json
-batch-*.txt
 merge-group-*/
-review-checkpoints/
-verify-exact/
 compare-*/
-manual-*-group-spec.json
-manual-*-map*.txt
-parity-*-audit.json
-current-canonical*.json
-corridor-reservations.json
-microarch-parity-*-netlist.xml
-build-*.log
-plan-*.log
-publish-*.log
 
-# Local editor / tool state
+# --- Byte-code and tool caches -------------------------------------------
+__pycache__/
+*.pyc
+*.pyo
+
+# --- Router scratch ------------------------------------------------------
+work/*.dsn
+work/*.ses
+work/*.log
+work/en/
+work/fr-cli/
+
+# --- KiCad's own backups and lock files ----------------------------------
+*.kicad_prl
+*-backups/
+*.lck
+_autosave-*
+*.kicad_pcb-bak
+
+# --- Fab staging is regenerable by generators/export_fab.py --------------
+fab/gerbers/
+fab/step/
+fab/schematic/
+fab/fab-package.zip
+
+# --- Renders and previews are outputs, not sources -----------------------
+reports/*.png
+reports/*.svg
+
+# --- Throwaway boards: scratch copies a tool writes to test a change -----
+work/try_*
+work/pre_*
+work/before_*
+kicad/parts/*.3dshapes/
+work/strip*.txt
+
+# --- DRC / audit outputs produced by tools/pcb_optimize.py ---------------
+reports/width-audit/
+
+# --- Local one-off state --------------------------------------------------
 .history/
 *.bak
 *.pre-optimize.bak
 *.before-*
-*.lck
-*_cache/
 
-# DRC / audit outputs produced by tools/pcb_optimize.py
-reports/width-audit/
-
-# Never commit credentials
+# --- Never commit credentials --------------------------------------------
 *.pass
 *.kdbx
