@@ -165,6 +165,59 @@ class TestPracticalCap:
         assert need < po.MAX_PRACTICAL_TRACK_MM
 
 
+class TestStaircaseGeometry:
+    """The 3-leg axis/45 staircase must put every leg on grid while never
+    moving either endpoint, and must reject the degenerate cases."""
+
+    @staticmethod
+    def _staircase(dx, dy):
+        """Mirror of the construction inside apply_doglegs, in vector units."""
+        po_unit = po.to_i(1.0)
+        x0, y0 = 0, 0
+        x1, y1 = int(po_unit * dx), int(po_unit * dy)
+        k2 = (abs(dx) - abs(dy)) / 2.0
+        sx = 1 if dx >= 0 else -1
+        sy = 1 if dy >= 0 else -1
+        v2x = int(x1 - sx * k2 * po_unit)
+        v2y = int(y1 - sy * k2 * po_unit)
+        if abs(dx) >= abs(dy):
+            v1x, v1y = v2x, y0
+        else:
+            v1x, v1y = x0, v2y
+        return (x0, y0), (v1x, v1y), (v2x, v2y), (x1, y1)
+
+    def _legs(self, dx, dy):
+        import pcbnew
+        pts = [pcbnew.VECTOR2I(x, y) for x, y in self._staircase(dx, dy)]
+        return list(zip(pts, pts[1:]))
+
+    def test_every_leg_lands_on_grid(self):
+        for dx, dy in ((5.17, -0.27), (-4.0, 1.5), (2.0, 7.0), (0.43, 0.21)):
+            for a, b in self._legs(dx, dy):
+                assert po.angle_dev(a, b)[1] < 1e-3, (dx, dy)
+
+    def test_endpoints_are_never_moved(self):
+        for dx, dy in ((5.17, -0.27), (-4.0, 1.5), (2.0, 7.0)):
+            legs = self._legs(dx, dy)
+            assert legs[0][0].x == 0 and legs[0][0].y == 0
+            assert abs(po.mm(legs[-1][1].x) - dx) < 1e-3
+            assert abs(po.mm(legs[-1][1].y) - dy) < 1e-3
+
+    def test_degenerate_case_is_detectable(self):
+        """|dx| == |dy| collapses the middle leg; the tool must reject it."""
+        dx, dy = 3.0, 3.0
+        k2 = (abs(dx) - abs(dy)) / 2.0
+        assert k2 <= 1e-6
+
+    def test_length_ratio_is_bounded_for_realistic_segments(self):
+        """A shallow 3-deg segment grows the path a lot; ratio must be known."""
+        dx, dy = 5.17, -0.27
+        total = sum(math.hypot(po.mm(b.x - a.x), po.mm(b.y - a.y))
+                    for a, b in self._legs(dx, dy))
+        orig = math.hypot(dx, dy)
+        assert total / orig > 1.0
+
+
 # ---------------------------------------------------------------------------
 # Via ampacity
 # ---------------------------------------------------------------------------

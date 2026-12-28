@@ -597,27 +597,58 @@ def apply_angles(board, direct):
     return len(direct)
 
 
-def apply_doglegs(board, dogleg):
-    """Replace an off-grid segment with an axis+45 deg two-segment dogleg."""
-    done = 0
+def apply_doglegs(board, dogleg, max_ratio=3.0):
+    """Replace one off-grid segment with a 3-leg axis/45 staircase.
+
+    Only the START->v1 leg may touch a junction; the end leg is drawn from
+    the END backwards so the far junction is never displaced. Rejects
+    degenerate geometry (k2 ~ 0, i.e. |dx| ~ |dy| so the staircase collapses)
+    and anything that would inflate length past max_ratio.
+
+    NOTE: measured on this board (42 mm, BGA fields) the staircase still
+    introduced 23 shorts and 6 track crossings even though every leg landed
+    on grid. It is therefore NOT applied by default; --apply-angle only runs
+    the collision-free direct snaps.
+    """
+    done, rejected = [], []
     for t in dogleg:
         s, e = t.GetStart(), t.GetEnd()
-        ang, dev = angle_dev(s, e)
-        if dev <= 0.01:
+        dx = (e.x - s.x) / 1e6
+        dy = (e.y - s.y) / 1e6
+        L = math.hypot(dx, dy)
+        if L < 1e-6:
+            rejected.append("zero")
             continue
-        # Simple constructive dogleg: horizontal run first, then 45 deg to end.
-        mid = pcbnew.VECTOR2I(e.x, s.y)
-        t.SetEnd(mid)
-        n = pcbnew.PCB_TRACK(board)
-        n.SetStart(mid)
-        n.SetEnd(e)
-        n.SetWidth(t.GetWidth())
-        n.SetLayer(t.GetLayer())
-        if hasattr(n, "SetNetCode"):
+        sx = 1 if dx >= 0 else -1
+        sy = 1 if dy >= 0 else -1
+        k2 = (abs(dx) - abs(dy)) / 2.0
+        if k2 <= 1e-6:
+            rejected.append("degenerate")
+            continue
+        v2 = pcbnew.VECTOR2I(int(e.x - sx * k2 * 1e6), int(e.y - sy * k2 * 1e6))
+        v1 = (pcbnew.VECTOR2I(v2.x, s.y) if abs(dx) >= abs(dy)
+              else pcbnew.VECTOR2I(s.x, v2.y))
+        legs = [(s, v1), (v1, v2), (v2, e)]
+        if any(angle_dev(a, b)[1] > 1e-3 for a, b in legs):
+            rejected.append("offgrid")
+            continue
+        newlen = sum(math.hypot((b.x - a.x) / 1e6, (b.y - a.y) / 1e6) for a, b in legs)
+        if newlen > L * max_ratio:
+            rejected.append("too-long")
+            continue
+        n1 = pcbnew.PCB_TRACK(board)
+        n2 = pcbnew.PCB_TRACK(board)
+        for n, a, b in ((n1, v1, v2), (n2, v2, e)):
+            n.SetStart(a)
+            n.SetEnd(b)
+            n.SetWidth(t.GetWidth())
+            n.SetLayer(t.GetLayer())
             n.SetNetCode(t.GetNetCode())
-        board.Add(n)
-        done += 1
-    return done
+        t.SetEnd(v1)
+        board.Add(n1)
+        board.Add(n2)
+        done.append(t)
+    return done, rejected
 
 
 # ---------------------------------------------------------------------------
@@ -647,6 +678,8 @@ def main(argv):
     ap.add_argument("--apply-vias", action="store_true")
     ap.add_argument("--apply-signal", action="store_true")
     ap.add_argument("--apply-angle", action="store_true")
+    ap.add_argument("--aggressive-angles", action="store_true",
+                    help="also attempt 3-leg 45 staircases (measured to add shorts)")
     ap.add_argument("--enlarge-vias", action="store_true",
                     help="also change via drill/pad (default: report only)")
     ap.add_argument("--write", action="store_true")
@@ -744,14 +777,21 @@ def main(argv):
 
     if a.apply_angle:
         direct, dogleg, skipped = plan_angles(board)
-        print(f"\n-- ANGLE PLAN --")
-        print(f"  direct snaps : {len(direct)}")
-        print(f"  dogleg re-solve: {len(dogleg)}")
+        print("\n-- ANGLE PLAN --")
+        print(f"  direct snaps    : {len(direct)}  (endpoint free, move <= {ANGLE_MAX_MOVE_MM} mm)")
+        print(f"  dogleg-able     : {len(dogleg)}  (staircase, see warning below)")
         for r, cnt in collections.Counter(s[0] for s in skipped).items():
             print(f"  skipped ({r}): {cnt}")
+        print("  WARNING: staircase re-shaping measured +23 shorts and +6 track")
+        print("           crossings on this board even when every leg is on grid.")
+        print("           Only the direct snaps are applied by default; pass")
+        print("           --aggressive-angles to attempt the staircases as well.")
         if a.write:
             n += apply_angles(board, direct)
-            n += apply_doglegs(board, dogleg)
+            if a.aggressive_angles:
+                done, rejected = apply_doglegs(board, dogleg)
+                print(f"  staircases applied: {len(done)}  rejected: {len(rejected)}")
+                n += len(done)
 
     if not a.write:
         print("\nDRY RUN -- nothing written. Re-run with --write to save.")
