@@ -148,6 +148,60 @@ class TestSegmentCurrent:
         assert cap >= tap_a
 
 
+class TestEconomicSizing:
+    """Width = max(process tier, ampacity). Never the absolute 0.065 floor."""
+
+    def test_outer_floor_is_above_the_absolute_fab_floor(self):
+        assert po.ECONOMIC_MIN_TRACK_MM > po.FAB["min_track_mm"]
+        assert po.economic_floor("F.Cu") == po.ECONOMIC_MIN_TRACK_MM
+
+    def test_inner_floor_is_thicker_than_outer(self):
+        assert po.economic_floor("In1.Cu") > po.economic_floor("F.Cu")
+
+    def test_millivolt_signal_sits_exactly_on_the_process_floor(self):
+        """A 5 mA signal must not be driven to the 0.065 etch floor."""
+        w = po.optimal_width_mm(po.signal_current_a("I2C1_SCL"), "F.Cu")
+        assert abs(w - po.ECONOMIC_MIN_TRACK_MM) < 1e-9
+        assert w > po.FAB["min_track_mm"]
+
+    def test_inner_layer_signal_uses_the_inner_tier(self):
+        w = po.optimal_width_mm(po.SIGNAL_CURRENT_A, "In3.Cu")
+        assert abs(w - po.ECONOMIC_MIN_INNER_MM) < 1e-9
+
+    def test_ampacity_wins_when_it_exceeds_the_process_floor(self):
+        amps = po.segment_current_a("VCC_3V3")[0]
+        w = po.optimal_width_mm(amps, "F.Cu")
+        assert w > po.economic_floor("F.Cu")
+
+    def test_zero_current_still_gets_the_process_floor(self):
+        assert abs(po.optimal_width_mm(0.0, "F.Cu") - po.ECONOMIC_MIN_TRACK_MM) < 1e-9
+
+    def test_optimal_width_is_monotonic_in_current(self):
+        a = po.optimal_width_mm(0.2, "F.Cu")
+        b = po.optimal_width_mm(1.0, "F.Cu")
+        assert b > a
+
+    def test_thinner_than_floor_is_never_proposed(self):
+        for amps in (0.0, 0.001, 0.005):
+            for lay in ("F.Cu", "B.Cu", "In1.Cu", "In5.Cu"):
+                assert po.optimal_width_mm(amps, lay) >= po.economic_floor(lay)
+
+    def test_project_minimum_rule_overrides_the_process_tier(self):
+        """Measured: the board declares 0.090 mm, and shrinking signals to
+        0.075 produced 199 instant track_width errors. The board rule wins."""
+        w = po.optimal_width_mm(po.SIGNAL_CURRENT_A, "F.Cu", board_min=0.090)
+        assert abs(w - 0.090) < 1e-9
+
+    def test_project_rule_does_not_shrink_a_thick_requirement(self):
+        amps = po.segment_current_a("VCC_3V3")[0]
+        w = po.optimal_width_mm(amps, "F.Cu", board_min=0.090)
+        assert w > 0.090
+
+    def test_zero_board_min_falls_back_to_the_process_tier(self):
+        assert abs(po.optimal_width_mm(0.0, "F.Cu", board_min=0.0)
+                   - po.ECONOMIC_MIN_TRACK_MM) < 1e-9
+
+
 class TestPracticalCap:
     """A track wider than the cap is a plane feature and shorts on a dense
     board; the tool must refuse to widen past it and report plane-needed."""

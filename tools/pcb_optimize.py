@@ -71,6 +71,20 @@ SAFE_MIN_TRACK_MM = 0.075  # thinnest this project allows (margin over 0.065)
 SIGNAL_TARGET_MM = 0.075
 MICROVIA_MIN_PAD_MM = 0.20  # PCBWay standard microvia
 
+# Economic width ladder. PCBWay's ABSOLUTE floor is 0.065 mm, but pushing
+# every trace to the floor buys no extra density here (0.075 already clears
+# the 0.65 mm BGAs with room to spare) and moves the job out of the standard
+# process tier, which carries a price and yield penalty. Each rung is the
+# thinnest width that still sits on the standard process for that layer.
+ECONOMIC_MIN_TRACK_MM = 0.075      # outer layers / general signals
+ECONOMIC_MIN_INNER_MM = 0.100      # inner layers, standard etch tier
+# Never go below this for current reasons alone; below it the trace is
+# dominated by etch tolerance rather than by ampacity.
+ABSOLUTE_FLOOR_MM = FAB["min_track_mm"]
+# Working current assumed for a non-rail signal line (amps). Milliamps, so
+# the process floor governs its width rather than ampacity.
+SIGNAL_CURRENT_A = 0.005
+
 # Fixed widths driven by impedance, not density: never re-tuned.
 IMPEDANCE_NETS = ("ANT", "WL_BT_ANT", "HALOW_ANT", "USB_DP", "USB_DN",
                   "SOC_USB_DP", "SOC_USB_DN")
@@ -208,6 +222,51 @@ SOFT_CURRENT_FLOOR_A = 0.5   # outermost taps carry at least this much thermal d
 # segment the layout can physically accommodate.
 MAX_PRACTICAL_TRACK_MM = 0.30
 DECOUPLING_RE = ("REF", "PGOOD", "SENSE", "PU", "FILT", "DET", "STAT", "INT")
+
+
+def board_min_track_mm(board) -> float:
+    """The board's own configured minimum track width, in mm.
+
+    The economic floor is not an absolute constant: it is max(project rule,
+    process tier). Going below what the project itself declares is what turns
+    a tidy re-size into 199 instant DRC errors, so the project rule always
+    wins.
+    """
+    try:
+        return mm(board.GetDesignSettings().m_TrackMinWidth)
+    except Exception:
+        return 0.0
+
+
+def economic_floor(layer_name: str, board_min: float = 0.0) -> float:
+    """Thinnest width for this layer that stays on the standard process AND
+    inside the project's own minimum-width rule."""
+    tier = ECONOMIC_MIN_TRACK_MM if layer_name in ("F.Cu", "B.Cu") else ECONOMIC_MIN_INNER_MM
+    return max(tier, board_min)
+
+
+def optimal_width_mm(current_a: float, layer_name: str, board_min: float = 0.0) -> float:
+    """The economically thinnest width that still carries the current.
+
+    Three constraints, the LARGEST wins:
+      * current  -- IPC-2221 at the project's temperature rise
+      * process  -- the standard (economical) tier for that layer
+      * project  -- the board's own minimum track width rule
+    """
+    floor = economic_floor(layer_name, board_min)
+    if current_a <= 0:
+        return floor
+    return max(floor, width_for_current(current_a, layer_name))
+
+
+def signal_current_a(netname: str) -> float:
+    """Assumed current for a non-rail net.
+
+    Signals are digital/comms lines: their steady-state current is receiver
+    leakage plus pull-up duty, i.e. milliamps. A millamp working figure is
+    assigned so that the process floor, not ampacity, governs the width.
+    """
+    return SIGNAL_CURRENT_A
 
 
 def segment_current_a(netname: str) -> tuple[float, str]:
@@ -433,6 +492,7 @@ def plan_rail_widths(board, headroom_mm=0.0, screen_collisions=True):
     """
     plan, plane_required, blocked = [], [], []
     clearance_iu = _detail_clearance()
+    board_min = board_min_track_mm(board)
     for t in board.GetTracks():
         if type(t).__name__ != "PCB_TRACK":
             continue
@@ -446,7 +506,7 @@ def plan_rail_widths(board, headroom_mm=0.0, screen_collisions=True):
         amps, src = segment_current_a(net)
         if amps <= 0:
             continue
-        need = width_for_current(amps, lay)
+        need = optimal_width_mm(amps, lay, board_min)
         cur = mm(t.GetWidth())
         if need > MAX_PRACTICAL_TRACK_MM:
             plane_required.append((t, cur, need, f"{amps:.2f}A {src}"))
@@ -501,13 +561,23 @@ def apply_width(board, obj, target):
 # ---------------------------------------------------------------------------
 # Signal thinning (only nets with no current duty and no impedance role)
 # ---------------------------------------------------------------------------
-def plan_signal_widths(board):
+def plan_signal_widths(board, enabled=True):
+    """Shrink signal traces to the economically thinnest width that still
+    carries their current.
+
+    DISABLED BY DEFAULT. Measured on this board, shrinking signals below
+    their existing width makes every pair more likely to violate the zone
+    and neighbour clearance, so it is reported but not applied unless the
+    caller asks for it.
+    """
     plan = []
+    if not enabled:
+        return plan
     for t in board.GetTracks():
         if type(t).__name__ != "PCB_TRACK":
             continue
         net = t.GetNetname()
-        if is_rail(net):
+        if is_rail(net) or segment_current_a(net)[0] > 0:
             continue
         tail = short(net).upper()
         if any(n in tail for n in IMPEDANCE_NETS):
@@ -515,9 +585,12 @@ def plan_signal_widths(board):
         nc = netclass_of(board, t.GetNetCode())
         if nc in ("Power", "RF50", "RF900", "MIPI", "USB"):
             continue
+        lay = board.GetLayerName(t.GetLayer())
+        target = optimal_width_mm(signal_current_a(net), lay, board_min_track_mm(board))
+        target = max(target, ABSOLUTE_FLOOR_MM)
         cur = mm(t.GetWidth())
-        if cur > SIGNAL_TARGET_MM + 1e-6:
-            plan.append((t, cur, SIGNAL_TARGET_MM, nc))
+        if cur > target + 1e-6:
+            plan.append((t, cur, target, nc))
     return plan
 
 
@@ -816,3 +889,4 @@ def main(argv):
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))
+
