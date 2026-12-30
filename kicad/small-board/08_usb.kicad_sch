@@ -12421,10 +12421,9 @@
 		)
 		(uuid "9d46979b-e227-5643-8be6-dd351d5656f8")
 	)
-	(global_label "PCIE_PERST_N"
-		(shape input)
+	(text "PCIE_PERST_N"
+		(exclude_from_sim no)
 		(at 44.45 175.26 0)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -12432,15 +12431,6 @@
 			(justify left)
 		)
 		(uuid "ff11e150-af51-5a0b-8c79-9668dd821bb8")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 44.45 175.26 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
 	)
 	(text "PCIE_PERST_N  <- U1 ball 1M2  (PCIE20_PERSTN_M1 / GPIO3_B0), bound on sheet 11"
 		(exclude_from_sim no)
@@ -12454,10 +12444,9 @@
 		)
 		(uuid "74d87b62-e1cd-5eed-b93b-84f06cf430f5")
 	)
-	(global_label "PCIE_WAKE_N"
-		(shape input)
+	(text "PCIE_WAKE_N"
+		(exclude_from_sim no)
 		(at 44.45 185.42 0)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -12465,15 +12454,6 @@
 			(justify left)
 		)
 		(uuid "22e7d631-95df-5c6b-96ea-73fb43bdc82f")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 44.45 185.42 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
 	)
 	(text "PCIE_WAKE_N  <- U1 ball L2  (PCIE20_WAKEN_M1 / GPIO3_A7), bound on sheet 11"
 		(exclude_from_sim no)

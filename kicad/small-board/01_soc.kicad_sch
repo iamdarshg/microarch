@@ -24754,10 +24754,9 @@
 			)
 		)
 	)
-	(global_label "RECOVERY_N"
-		(shape input)
+	(text "RECOVERY_N"
+		(exclude_from_sim no)
 		(at 406.4 267.97 0)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -24765,15 +24764,6 @@
 			(justify left)
 		)
 		(uuid "a61eb9b2-4a82-518e-96c1-c1581937a9bc")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 406.4 267.97 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
 	)
 	(text "10k to GND = eMMC boot (default). SW1301 on sheet 12 pulls"
 		(exclude_from_sim no)
@@ -24823,10 +24813,9 @@
 		)
 		(uuid "cebc1c7d-3d09-501b-a1ea-210f390c18a0")
 	)
-	(global_label "UART0_TX_M0"
-		(shape bidirectional)
+	(text "UART0_TX_M0"
+		(exclude_from_sim no)
 		(at 406.4 295.91 0)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -24834,20 +24823,10 @@
 			(justify left)
 		)
 		(uuid "d3e7e343-4844-54e0-8bd3-9ad30f6c5c19")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 406.4 295.91 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
 	)
-	(global_label "UART0_RX_M0"
-		(shape bidirectional)
+	(text "UART0_RX_M0"
+		(exclude_from_sim no)
 		(at 406.4 303.53 0)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -24855,15 +24834,6 @@
 			(justify left)
 		)
 		(uuid "114daff2-79be-520d-94be-80728892023b")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 406.4 303.53 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
 	)
 	(text "1.5 Mbaud, 3V3 levels (GPIO0 = PMUIO0) - header J1301 on sheet 12"
 		(exclude_from_sim no)
