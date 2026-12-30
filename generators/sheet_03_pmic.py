@@ -5,7 +5,7 @@ because it is not guessable from the RK809 datasheet alone):
 
     VBAT -> BQ25895 (charger, sheet 13) -> VSYS 3.0..4.35 V
          -> TPS63070 buck-boost (sheet 13) -> VCC3V3_SYS 3.3 V   <-- PMIC INPUT
-         -> RK809 VCC1..VCC9, VBUCK3, VCC_RTC
+         -> RK809 VCC1..VCC9, VCC_RTC
          -> RK809 bucks / LDOs / switches -> the SoC's rails
 
 The PMIC's VCC1..VCC9 are INPUTS. Feeding them from LDO6's own output
@@ -66,7 +66,9 @@ NETS = {
     "VCC1": "VCC3V3_SYS", "VCC2": "VCC3V3_SYS", "VCC3": "VCC3V3_SYS",
     "VCC4": "VCC3V3_SYS", "VCC5": "VCC3V3_SYS", "VCC6": "VCC3V3_SYS",
     "VCC7": "VCC3V3_SYS", "VCC8": "VCC3V3_SYS", "VCC9": "VCC3V3_SYS",
-    "VCC_RTC": "VCC3V3_SYS", "VBUCK3": "VCC3V3_SYS",
+    "VCC_RTC": "VCC3V3_SYS",
+    # VBUCK3 pin26 senses regulated BUCK3 output, not its input.
+    "VBUCK3": "VCC_DDR",
     # buck switch nodes and feedback
     "SW1": "SW1_VDD_LOGIC", "FB1": "VDD_LOGIC",
     "SW2": "SW2_VDD_CPU", "FB2": "VDD_CPU",
@@ -290,9 +292,8 @@ def build(sch):
               340.0, 40.0)
     for name in ("VCC1", "VCC2", "VCC3", "VCC4", "VCC5", "VCC6", "VCC7",
                  "VCC8", "VCC9", "VBUCK3", "VCC_RTC"):
-        pmic.label(num_of[name], "VCC3V3_SYS")
-    S.text("VCC1..VCC9 + VBUCK3 + VCC_RTC all tie to VCC3V3_SYS. Verified"
-           " against rk3562-rk809.dtsi:", 340.0, 62.0, size=1.016, italic=True)
+        pmic.label(num_of[name], NETS[name])
+    S.text("VCC1..VCC9 + VCC_RTC tie to VCC3V3_SYS. VBUCK3 (pin 26) senses VCC_DDR.", 340.0, 62.0, size=1.016, italic=True)
     S.text("vcc1-supply..vcc9-supply = <&vcc3v3_sys>. This is NOT vcc3v3_pmu"
            " -- that is LDO6's own output, fed", 340.0, 66.0, size=1.016,
            italic=True)
