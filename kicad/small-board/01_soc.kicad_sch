@@ -24328,7 +24328,7 @@
 	)
 	(symbol
 		(lib_id "Device:LED_Small")
-		(at 410.21 201.93 270)
+		(at 410.21 201.93 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
