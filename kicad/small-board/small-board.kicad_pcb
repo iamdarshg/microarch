@@ -52073,7 +52073,7 @@
 	(footprint "Capacitor_SMD:C_0805_2012Metric"
 		(layer "B.Cu")
 		(uuid "6da84187-3c25-4bf9-8e34-2f0bd539822d")
-		(at 45 19 90)
+		(at 40.8 20.3 90)
 		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing), generated with kicad-footprint-generator")
 		(tags "capacitor")
 		(property "Reference" "C408"
@@ -75794,6 +75794,14 @@
 		(uuid "22473953-ed85-4044-8916-002530d3a3fb")
 	)
 	(segment
+		(start 40.4975 19.6525)
+		(end 40.4975 19.354588)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "GND")
+		(uuid "22983ddb-2862-4083-b5b4-4e6c4ede78b1")
+	)
+	(segment
 		(start 23.1859 36.79)
 		(end 22.5583 36.79)
 		(width 0.2)
@@ -76544,6 +76552,14 @@
 		(layer "B.Cu")
 		(net "GND")
 		(uuid "74c5b5ea-3292-4fa5-9870-453db2f25c9d")
+	)
+	(segment
+		(start 39.405 20.4013)
+		(end 39.7487 20.4013)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "GND")
+		(uuid "75dfb498-9705-431a-b763-c1067831cf82")
 	)
 	(segment
 		(start 10.6283 18.5617)
@@ -77624,6 +77640,14 @@
 		(layer "B.Cu")
 		(net "GND")
 		(uuid "e870116c-671d-4fec-a339-76470be4b1c4")
+	)
+	(segment
+		(start 39.7487 20.4013)
+		(end 40.4975 19.6525)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "GND")
+		(uuid "eac9f121-b0cb-418b-ac6f-19eceebe4262")
 	)
 	(segment
 		(start 38.695 27.025)
@@ -93954,6 +93978,14 @@
 		(uuid "21e52502-d383-5cb4-a232-b7cb0a0bbfcb")
 	)
 	(segment
+		(start 41.6775 23.2225)
+		(end 41.6775 18.926352)
+		(width 0.127)
+		(layer "B.Cu")
+		(net "HALOW_IRQ")
+		(uuid "26175df5-bda9-4f41-adfe-75ce46f7f146")
+	)
+	(segment
 		(start 19.9 12.45)
 		(end 19.9 12.5)
 		(width 0.127)
@@ -94058,28 +94090,12 @@
 		(uuid "619eec70-6ad3-526a-8250-2491266f85e1")
 	)
 	(segment
-		(start 40.75 24.1)
-		(end 40.75 19.25)
-		(width 0.127)
-		(layer "B.Cu")
-		(net "HALOW_IRQ")
-		(uuid "6510c8b6-334f-5646-8e89-c05389be64df")
-	)
-	(segment
 		(start 24.15 10.65)
 		(end 21.2 10.65)
 		(width 0.127)
 		(layer "B.Cu")
 		(net "HALOW_IRQ")
 		(uuid "66fb5692-a418-5a2d-8bc1-ead4c67cca3f")
-	)
-	(segment
-		(start 40.75 24.15)
-		(end 40.75 24.1)
-		(width 0.127)
-		(layer "B.Cu")
-		(net "HALOW_IRQ")
-		(uuid "7b3b7e30-846b-533a-a8db-d594b0e1cf53")
 	)
 	(segment
 		(start 13.45 27.3)
@@ -94114,12 +94130,28 @@
 		(uuid "9ccec201-88cc-5872-82a3-893c35147763")
 	)
 	(segment
-		(start 40.75 19.25)
+		(start 41.001148 18.25)
+		(end 39.75 18.25)
+		(width 0.127)
+		(layer "B.Cu")
+		(net "HALOW_IRQ")
+		(uuid "a03c03f3-119b-4319-9c5d-04354d8f818b")
+	)
+	(segment
+		(start 39.75 18.25)
 		(end 37.4 15.9)
 		(width 0.127)
 		(layer "B.Cu")
 		(net "HALOW_IRQ")
 		(uuid "a098bb44-ac41-5e68-a706-3483a66d15bd")
+	)
+	(segment
+		(start 41.6775 18.926352)
+		(end 41.001148 18.25)
+		(width 0.127)
+		(layer "B.Cu")
+		(net "HALOW_IRQ")
+		(uuid "ae6f4c94-25f3-49d4-8003-e16f14778bd2")
 	)
 	(segment
 		(start 11.4 17.85)
@@ -94146,6 +94178,14 @@
 		(uuid "b3bcfbe7-d0f2-5c09-bad3-03baea42719e")
 	)
 	(segment
+		(start 40.72 24.18)
+		(end 41.6775 23.2225)
+		(width 0.127)
+		(layer "B.Cu")
+		(net "HALOW_IRQ")
+		(uuid "b45f3c14-1574-49b1-8e8f-7be934eb7ec5")
+	)
+	(segment
 		(start 20.95 10.95)
 		(end 20.95 11.4)
 		(width 0.127)
@@ -94160,14 +94200,6 @@
 		(layer "B.Cu")
 		(net "HALOW_IRQ")
 		(uuid "bc6a3d62-951a-5aef-a5a5-0bd95c0724d7")
-	)
-	(segment
-		(start 40.72 24.18)
-		(end 40.75 24.15)
-		(width 0.127)
-		(layer "B.Cu")
-		(net "HALOW_IRQ")
-		(uuid "be490809-746c-5b5e-a666-20ed4125256e")
 	)
 	(segment
 		(start 13.5 29.95)
@@ -106003,6 +106035,14 @@
 		(uuid "8a6fb208-38de-4965-bb7f-fad6c29fd748")
 	)
 	(segment
+		(start 41.2 21.65)
+		(end 41.2 22.9)
+		(width 0.3)
+		(layer "B.Cu")
+		(net "VBAT")
+		(uuid "9a10aff6-8f7c-4135-b581-20f68a0b3245")
+	)
+	(segment
 		(start 13.5562 2.4838)
 		(end 13.5562 2.0539)
 		(width 0.2)
@@ -106025,6 +106065,14 @@
 		(layer "B.Cu")
 		(net "VBAT")
 		(uuid "b39c2cdc-6723-4666-a76c-eb4075f6d981")
+	)
+	(segment
+		(start 40.8 21.25)
+		(end 41.2 21.65)
+		(width 0.3)
+		(layer "B.Cu")
+		(net "VBAT")
+		(uuid "ba0a8793-c562-4166-ba4f-ee0b8103776d")
 	)
 	(segment
 		(start 13.545 2.495)
