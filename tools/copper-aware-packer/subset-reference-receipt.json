@@ -1,0 +1,52 @@
+{
+  "pass": true,
+  "sha256": [
+    "daee82300e66ab49e0872b278f6cfebdac84d588e5af3fbe48a26f87079ad8b5",
+    "7e1392f68f23e8de5c8b68e56099adaffd3aebd085ffb12c496447b050985249"
+  ],
+  "missing_zones": [],
+  "plane_loss": [
+    [
+      "GND",
+      "B.Cu",
+      4.9728339236825
+    ]
+  ],
+  "adjacent_direct": [],
+  "adjacent_150um_guard": [],
+  "numerical_dust_fragments_below_1um2": [
+    [
+      "GND",
+      "B.Cu",
+      "CSI_D1N",
+      "In6.Cu",
+      "26b0be1b-a057-4d6b-8415-186d068b1fcf",
+      3.69865e-08
+    ],
+    [
+      "GND",
+      "B.Cu",
+      "CSI_D3N",
+      "In6.Cu",
+      "949a9f1c-dc63-4e9e-868f-6bef4daae5fb",
+      8.83347e-07
+    ],
+    [
+      "GND",
+      "B.Cu",
+      "CSI_D2N",
+      "In6.Cu",
+      "15114062-c57d-4f15-bbcd-1faf22f97492",
+      1.14e-10
+    ],
+    [
+      "GND",
+      "B.Cu",
+      "CSI_D2N",
+      "In6.Cu",
+      "4ad943a7-0335-4221-a20c-d56a48d0f5cb",
+      1.14e-10
+    ]
+  ],
+  "disclaimer": "native projection only; not SI/fabrication qualification"
+}

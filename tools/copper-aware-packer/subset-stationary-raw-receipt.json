@@ -1,0 +1,18 @@
+{
+  "sha": [
+    "109f782047d48434c312f2f8f176596a8210af76011ac0c8598412d4943ae79e",
+    "fc259511636147bc131ecdbed42bd4e1ca07bb7719e17ae89f4dada5c2ef7da7"
+  ],
+  "opens": [
+    392,
+    392
+  ],
+  "stationary_partition_equal": true,
+  "split_groups": [],
+  "net_changes": {},
+  "stationary_groups": [
+    956,
+    956
+  ],
+  "raw_preserved_except_3_footprints": true
+}
