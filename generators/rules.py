@@ -309,8 +309,16 @@ def write_dru(path):
         "  (constraint annular_width (min 0.05mm))",
         "  (condition \"A.Type == 'Via'\"))",
     ]
-    with open(path, "w", encoding="utf-8") as fh:
-        fh.write("\n".join(lines) + "\n")
+    # Regenerate from the exact sibling PCB: never lose differential review
+    # rules on a rebuild or silently replace them with empty/stale matches.
+    from pathlib import Path
+    from diff_pair_review import groups, generate
+    target = Path(path)
+    pcb = target.with_suffix(".kicad_pcb")
+    pairs = groups(pcb.read_text(encoding="utf-8"))
+    if not pairs or any(set(polarities) != {"P", "N"} for polarities in pairs.values()):
+        raise ValueError("Incomplete differential pair inventory; refusing to erase review rules")
+    target.write_text(generate("\n".join(lines) + "\n", pairs), encoding="utf-8")
 
 
 def main():

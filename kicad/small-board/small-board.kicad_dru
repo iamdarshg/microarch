@@ -86,3 +86,118 @@
 (rule "microvia annular ring"
   (constraint annular_width (min 0.05mm))
   (condition "A.Type == 'Via'"))
+
+# BEGIN EXACT DIFFERENTIAL REVIEW (generated)
+# Warning-only design review; no physical impedance, gap or width qualification.
+# Exact full net identities. One rule per pair, no cross-pair length comparisons.
+(rule "Review skew DDR3_CLK"
+  (severity warning)
+  (constraint skew (max 0.1mm))
+  (condition "A.NetName == '/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_CLKP' || A.NetName == '/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_CLKN'"))
+
+(rule "Review skew DDR3_DQS0"
+  (severity warning)
+  (constraint skew (max 0.1mm))
+  (condition "A.NetName == '/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQS0P' || A.NetName == '/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQS0N'"))
+
+(rule "Review skew DDR3_DQS1"
+  (severity warning)
+  (constraint skew (max 0.1mm))
+  (condition "A.NetName == '/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQS1P' || A.NetName == '/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQS1N'"))
+
+(rule "Review skew DDR3_DQS2"
+  (severity warning)
+  (constraint skew (max 0.1mm))
+  (condition "A.NetName == '/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQS2P' || A.NetName == '/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQS2N'"))
+
+(rule "Review skew DDR3_DQS3"
+  (severity warning)
+  (constraint skew (max 0.1mm))
+  (condition "A.NetName == '/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQS3P' || A.NetName == '/02 DDR3L - 2 x 8Gbit x16, 32-bit/DDR3_DQS3N'"))
+
+(rule "Review skew CHG_D"
+  (severity warning)
+  (constraint skew (max 0.15mm))
+  (condition "A.NetName == '/04 Power in - USB-C, charger, 3V3 stage/CHG_DP' || A.NetName == '/04 Power in - USB-C, charger, 3V3 stage/CHG_DN'"))
+
+(rule "Review skew PCIE_REFCLK"
+  (severity warning)
+  (constraint skew (max 0.127mm))
+  (condition "A.NetName == '/08 USB 2.0 OTG + host, ESD/PCIE_REFCLKP' || A.NetName == '/08 USB 2.0 OTG + host, ESD/PCIE_REFCLKN'"))
+
+(rule "Review skew PCIE_RX"
+  (severity warning)
+  (constraint skew (max 0.127mm))
+  (condition "A.NetName == '/08 USB 2.0 OTG + host, ESD/PCIE_RXP' || A.NetName == '/08 USB 2.0 OTG + host, ESD/PCIE_RXN'"))
+
+(rule "Review skew PCIE_TX"
+  (severity warning)
+  (constraint skew (max 0.127mm))
+  (condition "A.NetName == '/08 USB 2.0 OTG + host, ESD/PCIE_TXP' || A.NetName == '/08 USB 2.0 OTG + host, ESD/PCIE_TXN'"))
+
+(rule "Review skew CSI_CLK0"
+  (severity warning)
+  (constraint skew (max 0.1mm))
+  (condition "A.NetName == 'CSI_CLK0P' || A.NetName == 'CSI_CLK0N'"))
+
+(rule "Review skew CSI_D0"
+  (severity warning)
+  (constraint skew (max 0.1mm))
+  (condition "A.NetName == 'CSI_D0P' || A.NetName == 'CSI_D0N'"))
+
+(rule "Review skew CSI_D1"
+  (severity warning)
+  (constraint skew (max 0.1mm))
+  (condition "A.NetName == 'CSI_D1P' || A.NetName == 'CSI_D1N'"))
+
+(rule "Review skew CSI_D2"
+  (severity warning)
+  (constraint skew (max 0.1mm))
+  (condition "A.NetName == 'CSI_D2P' || A.NetName == 'CSI_D2N'"))
+
+(rule "Review skew CSI_D3"
+  (severity warning)
+  (constraint skew (max 0.1mm))
+  (condition "A.NetName == 'CSI_D3P' || A.NetName == 'CSI_D3N'"))
+
+(rule "Review skew DSI_CLK"
+  (severity warning)
+  (constraint skew (max 0.1mm))
+  (condition "A.NetName == 'DSI_CLKP' || A.NetName == 'DSI_CLKN'"))
+
+(rule "Review skew DSI_D0"
+  (severity warning)
+  (constraint skew (max 0.1mm))
+  (condition "A.NetName == 'DSI_D0P' || A.NetName == 'DSI_D0N'"))
+
+(rule "Review skew DSI_D1"
+  (severity warning)
+  (constraint skew (max 0.1mm))
+  (condition "A.NetName == 'DSI_D1P' || A.NetName == 'DSI_D1N'"))
+
+(rule "Review skew DSI_D2"
+  (severity warning)
+  (constraint skew (max 0.1mm))
+  (condition "A.NetName == 'DSI_D2P' || A.NetName == 'DSI_D2N'"))
+
+(rule "Review skew DSI_D3"
+  (severity warning)
+  (constraint skew (max 0.1mm))
+  (condition "A.NetName == 'DSI_D3P' || A.NetName == 'DSI_D3N'"))
+
+(rule "Review skew SOC_USB_D"
+  (severity warning)
+  (constraint skew (max 0.15mm))
+  (condition "A.NetName == 'SOC_USB_DP' || A.NetName == 'SOC_USB_DN'"))
+
+(rule "Review skew USB_D"
+  (severity warning)
+  (constraint skew (max 0.15mm))
+  (condition "A.NetName == 'USB_DP' || A.NetName == 'USB_DN'"))
+
+(rule "Review skew USB_HOST_D"
+  (severity warning)
+  (constraint skew (max 0.15mm))
+  (condition "A.NetName == 'USB_HOST_DP' || A.NetName == 'USB_HOST_DN'"))
+
+# END EXACT DIFFERENTIAL REVIEW (generated)
