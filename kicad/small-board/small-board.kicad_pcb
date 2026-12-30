@@ -69387,6 +69387,14 @@
 		(uuid "5692bfa4-4155-429f-ac72-4496a45ef491")
 	)
 	(segment
+		(start 39.46 23.38)
+		(end 38.91 23.38)
+		(width 0.2)
+		(layer "F.Cu")
+		(net "VBAT")
+		(uuid "60e98034-84c9-40fc-a216-cbc6ecb8f016")
+	)
+	(segment
 		(start 24.69 35.27)
 		(end 25.45 34.51)
 		(width 0.3)
@@ -69467,6 +69475,14 @@
 		(filling no)
 		(net "VBAT")
 		(uuid "0eb9bf67-0990-48fb-89ae-732f4a36a020")
+	)
+	(via micro
+		(at 38.91 23.38)
+		(size 0.2)
+		(drill 0.1)
+		(layers "F.Cu" "In1.Cu")
+		(net "VBAT")
+		(uuid "4a7830a1-2ffb-4a33-a78e-3dedc7a46868")
 	)
 	(via micro
 		(at 36.22 38.49)
